@@ -924,7 +924,7 @@ function ir(t){var tt=TABS.filter(function(x){return x[0]===t})[0];if(tt&&!permi
 /* =================== Login / início =================== */
 function mostraLogin(){$("#app").classList.add("hide");$("#login").classList.remove("hide");setTimeout(function(){$("#lg-u").focus()},50)}
 $("#lgf").addEventListener("submit",function(e){e.preventDefault();$("#lg-msg").textContent="Entrando…";
-  api("/api/auth",{acao:"login",login:$("#lg-u").value.trim(),senha:$("#lg-p").value}).then(function(r){$("#lg-p").value="";$("#lg-msg").textContent="";inicia(r.usuario)}).catch(function(e){if(e.status===503&&!/pousadamarecumuru\.com\.br$/.test(location.hostname)&&!DEMO){var u=$("#lg-u").value.trim(),pw=$("#lg-p").value;var sc=document.createElement("script");sc.src="demo.js";sc.onload=function(){DEMO=true;api("/api/auth",{acao:"login",login:u,senha:pw}).then(function(r){$("#lg-p").value="";$("#lg-msg").textContent="";inicia(r.usuario)}).catch(function(x){$("#lg-msg").innerHTML="Demonstração: entre com <b>dono</b>, <b>brenda</b> ou <b>jaci</b> e qualquer senha."})};document.head.appendChild(sc);return}$("#lg-msg").textContent=e.message})});
+  api("/api/auth",{acao:"login",login:$("#lg-u").value.trim(),senha:$("#lg-p").value}).then(function(r){$("#lg-p").value="";$("#lg-msg").textContent="";inicia(r.usuario)}).catch(function(e){if(e.status===503&&!/pousadamarecumuru\.com\.br$/.test(location.hostname)&&!DEMO){var u=$("#lg-u").value.trim(),pw=$("#lg-p").value;var sc=document.createElement("script");sc.src="demo.js";sc.onload=function(){DEMO=true;api("/api/auth",{acao:"login",login:u,senha:pw}).then(function(r){$("#lg-p").value="";$("#lg-msg").textContent="";inicia(r.usuario)}).catch(function(x){$("#lg-msg").innerHTML="Demonstração: entre com <b>dono</b>, <b>brenda</b> ou <b>jaci</b> e a senha <b>mare2026</b>."})};document.head.appendChild(sc);return}$("#lg-msg").textContent=e.message})});
 $("#sair").onclick=function(){api("/api/auth",{acao:"logout"}).finally(function(){S.u=null;mostraLogin()})};
 $("#demo-reset").onclick=function(){confirma("Recomeçar a demonstração?","Tudo o que foi feito aqui é apagado e os dados de exemplo voltam.","Recomeçar","danger").then(function(v){if(v){MareDemo.reset();location.reload()}})};
 function inicia(u){S.u=u;G("boot").then(function(b){S.boot=b;$("#login").classList.add("hide");$("#app").classList.remove("hide");$("#demo-bar").classList.toggle("hide",!DEMO);
@@ -984,9 +984,11 @@ function avisoNovas(){
 function contaLeads(){if(!pode("leads"))return;G("leads",{filtro:"abertos"}).then(function(r){S.nLeads=r.itens.filter(function(l){return l.status==="novo"}).length;renderNav()}).catch(function(){})}
 function boot(){
   var prod=/pousadamarecumuru\.com\.br$/.test(location.hostname);
-  fetch("/api/auth",{credentials:"same-origin"}).then(function(r){var ct=r.headers.get("content-type")||"";if(ct.indexOf("json")<0)throw new Error("sem api");return r.json().then(function(j){if(r.ok)inicia(j.usuario);else if(r.status===503&&!prod)throw new Error("sem banco");else mostraLogin()})})
+  // Fora do domínio da pousada, a gestão é só demonstração (dados de exemplo no navegador).
+  var soDemo=!prod&&!/[?&]real=1/.test(location.search);
+  (soDemo?Promise.reject(new Error("demo")):fetch("/api/auth",{credentials:"same-origin"}).then(function(r){var ct=r.headers.get("content-type")||"";if(ct.indexOf("json")<0)throw new Error("sem api");return r.json().then(function(j){if(r.ok)inicia(j.usuario);else if(r.status===503&&!prod)throw new Error("sem banco");else mostraLogin()})}))
   .catch(function(){if(prod){document.body.innerHTML='<p style="padding:40px;font-family:sans-serif">Não foi possível falar com o servidor. Verifique a internet e recarregue a página.</p>';return}
-    var s=document.createElement("script");s.src="demo.js";s.onload=function(){DEMO=true;try{inicia(MareDemo.auth().usuario)}catch(e){mostraLogin();$("#lg-msg").innerHTML="Demonstração: entre com <b>dono</b>, <b>brenda</b> ou <b>jaci</b> e qualquer senha."}};document.head.appendChild(s)});
+    var s=document.createElement("script");s.src="demo.js";s.onload=function(){DEMO=true;try{inicia(MareDemo.auth().usuario)}catch(e){mostraLogin();$("#lg-msg").innerHTML="Demonstração: entre com <b>dono</b>, <b>brenda</b> ou <b>jaci</b> e a senha <b>mare2026</b>."}};document.head.appendChild(s)});
 }
 
 /* =================== Painel lateral & modal =================== */
