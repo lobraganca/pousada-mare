@@ -428,6 +428,7 @@ body.rolou .zap{opacity:1;transform:none}
   body.rolou .fixa{transform:none}
   .fixa .btn{flex:1;min-height:48px;padding:0 12px;font-size:15px}
   .fixa .btn.zapb{flex:0 0 56px;padding:0}
+  .fixa .btn.mesa-f{flex:0 0 auto;padding:0 18px;background:#fff;color:var(--oceano);box-shadow:inset 0 0 0 2px var(--oceano)}
   footer{padding-bottom:100px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.surge,.abertura h1 .p{opacity:1;transform:none}}
@@ -678,6 +679,77 @@ body.rolou .regua{opacity:1}
 .mais-d summary::before,.cond-r summary::before{content:"+ "}.mais-d[open] summary::before,.cond-r[open] summary::before{content:"− "}
 .cond-r summary b{display:inline;margin:0;color:var(--turq)}.cond-r>span{display:block;margin-top:6px}
 .ac-dica{font-size:12.5px;color:var(--muted);line-height:1.3;display:block;max-width:22ch}
+/* ===== redesenho dez/2026: um dia na Maré, piscina, acessibilidade, mesa ===== */
+.jornada{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,5vw,80px);margin-top:44px}
+.jor-fotos{position:sticky;top:96px;height:calc(100svh - 130px);max-height:760px;border-radius:28px;overflow:hidden;background:var(--oceano)}
+.jor-fotos .ph{position:absolute;inset:0;opacity:0;transition:opacity 1s var(--ease)}
+.jor-fotos .ph img{transform:scale(1.07);transition:opacity .9s,transform 6s var(--ease)}
+.jor-fotos .ph.on{opacity:1}.jor-fotos .ph.on img{transform:scale(1)}
+.jor-relogio{position:absolute;left:22px;bottom:22px;z-index:2;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:999px;padding:10px 18px 10px 14px;display:flex;align-items:center;gap:10px;font-weight:700;color:var(--oceano)}
+.jor-relogio svg{width:22px;height:22px}
+.jor-relogio .pt{transform-origin:12px 12px;transition:transform .9s var(--ease)}
+.jor-lista{list-style:none;margin:0;padding:0}
+.momento{min-height:72svh;display:flex;flex-direction:column;justify-content:center;padding:30px 0;opacity:.32;transition:opacity .6s}
+.momento.on{opacity:1}
+.momento .hora{font-family:var(--serif);font-size:clamp(46px,6vw,84px);line-height:1;color:var(--turq);letter-spacing:-.03em}
+.momento h3{margin:10px 0 0;font-size:clamp(26px,2.6vw,36px)}
+.momento p{color:var(--tx2);max-width:44ch;margin:12px 0 0}
+.momento .btns{margin-top:20px}
+.momento .ph{display:none}
+@media (max-width:860px){.jornada{grid-template-columns:1fr}.jor-fotos{display:none}.momento{min-height:0;opacity:1;padding:0 0 46px}.momento .ph{display:block;aspect-ratio:4/3.4;border-radius:22px;margin-bottom:18px}}
+.piscina-g{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:40px}
+.piscina-g .ph{border-radius:22px}
+.piscina-g .a{grid-column:span 8;grid-row:span 2;min-height:520px}
+.piscina-g .b{grid-column:span 4;aspect-ratio:4/3.2}
+.piscina-g .c{grid-column:span 4;aspect-ratio:4/3.2}
+.piscina-g .d{grid-column:span 5;aspect-ratio:3/2}
+.piscina-g .e{grid-column:span 7;aspect-ratio:7/4}
+.piscina-g .a img{transform:scale(1.12);transform-origin:50% 40%}
+.leg{position:absolute;left:14px;bottom:14px;z-index:2;background:rgba(255,255,255,.86);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:700;color:var(--oceano)}
+.marcas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
+.marcas li{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:9px 16px 9px 12px;font-size:15px;font-weight:600;box-shadow:0 6px 20px -14px rgba(11,59,69,.5)}
+.marcas svg{width:20px;height:20px;color:var(--verde);flex:none}
+@media (max-width:860px){.piscina-g{grid-template-columns:1fr 1fr;gap:10px}.piscina-g .a{grid-column:span 2;grid-row:auto;min-height:0;aspect-ratio:4/3}.piscina-g .b,.piscina-g .c{grid-column:span 1;aspect-ratio:1}.piscina-g .d,.piscina-g .e{grid-column:span 2;aspect-ratio:16/10}}
+.acess{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.acess-fotos{position:relative;height:clamp(420px,46vw,600px)}
+.acess-fotos .ph{position:absolute;border-radius:24px;box-shadow:0 30px 60px -30px rgba(11,59,69,.5)}
+.acess-fotos .x{inset:0 22% 18% 0}.acess-fotos .y{inset:38% 0 0 46%;border:6px solid var(--linho)}
+.acess-lista{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:4px}
+.acess-lista li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--areia)}
+.acess-lista svg{width:40px;height:40px;padding:9px;border-radius:50%;background:var(--agua);color:var(--turqE)}
+.acess-lista b{display:block;font-weight:700}.acess-lista span{color:var(--tx2);font-size:15px}
+@media (max-width:860px){.acess{grid-template-columns:1fr}.acess-fotos{height:110vw;max-height:520px}}
+.cafe-g{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;margin-top:46px;align-items:end}
+.cafe-g .ph{border-radius:22px;aspect-ratio:3/4}.cafe-g .ph:first-child{aspect-ratio:16/11}
+.cafe-g .t{grid-column:1/-1}
+@media (max-width:860px){.cafe-g{grid-template-columns:1fr 1fr}.cafe-g .ph:first-child{grid-column:1/-1}}
+.galeria-m{columns:3 260px;column-gap:14px;margin-top:34px}
+.galeria-m .foto-g{height:auto!important;width:auto!important;break-inside:avoid;margin-bottom:14px;border-radius:20px;overflow:hidden;cursor:zoom-in;animation:none}
+.galeria-m .foto-g .ph img{height:auto}
+.galeria-m .foto-g .ph img{transition:opacity .9s,transform .8s var(--ease)}
+.galeria-m .foto-g:hover .ph img{transform:scale(1.04)}
+.dois-btn{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.abertura .mesa-chip{position:absolute;z-index:4;right:var(--gut);top:96px;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px}
+.abertura .mesa-chip:hover{background:rgba(255,255,255,.3)}
+@media (max-width:640px){.abertura .mesa-chip{top:auto;bottom:calc(100% - 100svh + 12px);display:none}}
+/* reserva de mesa */
+.turnos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 18px}
+.turnos button,.horas-m button{border:0;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--areia);padding:12px 8px;text-align:center;line-height:1.25;transition:box-shadow .2s,background .2s}
+.turnos button small{display:block;color:var(--muted);font-size:12.5px}
+.turnos button.on,.horas-m button.on{box-shadow:inset 0 0 0 2px var(--turq);background:var(--agua)}
+.horas-m{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.horas-m button{padding:9px 14px;font-weight:600}
+.campo select{width:100%;border:0;border-bottom:1px solid var(--areia);background:none;padding:10px 0;font-size:19px;font-family:var(--serif);outline:none}
+.m-rot{display:block;font-size:13px;color:var(--muted);margin:4px 0 6px}
+.m-grp{margin:22px 0 4px;font-family:var(--serif);font-size:20px;color:var(--turqE)}
+.m-it{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--areia)}
+.m-it>div:first-child{flex:1;min-width:0}
+.m-it b{font-weight:600;display:block}.m-it small{color:var(--muted)}
+.m-it .passo button{width:34px;height:34px;font-size:18px}.m-it .passo span{font-size:18px}
+.m-it.sel b{color:var(--turqE)}
+.cd-it .mais{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:var(--turq);color:#fff;font-size:20px;line-height:1;display:grid;place-items:center;align-self:center;padding:0}
+.cd-it .mais.tem{background:var(--oceano)}
+@media (prefers-reduced-motion:reduce){.jor-fotos .ph,.jor-fotos .ph img,.momento{transition:none}}
 </style>
 </head>
 <body>
@@ -686,11 +758,11 @@ body.rolou .regua{opacity:1}
   <a class="marca" href="#inicio" aria-label="Pousada Maré, início">
     <svg viewBox="0 0 260 120" aria-hidden="true"><path d="M14 34c6-8 14-8 20 0s14 8 20 0 14-8 20 0 14 8 20 0" fill="none" stroke="#16B48A" stroke-width="5" stroke-linecap="round"/><path d="M17 78V56a12 12 0 0 1 24 0v22M41 56a12 12 0 0 1 24 0v22M65 56a12 12 0 0 1 24 0v22" fill="none" stroke="#0A97B4" stroke-width="8" stroke-linecap="round"/><text class="t1" x="96" y="78" font-family="Quicksand,Nunito,sans-serif" font-weight="700" font-size="54" letter-spacing="-1">aré</text><path d="M110 82c-2 18 10 30 32 30 24 0 46-14 60-36" fill="none" stroke="#0A97B4" stroke-width="6" stroke-linecap="round"/><text class="t1" x="150" y="100" font-family="Quicksand,Nunito,sans-serif" font-weight="600" font-size="15" letter-spacing="1">pousada</text></svg>
   </a>
-  <nav aria-label="Principal"><a href="#suites">Suítes</a><a href="#restaurante">Restaurante</a><a href="#pousada">A pousada</a><a href="#chegar">Como chegar</a><a href="#duvidas">Dúvidas</a><a href="#" data-cardapio>Cardápio</a></nav>
+  <nav aria-label="Principal"><a href="#suites">Suítes</a><a href="#piscina">Piscina</a><a href="#restaurante">Restaurante</a><a href="#acessivel">Acessibilidade</a><a href="#chegar">Como chegar</a><a href="#" data-mesa>Reservar mesa</a></nav>
   <button class="btn" data-reservar>Montar reserva</button>
   <button class="abre" id="abre" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
 </div></header>
-<nav class="menu-tela" id="menu-tela" aria-label="Menu"><button class="fecha-m" id="fecha-m" aria-label="Fechar menu">×</button><a href="#suites">Suítes</a><a href="#restaurante">Restaurante</a><a href="#pousada">A pousada</a><a href="#" data-cardapio>Cardápio</a><a href="#chegar">Como chegar</a><a href="#duvidas">Dúvidas</a><button class="btn" data-reservar>Montar reserva</button></nav>
+<nav class="menu-tela" id="menu-tela" aria-label="Menu"><button class="fecha-m" id="fecha-m" aria-label="Fechar menu">×</button><a href="#dia">Um dia na Maré</a><a href="#suites">Suítes</a><a href="#piscina">Piscina e sauna</a><a href="#restaurante">Restaurante</a><a href="#acessivel">Acessibilidade</a><a href="#" data-cardapio>Cardápio</a><a href="#" data-mesa>Reservar mesa</a><a href="#chegar">Como chegar</a><a href="#duvidas">Dúvidas</a><button class="btn" data-reservar>Montar reserva</button></nav>
 
 <section class="abertura" id="inicio">
   <div class="fundo" id="fundo"></div>
@@ -701,6 +773,7 @@ body.rolou .regua{opacity:1}
     <p class="sub">Pé na areia em Cumuruxatiba, Bahia</p>
 <div class="inclui"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 10h12v4a6 6 0 0 1-6 6h0a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M9 3c0 1.5 1.5 1.5 1.5 3M13 3c0 1.5 1.5 1.5 1.5 3"/></svg>Café da manhã incluído</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h13v3a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z"/><path d="M17 10h1a2.5 2.5 0 0 1 0 5h-1.5M3 21h17"/></svg>Chá da tarde de cortesia</span></div>
   </div>
+  <button class="mesa-chip" data-mesa>Reservar mesa no restaurante</button>
   <canvas id="mar-c" aria-hidden="true"></canvas>
   <div class="barra" role="group" aria-label="Montar reserva">
     <button class="cp" data-reservar><small>Chegada</small><b id="b-in">Escolher</b></button>
@@ -721,6 +794,16 @@ body.rolou .regua{opacity:1}
   </div>
 </section>
 
+<section class="sec c-branco" id="dia">
+  <div class="wrap">
+    <div class="topo-sec"><div><p class="etiqueta">Um dia na Maré</p><h2>Do café ao jantar, sem sair do pé na areia</h2><p class="lede">Role a página e escolha o seu momento. Cada um tem o botão certo para reservar.</p></div></div>
+    <div class="jornada">
+      <div class="jor-fotos" aria-hidden="true"><div class="ph on"><img alt="" data-src="/img/nova/cafe-mesa.jpg"></div><div class="ph"><img alt="" data-src="/img/nova/piscina-pousada.jpg"></div><div class="ph"><img alt="" data-src="/img/nova/restaurante.jpg"></div><div class="ph"><img alt="" data-src="/img/nova/piscina-sauna.jpg"></div><div class="ph"><img alt="" data-src="/img/nova/varanda-rede.jpg"></div><div class="ph"><img alt="" data-src="/img/nova/caminho-noite.jpg"></div><div class="jor-relogio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path class="pt" d="M12 12V6.5"/><path d="M12 12l3.5 2"/></svg><span id="jor-h">7h</span></div></div>
+      <ol class="jor-lista"><li class="momento on" data-h="7h"><div class="ph"><img alt="Café com o mar na frente" data-src="/img/nova/cafe-mesa.jpg"></div><span class="hora">7h</span><h3>Café com o mar na frente</h3><p>Frutas, bolos e quitutes da casa no buffet do café da manhã, incluído na diária.</p><div class="btns"><button class="btn" data-reservar>Reservar hospedagem</button></div></li><li class="momento" data-h="10h"><div class="ph"><img alt="Piscina grande, sem pressa" data-src="/img/nova/piscina-pousada.jpg"></div><span class="hora">10h</span><h3>Piscina grande, sem pressa</h3><p>Espreguiçadeira à sombra das amendoeiras e água de sobra para nadar de verdade.</p><div class="btns"><button class="btn" data-reservar>Reservar hospedagem</button></div></li><li class="momento" data-h="13h"><div class="ph"><img alt="Almoço no Restaurante Maré" data-src="/img/nova/restaurante.jpg"></div><span class="hora">13h</span><h3>Almoço no Restaurante Maré</h3><p>A cozinha do Isidro mistura Bahia, Espanha e Minas. Escolha os pratos já na reserva da mesa.</p><div class="btns"><button class="btn" data-mesa="almoco">Reservar mesa</button><button class="btn linha" data-cardapio>Ver o cardápio</button></div></li><li class="momento" data-h="16h"><div class="ph"><img alt="Chá da tarde e sauna" data-src="/img/nova/piscina-sauna.jpg"></div><span class="hora">16h</span><h3>Chá da tarde e sauna</h3><p>Chá de cortesia da casa e uma sauna para fechar o dia de praia.</p><div class="btns"><button class="btn" data-reservar>Reservar hospedagem</button></div></li><li class="momento" data-h="18h"><div class="ph"><img alt="Rede na varanda" data-src="/img/nova/varanda-rede.jpg"></div><span class="hora">18h</span><h3>Rede na varanda</h3><p>O sol baixa atrás das amendoeiras e o mar continua ali, a poucos passos.</p><div class="btns"><button class="btn" data-reservar>Reservar hospedagem</button></div></li><li class="momento" data-h="20h"><div class="ph"><img alt="Jantar à luz do jardim" data-src="/img/nova/caminho-noite.jpg"></div><span class="hora">20h</span><h3>Jantar à luz do jardim</h3><p>Faça o pedido do jantar das 15h às 19h e chegue só para aproveitar.</p><div class="btns"><button class="btn" data-mesa="jantar">Reservar mesa</button><button class="btn linha" data-reservar>Reservar hospedagem</button></div></li></ol>
+    </div>
+  </div>
+</section>
+
 <div id="o1"></div>
 <section class="sec c-branco" id="suites">
   <div class="wrap">
@@ -734,16 +817,37 @@ body.rolou .regua{opacity:1}
 <section class="sec c-areia" id="restaurante" style="padding-top:clamp(56px,7vw,96px)">
   <div class="wrap">
     <div class="rest">
-      <div class="ph grande surge"><img alt="Mesa do Restaurante Maré de frente para o mar" data-src="slides/xl_1592339103-37000625-dbb1-405a-b11c-668f0a9b0f36-1.jpg"></div>
+      <div class="ph grande surge"><img alt="Mesa do Restaurante Maré de frente para o mar" data-src="/img/nova/restaurante.jpg"></div>
       <div class="surge">
         <p class="etiqueta">Restaurante Maré</p>
         <h2>Bahia, Espanha e Minas à mesa</h2>
         <p class="lede">A cozinha do Isidro, com ingredientes frescos da região. Aberto também a quem não está hospedado.</p>
         <div class="horas"><div><b>Almoço</b><span>12h às 15h</span></div><div><b>Petiscos</b><span>até 17h</span></div><div><b>Jantar</b><span>pedidos 15h às 19h</span></div></div>
-        <div class="btns"><button class="btn" data-cardapio>Ver o cardápio</button><a class="btn linha" id="zap-rest" target="_blank" rel="noopener" href="https://wa.me/5573996561413">Reservar mesa</a></div>
+        <div class="btns"><button class="btn" data-mesa>Reservar mesa</button><button class="btn linha" data-cardapio>Ver o cardápio</button></div>
       </div>
     </div>
     <div class="desliza" style="margin-top:30px"><div class="trilho" id="t-pratos"></div></div>
+    <div class="cafe-g">
+      <div class="t surge"><h3>Café da manhã incluído</h3><p class="lede" style="margin-top:8px">Buffet de frutas da estação, bolos, pães e quitutes, servido de frente para o mar.</p></div>
+      <div class="ph surge"><img alt="Salão do café da manhã com o buffet" data-src="/img/nova/cafe-salao.jpg"></div>
+      <div class="ph surge"><img alt="Frutas da estação no café da manhã" data-src="/img/nova/frutas.jpg"></div>
+      <div class="ph surge"><img alt="Mesa do café da manhã" data-src="/img/nova/cafe-mesa.jpg"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec c-agua" id="piscina">
+  <div class="wrap">
+    <div class="topo-sec"><div><p class="etiqueta">Piscina e sauna</p><h2>A piscina grande da Maré</h2><p class="lede">Uma piscina ampla no meio do jardim, com espreguiçadeiras e sauna. A praia fica a poucos passos.</p>
+      <ul class="marcas"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Piscina ampla</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sauna</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Espreguiçadeiras</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Entre jardins e amendoeiras</li></ul>
+      <div class="dois-btn"><button class="btn" data-reservar>Reservar hospedagem</button></div></div></div>
+    <div class="piscina-g">
+      <div class="ph a"><img alt="A piscina vista do alto, cercada pelo jardim" data-src="/img/nova/drone-piscina.jpg"><span class="leg">Vista do alto</span></div>
+      <div class="ph b surge"><img alt="Espreguiçadeiras ao redor da piscina" data-src="/img/nova/piscina-vertical.jpg"></div>
+      <div class="ph c surge"><img alt="Piscina e jardim em frente aos chalés" data-src="/img/nova/piscina-sauna.jpg"></div>
+      <div class="ph d surge"><img alt="A pousada vista do alto, de frente para o mar" data-src="/img/nova/drone-mar.jpg"><span class="leg">A praia logo ali</span></div>
+      <div class="ph e surge"><img alt="Piscina grande com espreguiçadeiras e a pousada ao fundo" data-src="/img/nova/piscina-pousada.jpg"></div>
+    </div>
   </div>
 </section>
 
@@ -752,6 +856,25 @@ body.rolou .regua{opacity:1}
     <div class="wrap rel">
     <div class="topo-sec"><div><p class="etiqueta">A pousada</p><h2>O que só a Maré tem</h2></div><div class="setas" data-para="t-exp"></div></div>
     <div class="desliza"><div class="trilho" id="t-exp"></div><div class="progresso" data-de="t-exp"><i></i></div></div>
+  </div>
+</section>
+
+<section class="sec c-linho" id="acessivel">
+  <div class="wrap acess">
+    <div class="acess-fotos surge"><div class="ph x"><img alt="Caminho plano e pavimentado entre o jardim e as mesas" data-src="/img/nova/jardim-mesas.jpg"></div><div class="ph y"><img alt="Caminho pavimentado iluminado à noite" data-src="/img/nova/caminho-noite.jpg"></div></div>
+    <div class="surge">
+      <p class="etiqueta">Acessibilidade</p>
+      <h2>Pousada adaptada para quem tem mobilidade reduzida</h2>
+      <p class="lede">A Maré foi pensada para que todos circulem com autonomia: quem usa cadeira de rodas, quem anda com apoio, quem viaja com avós ou com carrinho de bebê.</p>
+      <ul class="acess-lista">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20V10l7-5 7 5v10"/><path d="M10 20v-5h4v5"/></svg><div><b>Suíte adaptada no térreo</b><span>Com varanda reservada, ar-condicionado e frigobar.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16M5 9h7M19 13v7M8 20h11"/><circle cx="15.5" cy="9" r="2.5"/></svg><div><b>Banheiro adaptado</b><span>Barras de apoio, pia rebaixada e box amplo.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c4-8 12-8 16 0"/><path d="M8 20l2-6M16 20l-2-6M12 20v-7"/></svg><div><b>Caminhos planos e pavimentados</b><span>Pelo jardim, entre as áreas da pousada.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg><div><b>Áreas comuns planejadas</b><span>Todas as áreas foram pensadas para circular com autonomia.</span></div></li>
+      </ul>
+      <p class="calmo">Precisa de algo a mais? Conte no pedido de reserva e a equipe prepara tudo antes da sua chegada.</p>
+      <div class="dois-btn"><button class="btn" data-reservar>Reservar a suíte adaptada</button></div>
+    </div>
   </div>
 </section>
 
@@ -810,8 +933,8 @@ body.rolou .regua{opacity:1}
 <div id="o4"></div>
 <section class="sec c-agua" id="galeria-s">
   <div class="wrap">
-    <div class="topo-sec"><div><p class="etiqueta">Galeria</p><h2>Dias na Maré</h2></div><div class="setas" data-para="t-gal"></div></div>
-    <div class="desliza"><div class="trilho" id="t-gal"></div><div class="progresso" data-de="t-gal"><i></i></div></div>
+    <div class="topo-sec"><div><p class="etiqueta">Galeria</p><h2>Dias na Maré</h2><p class="lede">Toque numa foto para ver maior.</p></div></div>
+    <div class="galeria-m" id="t-gal"></div>
   </div>
 </section>
 
@@ -849,7 +972,7 @@ body.rolou .regua{opacity:1}
       <div class="f-contact">
         <span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 0-3 2-3 5s1 4 3 4v9"/></svg></span>
         <div><small>Restaurante Maré</small><b>(73) 99656-1413</b></div>
-        <div class="f-act"><a href="https://wa.me/5573996561413" target="_blank" rel="noopener">Reservar mesa</a><button type="button" class="copy" data-cardapio>Cardápio</button></div>
+        <div class="f-act"><a href="#" data-mesa>Reservar mesa</a><button type="button" class="copy" data-cardapio>Cardápio</button></div>
       </div>
       <div class="f-contact">
         <span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></span>
@@ -882,7 +1005,7 @@ body.rolou .regua{opacity:1}
 
 
 <a class="zap" id="zap" href="https://wa.me/5573998456129" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg></a>
-<div class="fixa"><button class="btn" data-reservar>Montar reserva</button><a class="btn zapb" id="zap3" href="https://wa.me/5573998456129" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" style="width:24px;height:24px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg></a></div>
+<div class="fixa"><button class="btn" data-reservar>Montar reserva</button><button class="btn mesa-f" data-mesa>Mesa</button><a class="btn zapb" id="zap3" href="https://wa.me/5573998456129" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" style="width:24px;height:24px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg></a></div>
 
 <div class="veu" id="veu"></div>
 <aside class="reserva" id="reserva" role="dialog" aria-modal="true" aria-labelledby="r-t">
@@ -896,8 +1019,15 @@ body.rolou .regua{opacity:1}
   <div class="cd-capa"><div class="ph"><img alt="" data-src="upload/images/WhatsApp%20Image%202022-06-08%20at%2012.47.53.jpeg"></div><div class="wrap"><p class="kicker" style="color:#fff;opacity:.85">Restaurante Maré</p><h3>Cardápio</h3><p style="margin:10px 0 0;opacity:.85">Almoço das 12h às 15h, petiscos até as 17h, jantar com pedido das 15h às 19h.</p></div><button class="fecha" id="cd-x" aria-label="Fechar cardápio"><svg width="16" height="16" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5"><path d="M3 3l12 12M15 3 3 15"/></svg></button></div>
   <div class="cd-abas"><div class="wrap" id="cd-abas"></div></div>
   <div class="wrap cd-lista" id="cd-lista"></div>
-  <div class="cd-pe"><div class="wrap"><span>Valores em reais. Hóspedes podem lançar na conta da suíte.</span><a class="act" id="cd-zap" target="_blank" rel="noopener" href="https://wa.me/5573996561413">Pedir pelo WhatsApp</a></div></div>
+  <div class="cd-pe"><div class="wrap"><span>Toque em + para levar o prato à reserva da mesa.</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="act" id="cd-mesa" data-mesa>Reservar mesa</button><a class="act" id="cd-zap" target="_blank" rel="noopener" href="https://wa.me/5573996561413" style="background:#1FAF5C">Pedir pelo WhatsApp</a></span></div></div>
 </div>
+
+<aside class="reserva" id="mesa" role="dialog" aria-modal="true" aria-labelledby="m-t">
+  <div class="r-top"><div style="flex:1"><h3 id="m-t">Reservar mesa</h3><small id="m-s">Restaurante Maré, aberto também a quem não está hospedado.</small></div><button class="fecha" id="m-x" aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5"><path d="M3 3l12 12M15 3 3 15"/></svg></button></div>
+  <div class="r-passos" id="m-passos"><span>Mesa</span><span>Pratos</span><span>Enviar</span></div>
+  <div class="r-corpo" id="m-corpo"></div>
+  <div class="r-pe" id="m-pe"></div>
+</aside>
 
 <div class="vmodal" id="vm"><button class="fecha" id="vm-x" aria-label="Fechar vídeo"><svg width="16" height="16" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5"><path d="M3 3l12 12M15 3 3 15"/></svg></button><div class="box" id="vm-b"></div></div>
 <div class="lb" id="lb"><button class="fecha" aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5"><path d="M3 3l12 12M15 3 3 15"/></svg></button><img id="lb-i" alt=""></div>
@@ -920,7 +1050,8 @@ window.__FOTOS={};var foto=function(p){if(/^https?:|^\//.test(p))return p;if(MOD
 function ph(p,alt,extra){return'<div class="ph'+(extra?" "+extra:"")+'"><img loading="lazy" alt="'+esc(alt||"")+'" src="'+esc(foto(p))+'"></div>'}
 document.addEventListener("load",function(e){if(e.target.tagName==="IMG")e.target.classList.add("ok")},true);
 document.addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="IMG")return;var m=(t.getAttribute("src")||"").match(/(?:^|\/)fotos\/(.+)$/);if(m&&!t.dataset.cdn&&window.__FOTOS[m[1]]){t.dataset.cdn=1;t.src=CDN+window.__FOTOS[m[1]]}},true);
-$$("img[data-src]").forEach(function(i){i.src=foto(i.dataset.src)});
+var PEQ=innerWidth<760;function NV(n,pq){return"/img/nova/"+n+(pq||PEQ?"-p":"")+".jpg"}
+$$("img[data-src]").forEach(function(i){var d=i.dataset.src;if(PEQ&&/^\/img\/nova\/[\w-]+\.jpg$/.test(d)&&!/-p\.jpg$/.test(d))d=d.replace(/\.jpg$/,"-p.jpg");i.src=foto(d)});
 setInterval(function(){$$(".ph img:not(.ok)").forEach(function(i){if(i.complete&&i.naturalWidth)i.classList.add("ok")})},700);
 var F={
   sol:"book/xl_1642194874-pousada-em-cumuruxatiba-prado-bahia-2.jpg",cadeiras:"book/xl_1642194881-pousada-em-cumuruxatiba-prado-bahia-3.jpg",noite:"book/xl_1556299232-45b93d48-f8e4-47f3-a0bf-49c99c5e8eab.jpg",
@@ -956,7 +1087,7 @@ var viva=Math.min(fa,Math.abs(fa-.5),1-fa)<.07,AMP=viva?1.3:1;
 $("#selo-mare span").textContent="Agora em Cumuru: "+(viva?"maré viva":"maré calma");
 
 /* abertura: fotos em fusão */
-var HERO=[F.sol,F.piscinaMar,F.noite,F.cadeiras,F.amanhecer];
+var HERO=[NV("drone-mar"),NV("piscina-pousada"),NV("varanda-cabana"),NV("jardim-varanda"),F.sol];
 $("#fundo").innerHTML=HERO.map(function(h,i){return'<div class="ph'+(i===0?" on":"")+'"><img alt="" src="'+esc(foto(h))+'"'+(i?' loading="lazy"':"")+'></div>'}).join("");
 var hi=0;if(!REDUZ)setInterval(function(){var a=$$("#fundo .ph");a[hi].classList.remove("on");hi=(hi+1)%a.length;a[hi].classList.add("on")},6500);
 
@@ -997,7 +1128,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 function observa(){$$(".surge:not(.vis)").forEach(function(el){io.observe(el)})}
 
 /* suítes */
-var FS={"dupla-vista-mar":[F.cama,"fotos_acomodacao/xl_1769085283-imagem-do-whatsapp-de-2025-08-28-a-s-12-37-48-938825a7.jpg","fotos_acomodacao/xl_1542727784-quarto-pousada-mare-em-cumuruxatiba-vista-para-o-mar3.png"],"quadrupla-conjugada":["fotos_acomodacao/xl_1764618315-imagem-do-whatsapp-de-2025-08-28-a-s-12-37-50-69db9ec3.jpg","fotos_acomodacao/xl_1769085333-imagem-do-whatsapp-de-2025-08-28-a-s-12-38-02-129b31ed.jpg","fotos_acomodacao/xl_1764166372-quarto-anexo.jpg"],"varanda-acessivel":["fotos_acomodacao/xl_1680780803-20220708-131137.jpg","fotos_acomodacao/xl_1762791534-imagem-do-whatsapp-de-2025-08-28-a-s-11-27-49-27519c31.jpg","fotos_acomodacao/xl_1680781143-20220708-131307.jpg"],"economica":["fotos_acomodacao/xl_1693659411-imagem-do-whatsapp-de-2023-08-25-a-s-10-08-46.jpg","fotos_acomodacao/xl_1769085475-imagem-do-whatsapp-de-2025-08-28-a-s-12-14-22-8c49310f.jpg"]};
+var FS={"dupla-vista-mar":["/img/nova/suite.jpg",F.cama,"fotos_acomodacao/xl_1769085283-imagem-do-whatsapp-de-2025-08-28-a-s-12-37-48-938825a7.jpg","fotos_acomodacao/xl_1542727784-quarto-pousada-mare-em-cumuruxatiba-vista-para-o-mar3.png"],"quadrupla-conjugada":["fotos_acomodacao/xl_1764618315-imagem-do-whatsapp-de-2025-08-28-a-s-12-37-50-69db9ec3.jpg","fotos_acomodacao/xl_1769085333-imagem-do-whatsapp-de-2025-08-28-a-s-12-38-02-129b31ed.jpg","fotos_acomodacao/xl_1764166372-quarto-anexo.jpg"],"varanda-acessivel":["fotos_acomodacao/xl_1680780803-20220708-131137.jpg","fotos_acomodacao/xl_1762791534-imagem-do-whatsapp-de-2025-08-28-a-s-11-27-49-27519c31.jpg","fotos_acomodacao/xl_1680781143-20220708-131307.jpg"],"economica":["fotos_acomodacao/xl_1693659411-imagem-do-whatsapp-de-2023-08-25-a-s-10-08-46.jpg","fotos_acomodacao/xl_1769085475-imagem-do-whatsapp-de-2025-08-28-a-s-12-14-22-8c49310f.jpg"]};
 function fotosCat(c){var l=(c.fotos||[]).filter(function(u){return/^https:/.test(u)&&u.indexOf(CDN)!==0});return l.length?l:FS[c.slug]||[F.quarto]}
 function desde(c){var v=Object.keys(c.tarifas||{}).map(function(k){return+c.tarifas[k]}).filter(Boolean);return v.length?Math.min.apply(null,v):0}
 function renderSuites(){var cs=SITE.categorias||[];
@@ -1011,13 +1142,14 @@ function renderSuites(){var cs=SITE.categorias||[];
 document.addEventListener("click",function(e){var b=e.target.closest("[data-suite]");if(b){R.pref=+b.dataset.suite;abreReserva(R.checkin&&R.checkout?2:1)}});
 
 /* experiências, pratos, galeria, faixa */
-$("#t-exp").innerHTML=[[F.piscinaAlto,"Piscina ampla com sauna","Para nadar sem pressa, entre jardins e amendoeiras."],[F.praia,"Bar na praia","Pé na areia, onde o rio encontra o mar."],[F.praiaGrama,"Quadra de beach tennis","Na areia, para o fim da tarde."],[F.quarto,"Quartos para famílias","Suítes conjugadas e reversíveis."],[F.fachada,"Acessível de ponta a ponta","Todas as áreas planejadas, suíte adaptada no térreo."],[F.jardim,"Copa baby e salão de jogos","Copa para os pequenos, playground e sinuca."],[F.cafe2,"Café e chá da tarde","Buffet à beira-mar e chá cortesia da casa."]].map(function(x){return'<article class="cartao-e">'+ph(x[0],x[1])+'<div class="t"><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div></article>'}).join("");
+$("#t-exp").innerHTML=[[NV("piscina-sauna"),"Piscina ampla com sauna","Para nadar sem pressa, entre jardins e amendoeiras."],[NV("mar-amendoeira"),"Bar na praia","Pé na areia, onde o rio encontra o mar."],[F.praiaGrama,"Quadra de beach tennis","Na areia, para o fim da tarde."],[NV("suite"),"Quartos para famílias","Suítes conjugadas e reversíveis."],[NV("jardim-mesas"),"Acessível de ponta a ponta","Todas as áreas planejadas, suíte adaptada no térreo."],[F.jardim,"Copa baby e salão de jogos","Copa para os pequenos, playground e sinuca."],[NV("cafe-salao"),"Café e chá da tarde","Buffet à beira-mar e chá cortesia da casa."]].map(function(x){return'<article class="cartao-e">'+ph(x[0],x[1])+'<div class="t"><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div></article>'}).join("");
 desliza("t-exp");
 $("#t-pratos").innerHTML=[F.paella,F.carne,F.mamao,F.cafe,F.mesaMar,F.restInt].map(function(p){return'<div class="prato">'+ph(p,"Restaurante Maré")+'</div>'}).join("");
 desliza("t-pratos");
-$("#t-gal").innerHTML=[F.amanhecer,F.piscinaPessoa,F.caminho,F.mesaMar,F.piscinaNoite,F.praiaGrama,F.slide3,F.piscinaPredio,F.outra,F.cafe2,F.restInt,F.coqueiros].map(function(g){return'<div class="foto-g">'+ph(g,"Pousada Maré")+'</div>'}).join("");
+var GAL=["drone-mar","varanda-cabana","piscina-pousada","suite","jardim-varanda","frutas","noite-fachada","piscina-vertical","restaurante","varanda-rede","drone-piscina","cafe-salao","mar-amendoeira","caminho-noite","jardim-mesas","cafe-mesa"];
+$("#t-gal").innerHTML=GAL.map(function(g){return'<div class="foto-g" data-full="'+NV(g)+'">'+ph(NV(g,1),"Pousada Maré")+'</div>'}).concat([F.amanhecer,F.mesaMar,F.piscinaNoite,F.praiaGrama].map(function(g){return'<div class="foto-g">'+ph(g,"Pousada Maré")+'</div>'})).join("");
 desliza("t-gal");
-$("#t-gal").addEventListener("click",function(e){var p=e.target.closest(".foto-g");if(!p)return;var im=$("img",p);if(!im.classList.contains("ok"))return;$("#lb-i").src=im.src;$("#lb").classList.add("on")});
+$("#t-gal").addEventListener("click",function(e){var p=e.target.closest(".foto-g");if(!p)return;var im=$("img",p);if(!im.classList.contains("ok"))return;$("#lb-i").src=p.dataset.full||im.src;$("#lb").classList.add("on")});
 $("#lb").onclick=function(e){if(e.target.id!=="lb-i")$("#lb").classList.remove("on")};
 var fr=["Pé na areia","Piscina com sauna","Bar na praia","Beach tennis","Café à beira-mar","Chá da tarde","Restaurante Maré","Copa baby"].map(function(x){return"<span>"+x+"</span>"}).join("");$("#faixa").innerHTML=fr+fr;
 
@@ -1044,12 +1176,94 @@ $("#clima").innerHTML=C.map(function(c,i){return'<div class="'+(i===mA?"agora":"
 /* cardápio */
 function abreCardapio(){var it=SITE.cardapio||[],gs=[];it.forEach(function(p){var g=p.grupo||"Outros";if(gs.indexOf(g)<0)gs.push(g)});
   $("#cd-abas").innerHTML='<button class="on" data-g="">Tudo</button>'+gs.map(function(g){return'<button data-g="'+esc(g)+'">'+esc(g)+'</button>'}).join("");
-  var pinta=function(sel){$("#cd-lista").innerHTML=it.length?gs.filter(function(g){return!sel||g===sel}).map(function(g){return'<div class="cd-sec"><h4>'+esc(g)+'</h4>'+it.filter(function(p){return(p.grupo||"Outros")===g}).map(function(p){return'<div class="cd-it"><span><span class="n">'+esc(p.nome)+'</span>'+(p.descricao?'<span class="d">'+esc(p.descricao)+'</span>':"")+'</span><span class="pts"></span><span class="p">'+(+p.preco?brl(p.preco):"consulte")+'</span></div>'}).join("")+'</div>'}).join(""):'<p>O cardápio está sendo atualizado. Fale com o restaurante pelo WhatsApp.</p>'};
+  var pinta=function(sel){$("#cd-lista").innerHTML=it.length?gs.filter(function(g){return!sel||g===sel}).map(function(g){return'<div class="cd-sec"><h4>'+esc(g)+'</h4>'+it.filter(function(p){return(p.grupo||"Outros")===g}).map(function(p){var ix=it.indexOf(p),q=MS.pratos[ix]||0;return'<div class="cd-it"><span><span class="n">'+esc(p.nome)+'</span>'+(p.descricao?'<span class="d">'+esc(p.descricao)+'</span>':"")+'</span><span class="pts"></span><span class="p">'+(+p.preco?brl(p.preco):"consulte")+'</span><button type="button" class="mais'+(q?" tem":"")+'" data-add="'+ix+'" aria-label="Adicionar à reserva da mesa">'+(q?q:"+")+'</button></div>'}).join("")+'</div>'}).join(""):'<p>O cardápio está sendo atualizado. Fale com o restaurante pelo WhatsApp.</p>'};
   pinta("");$("#cd-abas").onclick=function(e){var b=e.target.closest("[data-g]");if(!b)return;$$("#cd-abas button").forEach(function(x){x.classList.toggle("on",x===b)});pinta(b.dataset.g)};
+  var cdm=function(){var n=mQtd();$("#cd-mesa").textContent=mT(n?"Reservar mesa com os pratos":"Reservar mesa")+(n?" ("+n+")":"")};cdm();
+  $("#cd-lista").onclick=function(e){var b=e.target.closest("[data-add]");if(!b)return;var i=b.dataset.add;MS.pratos[i]=(MS.pratos[i]||0)+1;b.textContent=MS.pratos[i];b.classList.add("tem");cdm()};
   $("#cd-zap").href=zap(cfg("whatsapp_restaurante","5573996561413"),"Olá! Vi o cardápio no site e gostaria de fazer um pedido ou reservar uma mesa no Restaurante Maré.");
   $("#cardapio").classList.add("on");$("#cardapio").scrollTop=0;document.body.style.overflow="hidden"}
 function fechaCardapio(){$("#cardapio").classList.remove("on");document.body.style.overflow=""}
 document.addEventListener("click",function(e){if(e.target.closest("[data-cardapio]")){e.preventDefault();$("#menu-tela").classList.remove("on");abreCardapio()}});
+
+/* reserva de mesa no restaurante, com pratos, enviada pelo WhatsApp */
+var MS={data:"",turno:"",hora:"",ad:2,cr:0,hosp:false,pratos:{},nome:"",tel:"",obs:""},mpasso=1;
+var TURNOS={almoco:["Almoço","12h às 15h",["12h","12h30","13h","13h30","14h","14h30"]],petiscos:["Petiscos","15h às 17h",["15h","15h30","16h","16h30"]],jantar:["Jantar","pedido até 19h",["19h","19h30","20h","20h30"]]};
+function mT(t){return window.mareT?mareT(t):t}
+function mPratos(){var it=SITE.cardapio||[],l=[];Object.keys(MS.pratos).forEach(function(k){var q=MS.pratos[k],p=it[k];if(q>0&&p)l.push({p:p,q:q})});return l}
+function mTotal(){return mPratos().reduce(function(a,x){return a+(+x.p.preco||0)*x.q},0)}
+function mQtd(){return mPratos().reduce(function(a,x){return a+x.q},0)}
+function mDataTxt(){if(!MS.data)return"";var d=new Date(MS.data+"T12:00:00");return d.toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"})}
+function mPes(){return MS.ad+" "+(MS.ad>1?"adultos":"adulto")+(MS.cr?" e "+MS.cr+" "+(MS.cr>1?"crianças":"criança"):"")}
+function mPasso(n,m,max,k){return'<div class="passo"><button type="button" data-st="'+k+'" data-d="-1" aria-label="Menos"'+(n<=m?" disabled":"")+'>−</button><span>'+n+'</span><button type="button" data-st="'+k+'" data-d="1" aria-label="Mais"'+(n>=max?" disabled":"")+'>+</button></div>'}
+function mDesenha(){
+  $$("#m-passos span").forEach(function(s,i){s.classList.toggle("on",i<mpasso)});
+  var c=$("#m-corpo"),pe=$("#m-pe"),ok=false;
+  if(mpasso===1){
+    var hj=new Date();hj.setMinutes(hj.getMinutes()-hj.getTimezoneOffset());hj=hj.toISOString().slice(0,10);
+    c.innerHTML='<label class="campo"><span>Dia</span><input type="date" id="m-data" min="'+hj+'" value="'+esc(MS.data)+'"></label>'+
+      '<span class="m-rot">Refeição</span><div class="turnos">'+Object.keys(TURNOS).map(function(k){var t=TURNOS[k];return'<button type="button" data-turno="'+k+'" class="'+(MS.turno===k?"on":"")+'">'+t[0]+'<small>'+t[1]+'</small></button>'}).join("")+'</div>'+
+      (MS.turno?'<span class="m-rot">Horário de chegada</span><div class="horas-m">'+TURNOS[MS.turno][2].map(function(h){return'<button type="button" data-hora="'+h+'" class="'+(MS.hora===h?"on":"")+'">'+h+'</button>'}).join("")+'</div>':"")+
+      '<div class="cont"><div><b>Adultos</b></div>'+mPasso(MS.ad,1,30,"ad")+'</div>'+
+      '<div class="cont"><div><b>Crianças</b><small>Até 12 anos</small></div>'+mPasso(MS.cr,0,20,"cr")+'</div>'+
+      '<label class="cont" style="cursor:pointer"><div><b>Estou hospedado na Maré</b><small>Hóspedes podem lançar na conta da suíte.</small></div><input type="checkbox" id="m-hosp" style="width:22px;height:22px;accent-color:#0A97B4"'+(MS.hosp?" checked":"")+'></label>';
+    ok=MS.data&&MS.turno&&MS.hora;
+    pe.innerHTML='<div class="tot"><span>'+(ok?"":"Escolha o dia, a refeição e o horário.")+'</span></div><button class="act" id="m-ok"'+(ok?"":" disabled")+'>Escolher pratos</button>';
+  }else if(mpasso===2){
+    var it=SITE.cardapio||[],gs=[];it.forEach(function(p){var g=p.grupo||"Outros";if(gs.indexOf(g)<0)gs.push(g)});
+    c.innerHTML='<p class="calmo" style="margin-top:0">Escolha os pratos para a cozinha já se preparar. Se preferir decidir na hora, é só seguir em frente.</p>'+
+      (it.length?gs.map(function(g){return'<h4 class="m-grp">'+esc(g)+'</h4>'+it.map(function(p,i){if((p.grupo||"Outros")!==g)return"";var q=MS.pratos[i]||0;return'<div class="m-it'+(q?" sel":"")+'"><div><b>'+esc(p.nome)+'</b><small>'+(+p.preco?brl(p.preco):"consulte")+'</small></div>'+mPasso(q,0,40,"p"+i)+'</div>'}).join("")}).join(""):'<p>O cardápio está sendo atualizado. Conte o que deseja nas observações.</p>');
+    var n=mQtd();
+    pe.innerHTML='<button class="link" id="m-v">Voltar</button><div class="tot">'+(n?'<b>'+brl(mTotal())+'</b><span>'+n+' '+(n>1?"pratos":"prato")+'</span>':'<span>Nenhum prato escolhido</span>')+'</div><button class="act" id="m-ok">'+(n?"Continuar":"Pular")+'</button>';
+  }else if(mpasso===3){
+    var l=mPratos();
+    c.innerHTML='<label class="campo"><span>Seu nome</span><input id="m-nome" autocomplete="name" value="'+esc(MS.nome)+'"></label>'+
+      '<label class="campo"><span>WhatsApp</span><input id="m-tel" type="tel" autocomplete="tel" inputmode="tel" value="'+esc(MS.tel)+'"></label>'+
+      '<label class="campo"><span>Observações (alergias, aniversário, cadeirinha para bebê)</span><textarea id="m-obs" rows="2">'+esc(MS.obs)+'</textarea></label>'+
+      '<div class="lin-res"><span>Dia</span><b>'+esc(mDataTxt())+'</b></div><div class="lin-res"><span>Refeição</span><b>'+TURNOS[MS.turno][0]+', '+MS.hora+'</b></div><div class="lin-res"><span>Pessoas</span><b>'+mPes()+'</b></div>'+
+      l.map(function(x){return'<div class="lin-res"><span>'+x.q+'× '+esc(x.p.nome)+'</span><b>'+(+x.p.preco?brl(x.p.preco*x.q):"consulte")+'</b></div>'}).join("")+
+      (l.length?'<div class="lin-res t"><span>Total estimado</span><b>'+brl(mTotal())+'</b></div>':"")+
+      '<p class="calmo">O restaurante confirma a mesa pelo WhatsApp. Valores podem mudar; o pagamento é feito no restaurante.</p>';
+    ok=MS.nome.trim().length>1&&MS.tel.replace(/\D/g,"").length>=10;
+    pe.innerHTML='<button class="link" id="m-v">Voltar</button><div class="tot"><span>'+(ok?"Tudo pronto":"Preencha nome e WhatsApp")+'</span></div><button class="act" id="m-env" style="background:#1FAF5C"'+(ok?"":" disabled")+'>Enviar pelo WhatsApp</button>';
+  }else{
+    c.innerHTML='<div class="pronto"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#16B48A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><h4>Pedido enviado</h4><p>Conclua o envio na conversa do WhatsApp que abriu. O restaurante responde para confirmar a mesa.</p></div>';
+    pe.innerHTML='<div class="tot"></div><button class="act" id="m-fim">Fechar</button>';
+  }
+}
+function mMensagem(){var l=mPratos(),m="Olá! Gostaria de reservar uma mesa no Restaurante Maré.\n\n*Dia:* "+mDataTxt()+"\n*Refeição:* "+TURNOS[MS.turno][0]+", "+MS.hora+"\n*Pessoas:* "+mPes()+"\n*Hóspede da pousada:* "+(MS.hosp?"sim":"não");
+  if(l.length)m+="\n\n*Pratos escolhidos:*\n"+l.map(function(x){return x.q+"× "+x.p.nome+(+x.p.preco?" ("+brl(x.p.preco*x.q)+")":"")}).join("\n")+"\n*Total estimado:* "+brl(mTotal());
+  else m+="\n\nVamos escolher os pratos na hora.";
+  m+="\n\n*Nome:* "+MS.nome.trim()+"\n*WhatsApp:* "+MS.tel.trim();if(MS.obs.trim())m+="\n*Observações:* "+MS.obs.trim();return m}
+function abreMesa(turno){if(turno&&TURNOS[turno]&&MS.turno!==turno){MS.turno=turno;MS.hora=""}mpasso=MS.data&&MS.turno&&MS.hora&&!turno&&mQtd()?2:1;$("#veu").classList.add("on");$("#mesa").classList.add("on");document.body.style.overflow="hidden";mDesenha()}
+function fechaMesa(){$("#mesa").classList.remove("on");if(!$("#reserva").classList.contains("on"))$("#veu").classList.remove("on");if(!$("#cardapio").classList.contains("on"))document.body.style.overflow=""}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-mesa]");if(!b)return;e.preventDefault();$("#menu-tela").classList.remove("on");if($("#cardapio").classList.contains("on"))fechaCardapio();abreMesa(b.dataset.mesa)});
+$("#m-x").onclick=fechaMesa;$("#veu").addEventListener("click",fechaMesa);
+$("#mesa").addEventListener("click",function(e){var t=e.target;
+  var st=t.closest("[data-st]");if(st){var k=st.dataset.st,d=+st.dataset.d;if(k==="ad")MS.ad=Math.max(1,Math.min(30,MS.ad+d));else if(k==="cr")MS.cr=Math.max(0,Math.min(20,MS.cr+d));else{var i=k.slice(1);MS.pratos[i]=Math.max(0,Math.min(40,(MS.pratos[i]||0)+d))}var y=$("#m-corpo").scrollTop;mDesenha();$("#m-corpo").scrollTop=y;return}
+  var tu=t.closest("[data-turno]");if(tu){if(MS.turno!==tu.dataset.turno)MS.hora="";MS.turno=tu.dataset.turno;mDesenha();return}
+  var h=t.closest("[data-hora]");if(h){MS.hora=h.dataset.hora;mDesenha();return}
+  if(t.closest("#m-ok")){mpasso++;mDesenha();$("#m-corpo").scrollTop=0;return}
+  if(t.closest("#m-v")){mpasso--;mDesenha();return}
+  if(t.closest("#m-fim")){fechaMesa();mpasso=1;MS.pratos={};return}
+  if(t.closest("#m-env")){window.open(zap(cfg("whatsapp_restaurante","5573996561413"),mMensagem()),"_blank","noopener");mpasso=4;mDesenha()}
+});
+$("#mesa").addEventListener("input",function(e){var t=e.target;
+  if(t.id==="m-data"){MS.data=t.value;mDesenha();return}
+  if(t.id==="m-hosp"){MS.hosp=t.checked;return}
+  if(t.id==="m-nome"||t.id==="m-tel"||t.id==="m-obs"){MS[t.id.slice(2)]=t.value;if(t.id!=="m-obs"){var ok=MS.nome.trim().length>1&&MS.tel.replace(/\D/g,"").length>=10;$("#m-env").disabled=!ok;$("#m-pe .tot span").textContent=mT(ok?"Tudo pronto":"Preencha nome e WhatsApp")}}});
+$("#mesa").addEventListener("change",function(e){if(e.target.id==="m-hosp")MS.hosp=e.target.checked});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")fechaMesa()});
+
+/* um dia na Maré: a foto e o relógio acompanham a rolagem */
+(function(){var ms=$$(".momento"),fs=$$(".jor-fotos .ph");if(!ms.length)return;
+  var ativa=function(i){ms.forEach(function(m,j){m.classList.toggle("on",j===i)});fs.forEach(function(f,j){f.classList.toggle("on",j===i)});var h=ms[i].dataset.h;$("#jor-h").textContent=h;var n=parseInt(h,10);$(".jor-relogio .pt").style.transform="rotate("+((n%12)*30)+"deg)"};
+  var ob=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)ativa(ms.indexOf(e.target))})},{rootMargin:"-45% 0px -45% 0px"});
+  ms.forEach(function(m){ob.observe(m)});ativa(0)})();
+
+/* piscina: a foto do alto se aproxima conforme a rolagem */
+(function(){var a=$(".piscina-g .a img");if(!a||REDUZ)return;var on=false;
+  new IntersectionObserver(function(es){on=es[0].isIntersecting}).observe(a);
+  addEventListener("scroll",function(){if(!on)return;var r=a.parentNode.getBoundingClientRect(),p=Math.min(1,Math.max(0,1-(r.top+r.height)/(innerHeight+r.height)));a.style.transform="scale("+(1.16-p*.16)+")"},{passive:true})})();
 $("#cd-x").onclick=fechaCardapio;
 $("#vm-x").onclick=function(){};
 
@@ -1193,7 +1407,6 @@ carregaSite().then(function(s){SITE=s||SITE;renderSuites();renderVideos();observ
   var em=[cfg("empresa_razao",""),cfg("empresa_cnpj","")?"CNPJ "+cfg("empresa_cnpj",""):"",cfg("empresa_endereco",""),cfg("empresa_cadastur","")?"Cadastur "+cfg("empresa_cadastur",""):""].filter(Boolean);if(em.length&&$("#ft-emp"))$("#ft-emp").textContent=em.join(" · ");
   $("#r-hor").textContent="Check-in a partir das "+cfg("checkin_hora","14h")+" e check-out até as "+cfg("checkout_hora","12h")+". Portaria das 7h às 19h.";
   var zp=zap(cfg("whatsapp","5573998456129"),"Olá! Vim pelo site da Pousada Maré.");$("#zap").href=zp;$("#zap2").href=zp;$("#zap3").href=zp;
-  $("#zap-rest").href=zap(cfg("whatsapp_restaurante","5573996561413"),"Olá! Gostaria de reservar uma mesa no Restaurante Maré.");
   if(cfg("site_pausado",false)){$$("[data-reservar]").forEach(function(b){b.removeAttribute("data-reservar");b.addEventListener("click",function(){location.href=zap(cfg("whatsapp","5573998456129"),"Olá! Gostaria de consultar valores e datas na Pousada Maré.")})})}
 });
 observa();
