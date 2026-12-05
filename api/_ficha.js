@@ -59,7 +59,9 @@ export function validaFicha(f, r) {
   if (placa && !/^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/.test(placa)) throw erro("A placa do carro parece errada (ex.: ABC1D23).");
   const chegada_hora = /^([01]\d|2[0-3]):[0-5]\d$/.test(String(f.chegada_hora || "")) ? f.chegada_hora : "";
   if (f.aceite !== true) throw erro("Para enviar, marque que leu a Política de Privacidade.");
-  return { titular: t, acompanhantes, placa, carro: txt(f.carro, 40), chegada_hora, obs: txt(f.obs, 400), aceite_em: new Date().toISOString() };
+  const MOT = ["Lazer/férias", "Negócios", "Congresso/evento", "Visita a parentes ou amigos", "Saúde", "Estudos/cursos", "Compras", "Religião"], TRA = ["Carro", "Ônibus", "Avião", "Moto", "Barco", "A pé", "Bicicleta", "Trem"];
+  const motivo = MOT.includes(f.motivo) ? f.motivo : "", transporte = TRA.includes(f.transporte) ? f.transporte : "";
+  return { titular: t, acompanhantes, placa, carro: txt(f.carro, 40), motivo, transporte, chegada_hora, obs: txt(f.obs, 400), aceite_em: new Date().toISOString() };
 }
 
 // Demais hóspedes cadastrados pela recepção (na reserva). Documento e nascimento são opcionais,

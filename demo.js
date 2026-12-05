@@ -144,7 +144,7 @@
 
   var A = {
     boot: function (b, u, db) {
-      return { usuario: Object.assign({}, u, { areas: areasDe(u) }), hoje: hoje(), quartos: db.quartos.map(function (q) { return Object.assign({}, q, { capacidade: cat(db, q.categoria_id).capacidade }); }).sort(function (a, b) { return a.ordem - b.ordem; }), categorias: db.categorias, produtos: db.produtos, usuarios: db.usuarios.filter(function (x) { return x.ativo; }), config: db.config };
+      return { fnrh: { ativo: false, ambiente: "homologacao" }, usuario: Object.assign({}, u, { areas: areasDe(u) }), hoje: hoje(), quartos: db.quartos.map(function (q) { return Object.assign({}, q, { capacidade: cat(db, q.categoria_id).capacidade }); }).sort(function (a, b) { return a.ordem - b.ordem; }), categorias: db.categorias, produtos: db.produtos, usuarios: db.usuarios.filter(function (x) { return x.ativo; }), config: db.config };
     },
     hoje: function (b, u, db) {
       var d = b.data || hoje(), din = areasDe(u).indexOf("pagamentos") >= 0;
@@ -451,7 +451,7 @@
       p(f.titular, "Titular", true); (f.acompanhantes || []).forEach(function (a, i) { p(a, "Acompanhante " + (i + 1), false); });
       var pl = String(f.placa || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); if (pl && !/^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/.test(pl)) erro("A placa do carro parece errada (ex.: ABC1D23).");
       if (f.aceite !== true) erro("Para enviar, marque que leu a Política de Privacidade.");
-      f.placa = pl; f.aceite_em = new Date().toISOString(); delete f.aceite;
+      f.placa = pl; f.aceite_em = new Date().toISOString(); delete f.aceite; f.motivo = f.motivo || ""; f.transporte = f.transporte || "";
       r.ficha = f; r.ficha_em = new Date().toISOString(); r.ficha_conferida_em = null;
       if ((f.acompanhantes || []).length) { r.acompanhantes = f.acompanhantes.map(function (a) { return a.nome; }).join("\n"); r.acompanhantes_dados = f.acompanhantes.map(function (a) { return { nome: a.nome, doc_tipo: a.doc_tipo, doc: a.doc, nascimento: a.nascimento, vinculo: a.vinculo || "", parentesco: a.parentesco || "" }; }); }
       save(); return { ok: true };

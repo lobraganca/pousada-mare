@@ -2,6 +2,7 @@ import { q, q1, garanteColunas, corpo, responde, falha, txt, num, int, data, umD
 import { usuarioDe, origemOk, hashSenha, senhaForte } from "./_auth.js";
 import { chaveBusca } from "./public.js";
 import { validaAcompanhantes, validaFichaBalcao, pendenciasCheckin } from "./_ficha.js";
+import { fnrhConfig, enviaCheckin, enviaCheckout } from "./_fnrh.js";
 import crypto from "node:crypto";
 import { channexOn, listas as cxListas, enviaARI, puxaReservas } from "./_channex.js";
 
@@ -15,7 +16,7 @@ const AREAS_PADRAO = { recepcao: ["mapa", "reservas", "leads", "consumo", "pagam
 const so_dono = ["usuario_salvar", "pagamento_del", "lead_del"];
 const AREA_DE = {
   mapa: ["mapa"], mover: ["mapa"], bloqueio_criar: ["mapa"], bloqueio_remover: ["mapa"],
-  reserva_salvar: ["reservas", "mapa"], reserva_status: ["reservas", "mapa"], msg_marcar: ["reservas", "mapa"], ficha_conferir: ["reservas", "mapa"], ficha_balcao: ["reservas", "mapa"], fnrh_marcar: ["reservas", "mapa"], reservas_busca: ["reservas"], hospede_busca: ["reservas", "mapa", "leads"],
+  reserva_salvar: ["reservas", "mapa"], reserva_status: ["reservas", "mapa"], msg_marcar: ["reservas", "mapa"], ficha_conferir: ["reservas", "mapa"], ficha_balcao: ["reservas", "mapa"], fnrh_marcar: ["reservas", "mapa"], fnrh_enviar: ["reservas", "mapa"], reservas_busca: ["reservas"], hospede_busca: ["reservas", "mapa", "leads"],
   acompanhantes: ["reservas", "mapa"], novidades: ["reservas", "mapa", "leads"], disponiveis: ["reservas", "mapa", "leads"], preco: ["reservas", "mapa", "leads"],
   reserva_get: ["reservas", "mapa", "leads", "pagamentos"], leads: ["leads"], lead_status: ["leads"],
   lancar: ["consumo"], consumo: ["pagamentos"], lancamento_cancelar: ["pagamentos"], pagamento_add: ["pagamentos"],
@@ -34,6 +35,27 @@ const podeAcao = (nome, acao, u) => {
   if (AREA_DE[nome]) { const a = areasDe(u); return AREA_DE[nome].some((x) => a.includes(x)); }
   return acao[0].includes(u.papel);
 };
+// Envia check-in / check-out para a FNRH Digital (quando a integração está ligada). Nunca trava a pousada:
+// o resultado, bom ou ruim, fica em ficha.fnrh e aparece no cartão da reserva.
+async function fnrhSincroniza(id) {
+  if (!fnrhConfig().ativo) return null;
+  let r;
+  try { r = await q1(`select r.id, r.codigo, r.status, r.checkin, r.checkout, r.ficha, r.acompanhantes_dados, h.email, h.telefone from reservas r join hospedes h on h.id = r.hospede_id where r.id = $1`, [id]); }
+  catch (e) { if (!/acompanhantes_dados/.test(String(e.message))) throw e; r = await q1(`select r.id, r.codigo, r.status, r.checkin, r.checkout, r.ficha, '[]'::jsonb acompanhantes_dados, h.email, h.telefone from reservas r join hospedes h on h.id = r.hospede_id where r.id = $1`, [id]); }
+  if (!r || !r.ficha || !["hospedada", "finalizada"].includes(r.status)) return null;
+  const atual = r.ficha.fnrh || {};
+  let novo = atual;
+  try {
+    if (!atual.enviada) novo = await enviaCheckin(r, r);
+    if (r.status === "finalizada" && novo.reserva_id && !novo.checkout_em) novo = Object.assign({}, novo, await enviaCheckout(novo.reserva_id));
+    delete novo.erro;
+  } catch (e) {
+    novo = Object.assign({}, novo, { erro: String(e.message || e).slice(0, 400), erro_em: new Date().toISOString() });
+  }
+  await q(`update reservas set ficha = coalesce(ficha, '{}'::jsonb) || jsonb_build_object('fnrh', $2::jsonb) where id = $1`, [id, JSON.stringify(novo)]);
+  return novo;
+}
+
 // Confere a ficha antes do check-in (FNRH + ECA). Lança erro com a lista do que falta.
 async function exigeFicha(id) {
   let r;
@@ -77,7 +99,7 @@ const ACOES = {
       q(`select id, nome, papel from usuarios where ativo order by nome`),
       q(`select chave, valor from config`),
     ]);
-    return { usuario: Object.assign({}, u, { areas: areasDe(u) }), hoje: hoje(), quartos, categorias, produtos, usuarios, config: Object.fromEntries(cfg.map((r) => [r.chave, r.valor])) };
+    return { usuario: Object.assign({}, u, { areas: areasDe(u) }), hoje: hoje(), quartos, categorias, produtos, usuarios, config: Object.fromEntries(cfg.map((r) => [r.chave, r.valor])), fnrh: { ativo: fnrhConfig().ativo, ambiente: fnrhConfig().ambiente } };
   }],
 
   // ---------------- Hoje (painel inicial) ----------------
@@ -213,6 +235,13 @@ const ACOES = {
     if (t.nascimento) await q(`update hospedes set nascimento = $2::date where id = (select hospede_id from reservas where id = $1)`, [id, t.nascimento], u.id).catch(() => {});
     return { ok: true };
   }],
+  fnrh_enviar: [DR, async (b) => {
+    if (!fnrhConfig().ativo) throw Object.assign(new Error("A integração com a FNRH ainda não está ligada."), { status: 400 });
+    const f = await fnrhSincroniza(int(b.id, 1));
+    if (!f) throw Object.assign(new Error("Só dá para enviar à FNRH depois do check-in, com a ficha preenchida."), { status: 400 });
+    if (f.erro) throw Object.assign(new Error(f.erro), { status: 400 });
+    return { ok: true, fnrh: f };
+  }],
   fnrh_marcar: [DR, async (b, u) => {
     const id = int(b.id, 1);
     if (b.ok === false) await q(`update reservas set ficha = ficha - 'fnrh' where id = $1 and ficha is not null`, [id], u.id);
@@ -227,6 +256,10 @@ const ACOES = {
     const st = umDe(b.status, STATUS);
     if (st === "hospedada") { const at = await q1(`select status from reservas where id = $1`, [int(b.id, 1)]); if (at && at.status !== "hospedada") await exigeFicha(int(b.id, 1)); }
     const r = await q1(`select reserva_status($1, $2, $3, $4) r`, [int(b.id, 1), st, txt(b.motivo, 300), u.id], u.id);
+    if (st === "hospedada" || st === "finalizada") {
+      const f = await fnrhSincroniza(int(b.id, 1));
+      if (f && r.r && typeof r.r === "object") return Object.assign({}, r.r, { fnrh: f });
+    }
     return r.r;
   }],
 

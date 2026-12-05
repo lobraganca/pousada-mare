@@ -100,3 +100,16 @@ Além de preparar quartos e avisar no-show, a rotina cria lembretes para a recep
 - **Sem check-in online:** chega hoje e não preencheu a ficha.
 - **Pedir avaliação:** saiu ontem e ainda não recebeu o pedido.
 
+
+## FNRH Digital (envio automático das fichas ao Ministério do Turismo)
+
+Desligado até você cadastrar, em Vercel › pousada-mare › Settings › Environment Variables (Production):
+
+| Variável | O que colocar |
+| --- | --- |
+| `FNRH_USUARIO` | usuário da chave de API gerada na FNRH Digital (https://fnrh.turismo.serpro.gov.br/FNRH_SRH › menu API, entrando com o gov.br do administrador da pousada) |
+| `FNRH_SENHA` | senha dessa chave |
+| `FNRH_CPF` | CPF de quem responde pela pousada na FNRH (só números) |
+| `FNRH_AMBIENTE` | `producao` para enviar de verdade. Sem isso, usa o ambiente de teste do governo |
+
+Com isso ligado: no check-in, a reserva e todos os hóspedes vão para a FNRH (`POST /hospedagem/registrar`); no check-out, a saída (`POST /reservas/{id}/checkout`). Se o governo recusar, o motivo aparece no cartão "Ficha de hospedagem" da reserva, com o botão "Enviar de novo". A FNRH só aceita CPF ou passaporte, e exige motivo da viagem e meio de transporte. A gestão em pousada-mare-five.vercel.app é só demonstração e nunca envia nada.
