@@ -1091,8 +1091,8 @@ var MODO="api",SITE={categorias:[],cardapio:[],videos:[],temporadas:[],config:{}
 function demo(){return new Promise(function(ok){if(window.MareDemo)return ok();var s=document.createElement("script");s.src="demo.js";s.onload=ok;s.onerror=ok;document.head.appendChild(s)})}
 function carregaSite(){return fetch("/api/public?a=site").then(function(r){if(!r.ok||(r.headers.get("content-type")||"").indexOf("json")<0)throw 0;return r.json()}).catch(function(){return demo().then(function(){MODO=window.MareDemo?"demo":"offline";return window.MareDemo?MareDemo.site():SITE})})}
 function disp(i,o){if(MODO==="demo")return Promise.resolve(MareDemo.disp(i,o));if(MODO==="offline")return Promise.reject(0);return fetch("/api/public?a=disp&in="+i+"&out="+o).then(function(r){return r.json().then(function(j){if(!r.ok)throw 0;return j})})}
-function salvaContato(b){b.idioma=window.mareLang||"pt";if(MODO==="demo"){try{MareDemo.contato&&MareDemo.contato(b)}catch(e){}return}if(MODO==="offline")return;var body=JSON.stringify(b);try{if(navigator.sendBeacon&&navigator.sendBeacon("/api/public?a=contato",new Blob([body],{type:"application/json"})))return}catch(e){}fetch("/api/public?a=contato",{method:"POST",headers:{"Content-Type":"application/json"},body:body,keepalive:true}).catch(function(){})}
-function salvaLead(b){b.idioma=window.mareLang||"pt";if(MODO==="demo"){try{MareDemo.lead(b)}catch(e){}return}if(MODO==="offline")return;var body=JSON.stringify(b);if(b.enviado&&navigator.sendBeacon){try{if(navigator.sendBeacon("/api/public?a=lead",new Blob([body],{type:"application/json"})))return}catch(e){}}fetch("/api/public?a=lead",{method:"POST",headers:{"Content-Type":"application/json"},body:body,keepalive:true}).catch(function(){})}
+function salvaContato(b){b.idioma=window.mareLang||"pt";if(window.CONTA){b.r=CONTA.ref;b.tz=CONTA.tz}if(MODO==="demo"){try{MareDemo.contato&&MareDemo.contato(b)}catch(e){}return}if(MODO==="offline")return;var body=JSON.stringify(b);try{if(navigator.sendBeacon&&navigator.sendBeacon("/api/public?a=contato",new Blob([body],{type:"application/json"})))return}catch(e){}fetch("/api/public?a=contato",{method:"POST",headers:{"Content-Type":"application/json"},body:body,keepalive:true}).catch(function(){})}
+function salvaLead(b){b.idioma=window.mareLang||"pt";if(window.CONTA){b.r=CONTA.ref;b.tz=CONTA.tz;if(b.enviado)CONTA.envia("reserva")}if(MODO==="demo"){try{MareDemo.lead(b)}catch(e){}return}if(MODO==="offline")return;var body=JSON.stringify(b);if(b.enviado&&navigator.sendBeacon){try{if(navigator.sendBeacon("/api/public?a=lead",new Blob([body],{type:"application/json"})))return}catch(e){}}fetch("/api/public?a=lead",{method:"POST",headers:{"Content-Type":"application/json"},body:body,keepalive:true}).catch(function(){})}
 var cfg=function(k,d){var v=SITE.config?SITE.config[k]:undefined;if(Array.isArray(v))v=v[0];return v==null||v===""?d:v};
 var zap=function(n,m){if(window.mareZap)m=window.mareZap(m);return"https://wa.me/"+String(n).replace(/\D/g,"")+(m?"?text="+encodeURIComponent(m):"")};
 $("#ano").textContent=new Date().getFullYear();
@@ -1205,8 +1205,24 @@ function abreCardapio(){var it=SITE.cardapio||[],gs=[];it.forEach(function(p){va
   $("#cd-zap").href=zap(cfg("whatsapp_restaurante","5573996561413"),"Olá! Vi o cardápio no site e gostaria de fazer um pedido ou reservar uma mesa no Restaurante Maré.");
   $("#cardapio").classList.add("on");$("#cardapio").scrollTop=0;document.body.style.overflow="hidden"}
 function fechaCardapio(){$("#cardapio").classList.remove("on");document.body.style.overflow=""}
-document.addEventListener("click",function(e){if(e.target.closest("[data-cardapio]")){e.preventDefault();$("#menu-tela").classList.remove("on");abreCardapio()}});
+document.addEventListener("click",function(e){if(e.target.closest("[data-cardapio]")){e.preventDefault();if(window.CONTA)CONTA.envia("cardapio");$("#menu-tela").classList.remove("on");abreCardapio()}});
 
+
+/* contador do site: visitas e cliques, sem IP (o aparelho recebe um código aleatório). ?naocontar no link desliga neste aparelho */
+var CONTA=(function(){
+  var ok=location.protocol.indexOf("http")===0&&!/claude\.ai|claudeusercontent|claude\.site|localhost|127\.0\.0\.1/.test(location.hostname)&&!navigator.webdriver&&!/bot|crawl|spider|headless|lighthouse|preview|puppeteer|playwright|selenium/i.test(navigator.userAgent||"");
+  try{if(/[?&]naocontar/.test(location.search))localStorage.setItem("mareNoCount","1");if(localStorage.getItem("mareNoCount")==="1")ok=false}catch(e){}
+  var vid;try{vid=localStorage.getItem("mareVid");if(!vid){vid=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("mareVid",vid)}}catch(e){vid="s"+Math.random().toString(36).slice(2)}
+  var ref="";try{var h=document.referrer?new URL(document.referrer).hostname:"";if(h&&h.indexOf(location.hostname)<0)ref=h;var qs=new URLSearchParams(location.search);if(qs.get("utm_source"))ref=qs.get("utm_source").slice(0,40);else if(!ref&&qs.get("fbclid"))ref="instagram"}catch(e){}
+  try{if(ref)sessionStorage.mareRef=ref;else ref=sessionStorage.mareRef||""}catch(e){}
+  var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+  var vistos={},envia=function(ev){if(!ok||MODO==="demo")return;if(ev!=="whatsapp"&&vistos[ev])return;vistos[ev]=1;var body=JSON.stringify({e:ev,v:vid,r:ref,tz:tz});
+    try{if(navigator.sendBeacon&&navigator.sendBeacon("/api/public?a=hit",new Blob([body],{type:"text/plain"})))return}catch(e){}try{fetch("/api/public?a=hit",{method:"POST",body:body,keepalive:true})}catch(e){}};
+  /* conta a visita só quando é gente: mexeu na página ou ficou alguns segundos */
+  var foi=false,vis=function(){if(foi)return;foi=true;envia("view")};["scroll","pointerdown","keydown","touchstart"].forEach(function(t){addEventListener(t,vis,{once:true,passive:true})});setTimeout(vis,4000);
+  document.addEventListener("click",function(e){var a=e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";if(a.id==="zap-cas")envia("casamento");else if(/wa\.me|whatsapp/.test(h))envia("whatsapp");else if(/maps|waze/.test(h))envia("rota")},true);
+  return{envia:envia,ref:ref,tz:tz};
+})();
 /* reserva de mesa no restaurante, com pratos, enviada pelo WhatsApp */
 var MS={data:"",turno:"",hora:"",ad:2,cr:0,hosp:false,pratos:{},nome:"",tel:"",obs:""},mpasso=1;
 var TURNOS={almoco:["Almoço","12h às 15h",["12h","12h30","13h","13h30","14h","14h30"]],petiscos:["Petiscos","15h às 17h",["15h","15h30","16h","16h30"]],jantar:["Jantar","pedido até 19h",["19h","19h30","20h","20h30"]]};
@@ -1267,7 +1283,7 @@ $("#mesa").addEventListener("click",function(e){var t=e.target;
   if(t.closest("#m-ok")){mpasso++;mDesenha();$("#m-corpo").scrollTop=0;return}
   if(t.closest("#m-v")){mpasso--;mDesenha();return}
   if(t.closest("#m-fim")){fechaMesa();mpasso=1;MS.pratos={};return}
-  if(t.closest("#m-env")){salvaContato({nome:MS.nome.trim(),telefone:MS.tel,origem:"mesa",detalhe:"Mesa "+TURNOS[MS.turno][0].toLowerCase()+" em "+mDataTxt()+", "+MS.hora+", "+mPes()+(mQtd()?", "+mQtd()+" pratos escolhidos":"")});window.open(zap(cfg("whatsapp_restaurante","5573996561413"),mMensagem()),"_blank","noopener");mpasso=4;mDesenha()}
+  if(t.closest("#m-env")){CONTA.envia("mesa");salvaContato({nome:MS.nome.trim(),telefone:MS.tel,origem:"mesa",detalhe:"Mesa "+TURNOS[MS.turno][0].toLowerCase()+" em "+mDataTxt()+", "+MS.hora+", "+mPes()+(mQtd()?", "+mQtd()+" pratos escolhidos":"")});window.open(zap(cfg("whatsapp_restaurante","5573996561413"),mMensagem()),"_blank","noopener");mpasso=4;mDesenha()}
 });
 $("#mesa").addEventListener("input",function(e){var t=e.target;
   if(t.id==="m-data"){MS.data=t.value;mDesenha();return}

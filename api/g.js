@@ -18,7 +18,7 @@ const AREA_DE = {
   mapa: ["mapa"], mover: ["mapa"], bloqueio_criar: ["mapa"], bloqueio_remover: ["mapa"],
   reserva_salvar: ["reservas", "mapa"], reserva_status: ["reservas", "mapa"], msg_marcar: ["reservas", "mapa"], ficha_conferir: ["reservas", "mapa"], ficha_balcao: ["reservas", "mapa"], fnrh_marcar: ["reservas", "mapa"], fnrh_enviar: ["reservas", "mapa"], reservas_busca: ["reservas"], hospede_busca: ["reservas", "mapa", "leads"],
   acompanhantes: ["reservas", "mapa"], novidades: ["reservas", "mapa", "leads"], disponiveis: ["reservas", "mapa", "leads"], preco: ["reservas", "mapa", "leads"],
-  reserva_get: ["reservas", "mapa", "leads", "pagamentos"], leads: ["leads"], lead_status: ["leads"], contatos: ["contatos"], contato_salvar: ["contatos"],
+  reserva_get: ["reservas", "mapa", "leads", "pagamentos"], leads: ["leads"], lead_status: ["leads"], contatos: ["contatos"], contato_salvar: ["contatos"], site_stats: ["relatorios"],
   lancar: ["consumo"], consumo: ["pagamentos"], lancamento_cancelar: ["pagamentos"], pagamento_add: ["pagamentos"],
   tarefas: ["tarefas", "tarefas_gerir"], tarefa_status: ["tarefas", "tarefas_gerir"], tarefa_salvar: ["tarefas_gerir"], tarefa_del: ["tarefas_gerir"],
   relatorios: ["relatorios"], auditoria: ["relatorios"], caixa: ["caixa"], caixa_saida_salvar: ["caixa"], caixa_saida_del: ["caixa"],
@@ -350,6 +350,32 @@ const ACOES = {
     await q(`update contatos set status = $2, retornar_em = $3, obs = $4, nome = coalesce(nullif($5,''), nome), atualizado_em = now() where telefone = $1`,
       [String(b.telefone || "").replace(/\D/g, ""), umDe(b.status, ["novo", "retornar", "falei", "nao_contatar"], "novo"), isData(b.retornar_em) ? b.retornar_em : null, txt(b.obs, 400), txt(b.nome, 80)], u.id);
     return { ok: true };
+  }],
+  // Indicadores do site: visitas, de onde vêm, quando, e quantos viram pedido
+  site_stats: [D, async (b) => {
+    await garanteColunas();
+    const ate = isData(b.ate) ? b.ate : hoje(), de = isData(b.de) ? b.de : new Date(Date.now() - 29 * 864e5).toISOString().slice(0, 10);
+    const P = [de, ate], W = `em >= ($1::date at time zone 'America/Bahia') and em < (($2::date + 1) at time zone 'America/Bahia')`, L = `(em at time zone 'America/Bahia')`;
+    const conta = (col, filtro = "e = 'view'", lim = 30) => q(`select ${col} k, count(distinct vid)::int n from eventos where ${W} and ${filtro} and ${col} <> '' group by 1 order by 2 desc limit ${lim}`, P);
+    const CT = "e in ('whatsapp','reserva','mesa','casamento')";
+    const [dias, tot, novos, eventos, semana, hora, dev, src, pais, estado, cidade, csem, chora, csrc, cpais, ccid, ctt] = await Promise.all([
+      q(`select to_char(${L}::date,'YYYY-MM-DD') dia, count(distinct vid) filter (where e='view')::int pessoas, count(*) filter (where e='view')::int visitas,
+           count(*) filter (where e='whatsapp')::int whatsapp, count(*) filter (where e='reserva')::int reserva, count(*) filter (where e='mesa')::int mesa
+         from eventos where ${W} group by 1 order by 1`, P),
+      q1(`select count(distinct vid)::int pessoas, count(*) filter (where e='view')::int visitas from eventos where ${W}`, P),
+      q1(`select count(*) filter (where p >= ($1::date at time zone 'America/Bahia'))::int novos, count(*) filter (where p < ($1::date at time zone 'America/Bahia'))::int voltaram
+          from (select vid, min(em) p from eventos where vid in (select distinct vid from eventos where ${W} and e='view') group by vid) x`, P),
+      q(`select e k, count(*)::int n from eventos where ${W} and e <> 'view' group by 1 order by 2 desc`, P),
+      q(`select extract(dow from ${L})::int k, count(distinct vid || ${L}::date)::int n from eventos where ${W} and e='view' group by 1`, P),
+      q(`select extract(hour from ${L})::int k, count(*)::int n from eventos where ${W} and e='view' group by 1`, P),
+      conta("dev"), conta("src"), conta("pais"), conta("estado || '|' || pais"), conta("cidade || '|' || estado || '|' || pais"),
+      q(`select extract(dow from ${L})::int k, count(*)::int n from eventos where ${W} and ${CT} group by 1`, P),
+      q(`select extract(hour from ${L})::int k, count(*)::int n from eventos where ${W} and ${CT} group by 1`, P),
+      conta("src", CT), conta("pais", CT), conta("cidade || '|' || estado || '|' || pais", CT),
+      q1(`select count(*)::int contatos from contatos where criado_em >= ($1::date at time zone 'America/Bahia') and criado_em < (($2::date + 1) at time zone 'America/Bahia')`, P),
+    ]);
+    return { de, ate, dias, pessoas: tot.pessoas, visitas: tot.visitas, novos: novos.novos, voltaram: novos.voltaram, eventos, semana, hora, dev, src, pais, estado, cidade,
+      contatos: { novos: ctt.contatos, semana: csem, hora: chora, src: csrc, pais: cpais, cidade: ccid } };
   }],
   lead_del: [D, async (b, u) => { await q(`delete from leads where id = $1`, [txt(b.id, 40)], u.id); return { ok: true }; }],
 

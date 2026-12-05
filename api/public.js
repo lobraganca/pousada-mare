@@ -11,19 +11,45 @@ export const chaveBusca = (s) => { const n = normaliza(s); const k = n.split(" "
 const CFG_PUBLICA = ["whatsapp", "whatsapp_restaurante", "vendas_ate", "site_pausado", "sinal_pct", "condicoes", "checkin_hora", "checkout_hora", "politica_pets", "empresa_razao", "empresa_cnpj", "empresa_endereco", "empresa_cadastur"];
 
 
+
+const decH = (v) => { try { return decodeURIComponent(String(v || "")).slice(0, 60); } catch { return String(v || "").slice(0, 60); } };
+const ROBO = /bot|crawl|spider|preview|facebookexternalhit|whatsapp|headless|lighthouse|screenshot|puppeteer|playwright|phantom|selenium|python|curl|wget|node-fetch|axios|go-http|vercel|slack|telegram|discord|skype|linkedin|pinterest|embedly|google-inspectiontool/i;
+const TZBR = /^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Maceio|Araguaina|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Santarem|Eirunepe|Noronha)$/;
+// De onde a pessoa chegou ao site (link de origem ou utm_source)
+export function fonteDe(ref) {
+  const r = String(ref || "").toLowerCase().replace(/^www\./, "").slice(0, 60);
+  if (!r) return "direto";
+  if (/instagram|linktr|^ig$/.test(r)) return "instagram";
+  if (/facebook|fb\./.test(r)) return "facebook";
+  if (/google/.test(r)) return "google";
+  if (/whatsapp|wa\.me|^wa$/.test(r)) return "whatsapp";
+  if (/booking/.test(r)) return "booking";
+  if (/tripadvisor/.test(r)) return "tripadvisor";
+  if (/bing|yahoo|duckduckgo/.test(r)) return "outros buscadores";
+  if (/vercel\.app|pousadamare/.test(r)) return "direto";
+  return r;
+}
+// Cidade, estado e país que a Vercel informa (sem guardar IP). Aparelho no fuso do Brasil passando por VPN conta como Brasil.
+function local(req, tz) {
+  let cidade = decH(req.headers["x-vercel-ip-city"]), estado = decH(req.headers["x-vercel-ip-country-region"]), pais = decH(req.headers["x-vercel-ip-country"]);
+  if (pais && pais !== "BR" && TZBR.test(String(tz || ""))) { pais = "BR"; estado = ""; cidade = ""; }
+  return { cidade, estado, pais };
+}
+
 // Contatos de clientes: quem deixou nome e WhatsApp no site (hospedagem, mesa, casamento).
 // Fica numa aba da gestão para a pousada voltar a falar com essas pessoas.
-async function guardaContato({ nome, telefone, origem, detalhe, idioma }) {
+async function guardaContato({ nome, telefone, origem, detalhe, idioma, cidade = "", pais = "", fonte = "" }) {
   const tel = String(telefone || "").replace(/\D/g, "").slice(0, 15);
   if (tel.length < 8) return;
   await garanteColunas();
   const o = ["hospedagem", "mesa", "casamento"].includes(origem) ? origem : "hospedagem";
-  await q(`insert into contatos(telefone, nome, interesses, ultimo, idioma) values ($1,$2,array[$3]::text[],$4,$5)
+  await q(`insert into contatos(telefone, nome, interesses, ultimo, idioma, cidade, pais, fonte) values ($1,$2,array[$3]::text[],$4,$5,$6,$7,$8)
     on conflict (telefone) do update set nome = coalesce(nullif(excluded.nome,''), contatos.nome),
       interesses = (select array_agg(distinct x) from unnest(contatos.interesses || excluded.interesses) x),
       ultimo = excluded.ultimo, idioma = excluded.idioma, vezes = contatos.vezes + 1,
+      cidade = coalesce(nullif(excluded.cidade,''), contatos.cidade), pais = coalesce(nullif(excluded.pais,''), contatos.pais), fonte = coalesce(nullif(contatos.fonte,''), excluded.fonte),
       status = case when contatos.status = 'falei' then 'novo' else contatos.status end, atualizado_em = now()`,
-    [tel, txt(nome, 80), o, txt(detalhe, 300), ["pt", "es", "en"].includes(idioma) ? idioma : "pt"]).catch((e) => console.error("contato:", e.message));
+    [tel, txt(nome, 80), o, txt(detalhe, 300), ["pt", "es", "en"].includes(idioma) ? idioma : "pt", txt(cidade, 60), txt(pais, 4), txt(fonte, 40)]).catch((e) => console.error("contato:", e.message));
 }
 
 export default async function handler(req, res) {
@@ -59,10 +85,24 @@ export default async function handler(req, res) {
     }
 
     // Pré-reserva sendo montada no site: salva mesmo que a pessoa NÃO envie no WhatsApp.
+    // Contador do site: visitas e o que as pessoas fazem (sem IP; o aparelho tem um código aleatório)
+    if (req.method === "POST" && a === "hit") {
+      const b = corpo(req), ua = String(req.headers["user-agent"] || "");
+      const e = ["view", "whatsapp", "reserva", "mesa", "cardapio", "casamento", "rota"].includes(b.e) ? b.e : null, vid = String(b.v || "").replace(/[^\w-]/g, "").slice(0, 40);
+      if (!e || vid.length < 6 || !ua || ROBO.test(ua)) return responde(res, 204, {});
+      const lc = local(req, b.tz);
+      if (lc.pais && lc.pais !== "BR" && (!b.tz || /^(UTC|Etc\/|GMT)/.test(String(b.tz)))) return responde(res, 204, {}); // robô de servidor no exterior
+      if (!(await limite(`hit:${ipDe(req)}`, 300, 3600))) return responde(res, 204, {});
+      await garanteColunas();
+      await q(`insert into eventos(vid, e, dev, src, pais, estado, cidade) values ($1,$2,$3,$4,$5,$6,$7)`,
+        [vid, e, /Mobi|Android|iPhone/i.test(ua) ? "celular" : "computador", fonteDe(b.r), lc.pais, lc.estado, lc.cidade]).catch((x) => console.error("hit:", x.message));
+      return responde(res, 204, {});
+    }
     if (req.method === "POST" && a === "contato") {
       const b = corpo(req);
       if (!(await limite(`contato:${ipDe(req)}`, 20, 3600))) return responde(res, 204, {});
-      await guardaContato({ nome: b.nome, telefone: b.telefone, origem: b.origem, detalhe: b.detalhe, idioma: b.idioma });
+      const lc = local(req, b.tz);
+      await guardaContato({ nome: b.nome, telefone: b.telefone, origem: b.origem, detalhe: b.detalhe, idioma: b.idioma, cidade: lc.cidade, pais: lc.pais, fonte: fonteDe(b.r) });
       return responde(res, 204, {});
     }
     if (req.method === "POST" && a === "lead") {
@@ -100,7 +140,7 @@ export default async function handler(req, res) {
         [id, nome, tel, txt(b.cidade, 60), ci, co, Math.min(60, parseInt(b.adultos) || 0), Math.min(60, parseInt(b.criancas) || 0),
          JSON.stringify(itens), Math.max(0, Math.min(1e6, Number(b.valor) || 0)), txt(b.obs, 400), Math.min(4, parseInt(b.etapa) || 1), !!b.enviado, cidade]);
       console.log("lead salvo", { novo: !existe, etapa: b.etapa, enviado: !!b.enviado });
-      if (b.enviado && tel.length >= 10) await guardaContato({ nome, telefone: tel, origem: "hospedagem", idioma: b.idioma,
+      if (b.enviado && tel.length >= 10) await guardaContato({ nome, telefone: tel, origem: "hospedagem", idioma: b.idioma, ...local(req, b.tz), fonte: fonteDe(b.r),
         detalhe: "Hospedagem" + (ci && co ? ` de ${ci.split("-").reverse().join("/")} a ${co.split("-").reverse().join("/")}` : "") + `, ${parseInt(b.adultos) || 0} adultos` + ((parseInt(b.criancas) || 0) ? ` e ${parseInt(b.criancas)} crianças` : "") });
       return responde(res, 204, {});
     }

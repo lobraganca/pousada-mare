@@ -36,9 +36,27 @@ export async function q(text, params = [], uid = null) {
 const COLUNAS = [
   ["reservas", "acompanhantes_dados", "jsonb not null default '[]'"],
   ["hospedes", "nascimento", "date"],
+  ["contatos", "cidade", "text not null default ''"],
+  ["contatos", "pais", "text not null default ''"],
+  ["contatos", "fonte", "text not null default ''"],
 ];
 // Tabelas novas, criadas sozinhas na primeira vez
 const TABELAS = {
+  eventos: [
+    `create table if not exists eventos (
+  id bigserial primary key,
+  em timestamptz not null default now(),
+  vid text not null,
+  e text not null,
+  dev text not null default '',
+  src text not null default '',
+  pais text not null default '',
+  estado text not null default '',
+  cidade text not null default ''
+)`,
+    `create index if not exists eventos_em on eventos(em)`,
+    `create index if not exists eventos_vid on eventos(vid, em)`,
+  ],
   contatos: [
     `create table if not exists contatos (
   telefone text primary key check (telefone ~ '^[0-9]{8,15}$'),
@@ -46,6 +64,9 @@ const TABELAS = {
   interesses text[] not null default '{}',
   ultimo text not null default '',
   idioma text not null default 'pt',
+  cidade text not null default '',
+  pais text not null default '',
+  fonte text not null default '',
   status text not null default 'novo' check (status in ('novo','retornar','falei','nao_contatar')),
   retornar_em date,
   obs text not null default '',
@@ -74,11 +95,11 @@ let _colunas = null;
 export function garanteColunas() {
   if (globalThis.__TEST_DB) return Promise.resolve();
   if (!_colunas) _colunas = (async () => {
+    const tabs = new Set((await q(`select table_name t from information_schema.tables where table_schema = current_schema() and table_name = any($1::text[])`, [Object.keys(TABELAS)])).map((x) => x.t));
+    for (const [nome, sqls] of Object.entries(TABELAS)) if (!tabs.has(nome)) for (const s of sqls) await q(s).catch((e) => console.error("tabela " + nome + ":", e.message));
     const tem = await q(`select table_name || '.' || column_name c from information_schema.columns where table_schema = current_schema() and (table_name, column_name) in (${COLUNAS.map((_, i) => `($${2 * i + 1}, $${2 * i + 2})`).join(", ")})`, COLUNAS.flatMap((x) => [x[0], x[1]]));
     const ja = new Set(tem.map((x) => x.c));
     for (const [t, c, tipo] of COLUNAS) if (!ja.has(t + "." + c)) await q(`alter table ${t} add column if not exists ${c} ${tipo}`);
-    const tabs = new Set((await q(`select table_name t from information_schema.tables where table_schema = current_schema() and table_name = any($1::text[])`, [Object.keys(TABELAS)])).map((x) => x.t));
-    for (const [nome, sqls] of Object.entries(TABELAS)) if (!tabs.has(nome)) for (const s of sqls) await q(s).catch((e) => console.error("tabela " + nome + ":", e.message));
   })().catch((e) => { _colunas = null; console.error("garanteColunas:", e.message); });
   return _colunas;
 }
