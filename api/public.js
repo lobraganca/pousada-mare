@@ -10,6 +10,22 @@ export const chaveBusca = (s) => { const n = normaliza(s); const k = n.split(" "
 
 const CFG_PUBLICA = ["whatsapp", "whatsapp_restaurante", "vendas_ate", "site_pausado", "sinal_pct", "condicoes", "checkin_hora", "checkout_hora", "politica_pets", "empresa_razao", "empresa_cnpj", "empresa_endereco", "empresa_cadastur"];
 
+
+// Contatos de clientes: quem deixou nome e WhatsApp no site (hospedagem, mesa, casamento).
+// Fica numa aba da gestão para a pousada voltar a falar com essas pessoas.
+async function guardaContato({ nome, telefone, origem, detalhe, idioma }) {
+  const tel = String(telefone || "").replace(/\D/g, "").slice(0, 15);
+  if (tel.length < 8) return;
+  await garanteColunas();
+  const o = ["hospedagem", "mesa", "casamento"].includes(origem) ? origem : "hospedagem";
+  await q(`insert into contatos(telefone, nome, interesses, ultimo, idioma) values ($1,$2,array[$3]::text[],$4,$5)
+    on conflict (telefone) do update set nome = coalesce(nullif(excluded.nome,''), contatos.nome),
+      interesses = (select array_agg(distinct x) from unnest(contatos.interesses || excluded.interesses) x),
+      ultimo = excluded.ultimo, idioma = excluded.idioma, vezes = contatos.vezes + 1,
+      status = case when contatos.status = 'falei' then 'novo' else contatos.status end, atualizado_em = now()`,
+    [tel, txt(nome, 80), o, txt(detalhe, 300), ["pt", "es", "en"].includes(idioma) ? idioma : "pt"]).catch((e) => console.error("contato:", e.message));
+}
+
 export default async function handler(req, res) {
   try {
     const a = String(req.query?.a || "");
@@ -43,6 +59,12 @@ export default async function handler(req, res) {
     }
 
     // Pré-reserva sendo montada no site: salva mesmo que a pessoa NÃO envie no WhatsApp.
+    if (req.method === "POST" && a === "contato") {
+      const b = corpo(req);
+      if (!(await limite(`contato:${ipDe(req)}`, 20, 3600))) return responde(res, 204, {});
+      await guardaContato({ nome: b.nome, telefone: b.telefone, origem: b.origem, detalhe: b.detalhe, idioma: b.idioma });
+      return responde(res, 204, {});
+    }
     if (req.method === "POST" && a === "lead") {
       const b = corpo(req);
       let id = txt(b.id, 36).replace(/[^\w-]/g, "");
@@ -78,6 +100,8 @@ export default async function handler(req, res) {
         [id, nome, tel, txt(b.cidade, 60), ci, co, Math.min(60, parseInt(b.adultos) || 0), Math.min(60, parseInt(b.criancas) || 0),
          JSON.stringify(itens), Math.max(0, Math.min(1e6, Number(b.valor) || 0)), txt(b.obs, 400), Math.min(4, parseInt(b.etapa) || 1), !!b.enviado, cidade]);
       console.log("lead salvo", { novo: !existe, etapa: b.etapa, enviado: !!b.enviado });
+      if (b.enviado && tel.length >= 10) await guardaContato({ nome, telefone: tel, origem: "hospedagem", idioma: b.idioma,
+        detalhe: "Hospedagem" + (ci && co ? ` de ${ci.split("-").reverse().join("/")} a ${co.split("-").reverse().join("/")}` : "") + `, ${parseInt(b.adultos) || 0} adultos` + ((parseInt(b.criancas) || 0) ? ` e ${parseInt(b.criancas)} crianças` : "") });
       return responde(res, 204, {});
     }
 

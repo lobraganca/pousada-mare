@@ -39,6 +39,22 @@ const COLUNAS = [
 ];
 // Tabelas novas, criadas sozinhas na primeira vez
 const TABELAS = {
+  contatos: [
+    `create table if not exists contatos (
+  telefone text primary key check (telefone ~ '^[0-9]{8,15}$'),
+  nome text not null default '',
+  interesses text[] not null default '{}',
+  ultimo text not null default '',
+  idioma text not null default 'pt',
+  status text not null default 'novo' check (status in ('novo','retornar','falei','nao_contatar')),
+  retornar_em date,
+  obs text not null default '',
+  vezes int not null default 1,
+  criado_em timestamptz not null default now(),
+  atualizado_em timestamptz not null default now()
+)`,
+    `create index if not exists contatos_data on contatos(atualizado_em desc)`,
+  ],
   caixa_saidas: [
     `create table if not exists caixa_saidas (
   id serial primary key,

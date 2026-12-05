@@ -26,6 +26,21 @@
   var D = {
 
     /* redesenho: um dia, piscina, acessibilidade, reserva de mesa */
+    "Seu nome e WhatsApp ficam com a pousada só para falar com você sobre reservas.": ["Tu nombre y WhatsApp quedan con la posada solo para hablar contigo sobre reservas.", "Your name and WhatsApp stay with the inn only to contact you about bookings."],
+    "Mais motivos para vir": ["Más motivos para venir", "More reasons to come"],
+    "Casamento, pet e baleias": ["Boda, mascota y ballenas", "Weddings, pets and whales"],
+    "Casamentos pé na areia": ["Bodas con los pies en la arena", "Barefoot beach weddings"],
+    "A Maré recebe casamentos e celebrações no jardim, de frente para o mar, com hospedagem para os convidados e o Restaurante Maré cuidando da mesa.": ["Maré recibe bodas y celebraciones en el jardín, frente al mar, con alojamiento para los invitados y el Restaurante Maré a cargo de la mesa.", "Maré hosts weddings and celebrations in the garden facing the sea, with rooms for guests and Maré Restaurant taking care of the food."],
+    "Planejar meu casamento": ["Planear mi boda", "Plan my wedding"],
+    "Seu pet é bem-vindo": ["Tu mascota es bienvenida", "Your pet is welcome"],
+    "Pode trazer o seu companheiro de quatro patas. Avise no pedido de reserva que ele vem junto e conte o porte para a equipe se preparar.": ["Puedes traer a tu compañero de cuatro patas. Avisa en el pedido de reserva que viene y cuéntanos su tamaño para que el equipo se prepare.", "Bring your four-legged friend. Mention in your booking request that they're coming and their size so the team can get ready."],
+    "Reservar com meu pet": ["Reservar con mi mascota", "Book with my pet"],
+    "Observação de baleias": ["Avistamiento de ballenas", "Whale watching"],
+    "Na temporada das baleias-jubarte, elas passam pela costa de Cumuruxatiba e é comum ver os saltos no mar. A recepção indica passeios de barco para chegar mais perto.": ["En la temporada de las ballenas jorobadas, pasan por la costa de Cumuruxatiba y es común ver sus saltos en el mar. La recepción recomienda paseos en barco para acercarse más.", "During humpback whale season they pass along the Cumuruxatiba coast and it's common to see them breaching. Reception can suggest boat trips to get closer."],
+    "Temporada: de julho a novembro": ["Temporada: de julio a noviembre", "Season: July to November"],
+    "Estamos na temporada das baleias": ["Estamos en temporada de ballenas", "It's whale season now"],
+    "Reservar na temporada": ["Reservar en temporada", "Book for the season"],
+    "Casamentos, pets e baleias": ["Bodas, mascotas y ballenas", "Weddings, pets and whales"],
     "Piscina": ["Piscina", "Pool"],
     "Acessibilidade": ["Accesibilidad", "Accessibility"],
     "Um dia na Maré": ["Un día en Maré", "A day at Maré"],
@@ -296,6 +311,7 @@
   window.mareT = function (t) { return L === "pt" ? t : (tr(t) || t); };
   /* mensagem de WhatsApp: a recepção lê em português, então avisamos o idioma */
   var OLA = { "Olá! Vim pelo site da Pousada Maré.": ["¡Hola! Vengo del sitio web de Pousada Maré.", "Hi! I found you on the Pousada Maré website."],
+    "Olá! Vim pelo site e gostaria de saber como fazer meu casamento na Pousada Maré.": ["¡Hola! Vengo del sitio y me gustaría saber cómo hacer mi boda en Pousada Maré.", "Hi! I came from the website and would like to know about having my wedding at Pousada Maré."],
     "Olá! Gostaria de reservar uma mesa no Restaurante Maré.": ["¡Hola! Me gustaría reservar una mesa en el Restaurante Maré.", "Hi! I'd like to book a table at Maré Restaurant."],
     "Olá! Vi o cardápio no site e gostaria de fazer um pedido ou reservar uma mesa no Restaurante Maré.": ["¡Hola! Vi el menú en el sitio y me gustaría hacer un pedido o reservar una mesa en el Restaurante Maré.", "Hi! I saw the menu on the website and would like to order or book a table at Maré Restaurant."],
     "Olá! Gostaria de consultar valores e datas na Pousada Maré.": ["¡Hola! Quisiera consultar precios y fechas en Pousada Maré.", "Hi! I'd like to ask about prices and dates at Pousada Maré."] };

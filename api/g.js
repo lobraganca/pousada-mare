@@ -11,14 +11,14 @@ import { channexOn, listas as cxListas, enviaARI, puxaReservas } from "./_channe
 const D = ["dono"], DR = ["dono", "recepcao"], T = ["dono", "recepcao", "equipe"];
 // Áreas que o dono libera para cada pessoa (Ajustes › Usuários). Dono vê tudo.
 // Sem áreas marcadas, vale o padrão do papel.
-const AREAS = ["mapa", "reservas", "leads", "consumo", "pagamentos", "tarefas", "tarefas_gerir", "relatorios", "caixa", "ajustes", "duvidas"];
-const AREAS_PADRAO = { recepcao: ["mapa", "reservas", "leads", "consumo", "pagamentos", "tarefas", "tarefas_gerir"], equipe: ["consumo", "tarefas"] };
+const AREAS = ["mapa", "reservas", "leads", "contatos", "consumo", "pagamentos", "tarefas", "tarefas_gerir", "relatorios", "caixa", "ajustes", "duvidas"];
+const AREAS_PADRAO = { recepcao: ["mapa", "reservas", "leads", "contatos", "consumo", "pagamentos", "tarefas", "tarefas_gerir"], equipe: ["consumo", "tarefas"] };
 const so_dono = ["usuario_salvar", "pagamento_del", "lead_del"];
 const AREA_DE = {
   mapa: ["mapa"], mover: ["mapa"], bloqueio_criar: ["mapa"], bloqueio_remover: ["mapa"],
   reserva_salvar: ["reservas", "mapa"], reserva_status: ["reservas", "mapa"], msg_marcar: ["reservas", "mapa"], ficha_conferir: ["reservas", "mapa"], ficha_balcao: ["reservas", "mapa"], fnrh_marcar: ["reservas", "mapa"], fnrh_enviar: ["reservas", "mapa"], reservas_busca: ["reservas"], hospede_busca: ["reservas", "mapa", "leads"],
   acompanhantes: ["reservas", "mapa"], novidades: ["reservas", "mapa", "leads"], disponiveis: ["reservas", "mapa", "leads"], preco: ["reservas", "mapa", "leads"],
-  reserva_get: ["reservas", "mapa", "leads", "pagamentos"], leads: ["leads"], lead_status: ["leads"],
+  reserva_get: ["reservas", "mapa", "leads", "pagamentos"], leads: ["leads"], lead_status: ["leads"], contatos: ["contatos"], contato_salvar: ["contatos"],
   lancar: ["consumo"], consumo: ["pagamentos"], lancamento_cancelar: ["pagamentos"], pagamento_add: ["pagamentos"],
   tarefas: ["tarefas", "tarefas_gerir"], tarefa_status: ["tarefas", "tarefas_gerir"], tarefa_salvar: ["tarefas_gerir"], tarefa_del: ["tarefas_gerir"],
   relatorios: ["relatorios"], auditoria: ["relatorios"], caixa: ["caixa"], caixa_saida_salvar: ["caixa"], caixa_saida_del: ["caixa"],
@@ -338,6 +338,17 @@ const ACOES = {
   lead_status: [DR, async (b, u) => {
     await q(`update leads set status = $2, obs = case when $3 = '' then obs else $3 end, atualizado_em = now() where id = $1`,
       [txt(b.id, 40), umDe(b.status, ["novo", "contatado", "perdido", "arquivado"]), txt(b.obs, 400)], u.id);
+    return { ok: true };
+  }],
+  contatos: [DR, async (b) => {
+    await garanteColunas();
+    const f = umDe(b.filtro, ["todos", "novo", "retornar", "falei", "nao_contatar"], "todos");
+    return { itens: await q(`select * from contatos ${f === "todos" ? "" : "where status = $1"} order by (status = 'retornar' and retornar_em <= current_date) desc, atualizado_em desc limit 1000`, f === "todos" ? [] : [f]) };
+  }],
+  contato_salvar: [DR, async (b, u) => {
+    await garanteColunas();
+    await q(`update contatos set status = $2, retornar_em = $3, obs = $4, nome = coalesce(nullif($5,''), nome), atualizado_em = now() where telefone = $1`,
+      [String(b.telefone || "").replace(/\D/g, ""), umDe(b.status, ["novo", "retornar", "falei", "nao_contatar"], "novo"), isData(b.retornar_em) ? b.retornar_em : null, txt(b.obs, 400), txt(b.nome, 80)], u.id);
     return { ok: true };
   }],
   lead_del: [D, async (b, u) => { await q(`delete from leads where id = $1`, [txt(b.id, 40)], u.id); return { ok: true }; }],

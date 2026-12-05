@@ -790,6 +790,106 @@ button.li.cx-r{width:100%;text-align:left;font:inherit;color:inherit;background:
 .ck-l.ok li{background:#E3F4EC;color:#24614D}.ck-l.ok li:before{content:"✓";background:#2F9A72}
 .ck-fn{margin-top:12px;padding-top:12px;border-top:1px solid var(--linha)}
 .ck-err{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#FDECEA;color:#8C2A22;font-size:13px}
+/* ===== Layout sóbrio (dez/2026): mesma paleta, sem ondas, vidro ou degradês ===== */
+:root{--card:#fff;--r:12px;--sh:none;--linha:#E3E9E7;--serif:"Manrope",system-ui,sans-serif;--bg:#F5F7F6}
+body{background:var(--bg)!important;background-image:none!important}
+.serif,.top h2,.card h3,.kpi b,.dh h3,.modal h3,.lg-card h1,.empty,.sum .t,.cmd input,.day b,.map-head .corner,.prod span{font-family:var(--sans)!important;letter-spacing:-.01em}
+.top h2{font-size:28px;font-weight:800}
+.top h2::after{display:none!important}
+.top{margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--linha)}
+.card h3{font-size:17px;font-weight:800}
+.kpi b{font-size:30px;font-weight:800}
+#app{background:linear-gradient(90deg,#0B3B45 236px,var(--bg) 236px)}
+#nav{background:#0B3B45!important}
+#nav::after{display:none!important}
+.nv{border-radius:8px}
+.nv.on{background:rgba(255,255,255,.1);box-shadow:none}
+.card,.map-wrap,.task,.prod,.qrow,.kpi{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid var(--linha)!important;box-shadow:none!important}
+.card,.map-wrap{border-radius:12px}
+.task,.prod,.qrow{border-radius:10px}
+.btn{box-shadow:none!important;border-radius:8px;font-weight:700}
+.btn.agua,.btn.coral,.lg-card .btn{background:#0A97B4!important}
+.btn.agua:hover,.btn.coral:hover,.lg-card .btn:hover{background:#077A92!important}
+.btn.sec,.btn.danger{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.btn.danger-f{background:#B23A32!important}
+.seg{border-radius:8px}.seg button{border-radius:6px}
+.demo-bar{background:#E2F3F4!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:8px}
+.ov{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(11,59,69,.4)!important}
+.drawer{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:14px}
+.modal,.cmd{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:14px}
+.ntf-ov{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.ntf{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid var(--linha)!important;border-radius:14px!important}
+.ntf-i{background:#0A97B4!important;box-shadow:none!important}.ntf-i.d{background:#B23A32!important}
+.pv-pp.on,.pv-p h4 span,.prod .pq,.prod[data-q]::after{background:#0A97B4!important}
+.pv-h.on{background:#E2F3F4!important;box-shadow:none!important}
+.pv-res{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#0B3B45!important;border-radius:12px}
+.hbar .tr i{background:#0A97B4!important}
+#view{animation:none!important}
+#login{background:#0B3B45!important}
+#login::before,#login .waves{display:none!important}
+.lg-card{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:14px!important;color:var(--txt)}
+.lg-card h1{color:#0B3B45!important;font-size:30px!important;font-weight:800!important}
+.lg-card p,.lg-card label{color:var(--txt2)!important}
+.lg-card .t1{fill:#0B3B45!important}.lg-card input{background:#fff!important;border:1px solid #D5DEDC!important}.lg-card .muted{color:var(--txt2)!important}
+@media (max-width:900px){
+  #app{background:var(--bg)}
+  .top h2{font-size:24px}
+  #bnav{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid var(--linha)!important;box-shadow:0 6px 20px -12px rgba(11,59,69,.35)!important;border-radius:14px!important}
+  #bnav .nv{color:#4E666C!important;opacity:1!important}#bnav .nv svg{opacity:1!important}
+  #bnav .nv.on{background:#E2F3F4!important;color:#0B3B45!important}
+  .mais-sh{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .ms-g .nv.on{background:#E2F3F4!important}
+}
+
+/* ===== Mapa de reservas mais claro ===== */
+.map-head .corner{font-size:13px;font-weight:800}
+.day{color:var(--txt2)}
+.day b{font-size:15px;font-weight:800}
+.day.we{background:#F3F1EA}.cell.we{background:#FAF8F2}
+.day.td{background:#0A97B4;color:#fff}.day.td b{color:#fff}
+.cell.td{background:rgba(10,151,180,.08);box-shadow:inset 2px 0 0 #0A97B4}
+.day.m1,.cell.m1{border-left:2px solid #0B3B45}
+.mrow.catrow{background:#EEF3F2}.mrow.catrow .rn{background:#EEF3F2;font-family:var(--sans)!important;font-weight:800;font-size:12px;color:#0B3B45;text-transform:uppercase;letter-spacing:.04em}
+.mrow .rn b{font-weight:700}
+.bar{border-radius:6px!important;font-weight:700;box-shadow:none}
+.bar.s-confirmada{background:#0A97B4!important}
+.bar.s-hospedada{background:#0B3B45!important}
+.bar.s-pre{background:repeating-linear-gradient(135deg,#E3A33B 0 7px,#EDB458 7px 14px)!important;color:#3D2A05}
+.bar.s-finalizada{background:#D9D1C1!important;color:#0B3B45}
+.legend{gap:8px 16px;font-size:12.5px}
+.legend i{border-radius:3px}
+.mw-s{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid var(--linha)!important;box-shadow:0 4px 14px -6px rgba(11,59,69,.4)!important}
+.mp-gira{display:none}
+@media (max-width:900px) and (orientation:portrait){
+  .mp-gira{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:9px 12px;border-radius:8px;background:#E2F3F4;color:#0B3B45;font-size:13px;font-weight:600}
+  .mp-gira svg{width:22px;height:22px;flex:none;animation:gira 2.4s ease-in-out infinite}
+  .mp-dica{display:none}
+}
+@keyframes gira{0%,60%,100%{transform:rotate(0)}30%{transform:rotate(-90deg)}}
+/* celular deitado: o mapa ocupa a tela toda e mostra o período inteiro */
+@media (orientation:landscape) and (max-height:520px){
+  main:has(#mw){padding:6px 8px 6px!important}
+  main:has(#mw) .top,main:has(#mw) .demo-bar,main:has(#mw) .legend,main:has(#mw) .mp-dica,main:has(#mw) .rv-tabs,main:has(#mw) .subt{display:none!important}
+  main:has(#mw) .map-ctrl{gap:6px;margin-bottom:6px;flex-wrap:nowrap}
+  main:has(#mw) .map-ctrl .btn,main:has(#mw) .map-ctrl input{min-height:32px;padding:4px 10px;font-size:12.5px!important}
+  main:has(#mw) .map-ctrl .seg button{padding:5px 10px;font-size:12px}
+  main:has(#mw) .map-wrap{max-height:calc(100vh - 54px)!important;height:calc(100vh - 54px)}
+  body:has(#mw) #bnav{display:none!important}
+  .mp-sai{display:inline-flex!important}
+  .mrow .rn small{display:none}
+  .day{padding:3px 0 2px;font-size:9px}.day b{font-size:12.5px}.day .occ{margin-top:2px}
+  .bar{font-size:10.5px;padding:0 4px 0 10px}.bar .bi{display:none}.bar::before{left:3px;width:5px;height:5px}
+  .mw-s{width:36px;height:36px;margin-top:-18px}
+}
+.mp-sai{display:none}
+.ct-lista{display:grid;gap:10px}
+.ct-it{display:grid;grid-template-columns:minmax(220px,1.2fr) 2fr auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--linha);border-radius:12px;padding:14px 16px}
+.ct-it.atr{border-color:#E3A33B;box-shadow:inset 3px 0 0 #E3A33B}
+.ct-q b{display:block;font-size:15.5px}
+.ct-f{display:grid;grid-template-columns:150px 150px 1fr;gap:10px}
+.ct-f label.f{margin:0}
+.ct-a{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+@media (max-width:900px){.ct-it{grid-template-columns:1fr}.ct-f{grid-template-columns:1fr 1fr}.ct-f .ct-o{grid-column:1/-1}.ct-a{flex-direction:row;align-items:center}.ct-a .btn{flex:1;justify-content:center}}
 </style>
 </head>
 <body>
@@ -867,6 +967,7 @@ var ICON={
   busca:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',filtro:'<path d="M4 6h16M7 12h10M10 18h4"/>',plus:'<path d="M12 5v14M5 12h14"/>', wa:'<path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/>', lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   l:'<path d="m15 18-6-6 6-6"/>', r:'<path d="m9 18 6-6-6-6"/>', check:'<path d="m5 12 5 5L20 7"/>'
 };
+ICON.dl='<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>';ICON.contatos='<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.7.8 2.7 2.6 3 5.2"/>';
 var ic=function(n,s){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="'+(s||18)+'" height="'+(s||18)+'" aria-hidden="true">'+ICON[n]+'</svg>'};
 function toast(m,err){var t=$("#toast");t.textContent=m;t.className="toast on"+(err?" err":"");clearTimeout(toast._t);toast._t=setTimeout(function(){t.className="toast"+(err?" err":"")},err?5200:2600)}
 var stTag=function(s){return'<span class="tag st-'+s+'">'+STAT[s]+'</span>'};
@@ -899,16 +1000,16 @@ function tenta(p,okMsg){return p.then(function(r){if(okMsg)toast(okMsg);return r
 var S={u:null,boot:null,tab:"hoje",mapIni:hojeStr().slice(0,8)+"01",mapDias:31};
 var P=function(){return S.u?S.u.papel:""};
 var podeDR=function(){return P()==="dono"||P()==="recepcao"};
-var TABS=[["hoje","Hoje","*"],["mapa","Mapa","mapa"],["reservas","Reservas","reservas"],["leads","Pré-reservas","leads"],["consumo","Bar & consumo","consumo"],["tarefas","Tarefas","tarefas"],["relatorios","Relatórios","relatorios"],["caixa","Caixa","caixa"],["duvidas","Dúvidas do site","duvidas"],["ajustes","Ajustes","ajustes"]];
-var AREAS=[["mapa","Mapa de quartos","ver o mapa, mover reservas e bloquear quartos"],["reservas","Reservas","criar, editar, check-in e check-out"],["leads","Pré-reservas do site","pedidos que chegam pelo site"],["consumo","Bar: lançar pedidos","lançar o que o hóspede pediu"],["pagamentos","Valores e pagamentos","ver contas, receber pagamentos, cancelar lançamentos"],["tarefas","Tarefas","ver e concluir as próprias tarefas"],["tarefas_gerir","Distribuir tarefas","criar tarefas para a equipe e ver as de todos"],["relatorios","Relatórios","faturamento e ocupação"],["caixa","Caixa","entradas, saídas e saldo do dinheiro da pousada"],["ajustes","Ajustes","preços, temporadas, site, quartos e cardápio"],["duvidas","Dúvidas do site","ver o que procuram no site e cadastrar respostas"]];
-var AREAS_PADRAO={recepcao:["mapa","reservas","leads","consumo","pagamentos","tarefas","tarefas_gerir"],equipe:["consumo","tarefas"]};
+var TABS=[["hoje","Hoje","*"],["mapa","Mapa","mapa"],["reservas","Reservas","reservas"],["leads","Pré-reservas","leads"],["contatos","Contatos","contatos"],["consumo","Bar & consumo","consumo"],["tarefas","Tarefas","tarefas"],["relatorios","Relatórios","relatorios"],["caixa","Caixa","caixa"],["duvidas","Dúvidas do site","duvidas"],["ajustes","Ajustes","ajustes"]];
+var AREAS=[["mapa","Mapa de quartos","ver o mapa, mover reservas e bloquear quartos"],["reservas","Reservas","criar, editar, check-in e check-out"],["leads","Pré-reservas do site","pedidos que chegam pelo site"],["contatos","Contatos de clientes","nome e WhatsApp de quem pediu reserva, mesa ou casamento pelo site"],["consumo","Bar: lançar pedidos","lançar o que o hóspede pediu"],["pagamentos","Valores e pagamentos","ver contas, receber pagamentos, cancelar lançamentos"],["tarefas","Tarefas","ver e concluir as próprias tarefas"],["tarefas_gerir","Distribuir tarefas","criar tarefas para a equipe e ver as de todos"],["relatorios","Relatórios","faturamento e ocupação"],["caixa","Caixa","entradas, saídas e saldo do dinheiro da pousada"],["ajustes","Ajustes","preços, temporadas, site, quartos e cardápio"],["duvidas","Dúvidas do site","ver o que procuram no site e cadastrar respostas"]];
+var AREAS_PADRAO={recepcao:["mapa","reservas","leads","contatos","consumo","pagamentos","tarefas","tarefas_gerir"],equipe:["consumo","tarefas"]};
 function minhasAreas(){var u=(S.boot&&S.boot.usuario)||S.u||{};if(u.papel==="dono")return AREAS.map(function(a){return a[0]});return u.areas&&u.areas.length?u.areas:(AREAS_PADRAO[u.papel]||[])}
 function pode(a){return P()==="dono"||minhasAreas().indexOf(a)>=0}
 function permitido(r){return r==="*"||(r==="tarefas"?pode("tarefas")||pode("tarefas_gerir"):pode(r))}
 
 /* Menu enxuto: 5 grupos; cada grupo tem subabas no topo da tela */
-var GRUPOS=[["hoje","Hoje",["hoje","tarefas"]],["reservas","Reservas",["mapa","reservas","leads"]],["consumo","Bar",["consumo"]],["dinheiro","Dinheiro",["caixa","relatorios"]],["ajustes","Ajustes",["ajustes","duvidas"]]];
-var SUBN={hoje:"Hoje",tarefas:"Tarefas",mapa:"Mapa",reservas:"Lista",leads:"Pedidos do site",consumo:"Bar",caixa:"Caixa",relatorios:"Relatórios",ajustes:"Ajustes",duvidas:"Dúvidas do site"};
+var GRUPOS=[["hoje","Hoje",["hoje","tarefas"]],["reservas","Reservas",["mapa","reservas","leads","contatos"]],["consumo","Bar",["consumo"]],["dinheiro","Dinheiro",["caixa","relatorios"]],["ajustes","Ajustes",["ajustes","duvidas"]]];
+var SUBN={hoje:"Hoje",tarefas:"Tarefas",mapa:"Mapa",reservas:"Lista",leads:"Pedidos do site",contatos:"Contatos",consumo:"Bar",caixa:"Caixa",relatorios:"Relatórios",ajustes:"Ajustes",duvidas:"Dúvidas do site"};
 function tabOk(id){var tt=TABS.filter(function(x){return x[0]===id})[0];return !!tt&&permitido(tt[2])}
 function grupoDe(id){return GRUPOS.filter(function(g){return g[2].indexOf(id)>=0})[0]}
 function membros(g){return g[2].filter(tabOk)}
@@ -1074,8 +1175,8 @@ document.addEventListener("mousemove",function(e){var t=e.target.closest&&e.targ
 VIEWS.mapa=function(){
   V.innerHTML=topo("Mapa de quartos",'<button class="btn agua" data-nova="1">'+ic("plus",16)+'Nova reserva</button>')+
   '<div class="map-ctrl"><button class="btn sec sm" id="mp-p" aria-label="Anterior">'+ic("l",16)+'</button><button class="btn sec sm" id="mp-h">Hoje</button><button class="btn sec sm" id="mp-n" aria-label="Próximo">'+ic("r",16)+'</button><input type="date" id="mp-d" value="'+S.mapIni+'" style="max-width:160px"><div class="seg" id="mp-s"><button data-d="7">1 sem</button><button data-d="14">2 sem</button><button data-d="21">3 sem</button><button data-d="31">1 mês</button><button data-d="62">2 meses</button></div><span class="muted tiny mp-dica" style="flex:1;min-width:200px">Arraste uma reserva para trocar de quarto ou de data · puxe a ponta direita para mudar a saída · toque e arraste em dias vazios para criar.</span></div>'+
-  '<div class="map-wrap" id="mw"><div class="empty">Carregando mapa…</div></div>'+
-  '<div class="legend"><span><i style="background:repeating-linear-gradient(135deg,#C68A2E 0 4px,#D19A42 4px 8px)"></i>Pré-reserva (aguarda pagamento)</span><span><i style="background:#12586A"></i>Confirmada</span><span><i style="background:#0E3941"></i>Hospedada</span><span><i style="background:#D8CDB8"></i>Finalizada</span><span><i style="background:repeating-linear-gradient(135deg,#8E9A9D 0 4px,#A7B2B4 4px 8px)"></i>Bloqueado</span><span style="margin-left:8px">Origem (ponto colorido):</span>'+Object.keys(ORIG).map(function(o){return'<span><i style="background:var(--o-'+o+');width:8px;height:8px;border-radius:50%"></i>'+ORIG[o]+'</span>'}).join("")+'</div>';
+  '<div class="mp-gira"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Vire o celular de lado para ver o mês inteiro.</div><div class="map-wrap" id="mw"><div class="empty">Carregando mapa…</div></div>'+
+  '<div class="legend"><span><i style="background:repeating-linear-gradient(135deg,#E3A33B 0 4px,#EDB458 4px 8px)"></i>Pré-reserva (aguarda pagamento)</span><span><i style="background:#0A97B4"></i>Confirmada</span><span><i style="background:#0B3B45"></i>Hospedada</span><span><i style="background:#D9D1C1"></i>Finalizada</span><span><i style="background:#0A97B4;width:3px;height:14px"></i>Hoje</span><span><i style="background:repeating-linear-gradient(135deg,#8E9A9D 0 4px,#A7B2B4 4px 8px)"></i>Bloqueado</span><span style="margin-left:8px">Origem (ponto colorido):</span>'+Object.keys(ORIG).map(function(o){return'<span><i style="background:var(--o-'+o+');width:8px;height:8px;border-radius:50%"></i>'+ORIG[o]+'</span>'}).join("")+'</div>';
   $$("#mp-s button").forEach(function(b){b.classList.toggle("on",+b.dataset.d===S.mapDias);b.onclick=function(){S.mapDias=+b.dataset.d;S.mapLivre=false;if(S.mapDias===31){S.mapIni=(S.mapIni<=hojeStr()&&add(S.mapIni,40)>hojeStr()?hojeStr():S.mapIni).slice(0,8)+"01";desenhaMapa._scrolled=false}VIEWS.mapa()}});
   $("#mp-p").onclick=function(){S.mapLivre=false;if(S.mapDias===31){S.mapIni=add(S.mapIni.slice(0,8)+"01",-1).slice(0,8)+"01";desenhaMapa._scrolled=true;S._mapIrFim=1;VIEWS.mapa();return}S.mapIni=add(S.mapIni,-Math.max(7,Math.floor(S.mapDias/2)));VIEWS.mapa()};
   $("#mp-n").onclick=function(){S.mapLivre=false;if(S.mapDias===31){S.mapIni=add(S.mapIni.slice(0,8)+"01",32).slice(0,8)+"01";desenhaMapa._scrolled=true;S._mapIr0=1;VIEWS.mapa();return}S.mapIni=add(S.mapIni,Math.max(7,Math.floor(S.mapDias/2)));VIEWS.mapa()};
@@ -1091,27 +1192,27 @@ function carregaMapa(){
 }
 // Computador: o mapa cabe inteiro na tela (todas as suítes, sem rolar), afinando as linhas quando precisa
 function mapaCabe(){var mw=$("#mw");if(!mw)return;mw.classList.remove("compacto");mw.style.removeProperty("--rowh");mw.style.maxHeight="";
-  if(innerWidth<901||matchMedia("print").matches)return;
+  var deit=innerWidth>innerHeight&&innerHeight<=520;if((innerWidth<901&&!deit)||matchMedia("print").matches)return;
   var nq=$$(".mrow:not(.catrow)",mw).length,nc=$$(".mrow.catrow",mw).length,hd=$(".map-head",mw);if(!nq||!hd)return;
-  var disp=innerHeight-mw.getBoundingClientRect().top-14,cab=hd.offsetHeight+2,rh=Math.floor((disp-cab-nc*30)/nq);
+  var disp=innerHeight-mw.getBoundingClientRect().top-(deit?4:14),cab=hd.offsetHeight+2,rh=Math.floor((disp-cab-nc*30)/nq);
   if(rh>=48)return;
-  mw.classList.add("compacto");rh=Math.floor((disp-cab-nc*22)/nq);rh=Math.max(24,Math.min(48,rh));
+  mw.classList.add("compacto");rh=Math.floor((disp-cab-nc*22)/nq);rh=Math.max(deit?26:24,Math.min(48,rh));
   mw.style.setProperty("--rowh",rh+"px");if(cab+nc*22+nq*rh<=disp+1)mw.style.maxHeight="none"}
 var _mapRz=0;addEventListener("resize",function(){clearTimeout(_mapRz);_mapRz=setTimeout(function(){if(S.tab==="mapa"&&S._mapArgs&&S.mapItens&&$("#mw"))desenhaMapa(S._mapArgs[0],S._mapArgs[1])},180)});
 function desenhaMapa(ini,n){
-  if(innerWidth<900){var sd=innerWidth<400?88:104;document.documentElement.style.setProperty("--side",sd+"px");document.documentElement.style.setProperty("--cell",Math.max(30,Math.floor((Math.min(innerWidth,900)-30-sd)/Math.min(n,innerWidth<600?7:14)))+"px")}else{var de=document.documentElement;de.style.removeProperty("--side");de.style.removeProperty("--cell");var mwx=$("#mw");if(mwx&&n>14){var sd2=parseFloat(getComputedStyle(de).getPropertyValue("--side"))||160,cw0=parseFloat(getComputedStyle(de).getPropertyValue("--cell"))||44,cf=Math.floor((mwx.clientWidth-sd2-2)/n);de.style.setProperty("--cell",Math.max(n<=31?24:30,Math.min(cw0,cf))+"px")}}
+  var DEIT=innerWidth>innerHeight&&innerHeight<=520;if(DEIT){var sdL=innerWidth<700?78:96;document.documentElement.style.setProperty("--side",sdL+"px");document.documentElement.style.setProperty("--cell",Math.max(18,Math.floor((innerWidth-18-sdL)/Math.min(n,31)))+"px")}else if(innerWidth<900){var sd=innerWidth<400?88:104;document.documentElement.style.setProperty("--side",sd+"px");document.documentElement.style.setProperty("--cell",Math.max(30,Math.floor((Math.min(innerWidth,900)-30-sd)/Math.min(n,innerWidth<600?7:14)))+"px")}else{var de=document.documentElement;de.style.removeProperty("--side");de.style.removeProperty("--cell");var mwx=$("#mw");if(mwx&&n>14){var sd2=parseFloat(getComputedStyle(de).getPropertyValue("--side"))||160,cw0=parseFloat(getComputedStyle(de).getPropertyValue("--cell"))||44,cf=Math.floor((mwx.clientWidth-sd2-2)/n);de.style.setProperty("--cell",Math.max(n<=31?24:30,Math.min(cw0,cf))+"px")}}
   S._mapArgs=[ini,n];
   var cw=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--cell"))||44,td=hojeStr();
   var qs=S.boot.quartos.filter(function(q){return q.ativo}),itens=S.mapItens;
   var porDia=[];for(var i=0;i<n;i++){var d=add(ini,i),c={};itens.forEach(function(o){if(o.tipo==="reserva"&&o.checkin<=d&&o.checkout>d)c[o.quarto_id]=1});porDia.push(Object.keys(c).length)}
   var h='<div class="map" id="map" style="width:calc(var(--side) + '+n+' * var(--cell))"><div class="map-head"><div class="corner">'+new Date(ini+"T12:00:00Z").toLocaleDateString("pt-BR",{month:"long",year:"numeric",timeZone:"UTC"})+'</div>';
   for(i=0;i<n;i++){var d2=add(ini,i),dw=new Date(d2+"T12:00:00Z").getUTCDay(),pc=Math.round(porDia[i]/qs.length*100);
-    h+='<div class="day'+(dw===0||dw===6?" we":"")+(d2===td?" td":"")+'" data-tip="'+fd(d2,{weekday:"long",day:"2-digit",month:"2-digit"})+": "+porDia[i]+" de "+qs.length+' quartos ('+pc+'%)">'+fdw(d2).replace(".","").slice(0,3)+'<b>'+d2.slice(8)+'</b><span class="occ"><i style="width:'+pc+'%"></i></span></div>'}
+    h+='<div class="day'+(dw===0||dw===6?" we":"")+(d2===td?" td":"")+(i&&d2.slice(8)==="01"?" m1":"")+'" data-tip="'+fd(d2,{weekday:"long",day:"2-digit",month:"2-digit"})+": "+porDia[i]+" de "+qs.length+' quartos ('+pc+'%)">'+fdw(d2).replace(".","").slice(0,3)+'<b>'+d2.slice(8)+'</b><span class="occ"><i style="width:'+pc+'%"></i></span></div>'}
   h+='</div>';var catAnt=null;
   qs.forEach(function(q){
     if(q.categoria_id!==catAnt){catAnt=q.categoria_id;h+='<div class="mrow catrow"><div class="rn">'+esc(catDe(q.categoria_id).nome||"")+'</div></div>'}
     h+='<div class="mrow" data-q="'+q.id+'"><div class="rn"><b>'+esc(q.nome)+'</b><small>até '+q.capacidade+' pessoas</small></div><div class="cells">';
-    for(var i=0;i<n;i++){var d=add(ini,i),dw=new Date(d+"T12:00:00Z").getUTCDay();h+='<div class="cell'+(dw===0||dw===6?" we":"")+(d===td?" td":"")+'" data-d="'+d+'"></div>'}
+    for(var i=0;i<n;i++){var d=add(ini,i),dw=new Date(d+"T12:00:00Z").getUTCDay();h+='<div class="cell'+(dw===0||dw===6?" we":"")+(d===td?" td":"")+(i&&d.slice(8)==="01"?" m1":"")+'" data-d="'+d+'"></div>'}
     itens.filter(function(o){return o.quarto_id===q.id}).forEach(function(o){
       var a0=dias(ini,o.checkin),z=Math.min(dias(ini,o.checkout),n+1);if(z<=0||a0>=n)return;
       var cont=a0<0,left=cont?0:(a0+.5)*cw,w=cont?(z+.5)*cw-4:(z-a0)*cw-4;
@@ -1531,6 +1632,29 @@ VIEWS.reservas=function(){
 };
 
 /* =================== PRÉ-RESERVAS DO SITE =================== */
+VIEWS.contatos=function(){
+  S._cf=S._cf||"todos";var ORI={hospedagem:"Hospedagem",mesa:"Mesa no restaurante",casamento:"Casamento"},STC={novo:"Novo",retornar:"Retornar",falei:"Já falei",nao_contatar:"Não chamar"};
+  V.innerHTML=topo("Contatos de clientes",'<button class="btn sec" id="ct-csv">'+ic("dl",16)+'Baixar planilha</button>')+'<p class="muted" style="margin:-8px 0 14px">Todo mundo que deixou nome e WhatsApp no site, ao pedir hospedagem ou mesa. Marque quando falar com a pessoa e quando retornar.</p>'+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px"><div class="seg" id="cf"><button data-f="todos">Todos</button><button data-f="novo">Novos</button><button data-f="retornar">Retornar</button><button data-f="falei">Já falei</button><button data-f="nao_contatar">Não chamar</button></div><input id="ct-b" placeholder="Buscar nome ou telefone" style="flex:1;min-width:180px;max-width:320px"></div><div id="cl"><div class="empty">Carregando…</div></div>';
+  $$("#cf button").forEach(function(b){b.classList.toggle("on",b.dataset.f===S._cf);b.onclick=function(){S._cf=b.dataset.f;VIEWS.contatos()}});
+  G("contatos",{filtro:S._cf}).then(function(r){var hj=hojeStr();
+    var pinta=function(){var t=($("#ct-b").value||"").toLowerCase().trim(),td=t.replace(/\D/g,"");
+      var l=r.itens.filter(function(c){return!t||(c.nome||"").toLowerCase().indexOf(t)>=0||(td&&c.telefone.indexOf(td)>=0)});
+      $("#cl").innerHTML=l.length?'<div class="ct-lista">'+l.map(function(c){var atrasado=c.status==="retornar"&&c.retornar_em&&c.retornar_em<=hj,pn=(c.nome||"").split(" ")[0];
+        var msg=c.idioma==="es"?"¡Hola, "+pn+"! Te escribimos de Pousada Maré 🌊":c.idioma==="en"?"Hi "+pn+"! This is Pousada Maré 🌊":"Olá, "+pn+"! Aqui é da Pousada Maré 🌊";
+        return'<div class="ct-it'+(atrasado?" atr":"")+'" data-t="'+esc(c.telefone)+'"><div class="ct-q"><b>'+esc(c.nome||"(sem nome)")+'</b><span class="muted tiny">'+ftel(c.telefone)+(c.idioma&&c.idioma!=="pt"?' · fala '+(c.idioma==="es"?"espanhol":"inglês"):"")+' · '+(c.vezes>1?c.vezes+" pedidos":"1 pedido")+'</span><div class="chips" style="margin-top:6px">'+(c.interesses||[]).map(function(o){return'<span class="tag">'+(ORI[o]||o)+'</span>'}).join("")+'</div>'+(c.ultimo?'<div class="tiny" style="margin-top:6px">Último pedido: '+esc(c.ultimo)+' <span class="muted">('+fdt(c.atualizado_em)+')</span></div>':"")+'</div>'+
+          '<div class="ct-f"><label class="f">Situação<select data-k="status">'+Object.keys(STC).map(function(k){return'<option value="'+k+'"'+(k===c.status?" selected":"")+'>'+STC[k]+'</option>'}).join("")+'</select></label><label class="f">Retornar em<input type="date" data-k="retornar_em" value="'+(c.retornar_em||"").slice(0,10)+'"></label><label class="f ct-o">Anotação<input data-k="obs" value="'+esc(c.obs||"")+'" placeholder="Ex.: chamar quando abrir janeiro"></label></div>'+
+          '<div class="ct-a">'+(atrasado?'<span class="tag st-pre">Retornar hoje</span>':"")+(c.status!=="nao_contatar"?'<a class="btn sm agua" target="_blank" rel="noopener" href="'+wa(c.telefone,msg)+'" data-ctwa>'+ic("wa",14)+'Chamar</a>':"")+'</div></div>'}).join("")+'</div>':'<div class="empty">Nenhum contato'+(S._cf!=="todos"?" nessa situação":"")+'. Eles aparecem quando alguém pede hospedagem ou mesa pelo site.</div>';
+      $$("#cl .ct-it").forEach(function(it){var tel=it.dataset.t,c=r.itens.filter(function(x){return x.telefone===tel})[0];
+        var salva=function(){var o={telefone:tel,status:$('[data-k=status]',it).value,retornar_em:$('[data-k=retornar_em]',it).value,obs:$('[data-k=obs]',it).value};if(o.retornar_em&&o.status==="novo"){o.status="retornar";$('[data-k=status]',it).value="retornar"}Object.assign(c,o);G0("contato_salvar",o).then(function(){toast("Salvo ✓")}).catch(function(e){toast(e.message,1)})};
+        $$("[data-k]",it).forEach(function(i){i.addEventListener("change",salva)});
+        var w=$("[data-ctwa]",it);if(w)w.addEventListener("click",function(){if(c.status==="novo"||c.status==="retornar"){$('[data-k=status]',it).value="falei";salva()}})});
+    };
+    $("#ct-b").oninput=pinta;pinta();
+    $("#ct-csv").onclick=function(){var lin=[["Nome","WhatsApp","Interesses","Situação","Retornar em","Último pedido","Anotação","Atualizado"]].concat(r.itens.map(function(c){return[c.nome,ftel(c.telefone),(c.interesses||[]).map(function(o){return ORI[o]||o}).join(" / "),STC[c.status]||c.status,c.retornar_em?fd(c.retornar_em):"",c.ultimo,c.obs,fdt(c.atualizado_em)]}));
+      var csv="﻿"+lin.map(function(x){return x.map(function(v){return'"'+String(v==null?"":v).replace(/"/g,'""')+'"'}).join(";")}).join("\r\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="contatos-pousada-mare.csv";a.click()};
+  }).catch(function(e){$("#cl").innerHTML='<div class="empty">'+esc(e.message)+'</div>'});
+};
 VIEWS.leads=function(){
   S._lf=S._lf||"abertos";
   V.innerHTML=topo("Pré-reservas do site")+'<p class="muted" style="margin:-8px 0 14px">Tudo o que as pessoas montaram no site. Quem <b>não enviou</b> pelo WhatsApp também fica aqui, para vocês chamarem depois.</p><div class="seg" id="lf" style="margin-bottom:14px"><button data-f="abertos">Em aberto</button><button data-f="enviados">Enviaram no WhatsApp</button><button data-f="abandonados">Não enviaram</button><button data-f="todos">Todas</button><button data-f="arquivados">Arquivadas</button></div><div id="ll" class="grid g2"><div class="empty">Carregando…</div></div>';
@@ -1882,7 +2006,7 @@ VIEWS.relatorios=function(){
 /* =================== AJUSTES =================== */
 VIEWS.ajustes=function(){
   S._aj=S._aj||"precos";
-  var abas=[["precos","Preços e temporadas"],["site","Site e vendas"],["mensagens","Mensagens"],["channex","Booking (Channex)"],["quartos","Quartos e suítes"],["videos","Vídeos"],["usuarios","Usuários"],["hist","Histórico"]];if(P()!=="dono"){abas=abas.filter(function(a){return a[0]!=="usuarios"&&a[0]!=="hist"});if(!abas.some(function(a){return a[0]===S._aj}))S._aj="precos"}
+  var abas=[["precos","Preços e temporadas"],["site","Site e vendas"],["mensagens","Mensagens"],["channex","Booking (Channex)"],["quartos","Quartos e suítes"],["videos","Vídeos"],["usuarios","Acessos da equipe"],["hist","Histórico"]];if(P()!=="dono"){abas=abas.filter(function(a){return a[0]!=="usuarios"&&a[0]!=="hist"});if(!abas.some(function(a){return a[0]===S._aj}))S._aj="precos"}
   V.innerHTML=topo("Ajustes")+'<div class="seg" id="ajs" style="margin-bottom:16px;flex-wrap:wrap">'+abas.map(function(a){return'<button data-a="'+a[0]+'">'+a[1]+'</button>'}).join("")+'</div><div id="ajo"><div class="empty">Carregando…</div></div>';
   $$("#ajs button").forEach(function(b){b.classList.toggle("on",b.dataset.a===S._aj);b.onclick=function(){S._aj=b.dataset.a;VIEWS.ajustes()}});
   var O=$("#ajo"),re=function(){VIEWS.ajustes()};
@@ -1975,9 +2099,9 @@ VIEWS.ajustes=function(){
         .catch(function(e){pr.textContent="";toast(e.message||"Falha no envio",true)})};
     }
     if(S._aj==="usuarios"){
-      O.innerHTML='<div class="card"><h3>Quem acessa a gestão<span class="sp"></span><button class="btn sm agua" id="nu">+ Usuário</button></h3><p class="muted tiny" style="margin:-4px 0 10px">Cadastre cada pessoa da equipe e marque o que ela pode acessar. O <b>dono</b> sempre vê tudo, inclusive esta tela.</p>'+d.usuarios.map(function(u){var ar=u.papel==="dono"?null:(u.areas&&u.areas.length?u.areas:AREAS_PADRAO[u.papel]||[]);return'<div class="li"><div class="m"><b>'+esc(u.nome)+'</b><small>'+esc(u.login)+' · '+PAPEL[u.papel]+(u.ativo?"":" · <b style='color:var(--err)'>desativado</b>")+'</small><div class="us-ar">'+(ar?ar.map(function(k){var x=AREAS.filter(function(a){return a[0]===k})[0];return x?'<span class="tag">'+esc(x[1])+'</span>':""}).join("")||'<span class="tiny muted">Só a tela Hoje</span>':'<span class="tag" style="background:var(--mar);color:#fff">Acesso total</span>')+'</div></div><button class="btn sm sec" data-ue="'+u.id+'">Editar</button></div>'}).join("")+'</div>'+
+      O.innerHTML='<div class="card"><h3>Quem acessa a gestão<span class="sp"></span><button class="btn sm agua" id="nu">+ Criar acesso</button></h3><p class="muted tiny" style="margin:-4px 0 10px">Cadastre cada pessoa da equipe e marque o que ela pode acessar. O <b>dono</b> sempre vê tudo, inclusive esta tela.</p>'+d.usuarios.map(function(u){var ar=u.papel==="dono"?null:(u.areas&&u.areas.length?u.areas:AREAS_PADRAO[u.papel]||[]);return'<div class="li"><div class="m"><b>'+esc(u.nome)+'</b><small>'+esc(u.login)+' · '+PAPEL[u.papel]+(u.ativo?"":" · <b style='color:var(--err)'>desativado</b>")+'</small><div class="us-ar">'+(ar?ar.map(function(k){var x=AREAS.filter(function(a){return a[0]===k})[0];return x?'<span class="tag">'+esc(x[1])+'</span>':""}).join("")||'<span class="tiny muted">Só a tela Hoje</span>':'<span class="tag" style="background:var(--mar);color:#fff">Acesso total</span>')+'</div></div><button class="btn sm sec" data-ue="'+u.id+'">Editar</button></div>'}).join("")+'</div>'+
         '<div class="card" style="margin-top:16px"><h3>Minha senha</h3><div class="row"><label class="f">Senha atual<input type="password" id="ps-a" autocomplete="current-password"></label><label class="f">Nova senha (8+ letras e números)<input type="password" id="ps-n" autocomplete="new-password"></label><button class="btn" id="ps-s" style="flex:0 0 auto">Trocar</button></div></div>';
-      var fu=function(u){pergunta(u.id?"Editar usuário":"Novo usuário",u.id?"Deixe a senha em branco para manter a atual. Trocar a senha ou desativar desconecta a pessoa de todos os aparelhos.":null,'<label class="f">Nome<input name="nome" required value="'+esc(u.nome||"")+'"></label><label class="f">Login<input name="login" required pattern="[a-z0-9._-]{3,40}" value="'+esc(u.login||"")+'" autocapitalize="none"></label><label class="f">Função<select name="papel" id="us-p"><option value="equipe">Equipe</option><option value="recepcao" '+(u.papel==="recepcao"?"selected":"")+'>Recepção</option><option value="dono" '+(u.papel==="dono"?"selected":"")+'>Dono (acesso total)</option></select></label><fieldset class="us-fs" id="us-fs"><legend>O que essa pessoa pode acessar</legend>'+AREAS.map(function(a){var on=(u.areas&&u.areas.length?u.areas:AREAS_PADRAO[u.papel||"equipe"]||[]).indexOf(a[0])>=0;return'<label class="us-ck"><input type="checkbox" data-area="'+a[0]+'" '+(on?"checked":"")+'><span><b>'+esc(a[1])+'</b><small>'+esc(a[2])+'</small></span></label>'}).join("")+'</fieldset><label class="f">'+(u.id?"Nova senha (opcional)":"Senha inicial")+'<input name="senha" type="password" '+(u.id?"":"required")+' minlength="8" autocomplete="new-password"></label>'+(u.id?'<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="ativo" '+(u.ativo!==false?"checked":"")+'>Acesso ativo</label>':"")).then(function(o){if(o)tenta(G("usuario_salvar",Object.assign({id:u.id||null,ativo:u.id?o.ativo:true},o,{areas:S._usAr||[]})),"Usuário salvo ✓").then(re)});
+      var fu=function(u){pergunta(u.id?"Editar usuário":"Novo acesso",u.id?"Deixe a senha em branco para manter a atual. Trocar a senha ou desativar desconecta a pessoa de todos os aparelhos.":null,'<label class="f">Nome<input name="nome" required value="'+esc(u.nome||"")+'"></label><label class="f">Login<input name="login" required pattern="[a-z0-9._-]{3,40}" value="'+esc(u.login||"")+'" autocapitalize="none"></label><label class="f">Função<select name="papel" id="us-p"><option value="equipe">Equipe</option><option value="recepcao" '+(u.papel==="recepcao"?"selected":"")+'>Recepção</option><option value="dono" '+(u.papel==="dono"?"selected":"")+'>Dono (acesso total)</option></select></label><fieldset class="us-fs" id="us-fs"><legend>O que essa pessoa pode acessar</legend>'+AREAS.map(function(a){var on=(u.areas&&u.areas.length?u.areas:AREAS_PADRAO[u.papel||"equipe"]||[]).indexOf(a[0])>=0;return'<label class="us-ck"><input type="checkbox" data-area="'+a[0]+'" '+(on?"checked":"")+'><span><b>'+esc(a[1])+'</b><small>'+esc(a[2])+'</small></span></label>'}).join("")+'</fieldset><label class="f">'+(u.id?"Nova senha (opcional)":"Senha inicial")+'<input name="senha" type="password" '+(u.id?"":"required")+' minlength="8" autocomplete="new-password"></label>'+(u.id?'<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="ativo" '+(u.ativo!==false?"checked":"")+'>Acesso ativo</label>':"")).then(function(o){if(o)tenta(G("usuario_salvar",Object.assign({id:u.id||null,ativo:u.id?o.ativo:true},o,{areas:S._usAr||[]})),"Usuário salvo ✓").then(re)});
         var fs=$("#us-fs"),sp=$("#us-p"),le=function(){S._usAr=$$("[data-area]",fs).filter(function(c){return c.checked}).map(function(c){return c.dataset.area})};
         var tr=function(prefill){var dn=sp.value==="dono";fs.classList.toggle("off",dn);$$("[data-area]",fs).forEach(function(c){c.disabled=dn;if(dn)c.checked=true;else if(prefill)c.checked=(AREAS_PADRAO[sp.value]||[]).indexOf(c.dataset.area)>=0});le()};
         sp.onchange=function(){tr(true)};fs.onchange=le;tr(false)};

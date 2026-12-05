@@ -680,6 +680,16 @@ body.rolou .regua{opacity:1}
 .cond-r summary b{display:inline;margin:0;color:var(--turq)}.cond-r>span{display:block;margin-top:6px}
 .ac-dica{font-size:12.5px;color:var(--muted);line-height:1.3;display:block;max-width:22ch}
 /* ===== redesenho dez/2026: um dia na Maré, piscina, acessibilidade, mesa ===== */
+.motivos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.motivo{background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 50px -34px rgba(11,59,69,.55)}
+.motivo .ph{aspect-ratio:4/3.3}
+.motivo .t{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.motivo h3{font-size:clamp(22px,2vw,28px)}
+.motivo p{color:var(--tx2);margin:10px 0 0;flex:1}
+.motivo .btn{margin-top:18px;align-self:flex-start}
+.motivo .quando{display:inline-block;margin-top:12px;font-weight:700;font-size:14px;color:var(--turqE)}
+.motivo .quando.ja{background:var(--agua);padding:4px 12px;border-radius:999px}
+@media (max-width:900px){.motivos{grid-template-columns:1fr}.motivo .ph{aspect-ratio:16/10}}
 .jornada{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,5vw,80px);margin-top:44px}
 .jor-fotos{position:sticky;top:96px;height:calc(100svh - 130px);max-height:760px;border-radius:28px;overflow:hidden;background:var(--oceano)}
 .jor-fotos .ph{position:absolute;inset:0;opacity:0;transition:opacity 1s var(--ease)}
@@ -762,7 +772,7 @@ body.rolou .regua{opacity:1}
   <button class="btn" data-reservar>Montar reserva</button>
   <button class="abre" id="abre" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
 </div></header>
-<nav class="menu-tela" id="menu-tela" aria-label="Menu"><button class="fecha-m" id="fecha-m" aria-label="Fechar menu">×</button><a href="#dia">Um dia na Maré</a><a href="#suites">Suítes</a><a href="#piscina">Piscina e sauna</a><a href="#restaurante">Restaurante</a><a href="#acessivel">Acessibilidade</a><a href="#" data-cardapio>Cardápio</a><a href="#" data-mesa>Reservar mesa</a><a href="#chegar">Como chegar</a><a href="#duvidas">Dúvidas</a><button class="btn" data-reservar>Montar reserva</button></nav>
+<nav class="menu-tela" id="menu-tela" aria-label="Menu"><button class="fecha-m" id="fecha-m" aria-label="Fechar menu">×</button><a href="#dia">Um dia na Maré</a><a href="#suites">Suítes</a><a href="#piscina">Piscina e sauna</a><a href="#restaurante">Restaurante</a><a href="#acessivel">Acessibilidade</a><a href="#celebre">Casamentos, pets e baleias</a><a href="#" data-cardapio>Cardápio</a><a href="#" data-mesa>Reservar mesa</a><a href="#chegar">Como chegar</a><a href="#duvidas">Dúvidas</a><button class="btn" data-reservar>Montar reserva</button></nav>
 
 <section class="abertura" id="inicio">
   <div class="fundo" id="fundo"></div>
@@ -874,6 +884,17 @@ body.rolou .regua{opacity:1}
       </ul>
       <p class="calmo">Precisa de algo a mais? Conte no pedido de reserva e a equipe prepara tudo antes da sua chegada.</p>
       <div class="dois-btn"><button class="btn" data-reservar>Reservar a suíte adaptada</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec c-areia" id="celebre">
+  <div class="wrap">
+    <div class="topo-sec"><div><p class="etiqueta">Mais motivos para vir</p><h2>Casamento, pet e baleias</h2></div></div>
+    <div class="motivos">
+      <article class="motivo surge"><div class="ph"><img alt="Duas cadeiras de frente para o mar sob uma amendoeira" data-src="/img/nova/mar-amendoeira.jpg"></div><div class="t"><h3>Casamentos pé na areia</h3><p>A Maré recebe casamentos e celebrações no jardim, de frente para o mar, com hospedagem para os convidados e o Restaurante Maré cuidando da mesa.</p><a class="btn" id="zap-cas" target="_blank" rel="noopener" href="https://wa.me/5573998456129">Planejar meu casamento</a></div></article>
+      <article class="motivo surge"><div class="ph"><img alt="Varanda com plantas e caminho de madeira" data-src="/img/nova/jardim-varanda.jpg"></div><div class="t"><h3>Seu pet é bem-vindo</h3><p>Pode trazer o seu companheiro de quatro patas. Avise no pedido de reserva que ele vem junto e conte o porte para a equipe se preparar.</p><button class="btn" data-reservar>Reservar com meu pet</button></div></article>
+      <article class="motivo surge"><div class="ph"><img alt="O mar de Cumuruxatiba visto do alto da pousada" data-src="/img/nova/drone-mar.jpg"></div><div class="t"><h3>Observação de baleias</h3><p>Na temporada das baleias-jubarte, elas passam pela costa de Cumuruxatiba e é comum ver os saltos no mar. A recepção indica passeios de barco para chegar mais perto.</p><span class="quando" id="baleia-q">Temporada: de julho a novembro</span><button class="btn" data-reservar>Reservar na temporada</button></div></article>
     </div>
   </div>
 </section>
@@ -1070,7 +1091,8 @@ var MODO="api",SITE={categorias:[],cardapio:[],videos:[],temporadas:[],config:{}
 function demo(){return new Promise(function(ok){if(window.MareDemo)return ok();var s=document.createElement("script");s.src="demo.js";s.onload=ok;s.onerror=ok;document.head.appendChild(s)})}
 function carregaSite(){return fetch("/api/public?a=site").then(function(r){if(!r.ok||(r.headers.get("content-type")||"").indexOf("json")<0)throw 0;return r.json()}).catch(function(){return demo().then(function(){MODO=window.MareDemo?"demo":"offline";return window.MareDemo?MareDemo.site():SITE})})}
 function disp(i,o){if(MODO==="demo")return Promise.resolve(MareDemo.disp(i,o));if(MODO==="offline")return Promise.reject(0);return fetch("/api/public?a=disp&in="+i+"&out="+o).then(function(r){return r.json().then(function(j){if(!r.ok)throw 0;return j})})}
-function salvaLead(b){if(MODO==="demo"){try{MareDemo.lead(b)}catch(e){}return}if(MODO==="offline")return;var body=JSON.stringify(b);if(b.enviado&&navigator.sendBeacon){try{if(navigator.sendBeacon("/api/public?a=lead",new Blob([body],{type:"application/json"})))return}catch(e){}}fetch("/api/public?a=lead",{method:"POST",headers:{"Content-Type":"application/json"},body:body,keepalive:true}).catch(function(){})}
+function salvaContato(b){b.idioma=window.mareLang||"pt";if(MODO==="demo"){try{MareDemo.contato&&MareDemo.contato(b)}catch(e){}return}if(MODO==="offline")return;var body=JSON.stringify(b);try{if(navigator.sendBeacon&&navigator.sendBeacon("/api/public?a=contato",new Blob([body],{type:"application/json"})))return}catch(e){}fetch("/api/public?a=contato",{method:"POST",headers:{"Content-Type":"application/json"},body:body,keepalive:true}).catch(function(){})}
+function salvaLead(b){b.idioma=window.mareLang||"pt";if(MODO==="demo"){try{MareDemo.lead(b)}catch(e){}return}if(MODO==="offline")return;var body=JSON.stringify(b);if(b.enviado&&navigator.sendBeacon){try{if(navigator.sendBeacon("/api/public?a=lead",new Blob([body],{type:"application/json"})))return}catch(e){}}fetch("/api/public?a=lead",{method:"POST",headers:{"Content-Type":"application/json"},body:body,keepalive:true}).catch(function(){})}
 var cfg=function(k,d){var v=SITE.config?SITE.config[k]:undefined;if(Array.isArray(v))v=v[0];return v==null||v===""?d:v};
 var zap=function(n,m){if(window.mareZap)m=window.mareZap(m);return"https://wa.me/"+String(n).replace(/\D/g,"")+(m?"?text="+encodeURIComponent(m):"")};
 $("#ano").textContent=new Date().getFullYear();
@@ -1192,7 +1214,7 @@ function mT(t){return window.mareT?mareT(t):t}
 function mPratos(){var it=SITE.cardapio||[],l=[];Object.keys(MS.pratos).forEach(function(k){var q=MS.pratos[k],p=it[k];if(q>0&&p)l.push({p:p,q:q})});return l}
 function mTotal(){return mPratos().reduce(function(a,x){return a+(+x.p.preco||0)*x.q},0)}
 function mQtd(){return mPratos().reduce(function(a,x){return a+x.q},0)}
-function mDataTxt(){if(!MS.data)return"";var d=new Date(MS.data+"T12:00:00");return d.toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"})}
+function mDataTxt(){if(!MS.data)return"";var d=new Date(MS.data+"T12:00:00");return["dom","seg","ter","qua","qui","sex","sáb"][d.getDay()]+", "+MS.data.split("-").reverse().join("/")}
 function mPes(){return MS.ad+" "+(MS.ad>1?"adultos":"adulto")+(MS.cr?" e "+MS.cr+" "+(MS.cr>1?"crianças":"criança"):"")}
 function mPasso(n,m,max,k){return'<div class="passo"><button type="button" data-st="'+k+'" data-d="-1" aria-label="Menos"'+(n<=m?" disabled":"")+'>−</button><span>'+n+'</span><button type="button" data-st="'+k+'" data-d="1" aria-label="Mais"'+(n>=max?" disabled":"")+'>+</button></div>'}
 function mDesenha(){
@@ -1222,7 +1244,7 @@ function mDesenha(){
       '<div class="lin-res"><span>Dia</span><b>'+esc(mDataTxt())+'</b></div><div class="lin-res"><span>Refeição</span><b>'+TURNOS[MS.turno][0]+', '+MS.hora+'</b></div><div class="lin-res"><span>Pessoas</span><b>'+mPes()+'</b></div>'+
       l.map(function(x){return'<div class="lin-res"><span>'+x.q+'× '+esc(x.p.nome)+'</span><b>'+(+x.p.preco?brl(x.p.preco*x.q):"consulte")+'</b></div>'}).join("")+
       (l.length?'<div class="lin-res t"><span>Total estimado</span><b>'+brl(mTotal())+'</b></div>':"")+
-      '<p class="calmo">O restaurante confirma a mesa pelo WhatsApp. Valores podem mudar; o pagamento é feito no restaurante.</p>';
+      '<p class="calmo">O restaurante confirma a mesa pelo WhatsApp. Valores podem mudar; o pagamento é feito no restaurante.</p><p class="muted" style="font-size:13px;color:var(--muted)">Seu nome e WhatsApp ficam com a pousada só para falar com você sobre reservas. <a href="/privacidade.html" target="_blank">Política de Privacidade</a></p>';
     ok=MS.nome.trim().length>1&&MS.tel.replace(/\D/g,"").length>=10;
     pe.innerHTML='<button class="link" id="m-v">Voltar</button><div class="tot"><span>'+(ok?"Tudo pronto":"Preencha nome e WhatsApp")+'</span></div><button class="act" id="m-env" style="background:#1FAF5C"'+(ok?"":" disabled")+'>Enviar pelo WhatsApp</button>';
   }else{
@@ -1245,7 +1267,7 @@ $("#mesa").addEventListener("click",function(e){var t=e.target;
   if(t.closest("#m-ok")){mpasso++;mDesenha();$("#m-corpo").scrollTop=0;return}
   if(t.closest("#m-v")){mpasso--;mDesenha();return}
   if(t.closest("#m-fim")){fechaMesa();mpasso=1;MS.pratos={};return}
-  if(t.closest("#m-env")){window.open(zap(cfg("whatsapp_restaurante","5573996561413"),mMensagem()),"_blank","noopener");mpasso=4;mDesenha()}
+  if(t.closest("#m-env")){salvaContato({nome:MS.nome.trim(),telefone:MS.tel,origem:"mesa",detalhe:"Mesa "+TURNOS[MS.turno][0].toLowerCase()+" em "+mDataTxt()+", "+MS.hora+", "+mPes()+(mQtd()?", "+mQtd()+" pratos escolhidos":"")});window.open(zap(cfg("whatsapp_restaurante","5573996561413"),mMensagem()),"_blank","noopener");mpasso=4;mDesenha()}
 });
 $("#mesa").addEventListener("input",function(e){var t=e.target;
   if(t.id==="m-data"){MS.data=t.value;mDesenha();return}
@@ -1254,6 +1276,9 @@ $("#mesa").addEventListener("input",function(e){var t=e.target;
 $("#mesa").addEventListener("change",function(e){if(e.target.id==="m-hosp")MS.hosp=e.target.checked});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")fechaMesa()});
 
+/* casamentos e temporada das baleias */
+$("#zap-cas").href=zap(cfg("whatsapp","5573998456129"),"Olá! Vim pelo site e gostaria de saber como fazer meu casamento na Pousada Maré.");
+(function(){var m=new Date().getMonth();if(m>=6&&m<=10){var q=$("#baleia-q");q.textContent="Estamos na temporada das baleias";q.classList.add("ja")}})();
 /* um dia na Maré: a foto e o relógio acompanham a rolagem */
 (function(){var ms=$$(".momento"),fs=$$(".jor-fotos .ph");if(!ms.length)return;
   var ativa=function(i){ms.forEach(function(m,j){m.classList.toggle("on",j===i)});fs.forEach(function(f,j){f.classList.toggle("on",j===i)});var h=ms[i].dataset.h;$("#jor-h").textContent=h;var n=parseInt(h,10);$(".jor-relogio .pt").style.transform="rotate("+((n%12)*30)+"deg)"};
