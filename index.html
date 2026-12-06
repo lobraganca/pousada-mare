@@ -763,7 +763,7 @@ header.solido #pg{opacity:1}
 .gal-row{overflow:hidden}
 .gal-in{display:flex;gap:14px;width:max-content;animation:gal-vai 70s linear infinite}
 .gal-row.r .gal-in{animation-direction:reverse;animation-duration:84s}
-.galeria-c:hover .gal-in,.galeria-c:focus-within .gal-in{animation-play-state:paused}
+@media (hover:hover) and (pointer:fine){.galeria-c:hover .gal-in{animation-play-state:paused}}
 @keyframes gal-vai{to{transform:translateX(-50%)}}
 .galeria-c .foto-g{flex:none;width:clamp(220px,26vw,360px);aspect-ratio:4/3;border:0;padding:0;border-radius:20px;overflow:hidden;cursor:zoom-in;background:var(--agua);animation:none}
 .gal-row.r .foto-g{width:clamp(180px,20vw,280px);aspect-ratio:1}
@@ -1420,6 +1420,10 @@ html.ja-viu .lg-hero-w::before{animation-delay:.2s}
   .ce,.ce-a,.ce-b,.ce-c{flex:0 0 82vw;height:min(124vw,520px)!important}
 }
 @media (min-width:561px) and (max-width:860px){.ce,.ce-a,.ce-b,.ce-c{flex-basis:56vw;height:min(80vw,540px)!important}}
+.gal-in{will-change:transform;-webkit-animation:gal-vai 70s linear infinite;animation:gal-vai 70s linear infinite}
+.gal-row.r .gal-in{-webkit-animation-duration:84s;animation-duration:84s;-webkit-animation-direction:reverse;animation-direction:reverse}
+@-webkit-keyframes gal-vai{to{-webkit-transform:translateX(-50%);transform:translateX(-50%)}}
+@media (max-width:860px){.gal-in{animation-duration:45s!important}.gal-row.r .gal-in{animation-duration:55s!important}}
 </style>
 </head>
 <body>
@@ -1834,6 +1838,7 @@ var LBL=GAL.map(function(g){return NV(g)}),lbI=0;
 function lbMostra(k){lbI=(k+LBL.length)%LBL.length;var im=$("#lb-i");im.classList.add("troca");setTimeout(function(){im.src=LBL[lbI];im.onload=function(){im.classList.remove("troca")};if(im.complete)im.classList.remove("troca")},150);$("#lb-c").textContent=(lbI+1)+" / "+LBL.length}
 $("#t-gal").addEventListener("click",function(e){var p=e.target.closest(".foto-g");if(!p)return;$("#t-gal").classList.add("parada");var k=LBL.indexOf(p.dataset.full);lbMostra(k<0?0:k);$("#lb").classList.add("on");document.body.style.overflow="hidden"});
 $("#lb").onclick=function(e){if(e.target.closest("#lb-a")){lbMostra(lbI-1);return}if(e.target.closest("#lb-p")){lbMostra(lbI+1);return}if(e.target.id!=="lb-i"){$("#lb").classList.remove("on");document.body.style.overflow="";setTimeout(function(){$("#t-gal").classList.remove("parada")},600)}};
+new MutationObserver(function(){if(!$("#lb").classList.contains("on")){$("#t-gal").classList.remove("parada");if(!$("#reserva").classList.contains("on")&&!$("#mesa").classList.contains("on"))document.body.style.overflow=""}}).observe($("#lb"),{attributes:true,attributeFilter:["class"]});
 document.addEventListener("keydown",function(e){if(!$("#lb").classList.contains("on"))return;if(e.key==="ArrowLeft")lbMostra(lbI-1);if(e.key==="ArrowRight")lbMostra(lbI+1)});
 (function(){var x0=null;$("#lb").addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});$("#lb").addEventListener("touchend",function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45)lbMostra(lbI+(dx<0?1:-1));x0=null},{passive:true})})();
 var fr=["Pé na areia","Piscina com sauna","Bar na praia","Beach tennis","Café à beira-mar","Chá da tarde","Restaurante Maré","Copa baby"].map(function(x){return"<span>"+x+"</span>"}).join("");if($("#faixa"))$("#faixa").innerHTML=fr+fr;
