@@ -1725,6 +1725,26 @@ html.pg-rest .volta-inicio{margin-bottom:12px!important}
 html.pg-rest #restaurante .pedir{margin-top:0!important}
 html.pg-rest #restaurante .wrap>*:empty{display:none}
 @media (max-width:900px){html.pg-rest #restaurante{padding-top:90px!important}}
+
+/* topo na cor escolhida (#274851) e categorias em pílulas */
+html.pg-rest{background:#274851!important}
+html.pg-rest #restaurante.c-areia::before{background:#274851!important}
+html.pg-rest .pedir-topo{background:#274851!important;color:#fff!important}
+html.pg-rest .pedir-topo h3{color:#fff!important}
+html.pg-rest .pedir-topo p{color:rgba(255,255,255,.78)!important}
+html.pg-rest .pedir-topo p b{background:#4BE3B4!important;color:#274851!important}
+html.pg-rest .pedir{border:0!important;background-clip:padding-box}
+html.pg-rest .volta-inicio{color:#fff!important;background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.28)!important;box-shadow:0 10px 24px -14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.25)!important}
+html.pg-rest .cd-fixo{background:#274851!important;padding-bottom:12px!important}
+html.pg-rest .cd-fixo .cats{gap:8px!important;margin-top:8px!important;padding-top:2px!important;padding-bottom:2px!important}
+html.pg-rest .cd-fixo .cats button{display:inline-flex!important;align-items:center;gap:8px;padding:9px 14px!important;border-radius:999px!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.18)!important;color:rgba(255,255,255,.85)!important;font-size:14px!important;transition:background .2s,color .2s}
+html.pg-rest .cd-fixo .cats button::after{display:none!important}
+html.pg-rest .cd-fixo .cats button em{font-style:normal;font-size:12px;font-weight:700;color:rgba(255,255,255,.5)}
+html.pg-rest .cd-fixo .cats button.on{background:#4BE3B4!important;border-color:#4BE3B4!important;color:#274851!important}
+html.pg-rest .cd-fixo .cats button.on em{color:rgba(39,72,81,.6)}
+html.pg-rest .cd-fixo .cats button i{margin:0!important;background:#fff!important;color:#274851!important}
+html.pg-rest .cd-fixo .cats button.on i{background:#274851!important;color:#4BE3B4!important}
+html.pg-rest header:not(.solido){background:rgba(255,255,255,.92)!important}
 /* Restaurante e Piscina: fotos grandes que deslizam com o dedo (a do centro cresce) e foto da piscina que se abre ao rolar */
 .st-topo{max-width:640px}
 .st-topo h2 em,.px-txt h2 em{font-style:italic;color:#0A97B4}
@@ -2316,7 +2336,7 @@ function pQtdItem(i){var n=MS.pratos[i]||0;Object.keys(MS.pratos).forEach(functi
 function pDesenha(){var it=SITE.cardapio||[],gs=pGrupos();if(!$("#itens"))return;
   if(!it.length){$("#cats").innerHTML="";$("#itens").innerHTML='<p class="calmo">O cardápio está sendo atualizado. Chame o restaurante no WhatsApp.</p>';return}
   var q=pNorm(PQ),bate=function(p){return!q||pNorm(p.nome+" "+(p.descricao||"")+" "+p.grupo).indexOf(q)>=0};
-  $("#cats").innerHTML=gs.map(function(g,i){var n=0;it.forEach(function(p,k){if((p.grupo||"Outros")===g)n+=pQtdItem(k)});var tem=it.some(function(p){return(p.grupo||"Outros")===g&&bate(p)});return tem?'<button type="button" data-cat="'+i+'" class="'+(i===CAT?"on":"")+'">'+esc(g.replace(/ \(2 pessoas\)/,""))+(n?'<i>'+n+'</i>':"")+'</button>':""}).join("");
+  $("#cats").innerHTML=gs.map(function(g,i){var n=0;it.forEach(function(p,k){if((p.grupo||"Outros")===g)n+=pQtdItem(k)});var tem=it.some(function(p){return(p.grupo||"Outros")===g&&bate(p)});var tot=it.filter(function(p){return(p.grupo||"Outros")===g}).length;return tem?'<button type="button" data-cat="'+i+'" class="'+(i===CAT?"on":"")+'"><span>'+esc(g.replace(/ \(2 pessoas\)/,""))+'</span>'+(n?'<i title="'+mT("no pedido")+'">'+n+'</i>':'<em>'+tot+'</em>')+'</button>':""}).join("");
   if(!q&&!it.some(function(p){return(p.grupo||"Outros")===gs[CAT]}))CAT=0;
   var html=gs.map(function(g,gi){if(!q&&gi!==CAT)return"";var ls=it.map(function(p,i){return{p:p,i:i}}).filter(function(x){return(x.p.grupo||"Outros")===g&&bate(x.p)});if(!ls.length)return"";
     var dois=/2 pessoas/.test(g);

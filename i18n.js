@@ -572,6 +572,7 @@
     "no meio do jardim": ["en medio del jardín", "in the middle of the garden"], "Piscina": ["Piscina", "Pool"], "Espreguiçadeiras ao redor da água": ["Tumbonas alrededor del agua", "Loungers around the water"],
     "Sauna": ["Sauna", "Sauna"], "Para fechar o dia de praia": ["Para cerrar el día de playa", "To end a beach day"], "Jardim": ["Jardín", "Garden"], "Sombra de amendoeiras": ["Sombra de almendros", "Shade from almond trees"],
     "A praia": ["La playa", "The beach"], "A poucos passos da piscina": ["A pocos pasos de la piscina", "A few steps from the pool"],
+    "no pedido": ["en el pedido", "in your order"],
     "Para provar": ["Para probar", "Worth trying"], "pedidos das 15h às 19h": ["pedidos de 15h a 19h", "orders 3pm to 7pm"],
     "Qual a ocasião?": ["¿Cuál es la ocasión?", "What's the occasion?"], "(opcional)": ["(opcional)", "(optional)"],
     "Descanso": ["Descanso", "Rest"], "Lua de mel": ["Luna de miel", "Honeymoon"], "Passeio em família": ["Paseo en familia", "Family trip"],
