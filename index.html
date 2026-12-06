@@ -736,6 +736,40 @@ body.rolou .regua{opacity:1}
 .mc-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 @media (max-width:700px){.mc-dias{grid-template-columns:repeat(14,52px)}}
 @media (prefers-reduced-motion:reduce){.onda-div svg{animation:none}}
+.hub{display:flex;gap:12px;height:clamp(380px,46vw,520px);margin-top:34px}
+.hb{position:relative;flex:1;min-width:0;border-radius:26px;overflow:hidden;color:#fff;text-decoration:none;transition:flex .8s cubic-bezier(.2,.7,.2,1);border:1px solid rgba(255,255,255,.6);box-shadow:0 24px 48px -30px rgba(11,59,69,.6)}
+.hb.on{flex:3.4}
+.hb .ph{position:absolute;inset:0}
+.hb .ph img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.hb.on .ph img{transform:scale(1.04)}
+.hb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,30,36,.05) 35%,rgba(5,30,36,.72));z-index:1;pointer-events:none}
+.hb-t{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px 18px 20px}
+.hb-t b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(20px,1.9vw,28px);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-t span{display:block;margin-top:6px;font-size:14.5px;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;max-width:36ch}
+.hb.on .hb-t span{opacity:.92;transform:none;transition-delay:.25s}
+.hb:not(.on) .hb-t b{font-size:17px;white-space:normal}
+.hb:focus-visible{outline:3px solid var(--turq);outline-offset:3px}
+@media (max-width:860px){.hub{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:28px calc(-1*var(--gut)) 0;padding:0 var(--gut) 6px}
+  .hub::-webkit-scrollbar{display:none}
+  .hb,.hb.on{flex:0 0 74vw;height:min(108vw,440px);scroll-snap-align:start}
+  .hb .hb-t span{opacity:.92;transform:none}.hb:not(.on) .hb-t b{font-size:clamp(20px,1.9vw,28px);white-space:nowrap}}
+header nav a.on{background:rgba(10,151,180,.14);color:var(--turqE)}
+header:not(.solido) nav a.on{background:rgba(255,255,255,.2);color:#fff}
+#pg{position:absolute;left:22px;right:22px;bottom:0;height:2px;border-radius:2px;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .4s}
+header.solido #pg{opacity:1}
+#pg i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--turq),#16B48A);transform-origin:0 50%;transform:scaleX(0)}
+.galeria-c{margin:34px calc(-1*var(--gut)) 0;display:grid;gap:14px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.gal-row{overflow:hidden}
+.gal-in{display:flex;gap:14px;width:max-content;animation:gal-vai 70s linear infinite}
+.gal-row.r .gal-in{animation-direction:reverse;animation-duration:84s}
+.galeria-c:hover .gal-in,.galeria-c:focus-within .gal-in{animation-play-state:paused}
+@keyframes gal-vai{to{transform:translateX(-50%)}}
+.galeria-c .foto-g{flex:none;width:clamp(220px,26vw,360px);aspect-ratio:4/3;border:0;padding:0;border-radius:20px;overflow:hidden;cursor:zoom-in;background:var(--agua);animation:none}
+.gal-row.r .foto-g{width:clamp(180px,20vw,280px);aspect-ratio:1}
+.galeria-c .foto-g .ph{height:100%}
+.galeria-c .foto-g img{transition:transform .8s var(--ease)}
+.galeria-c .foto-g:hover img{transform:scale(1.06)}
+@media (prefers-reduced-motion:reduce){.gal-in{animation:none}.gal-row{overflow-x:auto}}
 .motivos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
 .motivo{background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 50px -34px rgba(11,59,69,.55)}
 .motivo .ph{aspect-ratio:4/3.3}
@@ -856,15 +890,15 @@ body::before{content:"";position:fixed;inset:-15vmax;z-index:-1;pointer-events:n
 </head>
 <body>
 
-<header id="topo"><div class="in">
+<header id="topo"><div id="pg" aria-hidden="true"><i></i></div><div class="in">
   <a class="marca" href="#inicio" aria-label="Pousada Maré, início">
     <svg viewBox="0 0 260 120" aria-hidden="true"><path d="M14 34c6-8 14-8 20 0s14 8 20 0 14-8 20 0 14 8 20 0" fill="none" stroke="#16B48A" stroke-width="5" stroke-linecap="round"/><path d="M17 78V56a12 12 0 0 1 24 0v22M41 56a12 12 0 0 1 24 0v22M65 56a12 12 0 0 1 24 0v22" fill="none" stroke="#0A97B4" stroke-width="8" stroke-linecap="round"/><text class="t1" x="96" y="78" font-family="Quicksand,Nunito,sans-serif" font-weight="700" font-size="54" letter-spacing="-1">aré</text><path d="M110 82c-2 18 10 30 32 30 24 0 46-14 60-36" fill="none" stroke="#0A97B4" stroke-width="6" stroke-linecap="round"/><text class="t1" x="150" y="100" font-family="Quicksand,Nunito,sans-serif" font-weight="600" font-size="15" letter-spacing="1">pousada</text></svg>
   </a>
-  <nav aria-label="Principal"><a href="#suites">Suítes</a><a href="#piscina">Piscina</a><a href="#restaurante">Restaurante</a><a href="#acessivel">Acessibilidade</a><a href="#mare">A maré</a><a href="#chegar">Como chegar</a><a href="#pedir">Pedir no restaurante</a></nav>
+  <nav aria-label="Principal"><a href="#suites">Suítes</a><a href="#restaurante">Restaurante</a><a href="#piscina">Piscina</a><a href="#mare">A maré</a><a href="#celebre">Celebrações</a><a href="#chegar">Como chegar</a></nav>
   <button class="btn" data-reservar>Montar reserva</button>
   <button class="abre" id="abre" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
 </div></header>
-<nav class="menu-tela" id="menu-tela" aria-label="Menu"><button class="fecha-m" id="fecha-m" aria-label="Fechar menu">×</button><a href="#dia">Um dia na Maré</a><a href="#suites">Suítes</a><a href="#piscina">Piscina e sauna</a><a href="#restaurante">Restaurante</a><a href="#acessivel">Acessibilidade</a><a href="#celebre">Casamentos, pets e baleias</a><a href="#pedir">Cardápio e pedido</a><a href="#" data-mesa>Reservar mesa</a><a href="#chegar">Como chegar</a><a href="#duvidas">Dúvidas</a><button class="btn" data-reservar>Montar reserva</button></nav>
+<nav class="menu-tela" id="menu-tela" aria-label="Menu"><button class="fecha-m" id="fecha-m" aria-label="Fechar menu">×</button><a href="#suites">Suítes</a><a href="#restaurante">Restaurante e cardápio</a><a href="#piscina">Piscina e sauna</a><a href="#mare">A maré</a><a href="#acessivel">Acessibilidade</a><a href="#celebre">Casamentos, pets e baleias</a><a href="#galeria-s">Fotos e vídeos</a><a href="#chegar">Como chegar</a><a href="#duvidas">Dúvidas</a><button class="btn" data-reservar>Montar reserva</button></nav>
 
 <section class="abertura" id="inicio">
   <div class="fundo" id="fundo"></div>
@@ -885,17 +919,14 @@ body::before{content:"";position:fixed;inset:-15vmax;z-index:-1;pointer-events:n
   </div>
 </section>
 
-<section class="sec c-linho" style="padding-top:clamp(28px,4vw,44px)">
+<section class="sec c-branco" id="suites">
   <div class="wrap">
-    <div class="fatos surge">
-      <div class="fato"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 22c3-3 6-3 9 0s6 3 9 0 6-3 8-1"/><path d="M3 27c3-3 6-3 9 0s6 3 9 0 6-3 8-1"/><circle cx="22" cy="9" r="4"/></svg><div><b>Pé na areia</b><span>Praia do Rio do Peixe Grande</span></div></div>
-      <div class="fato"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="12" width="24" height="12" rx="3"/><path d="M9 12V6M23 12V6M4 18h24"/></svg><div><b>Piscina ampla com sauna</b><span>Entre jardins e amendoeiras</span></div></div>
-      <div class="fato"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 14h16v5a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z"/><path d="M23 15h2a3 3 0 0 1 0 6h-2M11 6c0 2 2 2 2 4M16 5c0 2 2 2 2 4"/></svg><div><b>Café e chá da tarde</b><span>Incluídos na diária</span></div></div>
-      <div class="fato"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="7" r="3"/><path d="M16 10v9M10 14h12M12 28l4-9 4 9"/></svg><div><b>Acessível de ponta a ponta</b><span>Suíte adaptada no térreo</span></div></div>
-    </div>
+    <div class="topo-sec"><div><p class="etiqueta">Acomodações</p><h2>Escolha sua suíte</h2><p class="lede">Arraste para o lado e toque em "Reservar" para ver o valor das suas datas.</p></div><div class="setas" data-para="t-suites"></div></div>
+    <div class="desliza"><div class="trilho" id="t-suites"></div><div class="progresso" data-de="t-suites"><i></i></div></div>
   </div>
 </section>
 
+<div class="onda-div" aria-hidden="true"><svg viewBox="0 0 2880 48" preserveAspectRatio="none"><path d="M0 24 C 120 4 240 4 360 24 S 600 44 720 24 S 960 4 1080 24 S 1320 44 1440 24 S 1680 4 1800 24 S 2040 44 2160 24 S 2400 4 2520 24 S 2760 44 2880 24"/><path class="o2" d="M0 30 C 160 14 320 14 480 30 S 800 46 960 30 S 1280 14 1440 30 S 1760 46 1920 30 S 2240 14 2400 30 S 2720 46 2880 30"/></svg></div>
 <section class="sec c-areia" id="restaurante">
   <div class="wrap">
     <div class="rest">
@@ -925,28 +956,6 @@ body::before{content:"";position:fixed;inset:-15vmax;z-index:-1;pointer-events:n
 </section>
 
 <div class="onda-div" aria-hidden="true"><svg viewBox="0 0 2880 48" preserveAspectRatio="none"><path d="M0 24 C 120 4 240 4 360 24 S 600 44 720 24 S 960 4 1080 24 S 1320 44 1440 24 S 1680 4 1800 24 S 2040 44 2160 24 S 2400 4 2520 24 S 2760 44 2880 24"/><path class="o2" d="M0 30 C 160 14 320 14 480 30 S 800 46 960 30 S 1280 14 1440 30 S 1760 46 1920 30 S 2240 14 2400 30 S 2720 46 2880 30"/></svg></div>
-<section class="sec c-branco" id="dia">
-  <div class="wrap">
-    <div class="topo-sec"><div><p class="etiqueta">Um dia na Maré</p><h2>Do café ao jantar, sem sair do pé na areia</h2><p class="lede">Escolha o seu momento. Cada um tem o botão certo para reservar.</p></div></div>
-    <div class="jornada">
-      <div class="jor-fotos" aria-hidden="true"><div class="ph on"><img alt="" data-src="/img/nova/cafe-mesa.jpg"></div><div class="ph"><img alt="" data-src="/img/nova/piscina-pousada.jpg"></div><div class="ph"><img alt="" data-src="/img/nova/restaurante.jpg"></div><div class="ph"><img alt="" data-src="/img/nova/piscina-sauna.jpg"></div><div class="ph"><img alt="" data-src="/img/nova/varanda-rede.jpg"></div><div class="ph"><img alt="" data-src="/img/nova/caminho-noite.jpg"></div></div>
-      <ol class="jor-lista"><li class="momento on" data-h="Manhã"><div class="ph"><img alt="Café com o mar na frente" data-src="/img/nova/cafe-mesa.jpg"></div><span class="hora">Manhã</span><h3>Café com o mar na frente</h3><p>Frutas, bolos e quitutes da casa no buffet do café da manhã, incluído na diária.</p><div class="btns"><button class="btn" data-reservar>Reservar hospedagem</button></div></li><li class="momento" data-h="Fim da manhã"><div class="ph"><img alt="Piscina grande, sem pressa" data-src="/img/nova/piscina-pousada.jpg"></div><span class="hora">Fim da manhã</span><h3>Piscina grande, sem pressa</h3><p>Espreguiçadeira à sombra das amendoeiras e água de sobra para nadar de verdade.</p><div class="btns"><button class="btn" data-reservar>Reservar hospedagem</button></div></li><li class="momento" data-h="Almoço"><div class="ph"><img alt="Almoço no Restaurante Maré" data-src="/img/nova/restaurante.jpg"></div><span class="hora">Almoço</span><h3>Almoço no Restaurante Maré</h3><p>A cozinha do Isidro mistura Bahia, Espanha e Minas. Escolha os pratos e mande o pedido pelo WhatsApp.</p><div class="btns"><a class="btn" href="#pedir">Escolher os pratos</a><button class="btn linha" data-mesa="almoco">Reservar mesa</button></div></li><li class="momento" data-h="Tarde"><div class="ph"><img alt="Chá da tarde e sauna" data-src="/img/nova/piscina-sauna.jpg"></div><span class="hora">Tarde</span><h3>Chá da tarde e sauna</h3><p>Chá de cortesia da casa e uma sauna para fechar o dia de praia.</p><div class="btns"><button class="btn" data-reservar>Reservar hospedagem</button></div></li><li class="momento" data-h="Pôr do sol"><div class="ph"><img alt="Rede na varanda" data-src="/img/nova/varanda-rede.jpg"></div><span class="hora">Pôr do sol</span><h3>Rede na varanda</h3><p>O sol baixa atrás das amendoeiras e o mar continua ali, a poucos passos.</p><div class="btns"><button class="btn" data-reservar>Reservar hospedagem</button></div></li><li class="momento" data-h="Noite"><div class="ph"><img alt="Jantar à luz do jardim" data-src="/img/nova/caminho-noite.jpg"></div><span class="hora">Noite</span><h3>Jantar à luz do jardim</h3><p>Faça o pedido do jantar das 15h às 19h e chegue só para aproveitar.</p><div class="btns"><button class="btn" data-mesa="jantar">Reservar mesa</button><button class="btn linha" data-reservar>Reservar hospedagem</button></div></li></ol>
-    </div>
-  </div>
-</section>
-
-<div id="o1"></div>
-<section class="sec c-branco" id="suites">
-  <div class="wrap">
-    <div class="topo-sec"><div><p class="etiqueta">Acomodações</p><h2>Escolha sua suíte</h2><p class="lede">Arraste para o lado e toque em "Reservar" para ver o valor das suas datas.</p></div><div class="setas" data-para="t-suites"></div></div>
-    <div class="desliza"><div class="trilho" id="t-suites"></div><div class="progresso" data-de="t-suites"><i></i></div></div>
-  </div>
-</section>
-
-<div class="faixa" aria-hidden="true"><div class="corre" id="faixa"></div></div>
-
-
-<div class="onda-div" aria-hidden="true"><svg viewBox="0 0 2880 48" preserveAspectRatio="none"><path d="M0 24 C 120 4 240 4 360 24 S 600 44 720 24 S 960 4 1080 24 S 1320 44 1440 24 S 1680 4 1800 24 S 2040 44 2160 24 S 2400 4 2520 24 S 2760 44 2880 24"/><path class="o2" d="M0 30 C 160 14 320 14 480 30 S 800 46 960 30 S 1280 14 1440 30 S 1760 46 1920 30 S 2240 14 2400 30 S 2720 46 2880 30"/></svg></div>
 <section class="sec c-agua" id="piscina">
   <div class="wrap">
     <div class="topo-sec"><div><p class="etiqueta">Piscina e sauna</p><h2>A piscina grande da Maré</h2><p class="lede">Uma piscina ampla no meio do jardim, com espreguiçadeiras e sauna. A praia fica a poucos passos.</p>
@@ -962,15 +971,24 @@ body::before{content:"";position:fixed;inset:-15vmax;z-index:-1;pointer-events:n
   </div>
 </section>
 
-<div id="o2"></div>
-<section class="sec c-turq rel" id="pousada">
-    <div class="wrap rel">
-    <div class="topo-sec"><div><p class="etiqueta">A pousada</p><h2>O que só a Maré tem</h2></div><div class="setas" data-para="t-exp"></div></div>
-    <div class="desliza"><div class="trilho" id="t-exp"></div><div class="progresso" data-de="t-exp"><i></i></div></div>
+<div id="o3"></div>
+<section class="sec c-oceano" id="mare">
+  <div class="wrap">
+    <div class="mare-g surge">
+      <div class="lua"><canvas id="lua-c" width="400" height="400" aria-label="Fase da lua hoje"></canvas></div>
+      <div>
+        <p class="etiqueta">A maré de hoje</p>
+        <h3 id="lua-n">Lua de hoje</h3>
+        <span class="tipo" id="lua-tipo"></span>
+        <p id="lua-p"></p>
+        <p class="fonte">Calculado pela fase da lua. Horários exatos na <a href="https://www.marinha.mil.br/chm/tabuas-de-mare" target="_blank" rel="noopener">tábua de marés da Marinha</a>.</p>
+      </div>
+    </div>
+    <div class="mare-cal surge"><div class="mc-topo"><h3>As próximas duas semanas</h3><p>Maré viva: a maré baixa desce mais e aparecem piscinas naturais. Maré morta: mar mais calmo, com pouca diferença entre alta e baixa.</p></div><div class="mc-dias" id="mare-cal"></div><div class="mc-leg"><span><i class="v"></i>Maré viva</span><span><i class="m"></i>Maré média</span><span><i class="q"></i>Maré morta</span></div></div>
   </div>
+  <canvas id="mare-ondas" aria-hidden="true"></canvas>
 </section>
 
-<div class="onda-div" aria-hidden="true"><svg viewBox="0 0 2880 48" preserveAspectRatio="none"><path d="M0 24 C 120 4 240 4 360 24 S 600 44 720 24 S 960 4 1080 24 S 1320 44 1440 24 S 1680 4 1800 24 S 2040 44 2160 24 S 2400 4 2520 24 S 2760 44 2880 24"/><path class="o2" d="M0 30 C 160 14 320 14 480 30 S 800 46 960 30 S 1280 14 1440 30 S 1760 46 1920 30 S 2240 14 2400 30 S 2720 46 2880 30"/></svg></div>
 <section class="sec c-linho" id="acessivel">
   <div class="wrap acess">
     <div class="acess-fotos surge"><div class="ph x"><img alt="Caminho plano e pavimentado entre o jardim e as mesas" data-src="/img/nova/jardim-mesas.jpg"></div><div class="ph y"><img alt="Caminho pavimentado iluminado à noite" data-src="/img/nova/caminho-noite.jpg"></div></div>
@@ -1002,22 +1020,18 @@ body::before{content:"";position:fixed;inset:-15vmax;z-index:-1;pointer-events:n
   </div>
 </section>
 
-<div id="o3"></div>
-<section class="sec c-oceano" id="mare">
+<div class="onda-div" aria-hidden="true"><svg viewBox="0 0 2880 48" preserveAspectRatio="none"><path d="M0 24 C 120 4 240 4 360 24 S 600 44 720 24 S 960 4 1080 24 S 1320 44 1440 24 S 1680 4 1800 24 S 2040 44 2160 24 S 2400 4 2520 24 S 2760 44 2880 24"/><path class="o2" d="M0 30 C 160 14 320 14 480 30 S 800 46 960 30 S 1280 14 1440 30 S 1760 46 1920 30 S 2240 14 2400 30 S 2720 46 2880 30"/></svg></div>
+<section class="sec c-agua" id="galeria-s">
   <div class="wrap">
-    <div class="mare-g surge">
-      <div class="lua"><canvas id="lua-c" width="400" height="400" aria-label="Fase da lua hoje"></canvas></div>
-      <div>
-        <p class="etiqueta">A maré de hoje</p>
-        <h3 id="lua-n">Lua de hoje</h3>
-        <span class="tipo" id="lua-tipo"></span>
-        <p id="lua-p"></p>
-        <p class="fonte">Calculado pela fase da lua. Horários exatos na <a href="https://www.marinha.mil.br/chm/tabuas-de-mare" target="_blank" rel="noopener">tábua de marés da Marinha</a>.</p>
-      </div>
-    </div>
-    <div class="mare-cal surge"><div class="mc-topo"><h3>As próximas duas semanas</h3><p>Maré viva: a maré baixa desce mais e aparecem piscinas naturais. Maré morta: mar mais calmo, com pouca diferença entre alta e baixa.</p></div><div class="mc-dias" id="mare-cal"></div><div class="mc-leg"><span><i class="v"></i>Maré viva</span><span><i class="m"></i>Maré média</span><span><i class="q"></i>Maré morta</span></div></div>
+    <div class="topo-sec"><div><p class="etiqueta">Galeria</p><h2>Dias na Maré</h2><p class="lede">As fotos passam sozinhas. Pare o mouse em cima ou toque numa foto para ver maior.</p></div></div>
+    <div class="galeria-c" id="t-gal"></div>
   </div>
-  <canvas id="mare-ondas" aria-hidden="true"></canvas>
+</section>
+<section class="sec c-agua" id="videos" style="padding-top:0">
+  <div class="wrap">
+    <div class="topo-sec"><div><p class="etiqueta">Vídeos</p><h2>A Maré em movimento</h2></div><div class="setas" data-para="t-vid"></div></div>
+    <div class="desliza"><div class="trilho" id="t-vid"></div></div>
+  </div>
 </section>
 
 <div class="onda-div" aria-hidden="true"><svg viewBox="0 0 2880 48" preserveAspectRatio="none"><path d="M0 24 C 120 4 240 4 360 24 S 600 44 720 24 S 960 4 1080 24 S 1320 44 1440 24 S 1680 4 1800 24 S 2040 44 2160 24 S 2400 4 2520 24 S 2760 44 2880 24"/><path class="o2" d="M0 30 C 160 14 320 14 480 30 S 800 46 960 30 S 1280 14 1440 30 S 1760 46 1920 30 S 2240 14 2400 30 S 2720 46 2880 30"/></svg></div>
@@ -1053,23 +1067,7 @@ body::before{content:"";position:fixed;inset:-15vmax;z-index:-1;pointer-events:n
     </div>
   </div>
 </section>
-
 <section class="sec c-branco" id="duvidas" data-sem-trad></section>
-
-<div id="o4"></div>
-<section class="sec c-agua" id="galeria-s">
-  <div class="wrap">
-    <div class="topo-sec"><div><p class="etiqueta">Galeria</p><h2>Dias na Maré</h2><p class="lede">Toque numa foto para ver maior.</p></div></div>
-    <div class="galeria-m" id="t-gal"></div>
-  </div>
-</section>
-
-<section class="sec c-agua" id="videos" style="padding-top:0">
-  <div class="wrap">
-    <div class="topo-sec"><div><p class="etiqueta">Vídeos</p><h2>A Maré em movimento</h2></div><div class="setas" data-para="t-vid"></div></div>
-    <div class="desliza"><div class="trilho" id="t-vid"></div></div>
-  </div>
-</section>
 
 <section class="final">
   <div class="ph"><img alt="Nascer do sol na praia" data-src="slides/original_1642195005-pousada-em-cumuruxatiba-prado-bahia-2.jpg"></div>
@@ -1234,7 +1232,7 @@ mar($("#fim-c"),[{a:.34,k:1.4,v:.6,y:.42,cor:"rgba(10,151,180,.5)"},{a:.26,k:2.1
 /* ondas SVG entre seções */
 function onda(id,fundo,cor){var el=$("#"+id);if(!el)return;var p=function(a,y){var s="M0 "+y;for(var x=0;x<2880;x+=720)s+=" Q"+(x+180)+" "+(y-a)+" "+(x+360)+" "+y+" T"+(x+720)+" "+y;return s+" V100 H0Z"};
   el.className="onda";el.setAttribute("aria-hidden","true");el.style.background=fundo;el.innerHTML='<svg viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="'+p(30,56)+'" fill="'+cor+'"/></svg><svg viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="'+p(20,66)+'" fill="'+cor+'"/></svg>'}
-onda("o1",LINHO,BRANCO);onda("o2",AREIA,TURQ);onda("o3","#077A92",OCEANO);onda("o4",LINHO,AGUA);
+onda("o3","#077A92",OCEANO);
 
 /* deslizadores horizontais com setas e progresso */
 var SETA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
@@ -1269,15 +1267,16 @@ function renderSuites(){var cs=SITE.categorias||[];
 document.addEventListener("click",function(e){var b=e.target.closest("[data-suite]");if(b){R.pref=+b.dataset.suite;abreReserva(R.checkin&&R.checkout?2:1)}});
 
 /* experiências, pratos, galeria, faixa */
-$("#t-exp").innerHTML=[[NV("piscina-sauna"),"Piscina ampla com sauna","Para nadar sem pressa, entre jardins e amendoeiras."],[NV("mar-amendoeira"),"Bar na praia","Pé na areia, onde o rio encontra o mar."],[F.praiaGrama,"Quadra de beach tennis","Na areia, para o fim da tarde."],[NV("suite"),"Quartos para famílias","Suítes conjugadas e reversíveis."],[NV("jardim-mesas"),"Acessível de ponta a ponta","Todas as áreas planejadas, suíte adaptada no térreo."],[F.jardim,"Copa baby e salão de jogos","Copa para os pequenos, playground e sinuca."],[NV("cafe-salao"),"Café e chá da tarde","Buffet à beira-mar e chá cortesia da casa."]].map(function(x){return'<article class="cartao-e">'+ph(x[0],x[1])+'<div class="t"><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div></article>'}).join("");
-desliza("t-exp");
+if($("#t-exp")){$("#t-exp").innerHTML=[[NV("piscina-sauna"),"Piscina ampla com sauna","Para nadar sem pressa, entre jardins e amendoeiras."],[NV("mar-amendoeira"),"Bar na praia","Pé na areia, onde o rio encontra o mar."],[F.praiaGrama,"Quadra de beach tennis","Na areia, para o fim da tarde."],[NV("suite"),"Quartos para famílias","Suítes conjugadas e reversíveis."],[NV("jardim-mesas"),"Acessível de ponta a ponta","Todas as áreas planejadas, suíte adaptada no térreo."],[F.jardim,"Copa baby e salão de jogos","Copa para os pequenos, playground e sinuca."],[NV("cafe-salao"),"Café e chá da tarde","Buffet à beira-mar e chá cortesia da casa."]].map(function(x){return'<article class="cartao-e">'+ph(x[0],x[1])+'<div class="t"><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div></article>'}).join("");
+desliza("t-exp")}
 
 var GAL=["drone-mar","varanda-cabana","piscina-pousada","suite","jardim-varanda","frutas","noite-fachada","piscina-vertical","restaurante","varanda-rede","drone-piscina","cafe-salao","mar-amendoeira","caminho-noite","jardim-mesas","cafe-mesa"];
-$("#t-gal").innerHTML=GAL.map(function(g){return'<div class="foto-g" data-full="'+NV(g)+'">'+ph(NV(g,1),"Pousada Maré")+'</div>'}).concat([F.amanhecer,F.mesaMar,F.piscinaNoite,F.praiaGrama].map(function(g){return'<div class="foto-g">'+ph(g,"Pousada Maré")+'</div>'})).join("");
-desliza("t-gal");
+var galIt=function(g){return'<button type="button" class="foto-g" data-full="'+NV(g)+'" aria-label="Ver foto maior">'+ph(NV(g,1),"Pousada Maré")+'</button>'},gA=GAL.filter(function(_,i){return i%2===0}),gB=GAL.filter(function(_,i){return i%2===1});
+$("#t-gal").innerHTML='<div class="gal-row"><div class="gal-in">'+gA.concat(gA).map(galIt).join("")+'</div></div><div class="gal-row r"><div class="gal-in">'+gB.concat(gB).map(galIt).join("")+'</div></div>';
+
 $("#t-gal").addEventListener("click",function(e){var p=e.target.closest(".foto-g");if(!p)return;var im=$("img",p);if(!im.classList.contains("ok"))return;$("#lb-i").src=p.dataset.full||im.src;$("#lb").classList.add("on")});
 $("#lb").onclick=function(e){if(e.target.id!=="lb-i")$("#lb").classList.remove("on")};
-var fr=["Pé na areia","Piscina com sauna","Bar na praia","Beach tennis","Café à beira-mar","Chá da tarde","Restaurante Maré","Copa baby"].map(function(x){return"<span>"+x+"</span>"}).join("");$("#faixa").innerHTML=fr+fr;
+var fr=["Pé na areia","Piscina com sauna","Bar na praia","Beach tennis","Café à beira-mar","Chá da tarde","Restaurante Maré","Copa baby"].map(function(x){return"<span>"+x+"</span>"}).join("");if($("#faixa"))$("#faixa").innerHTML=fr+fr;
 
 /* vídeos */
 function renderVideos(){var v=(SITE.videos||[]).filter(function(x){return x.url});if(!v.length){$("#videos").remove();return}
@@ -1453,6 +1452,19 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")fechaMesa()}
   var el=$("#mare-cal");if(el)el.innerHTML=dias.join("");
   var k0=forca(h.getTime()),ct=$("#selo-mare span"),sl=$("#selo-mare");if(sl){sl.style.cursor="pointer";sl.setAttribute("role","link");sl.tabIndex=0;sl.onclick=sl.onkeydown=function(e){if(!e.key||e.key==="Enter")$("#mare").scrollIntoView({behavior:REDUZ?"auto":"smooth"})}}if(ct)ct.textContent=mT(k0>.75?"Hoje: maré viva, com piscinas naturais na baixa":k0<.35?"Hoje: maré morta, mar mais calmo":"Hoje: maré média");
 })();
+
+/* explore: o cartão aberto troca sozinho até a pessoa interagir */
+(function(){var h=$("#hub");if(!h)return;var bs=$$("#hub .hb"),i=0,parou=false,ab=function(k){i=k;bs.forEach(function(b,j){b.classList.toggle("on",j===k)})};
+  bs.forEach(function(b,k){b.addEventListener("mouseenter",function(){parou=true;ab(k)});b.addEventListener("focus",function(){parou=true;ab(k)})});
+  h.addEventListener("touchstart",function(){parou=true},{passive:true});
+  var vis=false;new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(h);
+  if(!REDUZ)setInterval(function(){if(!parou&&vis&&innerWidth>860)ab((i+1)%bs.length)},3600)})();
+/* menu acompanha a seção que está na tela e a linha mostra o quanto já rolou */
+(function(){var ls=$$("header nav a"),mapa={};ls.forEach(function(a){mapa[a.getAttribute("href").slice(1)]=a});
+  var grupo={acessivel:"mare","galeria-s":"celebre",videos:"celebre",duvidas:"chegar"};
+  var ob=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var id=e.target.id,a=mapa[id]||mapa[grupo[id]];ls.forEach(function(x){x.classList.toggle("on",x===a)})})},{rootMargin:"-45% 0px -50% 0px"});
+  $$("main section[id], body > section[id]").forEach(function(x){ob.observe(x)});
+  var pg=$("#pg i"),tk=false;addEventListener("scroll",function(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;var m=document.documentElement.scrollHeight-innerHeight;pg.style.transform="scaleX("+(m>0?scrollY/m:0)+")"})},{passive:true})})();
 /* casamentos e temporada das baleias */
 $("#zap-cas").href=zap(cfg("whatsapp","5573998456129"),"Olá! Vim pelo site e gostaria de saber como fazer meu casamento na Pousada Maré.");
 (function(){var m=new Date().getMonth();if(m>=6&&m<=10){var q=$("#baleia-q");q.textContent="Estamos na temporada das baleias";q.classList.add("ja")}})();

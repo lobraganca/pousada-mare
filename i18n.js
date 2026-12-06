@@ -26,6 +26,19 @@
   var D = {
 
     /* redesenho: um dia, piscina, acessibilidade, reserva de mesa */
+    "Explore a Maré": ["Explora Maré", "Explore Maré"],
+    "Tudo o que a pousada oferece": ["Todo lo que ofrece la posada", "Everything the inn offers"],
+    "Passe o dedo ou o mouse e toque para ir direto ao que procura.": ["Desliza o pasa el mouse y toca para ir directo a lo que buscas.", "Swipe or hover, then tap to jump to what you need."],
+    "Para casal, família e com acessibilidade": ["Para parejas, familias y con accesibilidad", "For couples, families and accessible"],
+    "Cardápio completo e pedido pelo WhatsApp": ["Menú completo y pedido por WhatsApp", "Full menu and ordering on WhatsApp"],
+    "Piscina grande no meio do jardim": ["Piscina grande en medio del jardín", "A big pool in the middle of the garden"],
+    "Calendário da maré e piscinas naturais": ["Calendario de mareas y piscinas naturales", "Tide calendar and natural pools"],
+    "Celebrações": ["Celebraciones", "Celebrations"],
+    "Casamentos, pets e temporada das baleias": ["Bodas, mascotas y temporada de ballenas", "Weddings, pets and whale season"],
+    "Rotas, clima, regras e dúvidas": ["Rutas, clima, reglas y dudas", "Routes, weather, rules and FAQ"],
+    "Suíte adaptada e acessibilidade": ["Suite adaptada y accesibilidad", "Adapted suite and accessibility"],
+    "Restaurante e cardápio": ["Restaurante y menú", "Restaurant and menu"],
+    "Fotos e vídeos": ["Fotos y videos", "Photos and videos"],
     "A maré": ["La marea", "The tide"],
     "As próximas duas semanas": ["Las próximas dos semanas", "The next two weeks"],
     "Maré viva: a maré baixa desce mais e aparecem piscinas naturais. Maré morta: mar mais calmo, com pouca diferença entre alta e baixa.": ["Marea viva: la bajamar baja más y aparecen piscinas naturales. Marea muerta: mar más calmo, con poca diferencia entre alta y baja.", "Spring tide: low tide drops further and natural pools appear. Neap tide: calmer sea, with little difference between high and low."],
