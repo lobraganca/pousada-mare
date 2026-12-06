@@ -1690,7 +1690,6 @@ html.pg-rest #restaurante{padding-top:150px!important}
         <h2>Bahia, Espanha e Minas à mesa</h2>
         <p class="lede">A cozinha do Isidro mistura a moqueca baiana, a paella espanhola e o tempero mineiro, com peixe e frutos do mar frescos da região.</p>
         <div class="rs-selos"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Aberto a quem não está hospedado</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Na mesa, na suíte ou na areia</span></div>
-        <div class="rs-pratos" id="rs-pratos" hidden><p class="rs-t">Para provar</p><div id="rs-lista"></div></div>
         <div class="rs-horas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><span><b>Almoço</b> 12h às 15h</span><span><b>Petiscos</b> à tarde</span><span><b>Jantar</b> pedidos das 15h às 19h</span></div></div>
         <div class="btns"><a class="btn" href="#pedir" data-vai-cardapio>Ver o cardápio e pedir</a><button class="btn linha" data-mesa>Reservar mesa</button></div>
       </div>
@@ -2533,7 +2532,7 @@ resumoTopo=resumoBarra;resumoBarra();
 
 /* copiar contato */
 document.addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(!b)return;var v=b.dataset.copy,ok=function(){var t=b.textContent;b.textContent="Copiado";setTimeout(function(){b.textContent=t},1500)};if(navigator.clipboard)navigator.clipboard.writeText(v).then(ok,function(){});else ok()});
-carregaSite().then(function(s){SITE=s||SITE;renderSuites();restDestaques();renderVideos();observa();pDesenha();if(document.documentElement.classList.contains("pg-rest")&&location.hash==="#pedir")setTimeout(function(){$("#pedir").scrollIntoView()},80);
+carregaSite().then(function(s){SITE=s||SITE;renderSuites();renderVideos();observa();pDesenha();if(document.documentElement.classList.contains("pg-rest")&&location.hash==="#pedir")setTimeout(function(){$("#pedir").scrollIntoView()},80);
   var cd=cfg("condicoes","");if(cd){var partes=cd.split(/\.\s+/).map(function(x){return x.replace(/\.$/,"")+"."});var s1=partes.filter(function(p){return/sinal|saldo/i.test(p)&&!/cancel|remarc|crédito|devolu/i.test(p)}).join(" ");if(s1)$("#r-sinal").textContent=s1;var c2=partes.filter(function(p){return/cancel|remarc|crédito/i.test(p)}).join(" ");if(c2)$("#r-cancel").textContent=c2}
   var pets=cfg("politica_pets","");if(pets)$("#r-pets").textContent=pets;
   var em=[cfg("empresa_razao",""),cfg("empresa_cnpj","")?"CNPJ "+cfg("empresa_cnpj",""):"",cfg("empresa_cadastur","")?"Cadastur "+cfg("empresa_cadastur",""):""].filter(Boolean);if(em.length&&$("#ft-emp"))$("#ft-emp").textContent=em.join(" · ");
