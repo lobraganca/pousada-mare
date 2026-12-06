@@ -1655,6 +1655,39 @@ html.pg-rest #restaurante{overflow:visible!important;overflow-x:clip!important}
 @keyframes res-pulsa{0%{box-shadow:0 0 0 0 rgba(75,227,180,.75),0 10px 24px -12px rgba(75,227,180,.9)}70%{box-shadow:0 0 0 14px rgba(75,227,180,0),0 10px 24px -12px rgba(75,227,180,.9)}100%{box-shadow:0 0 0 0 rgba(75,227,180,0),0 10px 24px -12px rgba(75,227,180,.9)}}
 @media (prefers-reduced-motion:reduce){.barra .btn{animation:none!important}}
 
+
+/* Cardápio: cores quentes de restaurante (areia, oceano, menta e preço em terracota) */
+html.pg-rest body{background:#F6EFE3!important}
+html.pg-rest #restaurante{background:radial-gradient(70% 40% at 100% 0%,rgba(75,227,180,.18),transparent 70%),radial-gradient(60% 40% at 0% 30%,rgba(10,151,180,.10),transparent 70%),#F6EFE3!important}
+html.pg-rest #restaurante .agua-t{-webkit-text-stroke-color:rgba(11,59,69,.07)!important}
+html.pg-rest .pedir{background:#FFFCF6!important;border:1px solid #EADFCB!important;box-shadow:0 30px 60px -40px rgba(60,40,10,.45)!important;overflow:visible}
+html.pg-rest .pedir-topo{margin:calc(-1*clamp(18px,2.4vw,30px)) calc(-1*clamp(18px,2.4vw,30px)) 0;padding:clamp(22px,3vw,32px) clamp(18px,2.4vw,30px);border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0;
+  background:radial-gradient(80% 120% at 100% 0%,rgba(75,227,180,.28),transparent 60%),#0B3B45;color:#fff}
+html.pg-rest .pedir-topo h3{color:#fff!important}
+html.pg-rest .pedir-topo p{color:rgba(255,255,255,.78)!important}
+html.pg-rest .pedir-topo p b{background:#4BE3B4!important;color:#0B3B45!important}
+html.pg-rest .cd-fixo{background:#FFFCF6!important;border-bottom:1px solid #EADFCB!important;margin-top:0!important;padding-top:14px!important}
+html.pg-rest .cd-busca{background:#fff!important;border:1px solid #E4D8C2!important}
+html.pg-rest .cats button{background:#F3EADB!important;color:#0B3B45!important;border:0!important;box-shadow:none!important}
+html.pg-rest .cats button.on{background:#0B3B45!important;color:#fff!important}
+html.pg-rest .cats button i{background:#4BE3B4!important;color:#0B3B45!important}
+html.pg-rest .taxas-d summary{color:#8A5A2B!important}
+html.pg-rest .grp h4{color:#0B3B45!important}
+html.pg-rest .grp h4::after{content:"";display:block;width:100%;flex-basis:100%;height:0}
+html.pg-rest .grp h4 small{background:#F3EADB!important;color:#8A5A2B!important}
+html.pg-rest .grp-n{color:#9C8A70!important}
+html.pg-rest .item{border-bottom-color:#EFE5D3!important}
+html.pg-rest .item-t b{color:#0B3B45}
+html.pg-rest .item.tem .item-t b{color:#077A92!important}
+html.pg-rest .item-t small{color:#7D7466!important}
+html.pg-rest .item-t .item-p{color:#B4542D!important}
+html.pg-rest .mais{background:#4BE3B4!important;color:#0B3B45!important;box-shadow:0 8px 16px -10px rgba(31,160,120,.9)!important}
+html.pg-rest .mais.tem{background:#0B3B45!important;color:#4BE3B4!important}
+html.pg-rest .item .passo button{background:#F3EADB!important;color:#0B3B45!important;border:0!important}
+.pedido-barra{background:#0B3B45!important;color:#fff!important;border:1px solid rgba(75,227,180,.35)!important}
+.pedido-barra .btn{background:#4BE3B4!important;background-image:none!important;color:#0B3B45!important;font-weight:800!important;animation:none!important;overflow:hidden}
+.pedido-barra .btn::before,.pedido-barra .btn::after{display:none!important}
+html.pg-rest .volta-pedir,html.pg-rest .volta-inicio{color:#0B3B45!important}
 /* Restaurante e Piscina: fotos grandes que deslizam com o dedo (a do centro cresce) e foto da piscina que se abre ao rolar */
 .st-topo{max-width:640px}
 .st-topo h2 em,.px-txt h2 em{font-style:italic;color:#0A97B4}
