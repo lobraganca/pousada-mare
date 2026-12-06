@@ -1,5 +1,6 @@
 import { q, q1, garanteColunas, corpo, responde, falha, ipDe, limite, txt, isData, hoje } from "./_db.js";
 import { validaFicha } from "./_ficha.js";
+import { garanteCardapio } from "./_cardapio.js";
 
 // API pública do site. Só expõe: suítes, preços, nº de quartos livres, cardápio e vídeos.
 // NUNCA devolve nomes, telefones ou reservas de hóspedes.
@@ -58,6 +59,7 @@ export default async function handler(req, res) {
     if (a === "ficha") await garanteColunas();
 
     if (req.method === "GET" && a === "site") {
+      await garanteCardapio(q);
       const [cats, cfg, menu, vids, temps] = await Promise.all([
         q(`select c.id, c.slug, c.nome, c.resumo, c.descricao, c.capacidade, c.area_m2, c.caracteristicas, c.fotos,
                   coalesce((select jsonb_object_agg(pessoas, valor) from tarifas t where t.categoria_id = c.id), '{}') tarifas,

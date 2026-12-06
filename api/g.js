@@ -4,6 +4,7 @@ import { chaveBusca } from "./public.js";
 import { validaAcompanhantes, validaFichaBalcao, pendenciasCheckin } from "./_ficha.js";
 import { fnrhConfig, enviaCheckin, enviaCheckout } from "./_fnrh.js";
 import crypto from "node:crypto";
+import { garanteCardapio } from "./_cardapio.js";
 import { channexOn, listas as cxListas, enviaARI, puxaReservas } from "./_channex.js";
 
 // API da Gestão. Cada ação diz quais papéis podem usá-la:
@@ -92,6 +93,7 @@ const FIN = `
 const ACOES = {
   // ---------------- Base ----------------
   boot: [T, async (b, u) => {
+    await garanteCardapio(q);
     const [quartos, categorias, produtos, usuarios, cfg] = await Promise.all([
       q(`select q.id, q.nome, q.categoria_id, q.ordem, q.ativo, q.obs, c.capacidade from quartos q join categorias c on c.id = q.categoria_id order by q.ordem, q.id`),
       q(`select id, slug, nome, capacidade, no_site, ordem from categorias order by ordem`),
