@@ -157,7 +157,7 @@
   "rewrites": [
     {
       "source": "/restaurante",
-      "destination": "/index.html"
+      "destination": "/"
     }
   ]
 }
