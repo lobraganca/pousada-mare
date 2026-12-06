@@ -848,6 +848,10 @@ body::before{content:"";position:fixed;inset:-15vmax;z-index:-1;pointer-events:n
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.fato,.horas div,.cartao-s,.motivo,.pedir,.marcas li,.cont,.lin-res,.cd-it{background:rgba(255,255,255,.9)!important}}
 @media (prefers-reduced-motion:reduce){body::before{animation:none}}
 @media (prefers-reduced-transparency:reduce){.fato,.horas div,.cartao-s,.motivo,.pedir,.marcas li,.cont,.lin-res,.cd-it{background:#fff!important}}
+
+/* fotos da abertura um pouco mais escuras */
+.abertura .fundo .ph img{filter:brightness(.8) saturate(1.05)}
+.abertura::after{background:radial-gradient(ellipse 75% 50% at 50% 46%,rgba(5,30,36,.66),rgba(5,30,36,.2) 72%),linear-gradient(180deg,rgba(5,30,36,.58) 0%,rgba(5,30,36,.18) 38%,rgba(5,30,36,.45) 100%)}
 </style>
 </head>
 <body>
