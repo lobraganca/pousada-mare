@@ -1083,7 +1083,7 @@ html.pg-rest header nav a{color:var(--tx)}html.pg-rest header nav a.on{backgroun
 .mi-txt{position:absolute;left:0;right:0;top:46%;text-align:center;color:rgba(255,255,255,.85);font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.4vw,30px);animation:mi-txt 2.6s ease forwards}
 @keyframes mi-baixa{0%{transform:translateY(0)}100%{transform:translateY(calc(100% + 170px))}}
 @keyframes mi-txt{0%{opacity:0;transform:translateY(8px)}25%{opacity:1;transform:none}60%{opacity:1}100%{opacity:0}}
-html.ja-viu .mare-intro{display:none}
+.mare-intro{display:none!important}
 @media (prefers-reduced-motion:reduce){.mare-intro{display:none}}
 /* logo só aparece depois que a maré baixa */
 .lg-hero-w{animation-delay:1.9s!important}.lg-hero-w .lg-hero path{animation-delay:2.2s!important}
@@ -1907,6 +1907,17 @@ body:not(.rolou) .fixa{transform:translateY(calc(100% + 60px + env(safe-area-ins
 
 /* escolha da suíte: sem piscar ao tocar */
 #reserva .op .ph img{animation:none!important;transition:none!important;opacity:1!important}
+
+/* abertura: o conteúdo só aparece pronto, sem mostrar versões intermediárias enquanto carrega */
+html:not(.carregou) .abertura .wrap,html:not(.carregou) .abertura .barra,html:not(.carregou) #selo-mare,html:not(.carregou) .destaques{opacity:0}
+.abertura .wrap,.abertura .barra,#selo-mare,.destaques{transition:opacity .35s ease}
+
+/* animações de rolagem mais leves: só transform e opacity, sem recorte nem zoom da foto a cada quadro */
+.st-c{transition:none!important;will-change:transform,opacity;backface-visibility:hidden}
+.st-c img,.st-c figcaption{transform:none!important}.st-c figcaption{opacity:1!important}
+.st-trilho{-webkit-overflow-scrolling:touch;scroll-behavior:auto}
+.px-foto,.ac-foto{clip-path:none!important;border-radius:24px!important;transform:translateZ(0) scale(calc(.92 + .08*var(--a)));will-change:transform;backface-visibility:hidden}
+.px-foto img,.ac-foto>img{transform:none!important}
 /* janela do pedido do restaurante: para hoje, refeição, horário e pessoas sem quebrar */
 #mesa .m-hoje{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:0 0 14px;border-radius:14px;background:#274851;color:#fff}
 #mesa .m-hoje b{font-size:15px}#mesa .m-hoje span{font-size:14px;color:#BFF5E4;text-transform:capitalize}
@@ -2037,6 +2048,7 @@ body:not(.rolou) .fixa{transform:translateY(calc(100% + 60px + env(safe-area-ins
   .fixa .btn.zapb svg{width:22px!important;height:22px!important}
 }
 </style>
+<script>setTimeout(function(){document.documentElement.classList.add("carregou")},3000);/* aba reaberta da memória do celular: carrega a versão atual */addEventListener("pageshow",function(e){if(e.persisted)location.reload()});var _sai=0;document.addEventListener("visibilitychange",function(){if(document.hidden)_sai=Date.now();else if(_sai&&Date.now()-_sai>30*60e3&&!document.querySelector(".on#reserva,.on#mesa"))location.reload()})</script>
 </head>
 <body>
 
@@ -2052,7 +2064,7 @@ body:not(.rolou) .fixa{transform:translateY(calc(100% + 60px + env(safe-area-ins
 
 <section class="abertura" id="inicio">
   <div class="fundo" id="fundo"></div>
-  <div class="mare-intro" aria-hidden="true"><svg class="mi-onda b" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60 C 240 0 480 0 720 60 S 1200 120 1440 60 S 1920 0 2160 60 S 2640 120 2880 60 V120 H0Z"/></svg><svg class="mi-onda" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60 C 240 0 480 0 720 60 S 1200 120 1440 60 S 1920 0 2160 60 S 2640 120 2880 60 V120 H0Z"/></svg><span class="mi-txt">a maré está baixando…</span></div>
+  
   <div class="selo-mare" id="selo-mare"><i></i><span>Agora em Cumuru</span></div>
   <div class="txt">
     <svg class="risco" viewBox="0 0 200 24" aria-hidden="true"><path d="M4 12c12-14 24-14 36 0s24 14 36 0 24-14 36 0 24 14 36 0 24-14 36 0" fill="none" stroke="#4BE3B4" stroke-width="4" stroke-linecap="round"/></svg>
@@ -3042,7 +3054,7 @@ document.querySelectorAll("[data-st]").forEach(function(tr){var cs=tr.querySelec
   if(dots)dots.innerHTML=Array.prototype.map.call(cs,function(){return"<i></i>"}).join("");
   var ds=dots?dots.querySelectorAll("i"):[],pend=false;
   function pinta(){pend=false;var r=tr.getBoundingClientRect(),c=r.left+r.width/2,best=0,bk=-1;
-    cs.forEach(function(el,i){var b=el.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-c)/b.width,k=Math.max(0,1-d);if(R)k=1;el.style.setProperty("--k",k.toFixed(3));if(k>bk){bk=k;best=i}});
+    cs.forEach(function(el,i){var b=el.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-c)/b.width,k=Math.max(0,1-d);if(R)k=1;el.style.transform="translateZ(0) scale("+(.9+.1*k).toFixed(3)+")";el.style.opacity=(.6+.4*k).toFixed(3);if(k>bk){bk=k;best=i}});
     ds.forEach(function(d,i){d.classList.toggle("on",i===best)})}
   tr.addEventListener("scroll",function(){if(!pend){pend=true;requestAnimationFrame(pinta)}},{passive:true});
   addEventListener("resize",pinta);setTimeout(function(){if(cs[1]&&innerWidth>900)tr.scrollLeft=0;pinta()},60);
@@ -3069,5 +3081,6 @@ mede();addEventListener("load",mede);addEventListener("resize",mede);setTimeout(
 function mede(){var m=parseFloat(getComputedStyle(dq).marginTop)||0,v=Math.max(0,dq.offsetHeight+m)+12;document.documentElement.style.setProperty("--dq-vis",v+"px");document.documentElement.style.setProperty("--dq-sob",Math.max(0,-m)+"px")}
 mede();addEventListener("resize",mede);addEventListener("load",mede);if(window.ResizeObserver)new ResizeObserver(mede).observe(dq)})();
 </script>
+<script>requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.add("carregou")})})</script>
 </body>
 </html>
