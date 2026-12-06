@@ -1589,6 +1589,68 @@ html.ja-viu .lg-hero-w::before{animation-delay:.2s}
 /* página do restaurante: o botão Voltar não fica escondido atrás da barra de cima */
 html.pg-rest #restaurante{padding-top:150px!important}
 @media (max-width:900px){html.pg-rest #restaurante{padding-top:132px!important}}
+
+
+/* Piscina: luz de água sobre a foto, itens como boias e fotos como polaroides */
+.pis h2 em{font-style:italic;color:#0A97B4}
+.pis-foto{position:relative;overflow:hidden}
+.pis-agua{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:.85}
+.pis-agua i{position:absolute;inset:-30%;background:
+  radial-gradient(18% 10% at 20% 30%,rgba(255,255,255,.55),transparent 70%),
+  radial-gradient(14% 9% at 70% 20%,rgba(255,255,255,.45),transparent 70%),
+  radial-gradient(20% 12% at 55% 70%,rgba(255,255,255,.5),transparent 70%),
+  radial-gradient(12% 8% at 30% 80%,rgba(255,255,255,.4),transparent 70%);
+  animation:pis-luz 9s ease-in-out infinite alternate}
+.pis-agua i:nth-child(2){animation-duration:12s;animation-delay:-4s;transform:rotate(40deg)}
+.pis-agua i:nth-child(3){animation-duration:15s;animation-delay:-7s;transform:rotate(-30deg) scale(1.2)}
+@keyframes pis-luz{0%{translate:-6% -4%}50%{translate:5% 3%}100%{translate:-3% 6%}}
+.boias{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:10px!important;list-style:none;padding:0;margin:22px 0!important}
+.boias li{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center;gap:8px!important;background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
+.boias li svg{box-sizing:content-box;width:24px!important;height:24px!important;padding:16px;border-radius:50%;color:#0B3B45;
+  background:radial-gradient(circle,#fff 0 46%,transparent 47%),repeating-conic-gradient(#4BE3B4 0 30deg,#fff 30deg 60deg);
+  box-shadow:0 10px 18px -10px rgba(11,59,69,.55),inset 0 0 0 1px rgba(11,59,69,.08);animation:boia 3.6s ease-in-out infinite}
+.boias li:nth-child(2) svg{animation-delay:-.9s}.boias li:nth-child(3) svg{animation-delay:-1.8s}.boias li:nth-child(4) svg{animation-delay:-2.7s}
+@keyframes boia{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+.boias li span{font-size:13.5px;font-weight:700;line-height:1.25}
+.polas{display:flex!important;gap:16px!important;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 4px 26px!important;scrollbar-width:none;grid-template-columns:none!important}
+.polas::-webkit-scrollbar{display:none}
+.polas .ph{flex:0 0 min(260px,68vw)!important;aspect-ratio:4/5!important;height:auto!important;scroll-snap-align:center;border-radius:6px!important;border:10px solid #fff!important;border-bottom-width:34px!important;box-shadow:0 18px 30px -18px rgba(11,59,69,.55)!important;overflow:hidden;position:relative}
+.polas .ph:nth-child(odd){rotate:-2.5deg}.polas .ph:nth-child(even){rotate:2deg;margin-top:10px}
+.polas .ph img{width:100%;height:100%;object-fit:cover}
+.polas .leg-f{position:absolute;left:0;right:0;bottom:-28px;text-align:center;background:none!important;color:#0B3B45!important;font-family:var(--serif);font-style:italic;font-size:15px;padding:0!important;box-shadow:none!important;backdrop-filter:none!important}
+@media (max-width:620px){.boias{grid-template-columns:repeat(4,1fr)!important;gap:4px!important}.boias li svg{padding:13px;width:22px!important;height:22px!important}.boias li span{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.pis-agua i,.boias li svg{animation:none}}
+/* Restaurante: fotos em fusão com o título por cima e as três cozinhas em desenho de linha */
+.rx{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.rx-foto{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -34px rgba(11,59,69,.6);background:#0B3B45}
+.rx-foto .ph{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.rx-foto .ph.on{opacity:1}
+.rx-foto .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 7s ease-out}
+.rx-foto .ph.on img{transform:scale(1)}
+.rx-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,40,48,0) 40%,rgba(6,40,48,.82) 100%);pointer-events:none}
+.rx-capa{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:clamp(20px,3vw,34px);color:#fff}
+.rx-capa .etiqueta{color:#4BE3B4!important}
+.rx-capa h2{color:#fff;margin:6px 0 0;font-size:clamp(34px,4.4vw,56px);line-height:1.02}
+.rx-capa h2 em{font-style:italic;color:#BFF5E4}
+.rx-corpo .lede{margin-top:0}
+.rx-tri{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 18px}
+.rx-c{text-align:center;padding:16px 8px 14px;border-radius:20px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9)}
+.rx-d{display:block;width:54px;height:54px;margin:0 auto 8px;color:#0A97B4}
+.rx-d svg{width:100%;height:100%}
+.rx-c b{display:block;font-family:var(--serif);font-weight:500;font-size:21px;color:#0B3B45}
+.rx-c small{display:block;font-size:12.5px;line-height:1.35;color:var(--muted);margin-top:3px}
+.rx-faixa{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;padding:12px 14px;border-radius:999px;background:#0B3B45;color:rgba(255,255,255,.75);font-size:13.5px}
+.rx-faixa b{color:#fff}.rx-faixa i{width:4px;height:4px;border-radius:50%;background:#4BE3B4}
+.rx-nota{font-size:14px;color:var(--muted);margin:14px 0 4px;text-align:center}
+.rx .btns{margin-top:16px}
+@media (max-width:900px){
+  .rx{grid-template-columns:1fr;gap:0}
+  .rx-foto{aspect-ratio:4/4.4;border-radius:26px}
+  .rx-corpo{padding-top:18px}
+  .rx-tri{gap:8px}.rx-c{padding:12px 4px 10px;border-radius:16px}.rx-d{width:44px;height:44px}.rx-c b{font-size:18px}.rx-c small{font-size:11.5px}
+  .rx-faixa{border-radius:18px;font-size:13px}
+  .rx .btns{display:grid;gap:8px}.rx .btns .btn{width:100%}
+}
 /* Restaurante na página inicial */
 .rs-selos{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
 .rs-selos span{display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 9px;border-radius:999px;background:rgba(10,151,180,.09);color:#077A92;font-size:13.5px;font-weight:700}
@@ -1683,14 +1745,23 @@ html.pg-rest #restaurante{padding-top:150px!important}
 <section class="sec c-areia" id="restaurante"><span class="agua-t" aria-hidden="true" data-sem-trad>Sabores</span>
   <div class="wrap">
     <a class="volta-inicio" href="/">‹ Voltar para a pousada</a>
-    <div class="rest rest-b">
-      <div class="rest-fotos" aria-hidden="true"><div class="ph rf1"><img alt="" data-src="/img/nova/restaurante.jpg"></div><div class="ph rf2"><img alt="" data-src="/img/nova/frutas.jpg"></div><div class="ph rf3"><img alt="" data-src="/img/nova/cafe-mesa.jpg"></div></div>
-      <div class="rest-card surge">
-        <p class="etiqueta">Restaurante Maré</p>
-        <h2>Bahia, Espanha e Minas à mesa</h2>
-        <p class="lede">A cozinha do Isidro mistura a moqueca baiana, a paella espanhola e o tempero mineiro, com peixe e frutos do mar frescos da região.</p>
-        <div class="rs-selos"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Aberto a quem não está hospedado</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Na mesa, na suíte ou na areia</span></div>
-        <div class="rs-horas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><span><b>Almoço</b> 12h às 15h</span><span><b>Petiscos</b> à tarde</span><span><b>Jantar</b> pedidos das 15h às 19h</span></div></div>
+    <div class="rx">
+      <div class="rx-foto" aria-hidden="true">
+        <div class="ph on"><img alt="" data-src="/img/nova/jardim-mesas.jpg"></div>
+        <div class="ph"><img alt="" data-src="/img/nova/frutas.jpg"></div>
+        <div class="ph"><img alt="" data-src="/img/nova/cafe-mesa.jpg"></div>
+        <div class="ph"><img alt="" data-src="/img/nova/restaurante.jpg"></div>
+        <div class="rx-capa"><p class="etiqueta">Restaurante Maré</p><h2>Três cozinhas, <em>uma mesa</em></h2></div>
+      </div>
+      <div class="rx-corpo surge">
+        <p class="lede">O Isidro cozinha com o que chega fresco da região: peixe, frutos do mar, frutas e o tempero de casa.</p>
+        <div class="rx-tri">
+          <div class="rx-c"><span class="rx-d"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 44V20"/><path d="M24 20c-3-6-10-8-16-6 5 1 9 4 11 8"/><path d="M24 20c3-6 10-8 16-6-5 1-9 4-11 8"/><path d="M24 20c-1-6 2-12 8-14-3 4-4 8-4 12"/><path d="M24 20c1-6-2-12-8-14 3 4 4 8 4 12"/><path d="M6 44c6-3 12-3 18 0s12 3 18 0"/></svg></span><b>Bahia</b><small>dendê, coco e peixe do dia</small></div>
+          <div class="rx-c"><span class="rx-d"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="24" cy="30" rx="18" ry="7"/><path d="M6 30v2c0 4 8 7 18 7s18-3 18-7v-2"/><path d="M42 30h4M2 30h4"/><circle cx="18" cy="29" r="1.6"/><circle cx="26" cy="27" r="1.6"/><circle cx="30" cy="31" r="1.6"/><path d="M14 31c2-2 4-2 6 0M28 27c2-1 4-1 5 1"/><path d="M20 14c0-3 2-4 2-7M26 16c0-3 2-4 2-7"/></svg></span><b>Espanha</b><small>a paella da família do Isidro</small></div>
+          <div class="rx-c"><span class="rx-d"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 38l10-14 7 8 9-14 14 20z"/><path d="M14 24l3 4M30 18l3 5"/><circle cx="36" cy="10" r="3"/></svg></span><b>Minas</b><small>comida de fogão, sem pressa</small></div>
+        </div>
+        <div class="rx-faixa"><span><b>Almoço</b> 12h às 15h</span><i></i><span><b>Petiscos</b> à tarde</span><i></i><span><b>Jantar</b> pedidos 15h às 19h</span></div>
+        <p class="rx-nota">Aberto também a quem não está hospedado. Servimos na mesa, na suíte ou na areia.</p>
         <div class="btns"><a class="btn" href="#pedir" data-vai-cardapio>Ver o cardápio e pedir</a><button class="btn linha" data-mesa>Reservar mesa</button></div>
       </div>
     </div>
@@ -1717,12 +1788,12 @@ html.pg-rest #restaurante{padding-top:150px!important}
 <section class="sec c-agua" id="piscina"><span class="agua-t" aria-hidden="true" data-sem-trad>Piscina</span>
   <div class="wrap">
     <div class="pis">
-      <div class="pis-foto ph"><img alt="A piscina vista do alto, cercada pelo jardim" data-src="/img/nova/drone-piscina.jpg"><span class="pis-luz" aria-hidden="true"></span><span class="leg-f">Vista do alto</span></div>
+      <div class="pis-foto ph"><img alt="A piscina vista do alto, cercada pelo jardim" data-src="/img/nova/drone-piscina.jpg"><span class="pis-luz" aria-hidden="true"></span><span class="pis-agua" aria-hidden="true"><i></i><i></i><i></i></span><span class="leg-f">Vista do alto</span></div>
       <div class="pis-card">
         <p class="etiqueta">Piscina e sauna</p>
-        <h2>A piscina grande da Maré</h2>
+        <h2>Um mergulho <em>entre as amendoeiras</em></h2>
         <p class="lede">No meio do jardim, entre amendoeiras, com a praia a poucos passos.</p>
-        <ul class="pis-ic">
+        <ul class="pis-ic boias">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18V6a2.5 2.5 0 0 1 5 0M14 18V6a2.5 2.5 0 0 1 5 0M7 10h7M7 14h7"/><path d="M2 21c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0"/></svg><span>Piscina ampla</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3c-1 1.5 1 2.5 0 4M12 3c-1 1.5 1 2.5 0 4M16 3c-1 1.5 1 2.5 0 4"/><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M3 15h18"/></svg><span>Sauna</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l4-7h6l3 3h3"/><path d="M6 17v3M18 13v7M4 17h16"/></svg><span>Cadeiras ao sol</span></li>
@@ -1731,7 +1802,7 @@ html.pg-rest #restaurante{padding-top:150px!important}
         <button class="btn" data-reservar>Reservar hospedagem</button>
       </div>
     </div>
-    <div class="pis-fotos">
+    <div class="pis-fotos polas">
       <div class="ph"><img alt="Piscina grande com espreguiçadeiras e a pousada ao fundo" data-src="/img/nova/piscina-pousada.jpg"></div>
       <div class="ph"><img alt="Espreguiçadeiras ao redor da piscina" data-src="/img/nova/piscina-vertical.jpg"></div>
       <div class="ph"><img alt="Piscina e jardim em frente aos chalés" data-src="/img/nova/piscina-sauna.jpg"></div>
@@ -2619,6 +2690,12 @@ new MutationObserver(function(){trilhos();fotos()}).observe(document.body,{child
 var pd=document.getElementById("pedir"),vt=document.querySelector("#restaurante .volta-inicio");if(pd&&vt&&vt.parentNode)vt.parentNode.insertBefore(pd,vt.nextSibling);
 if(location.hash==="#pedir"){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
 var topo=function(){window.scrollTo(0,0)};topo();addEventListener("load",function(){setTimeout(topo,0)})})();
+</script>
+<script>/* Restaurante: fotos trocam devagar enquanto a seção está na tela */
+(function(){var f=document.querySelector(".rx-foto");if(!f)return;var ps=f.querySelectorAll(".ph"),i=0,vis=false;
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+if(window.IntersectionObserver)new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(f);else vis=true;
+setInterval(function(){if(!vis||document.hidden)return;ps[i].classList.remove("on");i=(i+1)%ps.length;ps[i].classList.add("on")},4200)})();
 </script>
 <script>/* mede quanto da faixa de ícones fica abaixo da abertura, para as duas caberem na tela */
 (function(){var dq=document.getElementById("destaques"),ab=document.getElementById("inicio");if(!dq||!ab)return;
