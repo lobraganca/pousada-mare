@@ -1763,6 +1763,18 @@ html.pg-rest .pedir-topo>div{position:relative;z-index:1}
 html.pg-rest .pedir-topo .encomenda{background:rgba(255,243,223,.12);border-color:rgba(255,243,223,.28);color:#FFE7BF}
 html.pg-rest .pedir-topo .encomenda b{color:#fff!important;background:none!important;display:inline!important;width:auto!important;height:auto!important;font-size:inherit!important;vertical-align:baseline!important}
 
+
+/* topo do cardápio: um bloco só, da barra de cima até as categorias */
+html.pg-rest #pedir{box-shadow:none!important;border:0!important}
+html.pg-rest .pedir-topo{padding-top:8px!important;padding-bottom:44px!important;border-radius:0!important;box-shadow:none!important}
+html.pg-rest .pedir-topo h3{font-size:34px!important;line-height:1.05}
+html.pg-rest .pedir-topo>div>p:not(.encomenda){font-size:15px!important;margin-top:6px!important}
+html.pg-rest .pedir-topo .encomenda{background:none!important;border:0!important;padding:0 0 0 24px!important;margin:10px 0 0!important;font-size:13.5px!important;line-height:1.4;color:#FFE7BF!important}
+html.pg-rest .pedir-topo .encomenda::before{left:0!important;top:1px!important;width:17px!important;height:17px!important}
+html.pg-rest #cd-mar{height:46px!important;opacity:.85;left:-24px!important;right:auto!important;width:calc(100% + 48px)!important}
+html.pg-rest .pedir-topo,html.pg-rest #pedir{overflow:visible!important}
+html.pg-rest .cd-fixo{margin-top:0!important;padding-top:4px!important;box-shadow:none!important}
+html.pg-rest .volta-inicio{padding:7px 14px 7px 10px!important;font-size:14px!important;margin-bottom:10px!important}
 /* janela do pedido do restaurante: para hoje, refeição, horário e pessoas sem quebrar */
 #mesa .m-hoje{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:0 0 14px;border-radius:14px;background:#274851;color:#fff}
 #mesa .m-hoje b{font-size:15px}#mesa .m-hoje span{font-size:14px;color:#BFF5E4;text-transform:capitalize}
@@ -1942,7 +1954,7 @@ html.pg-rest .pedir-topo .encomenda b{color:#fff!important;background:none!impor
       <div class="st-pe"><div class="st-dots" aria-hidden="true"></div><div class="btns"><a class="btn" href="#pedir" data-vai-cardapio>Ver o cardápio e pedir</a><button class="btn linha" data-mesa>Reservar mesa</button></div></div>
     </div>
     <div class="pedir" id="pedir">
-      <div class="pedir-topo"><canvas id="cd-mar" aria-hidden="true"></canvas><div><h3>Cardápio</h3><p>Toque no <b>+</b> para montar seu pedido. No fim, você escolhe mesa ou suíte e envia pelo WhatsApp.</p><p class="encomenda"><b>Sob encomenda.</b> A reserva só fica confirmada depois que o chef responder.</p></div></div>
+      <div class="pedir-topo"><canvas id="cd-mar" aria-hidden="true"></canvas><div><h3>Cardápio</h3><p>Toque no <b>+</b> para montar seu pedido e envie pelo WhatsApp.</p><p class="encomenda"><b>Sob encomenda.</b> A reserva só fica confirmada depois que o chef responder.</p></div></div>
 
 <div class="cd-fixo">
       <label class="cd-busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="cd-q" type="search" placeholder="Buscar prato ou bebida" autocomplete="off"></label>
@@ -2866,7 +2878,7 @@ addEventListener("scroll",function(){if(!pp){pp=true;requestAnimationFrame(abre)
 </script>
 <script>/* cardápio: a faixa verde do topo vai até o fim do título */
 (function(){if(!document.documentElement.classList.contains("pg-rest"))return;var s=document.getElementById("restaurante");
-function mede(){var tp=document.querySelector(".pedir-topo");if(!tp||!s)return;var y=tp.getBoundingClientRect().bottom-s.getBoundingClientRect().top;s.style.setProperty("--faixa",Math.round(y)+"px")}
+function mede(){var fx=document.querySelector(".cd-fixo"),nx=fx&&fx.nextElementSibling;if(!nx||!s)return;var y=nx.getBoundingClientRect().top-s.getBoundingClientRect().top;s.style.setProperty("--faixa",Math.round(y)+"px")}
 mede();addEventListener("load",mede);addEventListener("resize",mede);setTimeout(mede,800)})();
 </script>
 <script>/* mede quanto da faixa de ícones fica abaixo da abertura, para as duas caberem na tela */
