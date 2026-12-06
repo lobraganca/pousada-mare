@@ -1980,6 +1980,21 @@ html:not(.carregou) .abertura .wrap,html:not(.carregou) .abertura .barra,html:no
 .f-logo.wz{background:#33CCFF;color:#0B3B45}
 .f-col:has(.f-plat){grid-template-columns:repeat(4,minmax(0,1fr))!important}
 .wz-b{display:inline-flex!important;align-items:center;gap:8px}.wz-b .f-logo{width:26px;height:26px;border-radius:8px;display:grid;place-items:center}.wz-b .f-logo svg{width:15px;height:15px}
+
+/* reserva, passo 1: calendário maior, pessoas e pet compactos */
+#reserva.p1 .dia{height:40px!important;font-size:15px!important}
+#reserva.p1 .cal-top b{font-size:21px!important}
+#reserva.p1 .sem{font-size:12px!important;margin-bottom:2px!important}
+#reserva.p1 .r-corpo .cont{padding:6px 10px!important;min-height:0!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between}
+#reserva.p1 .r-corpo .cont small{display:none!important}
+#reserva.p1 .r-corpo .cont b{font-size:14px!important}
+#reserva.p1 .cont .passo{gap:6px!important}
+#reserva.p1 .cont .passo button{width:28px!important;height:28px!important;font-size:16px!important}
+#reserva.p1 .cont .passo span{min-width:18px!important;font-size:17px!important}
+#reserva.p1 .r-corpo>div[style*="margin-top"]{gap:6px!important;margin-top:8px!important}
+@media (max-height:700px){#reserva.p1 .dia{height:34px!important}}
+#reserva.p1 .r-corpo>div[style*="margin-top"]{width:100%!important;max-width:100%!important;box-sizing:border-box;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+#reserva.p1 .r-corpo .cont{min-width:0!important;box-sizing:border-box!important;width:auto!important}
 /* janela do pedido do restaurante: para hoje, refeição, horário e pessoas sem quebrar */
 #mesa .m-hoje{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:0 0 14px;border-radius:14px;background:#274851;color:#fff}
 #mesa .m-hoje b{font-size:15px}#mesa .m-hoje span{font-size:14px;color:#BFF5E4;text-transform:capitalize}
