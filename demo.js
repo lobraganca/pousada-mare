@@ -32,11 +32,11 @@
       temporadas: [{ id: 1, nome: "Réveillon", ini: add(H, 37), fim: add(H, 43), ajuste_pct: 30, min_noites: 5 }],
       fechamentos: [], videos: [],
       config: { whatsapp: "5573998456129", whatsapp_restaurante: "5573996561413", vendas_ate: [add(H, 220)], site_pausado: [false], sinal_pct: [50], condicoes: "Sinal de 50% para confirmar a reserva via PIX. Saldo no check-in. Cancelamento com até 30 dias: devolução do sinal; depois disso o sinal vira crédito para remarcação em até 6 meses.", checkin_hora: "14h", checkout_hora: "12h", politica_pets: "Pets são bem-vindos com aviso prévio. Pedimos que fiquem sempre acompanhados, fora das camas e da área da piscina e do restaurante. Consulte a recepção." },
-      usuarios: [{ id: 1, nome: "Isidro (dono)", login: "dono", papel: "dono", ativo: true }, { id: 2, nome: "Brenda", login: "brenda", papel: "recepcao", ativo: true }, { id: 3, nome: "Jaci", login: "jaci", papel: "equipe", ativo: true }],
+      usuarios: [{ id: 1, nome: "Sr. Isidro (dono)", login: "dono", papel: "dono", ativo: true }, { id: 2, nome: "Brenda", login: "brenda", papel: "recepcao", ativo: true }, { id: 3, nome: "Jaci", login: "jaci", papel: "equipe", ativo: true }],
       hospedes: [], reservas: [], ocupacoes: [], pagamentos: [], lancamentos: [], leads: [], tarefas: [], auditoria: []
     };
     db.seq = { hospedes: 0, reservas: 0, ocupacoes: 0, pagamentos: 0, lancamentos: 0, tarefas: 0, temporadas: 1, fechamentos: 0, videos: 0, usuarios: 3, produtos: prod.length, quartos: 13, auditoria: 0 };
-    var u = { id: 1, nome: "Isidro (dono)", papel: "dono" };
+    var u = { id: 1, nome: "Sr. Isidro (dono)", papel: "dono" };
     var ex = [
       ["Elis Ângela", "31991234567", "booking", "hospedada", [[5, -2, 3, 2, 2]], "", 1],
       ["Paulo Henrique", "11987654321", "whatsapp", "hospedada", [[1, -1, 2, 2, 0]], "", 0.5],

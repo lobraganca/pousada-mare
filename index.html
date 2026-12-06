@@ -1918,6 +1918,22 @@ html:not(.carregou) .abertura .wrap,html:not(.carregou) .abertura .barra,html:no
 .st-trilho{-webkit-overflow-scrolling:touch;scroll-behavior:auto}
 .px-foto,.ac-foto{clip-path:none!important;border-radius:24px!important;transform:translateZ(0) scale(calc(.92 + .08*var(--a)));will-change:transform;backface-visibility:hidden}
 .px-foto img,.ac-foto>img{transform:none!important}
+
+/* vídeo da abertura: começa já visível, sem escurecer e voltar */
+.fundo:not(.ciclou) .vd-h{transition:none!important}
+.fundo .vd-h{background:#0B3B45 url(/video/abertura.jpg) center/cover no-repeat;filter:brightness(.82) saturate(1.05)}
+.fundo .vd-h video{filter:none!important}
+
+/* desempenho: vidro (desfoque) só onde importa; janelas fechadas e cartões grandes sem desfoque */
+#veu:not(.on),#reserva:not(.on),#reserva:not(.on) *,#mesa:not(.on),#mesa:not(.on) *,#cardapio:not(.on),#cardapio:not(.on) *,#lb:not(.on),#lb:not(.on) *,#vm:not(.on) *,#menu-tela:not(.on),#menu-tela:not(.on) *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.cartao-s,.cartao-s *,.mare-box,.t.surge,.ce-v,.mapa-box,.ac-tag,.acs-c,.cont{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.mare-box{background:rgba(20,62,72,.92)!important}
+.ac-tag{background:rgba(8,40,46,.72)!important}
+.ce-v,.mapa-box{background:rgba(255,255,255,.88)!important}
+
+/* sem coisas boiando sozinhas: cartões, barra de reserva, lua e baleia ficam parados (atrapalhava o toque) */
+.cartao-s,.cartao-e,.prato,.foto-g,.lua,.abertura .risco,.ce-c .ce-i svg{animation:none!important;translate:none!important}
+.barra{animation:sobeb 1s .6s var(--ease) both!important}
 /* janela do pedido do restaurante: para hoje, refeição, horário e pessoas sem quebrar */
 #mesa .m-hoje{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:0 0 14px;border-radius:14px;background:#274851;color:#fff}
 #mesa .m-hoje b{font-size:15px}#mesa .m-hoje span{font-size:14px;color:#BFF5E4;text-transform:capitalize}
@@ -2093,8 +2109,8 @@ html:not(.carregou) .abertura .wrap,html:not(.carregou) .abertura .barra,html:no
   <div class="wrap">
     <a class="volta-inicio" href="/">‹ Voltar para a pousada</a>
     <div class="st st-rest">
-      <div class="st-topo surge"><p class="etiqueta">Restaurante Maré</p><h2>Do mar <em>para a mesa</em></h2><p class="lede">Bahia, Espanha e Minas na cozinha do Isidro, com peixe e frutos do mar da região. Aberto também a quem não está hospedado.</p><p class="encomenda"><b>Sob encomenda.</b> O chef confirma pelo WhatsApp.</p></div>
-      <div class="st-trilho" data-st><figure class="st-c"><img alt="Mesas no jardim do restaurante" data-src="/img/nova/jardim-mesas.jpg"><figcaption><small>Almoço · 12h às 15h</small><b>Mesa no jardim, de frente para o mar</b></figcaption></figure><figure class="st-c"><img alt="Paella de frutos do mar com camarões e vieiras" data-src="/img/nova/paella-mar.jpg"><figcaption><small>Jantar · pedidos das 15h às 19h</small><b>A paella da família do Isidro</b></figcaption></figure><figure class="st-c"><img alt="Espaguete com polvo, camarão, mexilhão e lula" data-src="/img/nova/massa-frutos-mar.jpg"><figcaption><small>Frutos do mar</small><b>Peixe e frutos do mar da região</b></figcaption></figure><figure class="st-c"><img alt="Ceviche de peixe com torradas e pepino" data-src="/img/nova/ceviche.jpg"><figcaption><small>Petiscos</small><b>Ceviche de peixe com torradas</b></figcaption></figure><figure class="st-c"><img alt="Pratos com arroz, feijão, fritas e salada" data-src="/img/nova/prato-feito.jpg"><figcaption><small>Pratos individuais</small><b>Arroz, feijão, fritas e salada</b></figcaption></figure><figure class="st-c"><img alt="A pousada à noite" data-src="/img/nova/noite-fachada.jpg"><figcaption><small>Serviço de quarto</small><b>O pedido chega na sua suíte</b></figcaption></figure><figure class="st-c"><img alt="Frutas do café da manhã" data-src="/img/nova/frutas.jpg"><figcaption><small>Café da manhã</small><b>Incluído na diária</b></figcaption></figure></div>
+      <div class="st-topo surge"><p class="etiqueta">Restaurante Maré</p><h2>Do mar <em>para a mesa</em></h2><p class="lede">Bahia, Espanha e Minas na cozinha do Sr. Isidro, com peixe e frutos do mar da região. Aberto também a quem não está hospedado.</p><p class="encomenda"><b>Sob encomenda.</b> O chef confirma pelo WhatsApp.</p></div>
+      <div class="st-trilho" data-st><figure class="st-c"><img alt="Mesas no jardim do restaurante" data-src="/img/nova/jardim-mesas.jpg"><figcaption><small>Almoço · 12h às 15h</small><b>Mesa no jardim, de frente para o mar</b></figcaption></figure><figure class="st-c"><img alt="Paella de frutos do mar com camarões e vieiras" data-src="/img/nova/paella-mar.jpg"><figcaption><small>Jantar · pedidos das 15h às 19h</small><b>A paella da família do Sr. Isidro</b></figcaption></figure><figure class="st-c"><img alt="Espaguete com polvo, camarão, mexilhão e lula" data-src="/img/nova/massa-frutos-mar.jpg"><figcaption><small>Frutos do mar</small><b>Peixe e frutos do mar da região</b></figcaption></figure><figure class="st-c"><img alt="Ceviche de peixe com torradas e pepino" data-src="/img/nova/ceviche.jpg"><figcaption><small>Petiscos</small><b>Ceviche de peixe com torradas</b></figcaption></figure><figure class="st-c"><img alt="Pratos com arroz, feijão, fritas e salada" data-src="/img/nova/prato-feito.jpg"><figcaption><small>Pratos individuais</small><b>Arroz, feijão, fritas e salada</b></figcaption></figure><figure class="st-c"><img alt="A pousada à noite" data-src="/img/nova/noite-fachada.jpg"><figcaption><small>Serviço de quarto</small><b>O pedido chega na sua suíte</b></figcaption></figure><figure class="st-c"><img alt="Frutas do café da manhã" data-src="/img/nova/frutas.jpg"><figcaption><small>Café da manhã</small><b>Incluído na diária</b></figcaption></figure></div>
       <div class="st-pe"><div class="st-dots" aria-hidden="true"></div><div class="btns"><a class="btn" href="#pedir" data-vai-cardapio>Ver o cardápio e pedir</a><button class="btn linha" data-mesa>Reservar mesa</button></div></div>
     </div>
     <div class="pedir" id="pedir">
@@ -2395,8 +2411,9 @@ var HERO=[NV("drone-mar"),NV("piscina-pousada"),NV("varanda-cabana"),NV("jardim-
 var VIDH=!REDUZ;
 $("#fundo").innerHTML=(VIDH?'<div class="ph on vd-h"><video muted playsinline autoplay preload="auto" poster="/video/abertura.jpg" src="/video/abertura.mp4" aria-hidden="true"></video></div>':"")+HERO.map(function(h,i){return'<div class="ph'+(i===0&&!VIDH?" on":"")+'"><img alt="" draggable="false" src="'+esc(foto(h))+'"'+(i?' loading="lazy"':"")+'></div>'}).join("");
 var hi=0;if(!REDUZ)(function(){var vh=$("#fundo video");
-  function passa(){var a=$$("#fundo .ph");a[hi].classList.remove("on");hi=(hi+1)%a.length;a[hi].classList.add("on");
-    if(vh&&hi===0){try{vh.currentTime=0;vh.play().catch(function(){})}catch(e){}}
+  function passa(){$("#fundo").classList.add("ciclou");var a=$$("#fundo .ph"),sai=hi;a[hi].classList.remove("on");hi=(hi+1)%a.length;a[hi].classList.add("on");
+    if(vh&&sai===0)setTimeout(function(){try{vh.pause();vh.currentTime=0}catch(e){}},1900);
+    if(vh&&hi===0){try{vh.play().catch(function(){})}catch(e){}}
     setTimeout(passa,vh&&hi===0?15000:6500)}
   if(vh){vh.play().catch(function(){});vh.addEventListener("ended",function(){})}
   setTimeout(passa,vh?15000:6500)})();
