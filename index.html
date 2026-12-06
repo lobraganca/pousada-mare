@@ -2002,6 +2002,8 @@ html:not(.carregou) .abertura .wrap,html:not(.carregou) .abertura .barra,html:no
   #reserva{top:max(14px,env(safe-area-inset-top))!important}
   #reserva.p1 .dia{height:clamp(34px,calc((100svh - 390px)/6.4),64px)!important;font-size:16px!important}
 }
+
+#lua-tipo{height:28px;line-height:20px;box-sizing:border-box;white-space:nowrap}
 /* janela do pedido do restaurante: para hoje, refeição, horário e pessoas sem quebrar */
 #mesa .m-hoje{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:0 0 14px;border-radius:14px;background:#274851;color:#fff}
 #mesa .m-hoje b{font-size:15px}#mesa .m-hoje span{font-size:14px;color:#BFF5E4;text-transform:capitalize}
@@ -2799,7 +2801,11 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")fechaMesa()}
     gr.addEventListener("pointerdown",function(e){arr=true;mostra(idx(e))});
     gr.addEventListener("pointermove",function(e){if(arr||e.pointerType==="mouse")mostra(idx(e))});
     addEventListener("pointerup",function(){arr=false});addEventListener("pointercancel",function(){arr=false});
-    mostra(0)})();
+    /* altura fixa: mede o maior título e o maior texto dos 14 dias e reserva esse espaço, para o cartão não mudar de tamanho */
+    function fixa(){var n=$("#lua-n"),p=$("#lua-p"),hn=0,hp=0;n.style.minHeight=p.style.minHeight="";var ant=at;
+      for(var i=0;i<N;i++){at=-1;mostra(i);hn=Math.max(hn,Math.ceil(n.getBoundingClientRect().height));hp=Math.max(hp,Math.ceil(p.getBoundingClientRect().height))}
+      n.style.minHeight=hn+"px";p.style.minHeight=hp+"px";at=-1;mostra(ant<0?0:ant)}
+    mostra(0);fixa();var rz;addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(fixa,200)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fixa)})();
   var k0=K[0],ct=$("#selo-mare span"),sl=$("#selo-mare");if(sl){sl.style.cursor="pointer";sl.setAttribute("role","link");sl.tabIndex=0;sl.onclick=sl.onkeydown=function(e){if(!e.key||e.key==="Enter")$("#mare").scrollIntoView({behavior:REDUZ?"auto":"smooth"})}}if(ct)ct.textContent=mT(k0>.75?"Hoje: maré viva, com piscinas naturais na baixa":k0<.35?"Hoje: maré morta, mar mais calmo":"Hoje: maré média");
 })();
 
