@@ -1574,6 +1574,34 @@ html.ja-viu .lg-hero-w::before{animation-delay:.2s}
 @media (max-width:900px) and (max-height:700px){.abertura .txt{top:calc(50% + 40px)!important;transform:translateY(-58%) scale(.9)!important}}
 
 
+
+
+/* Cardápio: uma parte por vez, pratos em cartões */
+.grp-l{grid-template-columns:1fr 1fr!important;gap:12px!important}
+.item{background:#fff!important;border:1px solid rgba(11,59,69,.08)!important;border-bottom:1px solid rgba(11,59,69,.08)!important;border-radius:18px!important;padding:14px 16px!important;box-shadow:0 10px 24px -20px rgba(11,59,69,.45)}
+.item.tem{border-color:rgba(10,151,180,.5)!important;box-shadow:0 0 0 1px rgba(10,151,180,.35),0 10px 24px -18px rgba(10,151,180,.5)}
+.item-t b{font-size:16.5px!important}
+.item-p{font-size:16px!important}
+.grp{padding-top:10px!important}
+.grp h4{justify-content:flex-start;flex-wrap:wrap}
+.grp-n{margin-left:auto;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--muted)}
+@media (max-width:760px){.grp-l{grid-template-columns:1fr!important;gap:10px!important}}
+/* página do restaurante: o botão Voltar não fica escondido atrás da barra de cima */
+html.pg-rest #restaurante{padding-top:150px!important}
+@media (max-width:900px){html.pg-rest #restaurante{padding-top:132px!important}}
+/* Restaurante na página inicial */
+.rs-selos{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.rs-selos span{display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 9px;border-radius:999px;background:rgba(10,151,180,.09);color:#077A92;font-size:13.5px;font-weight:700}
+.rs-selos svg{width:16px;height:16px}
+.rs-pratos{margin:18px 0 4px}.rs-t{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--turqE,#077A92);margin:0 0 8px}
+.rs-p{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px dashed rgba(11,59,69,.16)}
+.rs-p:last-child{border-bottom:0}
+.rs-p b{display:block;font-family:var(--serif);font-weight:500;font-size:19px;line-height:1.2}
+.rs-p small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px;line-height:1.35}
+.rs-p>span{flex:none;font-weight:800;color:#0B3B45;font-size:15.5px}
+.rs-horas{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.75);font-size:14px;color:var(--muted)}
+.rs-horas>svg{flex:none;width:20px;height:20px;color:#0A97B4;margin-top:1px}
+.rs-horas>div{display:flex;flex-wrap:wrap;gap:4px 14px}.rs-horas b{color:#0B3B45}
 /* ícones de linha no lugar de emojis (Como chegar e Monte seu pedido) */
 .ic-l{flex:none;width:38px;height:38px;border-radius:11px;display:inline-grid!important;place-items:center;background:#E2F3F4;color:#0A97B4;font-size:0!important}
 .ic-l svg{width:20px;height:20px}
@@ -1660,8 +1688,10 @@ html.ja-viu .lg-hero-w::before{animation-delay:.2s}
       <div class="rest-card surge">
         <p class="etiqueta">Restaurante Maré</p>
         <h2>Bahia, Espanha e Minas à mesa</h2>
-        <p class="lede">A cozinha do Isidro, com ingredientes frescos da região. Aberto também a quem não está hospedado.</p>
-        <div class="horas"><div><b>Almoço</b><span>12h às 15h</span></div><div><b>Petiscos</b><span>à tarde</span></div><div><b>Jantar</b><span>pedidos 15h às 19h</span></div></div>
+        <p class="lede">A cozinha do Isidro mistura a moqueca baiana, a paella espanhola e o tempero mineiro, com peixe e frutos do mar frescos da região.</p>
+        <div class="rs-selos"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Aberto a quem não está hospedado</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Na mesa, na suíte ou na areia</span></div>
+        <div class="rs-pratos" id="rs-pratos" hidden><p class="rs-t">Para provar</p><div id="rs-lista"></div></div>
+        <div class="rs-horas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><span><b>Almoço</b> 12h às 15h</span><span><b>Petiscos</b> à tarde</span><span><b>Jantar</b> pedidos das 15h às 19h</span></div></div>
         <div class="btns"><a class="btn" href="#pedir" data-vai-cardapio>Ver o cardápio e pedir</a><button class="btn linha" data-mesa>Reservar mesa</button></div>
       </div>
     </div>
@@ -2050,6 +2080,16 @@ if($("#clima"))$("#clima").innerHTML=C.map(function(c,i){return'<div class="'+(i
   var k=Math.cos(2*Math.PI*f),cr=f<.5;c.beginPath();for(var y=-r;y<=r;y+=r/80){var w=Math.sqrt(Math.max(0,r*r-y*y));c.lineTo(cr?w:Math.min(-k*w,w),y)}for(var y2=r;y2>=-r;y2-=r/80){var w2=Math.sqrt(Math.max(0,r*r-y2*y2));c.lineTo(cr?Math.max(k*w2,-w2):-w2,y2)}c.closePath();c.fillStyle="#F3EBD3";c.fill()})();
 
 /* cardápio */
+/* Restaurante na página inicial: três pratos da casa, de grupos diferentes, direto do cardápio */
+function restDestaques(){var it=(SITE.cardapio||[]).filter(function(p){return p.tipo!=="bar"&&+p.preco>0}),box=$("#rs-pratos");if(!box||!it.length)return;
+  var nota=function(p){var n=(p.nome||"")+" "+(p.grupo||"");return(/paella|moqueca|polvo|camar|lagost|bob[oó]|risoto|frutos do mar|peixe/i.test(n)?10:0)+(/casa|especial|chef/i.test(p.grupo||"")?5:0)-(/prato feito|executivo|kids|infantil|por[cç][aã]o|batata|adicional/i.test(n)?20:0)};
+  var cand=it.slice().sort(function(a,b){return nota(b)-nota(a)||b.preco-a.preco}),sel=[],gs=[];
+  var chave=function(p){var n=(p.nome||"").toLowerCase(),I=["polvo","camar","lagost","lula","peixe","paella","moqueca","risoto"];for(var x=0;x<I.length;x++)if(n.indexOf(I[x])>=0)return I[x];return n},ks=[];
+  cand.forEach(function(p){if(sel.length<3&&gs.indexOf(p.grupo||"")<0&&ks.indexOf(chave(p))<0){sel.push(p);gs.push(p.grupo||"");ks.push(chave(p))}});
+  cand.forEach(function(p){if(sel.length<3&&sel.indexOf(p)<0&&ks.indexOf(chave(p))<0){sel.push(p);ks.push(chave(p))}});
+  cand.forEach(function(p){if(sel.length<3&&sel.indexOf(p)<0)sel.push(p)});
+  var curta=function(d){d=String(d||"").split(/\.\s|Escolha:/)[0].trim();return d.length>70?d.slice(0,68).replace(/[\s,]+\S*$/,"")+"…":d};
+  $("#rs-lista").innerHTML=sel.map(function(p){var d=curta(p.descricao);return'<div class="rs-p"><div><b>'+esc(mT(p.nome))+'</b>'+(d?'<small>'+esc(mT(d))+'</small>':"")+'</div><span>'+brl(+p.preco)+'</span></div>'}).join("");box.hidden=false}
 function abreCardapio(){var it=SITE.cardapio||[],gs=[];it.forEach(function(p){var g=p.grupo||"Outros";if(gs.indexOf(g)<0)gs.push(g)});
   $("#cd-abas").innerHTML='<button class="on" data-g="">Tudo</button>'+gs.map(function(g){return'<button data-g="'+esc(g)+'">'+esc(g)+'</button>'}).join("");
   var pinta=function(sel){$("#cd-lista").innerHTML=it.length?gs.filter(function(g){return!sel||g===sel}).map(function(g){return'<div class="cd-sec"><h4>'+esc(g)+'</h4>'+it.filter(function(p){return(p.grupo||"Outros")===g}).map(function(p){var ix=it.indexOf(p),q=MS.pratos[ix]||0;return'<div class="cd-it"><span><span class="n">'+esc(p.nome)+'</span>'+(p.descricao?'<span class="d">'+esc(p.descricao)+'</span>':"")+'</span><span class="pts"></span><span class="p">'+(+p.preco?brl(p.preco):"consulte")+'</span><button type="button" class="mais'+(q?" tem":"")+'" data-add="'+ix+'" aria-label="Adicionar à reserva da mesa">'+(q?q:"+")+'</button></div>'}).join("")+'</div>'}).join(""):'<p>O cardápio está sendo atualizado. Fale com o restaurante pelo WhatsApp.</p>'};
@@ -2106,9 +2146,10 @@ function pDesenha(){var it=SITE.cardapio||[],gs=pGrupos();if(!$("#itens"))return
   if(!it.length){$("#cats").innerHTML="";$("#itens").innerHTML='<p class="calmo">O cardápio está sendo atualizado. Chame o restaurante no WhatsApp.</p>';return}
   var q=pNorm(PQ),bate=function(p){return!q||pNorm(p.nome+" "+(p.descricao||"")+" "+p.grupo).indexOf(q)>=0};
   $("#cats").innerHTML=gs.map(function(g,i){var n=0;it.forEach(function(p,k){if((p.grupo||"Outros")===g)n+=pQtdItem(k)});var tem=it.some(function(p){return(p.grupo||"Outros")===g&&bate(p)});return tem?'<button type="button" data-cat="'+i+'" class="'+(i===CAT?"on":"")+'">'+esc(g.replace(/ \(2 pessoas\)/,""))+(n?'<i>'+n+'</i>':"")+'</button>':""}).join("");
-  var html=gs.map(function(g,gi){var ls=it.map(function(p,i){return{p:p,i:i}}).filter(function(x){return(x.p.grupo||"Outros")===g&&bate(x.p)});if(!ls.length)return"";
+  if(!q&&!it.some(function(p){return(p.grupo||"Outros")===gs[CAT]}))CAT=0;
+  var html=gs.map(function(g,gi){if(!q&&gi!==CAT)return"";var ls=it.map(function(p,i){return{p:p,i:i}}).filter(function(x){return(x.p.grupo||"Outros")===g&&bate(x.p)});if(!ls.length)return"";
     var dois=/2 pessoas/.test(g);
-    return'<section class="grp" id="g-'+gi+'" data-gi="'+gi+'"><h4>'+esc(g.replace(/ \(2 pessoas\)/,""))+(dois?' <small>'+mT("para 2 pessoas")+'</small>':"")+'</h4><div class="grp-l">'+ls.map(function(x){var p=x.p,i=x.i,o=opc(p),n=pQtdItem(i),preco=+p.preco?brl(p.preco):mT("consulte");
+    return'<section class="grp" id="g-'+gi+'" data-gi="'+gi+'"><h4>'+esc(g.replace(/ \(2 pessoas\)/,""))+(dois?' <small>'+mT("para 2 pessoas")+'</small>':"")+'<span class="grp-n">'+ls.length+(ls.length>1?" "+mT("opções"):" "+mT("opção"))+'</span></h4><div class="grp-l">'+ls.map(function(x){var p=x.p,i=x.i,o=opc(p),n=pQtdItem(i),preco=+p.preco?brl(p.preco):mT("consulte");
       var a;if(o.o.length)a='<button type="button" class="add2" data-esc="'+i+'">'+(n?mT("Mais um"):mT("Escolher"))+'</button>';
       else a=n?mPasso(n,0,40,String(i),p.nome):'<button type="button" class="add2" data-add="'+i+'">'+mT("Adicionar")+'</button>';
       var ls2=o.o.length?Object.keys(MS.pratos).filter(function(k){return k.indexOf(i+"|")===0}):[];
@@ -2116,7 +2157,6 @@ function pDesenha(){var it=SITE.cardapio||[],gs=pGrupos();if(!$("#itens"))return
         (ls2.length?'<div class="item-l">'+ls2.map(function(k){return'<div><span>'+esc(k.split("|")[1])+'</span>'+mPasso(MS.pratos[k],0,40,k,p.nome)+'</div>'}).join("")+'</div>':"")+'</article>'}).join("")+'</div></section>'}).join("");
   $("#itens").innerHTML=html||'<p class="calmo">Nada encontrado para "'+esc(PQ)+'". Tente outra palavra.</p>';
   var n=mQtd(),b=$("#pbarra");b.hidden=!n||!PVIS;document.body.classList.toggle("com-pedido",!b.hidden);if(n){$("#pb-n").textContent=n+" "+mT(n>1?"itens no pedido":"item no pedido");$("#pb-t").textContent=brl(mSub())+" "+mT("sem a taxa de serviço")}
-  pSpy();
 }
 /* aba acompanha a parte do cardápio que está na tela */
 var pObs=null;function pSpy(){if(!window.IntersectionObserver)return;if(pObs)pObs.disconnect();pObs=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;CAT=+e.target.dataset.gi;$$("#cats button").forEach(function(b){var on=+b.dataset.cat===CAT;b.classList.toggle("on",on);if(on&&b.scrollIntoView){var c=$("#cats");c.scrollTo({left:b.offsetLeft-c.clientWidth/2+b.clientWidth/2,behavior:"smooth"})}})})},{rootMargin:"-30% 0px -60% 0px"});$$("#itens .grp").forEach(function(g){pObs.observe(g)})}
@@ -2137,7 +2177,7 @@ function pSaborFecha(){var el=$("#sabor");if(el)el.classList.remove("on");var v=
 document.addEventListener("keydown",function(e){if(e.key==="Escape")pSaborFecha()});
 $("#cd-q")&&$("#cd-q").addEventListener("input",function(e){PQ=e.target.value;pDesenha()});
 $("#pedir").addEventListener("click",function(e){var t=e.target;
-  var c=t.closest("[data-cat]");if(c){var g=$("#g-"+c.dataset.cat);if(g){var y=g.getBoundingClientRect().top+scrollY-($("#cats").getBoundingClientRect().height+96);scrollTo({top:y,behavior:REDUZ?"auto":"smooth"})}return}
+  var c=t.closest("[data-cat]");if(c){CAT=+c.dataset.cat;if(PQ){PQ="";if($("#cd-q"))$("#cd-q").value=""}pDesenha();var cb=$("#cats");if(cb&&cb.getBoundingClientRect().top<0||cb.getBoundingClientRect().top>innerHeight*.5){var y=$("#itens").getBoundingClientRect().top+scrollY-(cb.getBoundingClientRect().height+110);scrollTo({top:y,behavior:REDUZ?"auto":"smooth"})}var on=$("#cats button.on");if(on)cb.scrollTo({left:on.offsetLeft-cb.clientWidth/2+on.clientWidth/2,behavior:"smooth"});return}
   var a=t.closest("[data-add]");if(a){mMuda(a.dataset.add,1);pDesenha();if(window.CONTA)CONTA.envia("cardapio");return}
   var es=t.closest("[data-esc]");if(es){pSabor(+es.dataset.esc);return}
   var st=t.closest("[data-st]");if(st){mMuda(st.dataset.st,+st.dataset.d);pDesenha();return}
@@ -2493,7 +2533,7 @@ resumoTopo=resumoBarra;resumoBarra();
 
 /* copiar contato */
 document.addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(!b)return;var v=b.dataset.copy,ok=function(){var t=b.textContent;b.textContent="Copiado";setTimeout(function(){b.textContent=t},1500)};if(navigator.clipboard)navigator.clipboard.writeText(v).then(ok,function(){});else ok()});
-carregaSite().then(function(s){SITE=s||SITE;renderSuites();renderVideos();observa();pDesenha();if(document.documentElement.classList.contains("pg-rest")&&location.hash==="#pedir")setTimeout(function(){$("#pedir").scrollIntoView()},80);
+carregaSite().then(function(s){SITE=s||SITE;renderSuites();restDestaques();renderVideos();observa();pDesenha();if(document.documentElement.classList.contains("pg-rest")&&location.hash==="#pedir")setTimeout(function(){$("#pedir").scrollIntoView()},80);
   var cd=cfg("condicoes","");if(cd){var partes=cd.split(/\.\s+/).map(function(x){return x.replace(/\.$/,"")+"."});var s1=partes.filter(function(p){return/sinal|saldo/i.test(p)&&!/cancel|remarc|crédito|devolu/i.test(p)}).join(" ");if(s1)$("#r-sinal").textContent=s1;var c2=partes.filter(function(p){return/cancel|remarc|crédito/i.test(p)}).join(" ");if(c2)$("#r-cancel").textContent=c2}
   var pets=cfg("politica_pets","");if(pets)$("#r-pets").textContent=pets;
   var em=[cfg("empresa_razao",""),cfg("empresa_cnpj","")?"CNPJ "+cfg("empresa_cnpj",""):"",cfg("empresa_cadastur","")?"Cadastur "+cfg("empresa_cadastur",""):""].filter(Boolean);if(em.length&&$("#ft-emp"))$("#ft-emp").textContent=em.join(" · ");
