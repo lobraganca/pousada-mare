@@ -4,6 +4,12 @@
 <script>try{if(sessionStorage.mareIntro)document.documentElement.classList.add("ja-viu");sessionStorage.mareIntro=1}catch(e){}</script>
 <script>if(/^\/restaurante\/?$/.test(location.pathname)||/[?&]pagina=restaurante/.test(location.search))document.documentElement.classList.add("pg-rest")</script>
 <meta charset="utf-8">
+<script>/* Ao atualizar a página, volta sempre para o topo (o navegador tentava voltar para onde estava e, com as fotos carregando, parava em outra seção) */
+(function(){try{history.scrollRestoration="manual"}catch(e){}
+var n=performance.getEntriesByType?performance.getEntriesByType("navigation")[0]:null,rel=n?n.type==="reload":(performance.navigation&&performance.navigation.type===1);
+if(rel&&location.hash){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+if(rel||!location.hash){var topo=function(){window.scrollTo(0,0)};topo();document.addEventListener("DOMContentLoaded",topo);addEventListener("load",function(){setTimeout(topo,0)})}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pousada Maré · Cumuruxatiba, Bahia</title>
 <script src="/i18n.js"></script>
