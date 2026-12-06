@@ -1572,6 +1572,13 @@ html.ja-viu .lg-hero-w::before{animation-delay:.2s}
 @media (max-width:900px){.abertura{min-height:500px!important}
   .abertura .txt{top:calc(50% + 34px)!important;transform:translateY(-62%)!important}}
 @media (max-width:900px) and (max-height:700px){.abertura .txt{top:calc(50% + 40px)!important;transform:translateY(-58%) scale(.9)!important}}
+
+/* acessibilidade em 4 cartões simples */
+.acs-g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.acs-c{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);border-radius:18px;padding:14px 16px}
+.acs-i{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#E2F3F4;color:#0A97B4}.acs-i svg{width:22px;height:22px}
+.acs-c b{display:block;font-size:15.5px;line-height:1.3}.acs-c small{display:block;margin-top:3px;font-size:13.5px;color:var(--muted);line-height:1.4}
+@media (max-width:620px){.acs-g{grid-template-columns:1fr;gap:10px}}
 /* Menos respiro entre as seções */
 .sec:not(#videos){padding:clamp(52px,6.5vw,104px) 0!important}
 @media (max-width:900px){
@@ -1705,22 +1712,7 @@ html.ja-viu .lg-hero-w::before{animation-delay:.2s}
         <div><p class="etiqueta">A maré de hoje</p><h3 id="lua-n">Lua de hoje</h3><span class="tipo" id="lua-tipo"></span></div>
       </div>
       <p id="lua-p" class="mb-p"></p>
-      <div class="mb-cena" id="mb-cena">
-        <svg viewBox="0 0 700 230" preserveAspectRatio="xMidYMax slice" aria-label="Ilustração da maré subindo e descendo na praia em frente à pousada">
-          <defs><linearGradient id="ce-ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" id="ce-c1" stop-color="#7FC8DA"/><stop offset="1" id="ce-c2" stop-color="#D9F0EE"/></linearGradient>
-            <linearGradient id="ce-gagua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3BB0C8"/><stop offset="1" stop-color="#0B5566"/></linearGradient></defs>
-          <rect width="700" height="230" fill="url(#ce-ceu)"/>
-          <g id="ce-astro"><circle r="16" fill="#FFE29A"/><circle r="26" fill="rgba(255,226,154,.25)"/></g>
-          <g class="ce-casa" transform="translate(178 106)"><path d="M0 30 L22 12 L44 30" fill="#E07A4F"/><rect x="4" y="30" width="36" height="22" fill="#fff"/><rect x="18" y="38" width="8" height="14" fill="#0B3B45"/><path d="M58 80 q2-12 2-28 q4-26 10-34 M70 18 q-14-4-20 4 M70 18 q12-6 18 2 M70 18 q-4-12 4-16" stroke="#3E8E5A" stroke-width="3" fill="none" stroke-linecap="round"/></g>
-          <path d="M0 138 L120 150 L260 176 L700 226 V230 H0Z" fill="#EEDDB8"/>
-          <g class="ce-recife"><path d="M418 196 q30-18 62-9 q22 5 46 1 L526 204Z" fill="#A88F68"/><path d="M536 207 q22-12 52-4 L588 210Z" fill="#A88F68"/>
-            <ellipse id="ce-pisc1" cx="475" cy="190" rx="22" ry="3.5" fill="#5FC6DB"/><ellipse id="ce-pisc2" cx="563" cy="203" rx="13" ry="2.6" fill="#5FC6DB"/></g>
-          <path id="ce-agua" fill="url(#ce-gagua)" opacity=".92"/>
-          <path id="ce-espuma" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".85"/>
-        </svg>
-        <div class="ce-rel"><b id="ce-hora">06h</b><span id="ce-est">maré baixa</span></div>
-        <p class="ce-nota">Ilustração de um dia de maré em frente à pousada</p>
-      </div>
+      
       <div class="mb-graf"><svg id="mare-graf" viewBox="0 0 700 150" preserveAspectRatio="none" aria-label="Força da maré nos próximos 14 dias"></svg><div class="mb-dias" id="mare-cal"></div></div>
       <div class="mb-pe"><span><i class="v"></i>Viva: piscinas naturais na baixa</span><span><i class="q"></i>Morta: mar calmo</span><a href="https://www.marinha.mil.br/chm/tabuas-de-mare" target="_blank" rel="noopener">Horários na tábua da Marinha ›</a></div>
     </div>
@@ -1735,29 +1727,7 @@ html.ja-viu .lg-hero-w::before{animation-delay:.2s}
       <p class="etiqueta">Acessibilidade</p>
       <h2>Pousada adaptada para quem tem mobilidade reduzida</h2>
       <p class="lede">A Maré foi pensada para que todos circulem com autonomia: quem usa cadeira de rodas, quem anda com apoio, quem viaja com avós ou com carrinho de bebê.</p>
-            <div class="planta" id="planta">
-        <p class="pl-dica">Toque nos pontos da planta da pousada</p>
-        <svg viewBox="0 0 600 380" class="pl-svg" role="img" aria-label="Planta ilustrada da pousada com o caminho acessível">
-          <defs><pattern id="pl-mar" width="36" height="12" patternUnits="userSpaceOnUse"><path d="M0 6c4.5-4.5 9-4.5 13.5 0s9 4.5 13.5 0 9-4.5 9-4.5" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.3"/></pattern>
-            <pattern id="pl-grama" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="1.2" fill="rgba(56,186,135,.35)"/><circle cx="13" cy="13" r="1.2" fill="rgba(56,186,135,.3)"/></pattern></defs>
-          <rect width="600" height="380" fill="#E6F1E4"/><rect width="600" height="380" fill="url(#pl-grama)"/>
-          <path d="M0 0H600V58C520 70 470 52 400 62S260 78 180 64 60 56 0 70Z" fill="#5FC6DB"/><path d="M0 0H600V58C520 70 470 52 400 62S260 78 180 64 60 56 0 70Z" fill="url(#pl-mar)" class="pl-ondas"/>
-          <path d="M0 70C60 56 120 60 180 64S320 80 400 62 520 70 600 58V96C520 104 460 92 400 98S260 110 180 100 60 92 0 104Z" fill="#EEDDB8"/>
-          <text x="300" y="36" class="pl-lbl pl-mar">mar</text><text x="520" y="88" class="pl-lbl">praia</text>
-          <g class="pl-arv"><circle cx="70" cy="140" r="22"/><circle cx="540" cy="150" r="26"/><circle cx="300" cy="330" r="20"/><circle cx="560" cy="330" r="18"/><circle cx="40" cy="330" r="16"/></g>
-          <path id="pl-cam" d="M120 300 C 200 300 220 250 260 230 S 360 210 400 230 S 470 270 480 220 S 430 140 360 130 S 260 120 250 104" class="pl-cam"/>
-          <path d="M120 300 C 200 300 220 250 260 230 S 360 210 400 230 S 470 270 480 220 S 430 140 360 130 S 260 120 250 104" class="pl-cam-l"/>
-          <g class="pl-pred"><rect x="50" y="268" width="80" height="66" rx="10"/><text x="90" y="306" class="pl-lbl" text-anchor="middle">suíte</text>
-            <rect x="420" y="228" width="120" height="74" rx="12"/><text x="480" y="270" class="pl-lbl" text-anchor="middle">restaurante</text>
-            <rect x="270" y="140" width="110" height="60" rx="30" class="pl-pisc"/><text x="325" y="175" class="pl-lbl pl-b" text-anchor="middle">piscina</text></g>
-          <g class="pl-p" data-p="0" transform="translate(96 268)" tabindex="0" role="button" aria-label="Suíte adaptada no térreo"><circle r="17"/><text y="5">1</text></g>
-          <g class="pl-p" data-p="1" transform="translate(128 330)" tabindex="0" role="button" aria-label="Banheiro adaptado"><circle r="17"/><text y="5">2</text></g>
-          <g class="pl-p" data-p="2" transform="translate(262 228)" tabindex="0" role="button" aria-label="Caminhos planos e pavimentados"><circle r="17"/><text y="5">3</text></g>
-          <g class="pl-p" data-p="3" transform="translate(452 214)" tabindex="0" role="button" aria-label="Áreas comuns planejadas"><circle r="17"/><text y="5">4</text></g>
-          <g id="pl-cad" class="pl-cad"><circle r="13" fill="#0B3B45"/><g transform="translate(-8 -8) scale(.68)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="2"/><path d="M12 7v6h5l3 6"/><path d="M9 10.5a6 6 0 1 0 7.8 7.5"/></g></g>
-        </svg>
-        <div class="pl-info" id="pl-info" aria-live="polite"></div>
-      </div>
+            <div class="acs-g"><div class="acs-c"><span class="acs-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><div><b>Suíte adaptada no térreo</b><small>Com varanda reservada, ar-condicionado e frigobar.</small></div></div><div class="acs-c"><span class="acs-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><path d="M8 20l-1 2M16 20l1 2"/></svg></span><div><b>Banheiro adaptado</b><small>Barras de apoio, pia rebaixada e box amplo.</small></div></div><div class="acs-c"><span class="acs-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3L5 21M16 3l3 18M12 4v3M12 10.5v3M12 17v3"/></svg></span><div><b>Caminhos planos e pavimentados</b><small>Pelo jardim, entre as áreas da pousada.</small></div></div><div class="acs-c"><span class="acs-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-1.7 0-3 2.2-3 5s1.3 4 3 4v9"/></svg></span><div><b>Áreas comuns planejadas</b><small>Todas as áreas foram pensadas para circular com autonomia.</small></div></div></div>
       <p class="calmo">Precisa de algo a mais? Conte no pedido de reserva e a equipe prepara tudo antes da sua chegada.</p>
       <div class="dois-btn"><button class="btn" data-reservar>Reservar a suíte adaptada</button></div>
     </div>
