@@ -26,6 +26,8 @@
   var D = {
 
     /* redesenho: um dia, piscina, acessibilidade, reserva de mesa */
+    "Ver o cardápio e pedir": ["Ver el menú y pedir", "See the menu and order"],
+    "‹ Voltar para a pousada": ["‹ Volver a la posada", "‹ Back to the inn"],
     "De onde você sai?": ["¿Desde dónde sales?", "Where are you coming from?"],
     "Aeroporto de Porto Seguro": ["Aeropuerto de Porto Seguro", "Porto Seguro Airport"],
     "Aeroporto de Teixeira de Freitas": ["Aeropuerto de Teixeira de Freitas", "Teixeira de Freitas Airport"],
