@@ -1775,6 +1775,27 @@ html.pg-rest #cd-mar{height:46px!important;opacity:.85;left:-24px!important;righ
 html.pg-rest .pedir-topo,html.pg-rest #pedir{overflow:visible!important}
 html.pg-rest .cd-fixo{margin-top:0!important;padding-top:4px!important;box-shadow:none!important}
 html.pg-rest .volta-inicio{padding:7px 14px 7px 10px!important;font-size:14px!important;margin-bottom:10px!important}
+
+/* acessibilidade: o caminho iluminado com as adaptações aparecendo ao longo dele conforme a rolagem */
+#acessivel .agua-t{display:none!important}
+.ac2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ac-foto{--a:0;position:relative;height:min(86vh,720px);overflow:hidden;border-radius:calc(28px - 6px*var(--a));clip-path:inset(calc(5% - 5%*var(--a)) calc(7% - 7%*var(--a)) round calc(28px - 6px*var(--a)));background:#0B2B30}
+.ac-foto>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform:scale(calc(1.18 - .18*var(--a)))}
+.ac-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,26,30,.82) 0%,rgba(4,26,30,.25) 34%,rgba(4,26,30,0) 55%,rgba(4,26,30,.35) 100%);pointer-events:none}
+.ac-tit{position:absolute;z-index:2;left:0;right:0;top:0;padding:clamp(22px,4vw,40px);color:#fff}
+.ac-tit .etiqueta{color:#4BE3B4!important;margin:0}
+.ac-tit h2{color:#fff;font-size:clamp(32px,4.4vw,54px);line-height:1.02;margin:6px 0 0}
+.ac-tit h2 em{font-style:italic;color:#BFF5E4}
+.ac-tags{list-style:none;margin:0;padding:0;position:absolute;inset:0;z-index:2;pointer-events:none}
+.ac-tag{position:absolute;display:flex;align-items:center;gap:10px;max-width:min(78%,300px);padding:8px 14px 8px 8px;border-radius:18px;color:#fff;
+  background:rgba(8,40,46,.42);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid rgba(255,255,255,.3);box-shadow:0 14px 30px -16px rgba(0,0,0,.7);
+  --v:clamp(0,calc((var(--a) - .45 - var(--n)*.12)*7),1);opacity:var(--v);transform:translateY(calc(16px - 16px*var(--v)))}
+.ac-tag i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#4BE3B4;color:#0B3B45}.ac-tag i svg{width:16px;height:16px}
+.ac-tag b{display:block;font-size:14.5px;line-height:1.2}.ac-tag small{display:block;font-size:12.5px;line-height:1.3;color:rgba(255,255,255,.8)}
+.ac-t1{left:6%;top:40%}.ac-t2{right:5%;top:53%}.ac-t3{left:6%;top:66%}.ac-t4{right:5%;top:79%}
+.ac-txt .lede{margin-top:0}
+@media (max-width:860px){.ac2{grid-template-columns:1fr;gap:18px}.ac-foto{height:min(82svh,640px);margin:0 calc(-1*var(--pad,0px))}}
+@media (prefers-reduced-motion:reduce){.ac-foto{--a:1!important}}
 /* janela do pedido do restaurante: para hoje, refeição, horário e pessoas sem quebrar */
 #mesa .m-hoje{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:0 0 14px;border-radius:14px;background:#274851;color:#fff}
 #mesa .m-hoje b{font-size:15px}#mesa .m-hoje span{font-size:14px;color:#BFF5E4;text-transform:capitalize}
@@ -2006,13 +2027,13 @@ html.pg-rest .volta-inicio{padding:7px 14px 7px 10px!important;font-size:14px!im
 </section>
 
 <section class="sec c-linho" id="acessivel"><span class="agua-t" aria-hidden="true" data-sem-trad>Acesso</span>
-  <div class="wrap acess">
-    <div class="acess-fotos surge"><div class="ph x"><img alt="Caminho plano e pavimentado entre o jardim e as mesas" data-src="/img/nova/jardim-mesas.jpg"></div><div class="ph y"><img alt="Caminho pavimentado iluminado à noite" data-src="/img/nova/caminho-noite.jpg"></div></div>
-    <div class="surge">
-      <p class="etiqueta">Acessibilidade</p>
-      <h2>Pousada adaptada para quem tem mobilidade reduzida</h2>
-      <p class="lede">A Maré foi pensada para que todos circulem com autonomia: quem usa cadeira de rodas, quem anda com apoio, quem viaja com avós ou com carrinho de bebê.</p>
-            <div class="acs-g"><div class="acs-c"><span class="acs-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><div><b>Suíte adaptada no térreo</b><small>Com varanda reservada, ar-condicionado e frigobar.</small></div></div><div class="acs-c"><span class="acs-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><path d="M8 20l-1 2M16 20l1 2"/></svg></span><div><b>Banheiro adaptado</b><small>Barras de apoio, pia rebaixada e box amplo.</small></div></div><div class="acs-c"><span class="acs-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3L5 21M16 3l3 18M12 4v3M12 10.5v3M12 17v3"/></svg></span><div><b>Caminhos planos e pavimentados</b><small>Pelo jardim, entre as áreas da pousada.</small></div></div><div class="acs-c"><span class="acs-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-1.7 0-3 2.2-3 5s1.3 4 3 4v9"/></svg></span><div><b>Áreas comuns planejadas</b><small>Todas as áreas foram pensadas para circular com autonomia.</small></div></div></div>
+  <div class="wrap ac2">
+    <div class="ac-foto" data-px><img alt="Caminho plano e pavimentado iluminado à noite, entre o jardim e as suítes" data-src="/img/nova/caminho-noite.jpg">
+      <div class="ac-tit"><p class="etiqueta">Acessibilidade</p><h2>Feita para <em>ir e vir</em> com autonomia</h2></div>
+      <ul class="ac-tags"><li class="ac-tag ac-t1" style="--n:0"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Suíte adaptada no térreo</b><small>com varanda reservada</small></span></li><li class="ac-tag ac-t2" style="--n:1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Banheiro adaptado</b><small>barras de apoio, pia rebaixada e box amplo</small></span></li><li class="ac-tag ac-t3" style="--n:2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Caminhos planos</b><small>pavimentados pelo jardim</small></span></li><li class="ac-tag ac-t4" style="--n:3"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Áreas comuns planejadas</b><small>para circular com autonomia</small></span></li></ul>
+    </div>
+    <div class="ac-txt">
+      <p class="lede">A Maré foi pensada para quem usa cadeira de rodas, anda com apoio, viaja com avós ou com carrinho de bebê.</p>
       <p class="calmo">Precisa de algo a mais? Conte no pedido de reserva e a equipe prepara tudo antes da sua chegada.</p>
       <div class="dois-btn"><button class="btn" data-reservar>Reservar a suíte adaptada</button></div>
     </div>
@@ -2872,8 +2893,8 @@ document.querySelectorAll("[data-st]").forEach(function(tr){var cs=tr.querySelec
   tr.addEventListener("scroll",function(){if(!pend){pend=true;requestAnimationFrame(pinta)}},{passive:true});
   addEventListener("resize",pinta);setTimeout(function(){if(cs[1]&&innerWidth>900)tr.scrollLeft=0;pinta()},60);
   ds.forEach(function(d,i){d.style.cursor="pointer";d.onclick=function(){var el=cs[i];tr.scrollTo({left:el.offsetLeft-(tr.clientWidth-el.clientWidth)/2,behavior:"smooth"})}})});
-var px=document.querySelector("[data-px]");if(!px)return;if(R){px.style.setProperty("--a",1);return}
-var pp=false;function abre(){pp=false;var b=px.getBoundingClientRect(),h=innerHeight,a=(h-b.top)/(h*.85);a=Math.max(0,Math.min(1,a));px.style.setProperty("--a",a.toFixed(3))}
+var pxs=document.querySelectorAll("[data-px]");if(!pxs.length)return;if(R){pxs.forEach(function(px){px.style.setProperty("--a",1)});return}
+var pp=false;function abre(){pp=false;var h=innerHeight;pxs.forEach(function(px){var b=px.getBoundingClientRect(),a=(h-b.top)/(h*.85);a=Math.max(0,Math.min(1,a));px.style.setProperty("--a",a.toFixed(3))})}
 addEventListener("scroll",function(){if(!pp){pp=true;requestAnimationFrame(abre)}},{passive:true});addEventListener("resize",abre);abre()})();
 </script>
 <script>/* cardápio: a faixa verde do topo vai até o fim do título */
