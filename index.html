@@ -1567,6 +1567,9 @@ html.ja-viu .lg-hero-w::before{animation-delay:.2s}
 .barra .btn{height:42px!important;padding:0 16px 0 18px!important}
 @media (max-width:420px){.barra .cp-uni small{display:none!important}.barra .cp-uni b{font-size:14px!important}.barra .btn{padding:0 14px!important;font-size:15px}.barra .cp-uni .ic{width:32px!important;height:32px!important}}
 
+/* Fotos da abertura são só fundo: tocar, segurar ou arrastar não abre nem amplia a imagem */
+#fundo,#fundo .ph,#fundo img{pointer-events:none!important;-webkit-touch-callout:none!important;-webkit-user-select:none!important;user-select:none!important;-webkit-user-drag:none!important}
+.abertura{-webkit-touch-callout:none}
 /* Barra fixa do celular: mesma pílula de vidro da abertura */
 @media (max-width:900px){
   .fixa{left:12px!important;right:12px!important;gap:6px!important;padding:5px!important;border-radius:999px!important;align-items:center;
@@ -1965,7 +1968,7 @@ $("#selo-mare span").textContent="Agora em Cumuru: "+(viva?"maré viva":"maré c
 
 /* abertura: fotos em fusão */
 var HERO=[NV("drone-mar"),NV("piscina-pousada"),NV("varanda-cabana"),NV("jardim-varanda"),F.sol];
-$("#fundo").innerHTML=HERO.map(function(h,i){return'<div class="ph'+(i===0?" on":"")+'"><img alt="" src="'+esc(foto(h))+'"'+(i?' loading="lazy"':"")+'></div>'}).join("");
+$("#fundo").innerHTML=HERO.map(function(h,i){return'<div class="ph'+(i===0?" on":"")+'"><img alt="" draggable="false" src="'+esc(foto(h))+'"'+(i?' loading="lazy"':"")+'></div>'}).join("");
 var hi=0;if(!REDUZ)setInterval(function(){var a=$$("#fundo .ph");a[hi].classList.remove("on");hi=(hi+1)%a.length;a[hi].classList.add("on")},6500);
 
 /* mar animado em canvas (abertura, maré, final) */
