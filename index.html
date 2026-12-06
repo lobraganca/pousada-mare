@@ -1455,6 +1455,50 @@ html.ja-viu .lg-hero-w::before{animation-delay:.2s}
   .rest-card .btns .btn{flex:1 1 auto;justify-content:center}
   .rest-card h2{font-size:30px}
 }
+/* planta acessível */
+.planta{margin-top:22px;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);border-radius:26px;padding:12px;box-shadow:0 24px 50px -36px rgba(11,59,69,.6)}
+.pl-dica{margin:2px 6px 8px;font-size:13px;font-weight:700;color:var(--turqE)}
+.pl-svg{display:block;width:100%;height:auto;border-radius:18px;font-family:var(--sans)}
+.pl-ondas{animation:mp-mar 8s linear infinite}
+.pl-lbl{font-size:13px;font-weight:700;fill:#5E6F66}.pl-mar{fill:#fff;font-style:italic;font-family:var(--serif);font-size:16px;text-anchor:middle}.pl-b{fill:#fff}
+.pl-arv circle{fill:#9FD3A8;stroke:#7CC08A;stroke-width:3}
+.pl-cam{fill:none;stroke:#D7D2C4;stroke-width:22;stroke-linecap:round}
+.pl-cam-l{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:6 8;stroke-linecap:round;opacity:.9}
+.pl-pred rect{fill:#fff;stroke:#C9D6D0;stroke-width:2}.pl-pred .pl-pisc{fill:#4FB8CC;stroke:#fff;stroke-width:4}
+.pl-p{cursor:pointer;outline:none}
+.pl-p circle{fill:#fff;stroke:#0A97B4;stroke-width:3;transition:fill .3s}
+.pl-p text{font-size:15px;font-weight:800;fill:#0A97B4;text-anchor:middle;pointer-events:none}
+.pl-p.on circle{fill:#0A97B4;stroke:#fff;filter:drop-shadow(0 4px 8px rgba(10,151,180,.6))}.pl-p.on text{fill:#fff}
+.pl-p:focus-visible circle{stroke:#0B3B45;stroke-width:4}
+.planta.vis .pl-p:not(.on) circle{animation:pl-pul 2.4s ease-in-out infinite}
+@keyframes pl-pul{50%{stroke-width:6}}
+.pl-info{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px 14px;border-radius:18px;background:#fff;min-height:64px}
+.pl-n{flex:none;width:28px;height:28px;border-radius:50%;background:#0A97B4;color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.pl-e{font-size:24px;flex:none}
+.pl-info b{display:block;font-size:15px}.pl-info small{display:block;color:var(--muted);font-size:13.5px;line-height:1.4}
+.pl-info>div:not(.pl-dots){flex:1;animation:pl-in .5s ease}
+@keyframes pl-in{from{opacity:0;transform:translateY(6px)}}
+.pl-dots{display:flex;gap:4px;flex:none}.pl-dots i{width:6px;height:6px;border-radius:50%;background:rgba(11,59,69,.2)}.pl-dots i.on{background:#0A97B4;width:16px;border-radius:3px}
+@media (max-width:860px){.pl-dots{display:none}.pl-e{display:none}}
+@media (prefers-reduced-motion:reduce){.pl-ondas,.planta .pl-p circle{animation:none!important}}
+/* celebrações: vidro menor para a foto aparecer */
+.ce-v,.ce-b .ce-v,.ce-c .ce-v{left:10px!important;right:10px!important;bottom:10px!important;padding:12px 14px!important;min-height:0!important;border-radius:18px!important;background:rgba(255,255,255,.72)!important}
+.ce-v h3,.ce-b .ce-v h3,.ce-c .ce-v h3{font-size:18px!important;margin:0 0 3px!important;padding-right:34px}
+.ce-v p,.ce-b .ce-v p,.ce-c .ce-v p{font-size:12.5px!important;line-height:1.4!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ce .quando{margin:6px 0 0!important;font-size:11.5px!important;padding:3px 10px!important}
+.ce-v .btn,.ce-b .btn{margin-top:10px!important;min-height:36px!important;padding:0 14px!important;font-size:13px!important}
+.ce-i,.ce-b .ce-i,.ce-c .ce-i{top:-16px!important;right:12px!important;width:34px!important;height:34px!important}.ce-i svg{width:18px!important;height:18px!important}
+.ce-c .quando{display:block;width:max-content}
+.ce-q{position:absolute!important;z-index:3;top:14px;left:14px;margin:0!important;background:rgba(255,255,255,.85)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ce-q.ja{background:#38BA87!important;color:#fff}
+/* galeria e vídeos no fundo escuro da paleta */
+#galeria-s,#videos{background:linear-gradient(180deg,#0B3B45,#0A2E36)!important;color:#fff}
+#galeria-s h2,#videos h2{color:#fff}
+#galeria-s .lede,#videos .lede{color:rgba(255,255,255,.75)}
+#galeria-s .etiqueta,#videos .etiqueta{color:#7FF0CC}
+#galeria-s .agua-t{-webkit-text-stroke-color:rgba(255,255,255,.08)!important}
+#galeria-s .galeria-c{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+#videos .seta{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)}
 </style>
 </head>
 <body>
@@ -1578,12 +1622,29 @@ html.ja-viu .lg-hero-w::before{animation-delay:.2s}
       <p class="etiqueta">Acessibilidade</p>
       <h2>Pousada adaptada para quem tem mobilidade reduzida</h2>
       <p class="lede">A Maré foi pensada para que todos circulem com autonomia: quem usa cadeira de rodas, quem anda com apoio, quem viaja com avós ou com carrinho de bebê.</p>
-            <ul class="acess-lista ac-grid">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20V10l7-5 7 5v10"/><path d="M10 20v-5h4v5"/></svg><div><b>Suíte adaptada no térreo</b><span>Com varanda reservada, ar-condicionado e frigobar.</span></div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16M5 9h7M19 13v7M8 20h11"/><circle cx="15.5" cy="9" r="2.5"/></svg><div><b>Banheiro adaptado</b><span>Barras de apoio, pia rebaixada e box amplo.</span></div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c4-8 12-8 16 0"/><path d="M8 20l2-6M16 20l-2-6M12 20v-7"/></svg><div><b>Caminhos planos e pavimentados</b><span>Pelo jardim, entre as áreas da pousada.</span></div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg><div><b>Áreas comuns planejadas</b><span>Todas as áreas foram pensadas para circular com autonomia.</span></div></li>
-      </ul>
+            <div class="planta" id="planta">
+        <p class="pl-dica">Toque nos pontos da planta da pousada</p>
+        <svg viewBox="0 0 600 380" class="pl-svg" role="img" aria-label="Planta ilustrada da pousada com o caminho acessível">
+          <defs><pattern id="pl-mar" width="36" height="12" patternUnits="userSpaceOnUse"><path d="M0 6c4.5-4.5 9-4.5 13.5 0s9 4.5 13.5 0 9-4.5 9-4.5" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.3"/></pattern>
+            <pattern id="pl-grama" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="1.2" fill="rgba(56,186,135,.35)"/><circle cx="13" cy="13" r="1.2" fill="rgba(56,186,135,.3)"/></pattern></defs>
+          <rect width="600" height="380" fill="#E6F1E4"/><rect width="600" height="380" fill="url(#pl-grama)"/>
+          <path d="M0 0H600V58C520 70 470 52 400 62S260 78 180 64 60 56 0 70Z" fill="#5FC6DB"/><path d="M0 0H600V58C520 70 470 52 400 62S260 78 180 64 60 56 0 70Z" fill="url(#pl-mar)" class="pl-ondas"/>
+          <path d="M0 70C60 56 120 60 180 64S320 80 400 62 520 70 600 58V96C520 104 460 92 400 98S260 110 180 100 60 92 0 104Z" fill="#EEDDB8"/>
+          <text x="300" y="36" class="pl-lbl pl-mar">mar</text><text x="520" y="88" class="pl-lbl">praia</text>
+          <g class="pl-arv"><circle cx="70" cy="140" r="22"/><circle cx="540" cy="150" r="26"/><circle cx="300" cy="330" r="20"/><circle cx="560" cy="330" r="18"/><circle cx="40" cy="330" r="16"/></g>
+          <path id="pl-cam" d="M120 300 C 200 300 220 250 260 230 S 360 210 400 230 S 470 270 480 220 S 430 140 360 130 S 260 120 250 104" class="pl-cam"/>
+          <path d="M120 300 C 200 300 220 250 260 230 S 360 210 400 230 S 470 270 480 220 S 430 140 360 130 S 260 120 250 104" class="pl-cam-l"/>
+          <g class="pl-pred"><rect x="50" y="268" width="80" height="66" rx="10"/><text x="90" y="306" class="pl-lbl" text-anchor="middle">suíte</text>
+            <rect x="420" y="228" width="120" height="74" rx="12"/><text x="480" y="270" class="pl-lbl" text-anchor="middle">restaurante</text>
+            <rect x="270" y="140" width="110" height="60" rx="30" class="pl-pisc"/><text x="325" y="175" class="pl-lbl pl-b" text-anchor="middle">piscina</text></g>
+          <g class="pl-p" data-p="0" transform="translate(96 268)" tabindex="0" role="button" aria-label="Suíte adaptada no térreo"><circle r="17"/><text y="5">1</text></g>
+          <g class="pl-p" data-p="1" transform="translate(128 330)" tabindex="0" role="button" aria-label="Banheiro adaptado"><circle r="17"/><text y="5">2</text></g>
+          <g class="pl-p" data-p="2" transform="translate(262 228)" tabindex="0" role="button" aria-label="Caminhos planos e pavimentados"><circle r="17"/><text y="5">3</text></g>
+          <g class="pl-p" data-p="3" transform="translate(452 214)" tabindex="0" role="button" aria-label="Áreas comuns planejadas"><circle r="17"/><text y="5">4</text></g>
+          <g id="pl-cad" class="pl-cad"><circle r="13" fill="#0B3B45"/><g transform="translate(-8 -8) scale(.68)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="2"/><path d="M12 7v6h5l3 6"/><path d="M9 10.5a6 6 0 1 0 7.8 7.5"/></g></g>
+        </svg>
+        <div class="pl-info" id="pl-info" aria-live="polite"></div>
+      </div>
       <p class="calmo">Precisa de algo a mais? Conte no pedido de reserva e a equipe prepara tudo antes da sua chegada.</p>
       <div class="dois-btn"><button class="btn" data-reservar>Reservar a suíte adaptada</button></div>
     </div>
@@ -1597,7 +1658,7 @@ html.ja-viu .lg-hero-w::before{animation-delay:.2s}
     <div class="celeb">
       <article class="ce ce-a"><div class="ph"><img alt="Duas cadeiras de frente para o mar sob uma amendoeira" data-src="/img/nova/mar-amendoeira.jpg"></div><div class="ce-v"><span class="ce-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></span><h3>Casamentos pé na areia</h3><p>Cerimônia no jardim de frente para o mar, hospedagem para os convidados e o Restaurante Maré na mesa.</p><a class="btn" id="zap-cas" target="_blank" rel="noopener" href="https://wa.me/5573998456129">Planejar meu casamento</a></div></article>
       <article class="ce ce-b"><div class="ph"><img alt="Varanda com plantas e caminho de madeira" data-src="/img/nova/jardim-varanda.jpg"></div><div class="ce-v"><span class="ce-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="9" r="1.8"/><circle cx="17" cy="9" r="1.8"/><circle cx="10" cy="5.5" r="1.8"/><circle cx="14" cy="5.5" r="1.8"/><path d="M12 12c-3 0-5.5 3.2-5.5 5.2 0 1.6 1.4 2.3 3 1.8 1-.3 1.7-.5 2.5-.5s1.5.2 2.5.5c1.6.5 3-.2 3-1.8C17.5 15.2 15 12 12 12z"/></svg></span><h3>Seu pet é bem-vindo</h3><p>Avise na reserva e conte o porte. A equipe prepara tudo.</p><button class="btn" data-reservar>Reservar com meu pet</button></div></article>
-      <article class="ce ce-c"><div class="ph"><img alt="O mar de Cumuruxatiba visto do alto da pousada" data-src="/img/nova/drone-mar.jpg"></div><div class="ce-v"><span class="ce-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13c3 0 5-3 9-3s6 2 7 4"/><path d="M19 14c1-2 2.5-3 3-5-1.5.5-2.5 1.5-3 2.5-.5-1-1.5-2-3-2.5.5 2 2 3 3 5z"/><path d="M3 13c0 3 3 5 7 5s7-2 9-4"/></svg></span><h3>Baleias-jubarte</h3><p>Saltos no mar em frente a Cumuruxatiba. A recepção indica passeios de barco.</p><span class="quando" id="baleia-q">Temporada: de julho a novembro</span><button class="btn" data-reservar>Reservar na temporada</button></div></article>
+      <article class="ce ce-c"><span class="quando ce-q" id="baleia-q">Temporada: de julho a novembro</span><div class="ph"><img alt="O mar de Cumuruxatiba visto do alto da pousada" data-src="/img/nova/drone-mar.jpg"></div><div class="ce-v"><span class="ce-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13c3 0 5-3 9-3s6 2 7 4"/><path d="M19 14c1-2 2.5-3 3-5-1.5.5-2.5 1.5-3 2.5-.5-1-1.5-2-3-2.5.5 2 2 3 3 5z"/><path d="M3 13c0 3 3 5 7 5s7-2 9-4"/></svg></span><h3>Baleias-jubarte</h3><p>Saltos no mar em frente a Cumuruxatiba. A recepção indica passeios de barco.</p><button class="btn" data-reservar>Reservar na temporada</button></div></article>
     </div>
   </div>
 </section>
@@ -2151,6 +2212,19 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")fechaMesa()}
 (function(){var n=0,selo=function(cls){n++;var id="sl"+n;return'<div class="selo '+cls+'" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="'+id+'" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs><circle cx="100" cy="100" r="96" class="sl-f"/><circle cx="100" cy="100" r="62" class="sl-c"/><g class="sl-gira"><text class="sl-t"><textPath href="#'+id+'" startOffset="0">POUSADA MARÉ · CUMURUXATIBA · BAHIA · PÉ NA AREIA ·</textPath></text></g></svg><img src="/img/logo-mare.svg" alt=""></div>'};
   [["#suites .topo-sec","sl-suites"],[".rest-fotos","sl-rest"],[".pis-foto","sl-pis"],[".mare-box","sl-mare"],[".celeb .ce-a","sl-cel"],[".mp-mapa","sl-mapa"]].forEach(function(x){var el=$(x[0]);if(el&&!el.querySelector(".selo")){el.style.position=el.style.position||"relative";el.insertAdjacentHTML("beforeend",selo(x[1]))}});
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}})},{threshold:.4});$$(".selo").forEach(function(x){io.observe(x)});
+})();
+
+/* pousada adaptada: planta ilustrada com pontos e uma cadeira de rodas passeando pelo caminho */
+(function(){var pl=$("#planta");if(!pl)return;
+  var D=[["🏠","Suíte adaptada no térreo","Com varanda reservada, ar-condicionado e frigobar."],["🛁","Banheiro adaptado","Barras de apoio, pia rebaixada e box amplo."],["🛤️","Caminhos planos e pavimentados","Pelo jardim, entre as áreas da pousada."],["🍽️","Áreas comuns planejadas","Todas as áreas foram pensadas para circular com autonomia."]],at=0,parou=false;
+  var mostra=function(k){at=k;$$(".pl-p",pl).forEach(function(g){g.classList.toggle("on",+g.dataset.p===k)});var d=D[k];$("#pl-info").innerHTML='<span class="pl-n">'+(k+1)+'</span><span class="pl-e">'+d[0]+'</span><div><b>'+mT(d[1])+'</b><small>'+mT(d[2])+'</small></div><div class="pl-dots">'+D.map(function(_,i){return'<i class="'+(i===k?"on":"")+'"></i>'}).join("")+'</div>'};
+  pl.addEventListener("click",function(e){var g=e.target.closest(".pl-p");if(g){parou=true;mostra(+g.dataset.p)}});
+  pl.addEventListener("keydown",function(e){var g=e.target.closest(".pl-p");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();parou=true;mostra(+g.dataset.p)}});
+  mostra(0);var vis=false;new IntersectionObserver(function(es){vis=es[0].isIntersecting;pl.classList.toggle("vis",vis)},{threshold:.25}).observe(pl);
+  setInterval(function(){if(!parou&&vis)mostra((at+1)%D.length)},3800);
+  var cam=$("#pl-cam"),cad=$("#pl-cad"),L=cam.getTotalLength(),t0=performance.now();
+  if(REDUZ){var q=cam.getPointAtLength(L*.4);cad.setAttribute("transform","translate("+q.x+" "+q.y+")");return}
+  (function f(t){if(vis){var u=((t-t0)/14000)%2,v=u<1?u:2-u,q=cam.getPointAtLength(L*v);cad.setAttribute("transform","translate("+q.x+" "+(q.y-2)+")")}requestAnimationFrame(f)})(t0);
 })();
 /* casamentos e temporada das baleias */
 $("#zap-cas").href=zap(cfg("whatsapp","5573998456129"),"Olá! Vim pelo site e gostaria de saber como fazer meu casamento na Pousada Maré.");

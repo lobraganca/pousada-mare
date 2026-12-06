@@ -26,6 +26,11 @@
   var D = {
 
     /* redesenho: um dia, piscina, acessibilidade, reserva de mesa */
+    "piscina": ["piscina", "pool"],
+    "restaurante": ["restaurante", "restaurant"],
+    "suíte": ["suite", "suite"],
+    "praia": ["playa", "beach"],
+    "Toque nos pontos da planta da pousada": ["Toca los puntos del plano de la posada", "Tap the spots on the inn's map"],
     "Cerca de 30 km de Prado, pé na areia.": ["A unos 30 km de Prado, con los pies en la arena.", "About 30 km from Prado, right on the sand."],
     "Peça indicação à recepção pelo WhatsApp antes de viajar.": ["Pide una recomendación a la recepción por WhatsApp antes de viajar.", "Ask reception on WhatsApp for a recommendation before you travel."],
     "Táxi ou transfer até Cumuruxatiba": ["Taxi o traslado hasta Cumuruxatiba", "Taxi or transfer to Cumuruxatiba"],
