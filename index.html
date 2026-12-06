@@ -1756,6 +1756,29 @@ html.pg-rest .pedir-topo>div{position:relative;z-index:1}
 .encomenda b{color:#5E3608}
 html.pg-rest .pedir-topo .encomenda{background:rgba(255,243,223,.12);border-color:rgba(255,243,223,.28);color:#FFE7BF}
 html.pg-rest .pedir-topo .encomenda b{color:#fff!important;background:none!important;display:inline!important;width:auto!important;height:auto!important;font-size:inherit!important;vertical-align:baseline!important}
+
+/* janela do pedido do restaurante: para hoje, refeição, horário e pessoas sem quebrar */
+#mesa .m-hoje{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:0 0 14px;border-radius:14px;background:#274851;color:#fff}
+#mesa .m-hoje b{font-size:15px}#mesa .m-hoje span{font-size:14px;color:#BFF5E4;text-transform:capitalize}
+#mesa .modos{margin-bottom:14px}
+#mesa .m-rot{display:block;margin:4px 0 8px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+#mesa .turnos{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 14px}
+#mesa .turnos button{padding:12px 6px;min-width:0}
+#mesa .turnos button b{display:block;font-size:15.5px;font-weight:700}
+#mesa .turnos button:disabled,#mesa .horas-m button:disabled{opacity:.4;cursor:not-allowed}
+#mesa .horas-m{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
+#mesa .horas-m button{padding:10px 4px}
+#mesa .m-pes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+#mesa .m-pes .cont{width:auto!important;min-width:0;box-sizing:border-box;align-self:stretch;justify-self:stretch;margin:0!important;padding:10px 12px!important;display:flex;flex-direction:column;align-items:flex-start;gap:8px;border-bottom:0}
+#mesa .m-pes .cont b{font-size:15px;font-weight:700}#mesa .m-pes .cont small{font-size:12px}
+#mesa .m-pes .cont>div:first-child{min-height:34px}
+#mesa .m-pes .passo{width:100%!important;display:flex!important;justify-content:space-between;align-items:center;gap:0!important}
+#mesa .m-pes .passo span{flex:1;text-align:center}
+#mesa .m-pes .passo button{flex:none;width:38px!important;height:38px!important;padding:0!important}
+#mesa .m-hosp{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--areia);cursor:pointer}
+#mesa .m-hosp input{flex:none;width:22px;height:22px;accent-color:#0A97B4;margin:0}
+#mesa .m-hosp b{display:block;font-size:15px}#mesa .m-hosp small{display:block;font-size:12.5px;color:var(--muted)}
+#mesa .m-dias{display:none}
 /* Restaurante e Piscina: fotos grandes que deslizam com o dedo (a do centro cresce) e foto da piscina que se abre ao rolar */
 .st-topo{max-width:640px}
 .st-topo h2 em,.px-txt h2 em{font-style:italic;color:#0A97B4}
@@ -2322,7 +2345,11 @@ var CONTA=(function(){
 })();
 /* pedido no restaurante: escolhe os pratos no site, decide mesa ou suíte e manda pelo WhatsApp */
 var MS={modo:"mesa",data:"",turno:"",hora:"",ad:2,cr:0,hosp:false,suite:"",quando:"agora",qhora:"",pratos:{},sel:{},nome:"",tel:"",obs:""},mpasso=1,CAT=0;
-var TURNOS={almoco:["Almoço","12h às 15h",["12h","12h30","13h","13h30","14h","14h30"]],petiscos:["Petiscos","à tarde",["15h","15h30","16h","16h30"]],jantar:["Jantar","pedido até 19h",["19h","19h30","20h","20h30"]]};
+var TURNOS={almoco:["Almoço","12h às 15h",["12h","12h30","13h","13h30","14h","14h30"]],petiscos:["Lanche","15h às 18h",["15h","15h30","16h","16h30","17h","17h30"]],jantar:["Jantar","19h às 21h",["19h","19h30","20h","20h30"]]};
+/* as reservas do restaurante são sempre para o dia de hoje */
+function mHoje(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function mPassou(h){var m=String(h).match(/(\d+)h(\d*)/);if(!m)return false;var d=new Date(),min=(+m[1])*60+(+m[2]||0);return min<d.getHours()*60+d.getMinutes()+30}
+function mTurnoPassou(k){return TURNOS[k][2].every(mPassou)}
 function mT(t){return window.mareT?mareT(t):t}
 /* "Escolha: a | b" na descrição vira a lista de sabores */
 function opc(p){var d=p.descricao||"",k=d.indexOf("Escolha:");return k<0?{d:d,o:[]}:{d:d.slice(0,k).trim(),o:d.slice(k+8).split("|").map(function(x){return x.trim()}).filter(Boolean)}}
@@ -2338,7 +2365,7 @@ function mPasso(n,m,max,k,rot){return'<div class="passo"><button type="button" d
 function mMuda(k,d){var a=k.split("|");if(k==="ad")MS.ad=Math.max(1,Math.min(30,MS.ad+d));else if(k==="cr")MS.cr=Math.max(0,Math.min(20,MS.cr+d));else{MS.pratos[k]=Math.max(0,Math.min(40,(MS.pratos[k]||0)+d));if(!MS.pratos[k])delete MS.pratos[k]}}
 function mHoje(){var h=new Date();h.setMinutes(h.getMinutes()-h.getTimezoneOffset());return h.toISOString().slice(0,10)}
 function mDias(){var h=new Date(),S=["dom","seg","ter","qua","qui","sex","sáb"],o="";for(var i=0;i<21;i++){var d=new Date(h.getFullYear(),h.getMonth(),h.getDate()+i),v=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");o+='<button type="button" data-dia="'+v+'" class="'+(MS.data===v?"on":"")+'"><small>'+(i===0?mT("hoje"):i===1?mT("amanhã"):mT(S[d.getDay()]))+'</small><b>'+d.getDate()+'</b><small>'+["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][d.getMonth()]+'</small></button>'}return o}
-function mComoOk(){return MS.modo==="suite"?!!MS.suite.trim()&&(MS.quando==="agora"||!!MS.qhora):!!(MS.data&&MS.turno&&MS.hora)}
+function mComoOk(){return !!(MS.turno&&MS.hora&&!mPassou(MS.hora))&&(MS.modo==="suite"?!!MS.suite.trim():true)}
 
 /* cardápio na página: todas as partes em sequência, busca, "Adicionar" claro e escolha de sabor numa janelinha */
 var PVIS=false,PQ="";if(window.IntersectionObserver)new IntersectionObserver(function(es){PVIS=es[0].isIntersecting;$("#pbarra").hidden=!PVIS||!mQtd();document.body.classList.toggle("com-pedido",!$("#pbarra").hidden)},{rootMargin:"0px 0px -80px 0px"}).observe($("#pedir"));
@@ -2391,21 +2418,19 @@ function mDesenha(){
   $$("#m-passos span").forEach(function(s,i){s.classList.toggle("on",i<mpasso)});
   var c=$("#m-corpo"),pe=$("#m-pe"),ok=false;
   if(mpasso===1){
-    c.innerHTML='<div class="modos"><button type="button" data-modo="mesa" class="'+(MS.modo==="mesa"?"on":"")+'"><b>No restaurante</b><small>Reservo a mesa e deixo o pedido</small></button><button type="button" data-modo="suite" class="'+(MS.modo==="suite"?"on":"")+'"><b>Na minha suíte</b><small>Sou hóspede: serviço de quarto</small></button></div>'+
+    MS.data=mHoje();
+    var hoje=new Date(),SEM=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+    c.innerHTML='<div class="m-hoje"><b>'+mT("Pedido para hoje")+'</b><span>'+mT(SEM[hoje.getDay()])+', '+hoje.getDate()+'/'+(hoje.getMonth()+1)+'</span></div>'+
+      '<div class="modos"><button type="button" data-modo="mesa" class="'+(MS.modo==="mesa"?"on":"")+'"><b>'+mT("No restaurante")+'</b><small>'+mT("Mesa reservada")+'</small></button><button type="button" data-modo="suite" class="'+(MS.modo==="suite"?"on":"")+'"><b>'+mT("Na minha suíte")+'</b><small>'+mT("Serviço de quarto")+'</small></button></div>'+
+      (MS.modo==="suite"?'<label class="campo"><span>'+mT("Número ou nome da suíte")+'</span><input id="m-suite" value="'+esc(MS.suite)+'" autocomplete="off"></label>':"")+
+      '<span class="m-rot">'+mT("Para quando")+'</span><div class="turnos">'+Object.keys(TURNOS).map(function(k){var tt=TURNOS[k],px=mTurnoPassou(k);return'<button type="button" data-turno="'+k+'" class="'+(MS.turno===k?"on":"")+'"'+(px?" disabled":"")+'><b>'+mT(tt[0])+'</b><small>'+(px?mT("encerrado hoje"):tt[1])+'</small></button>'}).join("")+'</div>'+
+      (MS.turno?'<span class="m-rot">'+mT(MS.modo==="mesa"?"Horário de chegada":"Horário da entrega")+'</span><div class="horas-m">'+TURNOS[MS.turno][2].map(function(h){var px=mPassou(h);return'<button type="button" data-hora="'+h+'" class="'+(MS.hora===h?"on":"")+'"'+(px?" disabled":"")+'>'+h+'</button>'}).join("")+'</div>':"")+
       (MS.modo==="mesa"?
-        '<span class="m-rot">Dia</span><div class="m-dias">'+mDias()+'</div>'+
-        '<span class="m-rot">Refeição</span><div class="turnos">'+Object.keys(TURNOS).map(function(k){var t=TURNOS[k];return'<button type="button" data-turno="'+k+'" class="'+(MS.turno===k?"on":"")+'">'+t[0]+'<small>'+t[1]+'</small></button>'}).join("")+'</div>'+
-        (MS.turno?'<span class="m-rot">Horário de chegada</span><div class="horas-m">'+TURNOS[MS.turno][2].map(function(h){return'<button type="button" data-hora="'+h+'" class="'+(MS.hora===h?"on":"")+'">'+h+'</button>'}).join("")+'</div>':"")+
-        '<div class="cont"><div><b>Adultos</b></div>'+mPasso(MS.ad,1,30,"ad")+'</div>'+
-        '<div class="cont"><div><b>Crianças</b><small>Até 12 anos</small></div>'+mPasso(MS.cr,0,20,"cr")+'</div>'+
-        '<label class="cont" style="cursor:pointer"><div><b>Estou hospedado na Maré</b><small>Taxa de serviço de 5% em vez de 10%.</small></div><input type="checkbox" id="m-hosp" style="width:22px;height:22px;accent-color:#0A97B4"'+(MS.hosp?" checked":"")+'></label>'
-      :
-        '<label class="campo"><span>Número ou nome da suíte</span><input id="m-suite" value="'+esc(MS.suite)+'" autocomplete="off"></label>'+
-        '<span class="m-rot">Para quando</span><div class="horas-m"><button type="button" data-quando="agora" class="'+(MS.quando==="agora"?"on":"")+'">O quanto antes</button><button type="button" data-quando="hora" class="'+(MS.quando==="hora"?"on":"")+'">Escolher horário</button></div>'+
-        (MS.quando==="hora"?'<label class="campo"><span>Horário</span><input type="time" id="m-qh" value="'+esc(MS.qhora)+'"></label>':"")+
-        '<p class="calmo">O serviço de quarto tem taxa de 10% sobre o consumo e é lançado na conta da suíte.</p>');
+        '<span class="m-rot">'+mT("Pessoas")+'</span><div class="m-pes"><div class="cont"><div><b>'+mT("Adultos")+'</b></div>'+mPasso(MS.ad,1,30,"ad")+'</div><div class="cont"><div><b>'+mT("Crianças")+'</b><small>'+mT("até 12 anos")+'</small></div>'+mPasso(MS.cr,0,20,"cr")+'</div></div>'+
+        '<label class="m-hosp"><input type="checkbox" id="m-hosp"'+(MS.hosp?" checked":"")+'><span><b>'+mT("Estou hospedado na Maré")+'</b><small>'+mT("Taxa de serviço de 5% em vez de 10%.")+'</small></span></label>'
+      :'<p class="calmo">'+mT("O serviço de quarto tem taxa de 10% sobre o consumo e é lançado na conta da suíte.")+'</p>');
     ok=mComoOk();
-    pe.innerHTML='<div class="tot"><span>'+(ok?"":mT(MS.modo==="mesa"?"Escolha o dia, a refeição e o horário.":"Diga a suíte e quando quer receber."))+'</span></div><button class="act" id="m-ok"'+(ok?"":" disabled")+'>'+mT(mQtd()?"Revisar o pedido":"Escolher pratos")+'</button>';
+    pe.innerHTML='<div class="tot"><span>'+(ok?"":mT(MS.modo==="mesa"?"Escolha a refeição e o horário.":"Diga a suíte, a refeição e o horário."))+'</span></div><button class="act" id="m-ok"'+(ok?"":" disabled")+'>'+mT(mQtd()?"Revisar o pedido":"Escolher pratos")+'</button>';
   }else if(mpasso===2){
     var l=mPratos();
     c.innerHTML=l.length?'<p class="calmo" style="margin-top:0">Confira os pratos. Para trocar ou incluir, use o cardápio da página.</p>'+l.map(function(x){return'<div class="m-it sel"><div><b>'+esc(mNome(x))+'</b><small>'+(+x.p.preco?brl(x.p.preco):"consulte")+'</small></div>'+mPasso(x.q,0,40,x.k,x.p.nome)+'</div>'}).join("")+'<button type="button" class="link" id="m-mais" style="margin-top:14px">+ Escolher mais pratos</button>'
@@ -2417,7 +2442,7 @@ function mDesenha(){
     c.innerHTML='<label class="campo"><span>Seu nome</span><input id="m-nome" autocomplete="name" value="'+esc(MS.nome)+'"></label>'+
       '<label class="campo"><span>WhatsApp</span><input id="m-tel" type="tel" autocomplete="tel" inputmode="tel" value="'+esc(MS.tel)+'"></label>'+
       '<label class="campo"><span>Observações (alergias, ponto da carne, aniversário)</span><textarea id="m-obs" rows="2">'+esc(MS.obs)+'</textarea></label>'+
-      (MS.modo==="mesa"?'<div class="lin-res"><span>Mesa</span><b>'+esc(mDataTxt())+', '+MS.hora+'</b></div><div class="lin-res"><span>Pessoas</span><b>'+mPes()+'</b></div>':'<div class="lin-res"><span>Entrega na suíte</span><b>'+esc(MS.suite)+', '+(MS.quando==="agora"?mT("o quanto antes"):MS.qhora)+'</b></div>')+
+      (MS.modo==="mesa"?'<div class="lin-res"><span>Mesa</span><b>'+esc(mDataTxt())+', '+MS.hora+'</b></div><div class="lin-res"><span>Pessoas</span><b>'+mPes()+'</b></div>':'<div class="lin-res"><span>Entrega na suíte</span><b>'+esc(MS.suite)+' · '+mT(TURNOS[MS.turno][0])+', '+MS.hora+'</b></div>')+
       l.map(function(x){return'<div class="lin-res"><span>'+x.q+'× '+esc(mNome(x))+'</span><b>'+(+x.p.preco?brl(x.p.preco*x.q):"consulte")+'</b></div>'}).join("")+
       (l.length?'<div class="lin-res"><span>'+mT(MS.modo==="suite"?"Taxa do serviço de quarto":"Taxa de serviço")+' ('+Math.round(tx*100)+'%)</span><b>'+brl(mTotal()-mSub())+'</b></div><div class="lin-res t"><span>Total estimado</span><b>'+brl(mTotal())+'</b></div>':"")+
       '<p class="encomenda"><b>'+mT("Sob encomenda.")+'</b> '+mT("O pedido e a mesa só ficam confirmados depois que o chef responder pelo WhatsApp. Alguns itens dependem de disponibilidade; o pagamento é feito no restaurante ou na conta da suíte.")+'</p><p style="font-size:13px;color:var(--muted)">Seu nome e WhatsApp ficam com a pousada só para falar com você sobre reservas. <a href="/privacidade.html" target="_blank">Política de Privacidade</a></p>';
@@ -2429,8 +2454,8 @@ function mDesenha(){
   }
 }
 function mMensagem(){var l=mPratos(),m;
-  if(MS.modo==="mesa")m="Olá! Gostaria de reservar uma mesa no Restaurante Maré"+(l.length?" e deixar o pedido.":".")+"\n\n*Dia:* "+mDataTxt()+"\n*Refeição:* "+TURNOS[MS.turno][0]+", "+MS.hora+"\n*Pessoas:* "+mPes()+"\n*Hóspede da pousada:* "+(MS.hosp?"sim":"não");
-  else m="Olá! Sou hóspede e gostaria de pedir pelo serviço de quarto.\n\n*Suíte:* "+MS.suite.trim()+"\n*Para:* "+(MS.quando==="agora"?"o quanto antes":MS.qhora);
+  if(MS.modo==="mesa")m="Olá! Gostaria de reservar uma mesa no Restaurante Maré para hoje"+(l.length?" e deixar o pedido.":".")+"\n\n*Dia:* hoje, "+mDataTxt()+"\n*Refeição:* "+TURNOS[MS.turno][0]+", "+MS.hora+"\n*Pessoas:* "+mPes()+"\n*Hóspede da pousada:* "+(MS.hosp?"sim":"não");
+  else m="Olá! Sou hóspede e gostaria de pedir pelo serviço de quarto.\n\n*Suíte:* "+MS.suite.trim()+"\n*Para hoje:* "+TURNOS[MS.turno][0]+", "+MS.hora;
   if(l.length)m+="\n\n*Pedido:*\n"+l.map(function(x){return x.q+"× "+mNome(x)+(+x.p.preco?" ("+brl(x.p.preco*x.q)+")":"")}).join("\n")+"\n*Subtotal:* "+brl(mSub())+"\n*"+(MS.modo==="suite"?"Taxa do serviço de quarto":"Taxa de serviço")+" ("+Math.round(mTaxa()*100)+"%):* "+brl(mTotal()-mSub())+"\n*Total estimado:* "+brl(mTotal());
   else m+="\n\nVamos escolher os pratos na hora.";
   m+="\n\n*Nome:* "+MS.nome.trim()+"\n*WhatsApp:* "+MS.tel.trim();m+="\n\nSei que o restaurante funciona sob encomenda e vou aguardar a confirmação do chef.";if(MS.obs.trim())m+="\n*Observações:* "+MS.obs.trim();return m}
@@ -2442,9 +2467,9 @@ $("#mesa").addEventListener("click",function(e){var t=e.target;
   var st=t.closest("[data-st]");if(st){mMuda(st.dataset.st,+st.dataset.d);var y=$("#m-corpo").scrollTop;mDesenha();$("#m-corpo").scrollTop=y;pDesenha();return}
   var mo=t.closest("[data-modo]");if(mo){MS.modo=mo.dataset.modo;mDesenha();return}
   var qd=t.closest("[data-quando]");if(qd){MS.quando=qd.dataset.quando;mDesenha();return}
-  var tu=t.closest("[data-turno]");if(tu){if(MS.turno!==tu.dataset.turno)MS.hora="";MS.turno=tu.dataset.turno;mDesenha();return}
+  var tu=t.closest("[data-turno]");if(tu&&!tu.disabled){if(MS.turno!==tu.dataset.turno)MS.hora="";MS.turno=tu.dataset.turno;mDesenha();return}
   var dd=t.closest("[data-dia]");if(dd){MS.data=dd.dataset.dia;var sl=$("#mesa .m-dias").scrollLeft,y=$("#m-corpo").scrollTop;mDesenha();$("#mesa .m-dias").scrollLeft=sl;$("#m-corpo").scrollTop=y;return}
-  var h=t.closest("[data-hora]");if(h){MS.hora=h.dataset.hora;mDesenha();return}
+  var h=t.closest("[data-hora]");if(h&&!h.disabled){MS.hora=h.dataset.hora;mDesenha();return}
   if(t.closest("#m-mais")){fechaMesa();if(!document.documentElement.classList.contains("pg-rest")){location.href="/restaurante#pedir";return}$("#pedir").scrollIntoView({behavior:REDUZ?"auto":"smooth"});return}
   if(t.closest("#m-ok")){mpasso++;mDesenha();$("#m-corpo").scrollTop=0;return}
   if(t.closest("#m-v")){mpasso--;mDesenha();return}
