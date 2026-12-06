@@ -141,6 +141,8 @@ export default async function handler(req, res) {
          where leads.status in ('novo','contatado')`,
         [id, nome, tel, txt(b.cidade, 60), ci, co, Math.min(60, parseInt(b.adultos) || 0), Math.min(60, parseInt(b.criancas) || 0),
          JSON.stringify(itens), Math.max(0, Math.min(1e6, Number(b.valor) || 0)), txt(b.obs, 400), Math.min(4, parseInt(b.etapa) || 1), !!b.enviado, cidade]);
+      const MOT = ["descanso","lua_de_mel","familia","casal","aniversario","amigos","evento","trabalho","outro"];
+      if (MOT.includes(b.motivo)) await q(`update leads set motivo = $2 where id = $1`, [id, b.motivo]).catch(() => {});
       console.log("lead salvo", { novo: !existe, etapa: b.etapa, enviado: !!b.enviado });
       if (b.enviado && tel.length >= 10) await guardaContato({ nome, telefone: tel, origem: "hospedagem", idioma: b.idioma, ...local(req, b.tz), fonte: fonteDe(b.r),
         detalhe: "Hospedagem" + (ci && co ? ` de ${ci.split("-").reverse().join("/")} a ${co.split("-").reverse().join("/")}` : "") + `, ${parseInt(b.adultos) || 0} adultos` + ((parseInt(b.criancas) || 0) ? ` e ${parseInt(b.criancas)} crianças` : "") });

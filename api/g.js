@@ -12,6 +12,7 @@ import { channexOn, listas as cxListas, enviaARI, puxaReservas } from "./_channe
 const D = ["dono"], DR = ["dono", "recepcao"], T = ["dono", "recepcao", "equipe"];
 // Áreas que o dono libera para cada pessoa (Ajustes › Usuários). Dono vê tudo.
 // Sem áreas marcadas, vale o padrão do papel.
+const MOTIVOS = ["descanso","lua_de_mel","familia","casal","aniversario","amigos","evento","trabalho","outro"];
 const AREAS = ["mapa", "reservas", "leads", "contatos", "consumo", "pagamentos", "tarefas", "tarefas_gerir", "relatorios", "caixa", "ajustes", "duvidas"];
 const AREAS_PADRAO = { recepcao: ["mapa", "reservas", "leads", "contatos", "consumo", "pagamentos", "tarefas", "tarefas_gerir"], equipe: ["consumo", "tarefas"] };
 const so_dono = ["usuario_salvar", "pagamento_del", "lead_del"];
@@ -109,7 +110,7 @@ const ACOES = {
     const d = isData(b.data) ? b.data : hoje();
     const dinheiro = areasDe(u).includes("pagamentos");
     const [chegadas, saidas, hospedados, cafe, tarefas, leads, receber] = await Promise.all([
-      q(`select r.id, r.codigo, r.status, r.origem, h.nome, h.telefone, r.adultos, r.criancas, r.checkout,
+      q(`select r.id, r.codigo, r.status, r.origem, h.nome, h.telefone, r.adultos, r.criancas, r.checkout, to_jsonb(r)->>'motivo' motivo,
                 (select string_agg(qt.nome, ', ' order by qt.ordem) from ocupacoes o join quartos qt on qt.id = o.quarto_id where o.reserva_id = r.id and o.ativo) quartos
            from reservas r join hospedes h on h.id = r.hospede_id where r.checkin = $1 and r.status in ('pre','confirmada','hospedada') order by h.nome`, [d]),
       q(`select r.id, r.codigo, r.status, h.nome, ${FIN},
@@ -204,6 +205,7 @@ const ACOES = {
     if (dados) p.acompanhantes = dados.map((x) => x.nome).join("\n").slice(0, 1000);
     const r = await q1(`select reserva_salvar($1::jsonb, $2) r`, [JSON.stringify(p), u.id], u.id);
     if (dados) await salvaDados(r.r.id, dados, u.id);
+    if (b.motivo !== undefined) await q(`update reservas set motivo = $2 where id = $1`, [r.r.id, umDe(b.motivo, ["", ...MOTIVOS], "")], u.id).catch(() => {});
     const nasc = String(h.nascimento || "");
     if (/^\d{4}-\d{2}-\d{2}$/.test(nasc) && nasc >= "1900-01-01" && nasc <= new Date().toISOString().slice(0, 10)) {
       try { await q(`update hospedes h set nascimento = $2::date from reservas r where r.id = $1 and h.id = r.hospede_id`, [r.r.id, nasc], u.id); }
@@ -270,7 +272,7 @@ const ACOES = {
     const ini = isData(b.ini) ? b.ini : "1900-01-01", fim = isData(b.fim) ? b.fim : "2999-12-31";
     const st = STATUS.includes(b.status) ? b.status : null, og = ORIGENS.includes(b.origem) ? b.origem : null;
     return { itens: await q(
-      `select r.id, r.codigo, r.status, r.origem, r.grupo_nome, r.checkin, r.checkout, r.adultos, r.criancas, h.nome, h.telefone, ${FIN},
+      `select r.id, r.codigo, r.status, r.origem, r.grupo_nome, to_jsonb(r)->>'motivo' motivo, r.checkin, r.checkout, r.adultos, r.criancas, h.nome, h.telefone, ${FIN},
               (select string_agg(qt.nome, ', ' order by qt.ordem) from ocupacoes o join quartos qt on qt.id = o.quarto_id where o.reserva_id = r.id and o.ativo) quartos
          from reservas r join hospedes h on h.id = r.hospede_id
         where ($1 = '' or h.nome ilike '%' || $1 || '%' or h.telefone like '%' || regexp_replace($1, '\\D', '', 'g') || '%' and length(regexp_replace($1, '\\D', '', 'g')) >= 4 or r.codigo = upper($1) or r.grupo_nome ilike '%' || $1 || '%')

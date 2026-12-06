@@ -249,7 +249,7 @@
       else { var hh = byId(db.hospedes, hid); hh.nome = h.nome; if (tel) hh.telefone = tel; ["email", "documento", "cidade", "nascimento"].forEach(function (k) { if (h[k]) hh[k] = h[k]; }); }
       if (!r) { r = { id: ++db.seq.reservas, codigo: codigo(), criado_em: new Date().toISOString(), criado_por: u && u.id, status: b.status || "pre", desconto: 0, sinal_previsto: 0, condicoes_pagamento: "", obs: "", grupo_nome: "", motivo_status: "" }; db.reservas.push(r); }
       r.hospede_id = hid; r.origem = b.origem || r.origem || "whatsapp"; if (b.status) r.status = b.status;
-      ["grupo_nome", "condicoes_pagamento", "obs", "acompanhantes"].forEach(function (k) { if (b[k] !== undefined) r[k] = b[k]; });
+      ["grupo_nome", "condicoes_pagamento", "obs", "acompanhantes", "motivo"].forEach(function (k) { if (b[k] !== undefined) r[k] = b[k]; });
       if (Array.isArray(b.acompanhantes_dados)) { r.acompanhantes_dados = demoAcomp(b.acompanhantes_dados); r.acompanhantes = r.acompanhantes_dados.map(function (x) { return x.nome; }).join("\n"); }
       ["desconto", "sinal_previsto"].forEach(function (k) { if (b[k] !== undefined && b[k] !== "") r[k] = +b[k] || 0; });
       if (b.lead_id) { r.lead_id = b.lead_id; var l = db.leads.filter(function (x) { return x.id === b.lead_id; })[0]; if (l) { l.status = "convertido"; l.reserva_id = r.id; } }
@@ -521,6 +521,7 @@
       if (l && ["convertido", "perdido"].indexOf(l.status) >= 0) return;
       if (!l) { l = { id: b.id, status: "novo", criado_em: new Date().toISOString(), enviado: false, etapa: 1 }; db.leads.push(l); }
       Object.assign(l, { nome: b.nome || l.nome || "", telefone: String(b.telefone || "").replace(/\D/g, "") || l.telefone || "", cidade: b.cidade || l.cidade || "", checkin: b.checkin || l.checkin, checkout: b.checkout || l.checkout, adultos: +b.adultos || 0, criancas: +b.criancas || 0, itens: b.itens || [], valor_estimado: +b.valor || 0, obs: b.obs || "", etapa: Math.max(l.etapa || 1, +b.etapa || 1), enviado: l.enviado || !!b.enviado, enviado_em: l.enviado_em || (b.enviado ? new Date().toISOString() : null), atualizado_em: new Date().toISOString() });
+      if (b.motivo) l.motivo = b.motivo;
       if (b.enviado && String(b.telefone || "").replace(/\D/g, "").length >= 10) guardaContato(db, { nome: b.nome, telefone: b.telefone, origem: "hospedagem", idioma: b.idioma, detalhe: "Hospedagem" + (b.checkin && b.checkout ? " de " + b.checkin.split("-").reverse().join("/") + " a " + b.checkout.split("-").reverse().join("/") : "") + ", " + (+b.adultos || 0) + " adultos" + ((+b.criancas) ? " e " + b.criancas + " crianças" : "") });
       save();
     }

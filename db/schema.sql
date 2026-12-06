@@ -276,6 +276,8 @@ alter table reservas add column if not exists ficha_em timestamptz;
 alter table reservas add column if not exists ficha_conferida_em timestamptz;
 alter table reservas add column if not exists acompanhantes_dados jsonb not null default '[]';   -- demais hóspedes: nome, documento, nascimento, parentesco
 alter table hospedes add column if not exists nascimento date;   -- data de nascimento do titular
+alter table reservas add column if not exists motivo text not null default '';  -- motivo da estadia (lua de mel, família, descanso…)
+alter table leads add column if not exists motivo text not null default '';
 
 -- ---------- Calendário de preços: valor definido pelo dono para um dia (diária para 2 pessoas) ----------
 create table if not exists precos_dia (
