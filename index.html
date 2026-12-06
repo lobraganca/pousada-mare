@@ -1559,8 +1559,8 @@ html.ja-viu .lg-hero-w::before{animation-delay:.2s}
 .barra .btn{background:#4BE3B4!important;color:#063B46!important;font-weight:800!important;box-shadow:0 10px 24px -12px rgba(75,227,180,.9),inset 0 1px 0 rgba(255,255,255,.5)!important;animation:none!important}
 .barra .btn:hover{background:#6FF0C8!important;transform:translateY(-1px)}
 /* espaço entre a reserva e a faixa de ícones (piscina, café…) que sobe por cima da abertura */
-.barra{bottom:62px!important}
-@media (max-width:900px){.barra{bottom:36px!important}}
+/* a caixa de estadia encosta na faixa de ícones (sem respiro); a distância acompanha a sobreposição da faixa */
+.barra{bottom:calc(var(--dq-sob,46px) + 6px)!important}
 .barra{padding:4px!important;gap:4px!important}
 .barra button.cp-uni{padding:2px 4px!important;gap:8px!important}
 .barra .cp-uni .ic{width:34px!important;height:34px!important}
@@ -2589,9 +2589,15 @@ f.querySelector(".fa").addEventListener("click",function(e){mv(e,-1)});f.querySe
 var n=0,run=function(){trilhos();fotos();if(++n<12)setTimeout(run,700)};run();
 new MutationObserver(function(){trilhos();fotos()}).observe(document.body,{childList:true,subtree:true})})();
 </script>
+<script>/* Página do restaurante: o cardápio vem primeiro e a página abre no topo */
+(function(){if(!document.documentElement.classList.contains("pg-rest"))return;
+var pd=document.getElementById("pedir"),vt=document.querySelector("#restaurante .volta-inicio");if(pd&&vt&&vt.parentNode)vt.parentNode.insertBefore(pd,vt.nextSibling);
+if(location.hash==="#pedir"){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+var topo=function(){window.scrollTo(0,0)};topo();addEventListener("load",function(){setTimeout(topo,0)})})();
+</script>
 <script>/* mede quanto da faixa de ícones fica abaixo da abertura, para as duas caberem na tela */
 (function(){var dq=document.getElementById("destaques"),ab=document.getElementById("inicio");if(!dq||!ab)return;
-function mede(){var m=parseFloat(getComputedStyle(dq).marginTop)||0,v=Math.max(0,dq.offsetHeight+m)+12;document.documentElement.style.setProperty("--dq-vis",v+"px")}
+function mede(){var m=parseFloat(getComputedStyle(dq).marginTop)||0,v=Math.max(0,dq.offsetHeight+m)+12;document.documentElement.style.setProperty("--dq-vis",v+"px");document.documentElement.style.setProperty("--dq-sob",Math.max(0,-m)+"px")}
 mede();addEventListener("resize",mede);addEventListener("load",mede);if(window.ResizeObserver)new ResizeObserver(mede).observe(dq)})();
 </script>
 </body>
