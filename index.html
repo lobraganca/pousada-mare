@@ -1662,7 +1662,16 @@ html.pg-rest #restaurante{background:radial-gradient(70% 40% at 100% 0%,rgba(75,
 html.pg-rest #restaurante .agua-t{-webkit-text-stroke-color:rgba(11,59,69,.07)!important}
 html.pg-rest .pedir{background:#FFFCF6!important;border:1px solid #EADFCB!important;box-shadow:0 30px 60px -40px rgba(60,40,10,.45)!important;overflow:visible}
 html.pg-rest .pedir-topo{margin:calc(-1*clamp(18px,2.4vw,30px)) calc(-1*clamp(18px,2.4vw,30px)) 0;padding:clamp(22px,3vw,32px) clamp(18px,2.4vw,30px);border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0;
-  background:radial-gradient(80% 120% at 100% 0%,rgba(255,255,255,.6),transparent 60%),linear-gradient(135deg,#D8F7EA 0%,#BFF0DC 60%,#B3EBE0 100%);color:#0B3B45}
+  background:#C9F1E0;color:#0B3B45}
+/* faixa verde contínua do topo da página até o título do cardápio */
+html.pg-rest{background:#C9F1E0}
+html.pg-rest #restaurante{position:relative}
+html.pg-rest #restaurante::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--faixa,420px);background:#C9F1E0;z-index:0;pointer-events:none}
+html.pg-rest #restaurante>*{position:relative;z-index:1}
+html.pg-rest #restaurante>.agua-t{position:absolute}
+html.pg-rest .pedir{border-top-color:#C9F1E0!important}
+html.pg-rest #restaurante.c-areia::before{content:""!important;display:block!important;animation:none!important;background:#C9F1E0!important;-webkit-mask:none!important;mask:none!important;opacity:1!important;inset:0 0 auto 0!important;height:var(--faixa,420px)!important;transform:none!important}
+html.pg-rest #restaurante>.agua-t{display:none!important}
 html.pg-rest .pedir-topo h3{color:#0B3B45!important}
 
 html.pg-rest .pedir-topo p b{background:#1FAF7E!important;color:#fff!important}
@@ -2769,6 +2778,11 @@ document.querySelectorAll("[data-st]").forEach(function(tr){var cs=tr.querySelec
 var px=document.querySelector("[data-px]");if(!px)return;if(R){px.style.setProperty("--a",1);return}
 var pp=false;function abre(){pp=false;var b=px.getBoundingClientRect(),h=innerHeight,a=(h-b.top)/(h*.85);a=Math.max(0,Math.min(1,a));px.style.setProperty("--a",a.toFixed(3))}
 addEventListener("scroll",function(){if(!pp){pp=true;requestAnimationFrame(abre)}},{passive:true});addEventListener("resize",abre);abre()})();
+</script>
+<script>/* cardápio: a faixa verde do topo vai até o fim do título */
+(function(){if(!document.documentElement.classList.contains("pg-rest"))return;var s=document.getElementById("restaurante");
+function mede(){var tp=document.querySelector(".pedir-topo");if(!tp||!s)return;var y=tp.getBoundingClientRect().bottom-s.getBoundingClientRect().top;s.style.setProperty("--faixa",Math.round(y)+"px")}
+mede();addEventListener("load",mede);addEventListener("resize",mede);setTimeout(mede,800)})();
 </script>
 <script>/* mede quanto da faixa de ícones fica abaixo da abertura, para as duas caberem na tela */
 (function(){var dq=document.getElementById("destaques"),ab=document.getElementById("inicio");if(!dq||!ab)return;
