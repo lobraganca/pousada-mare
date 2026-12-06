@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script>try{if(sessionStorage.mareIntro)document.documentElement.classList.add("ja-viu");sessionStorage.mareIntro=1}catch(e){}</script>
 <script>if(/^\/restaurante\/?$/.test(location.pathname)||/[?&]pagina=restaurante/.test(location.search))document.documentElement.classList.add("pg-rest")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1056,6 +1057,27 @@ html.pg-rest header nav a{color:var(--tx)}html.pg-rest header nav a.on{backgroun
   .gota{display:none}
 }
 .galeria-c.parada .gal-in{animation-play-state:paused}
+/* logo da abertura sem cartão: branca, grande, direto sobre a foto */
+.lg-hero-w{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important}
+.lg-hero-w .lg-hero{width:clamp(260px,34vw,480px);filter:drop-shadow(0 6px 30px rgba(0,0,0,.45))}
+.lg-hero-w .lg-hero path{stroke:#fff!important}
+.lg-hero-w .lg-hero path:first-of-type{stroke:#7FF0CC!important}
+.lg-hero-w .lg-hero .t1{fill:#fff!important}
+@media (max-width:640px){.lg-hero-w .lg-hero{width:min(74vw,300px)}}
+/* abertura: a maré cobre a tela e baixa, revelando a pousada */
+.mare-intro{position:absolute;inset:-2px 0 0;z-index:5;pointer-events:none;background:linear-gradient(180deg,#0E7F98 0%,#0B5566 55%,#0B3B45 100%);animation:mi-baixa 2.6s .5s cubic-bezier(.7,0,.25,1) forwards}
+.mare-intro .mi-onda{position:absolute;left:0;bottom:100%;width:200%;height:clamp(60px,9vw,120px);margin-bottom:-2px;animation:onda-corre 3.2s linear infinite}
+.mare-intro .mi-onda path{fill:#0E7F98}
+.mare-intro .mi-onda.b{height:clamp(80px,12vw,160px);animation-duration:4.6s;animation-direction:reverse;opacity:.45}
+.mare-intro .mi-onda.b path{fill:#4BE3B4}
+.mi-txt{position:absolute;left:0;right:0;top:46%;text-align:center;color:rgba(255,255,255,.85);font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.4vw,30px);animation:mi-txt 2.6s ease forwards}
+@keyframes mi-baixa{0%{transform:translateY(0)}100%{transform:translateY(calc(100% + 170px))}}
+@keyframes mi-txt{0%{opacity:0;transform:translateY(8px)}25%{opacity:1;transform:none}60%{opacity:1}100%{opacity:0}}
+html.ja-viu .mare-intro{display:none}
+@media (prefers-reduced-motion:reduce){.mare-intro{display:none}}
+/* logo só aparece depois que a maré baixa */
+.lg-hero-w{animation-delay:1.9s!important}.lg-hero-w .lg-hero path{animation-delay:2.2s!important}
+html.ja-viu .lg-hero-w{animation-delay:.2s!important}html.ja-viu .lg-hero-w .lg-hero path{animation-delay:.5s!important}
 </style>
 </head>
 <body>
@@ -1072,12 +1094,12 @@ html.pg-rest header nav a{color:var(--tx)}html.pg-rest header nav a.on{backgroun
 
 <section class="abertura" id="inicio">
   <div class="fundo" id="fundo"></div>
+  <div class="mare-intro" aria-hidden="true"><svg class="mi-onda b" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60 C 240 0 480 0 720 60 S 1200 120 1440 60 S 1920 0 2160 60 S 2640 120 2880 60 V120 H0Z"/></svg><svg class="mi-onda" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60 C 240 0 480 0 720 60 S 1200 120 1440 60 S 1920 0 2160 60 S 2640 120 2880 60 V120 H0Z"/></svg><span class="mi-txt">a maré está baixando…</span></div>
   <div class="selo-mare" id="selo-mare"><i></i><span>Agora em Cumuru</span></div>
   <div class="txt">
     <svg class="risco" viewBox="0 0 200 24" aria-hidden="true"><path d="M4 12c12-14 24-14 36 0s24 14 36 0 24-14 36 0 24 14 36 0 24-14 36 0" fill="none" stroke="#4BE3B4" stroke-width="4" stroke-linecap="round"/></svg>
     <h1 class="so-leitor">Pousada Maré</h1>
     <p class="sub">Pé na areia em Cumuruxatiba, Bahia</p>
-<div class="inclui"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 10h12v4a6 6 0 0 1-6 6h0a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M9 3c0 1.5 1.5 1.5 1.5 3M13 3c0 1.5 1.5 1.5 1.5 3"/></svg>Café da manhã incluído</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h13v3a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z"/><path d="M17 10h1a2.5 2.5 0 0 1 0 5h-1.5M3 21h17"/></svg>Chá da tarde de cortesia</span></div>
   </div>
   <a class="mesa-chip" href="#pedir">Pedir no restaurante</a>
   <canvas id="mar-c" aria-hidden="true"></canvas>

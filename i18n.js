@@ -26,6 +26,7 @@
   var D = {
 
     /* redesenho: um dia, piscina, acessibilidade, reserva de mesa */
+    "a maré está baixando…": ["la marea está bajando…", "the tide is going out…"],
     "Ver o cardápio e pedir": ["Ver el menú y pedir", "See the menu and order"],
     "‹ Voltar para a pousada": ["‹ Volver a la posada", "‹ Back to the inn"],
     "De onde você sai?": ["¿Desde dónde sales?", "Where are you coming from?"],
