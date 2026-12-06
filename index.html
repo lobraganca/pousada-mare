@@ -1835,6 +1835,14 @@ html.pg-rest .volta-inicio{padding:7px 14px 7px 10px!important;font-size:14px!im
 
 /* abertura sem as ondas da maré por cima do vídeo e das fotos */
 .abertura #mar-c,.abertura .mar-css{display:none!important}
+
+/* barra flutuante: escondida de verdade na primeira tela (também no iPhone), aparece ao rolar */
+body:not(.rolou) .fixa{transform:translateY(calc(100% + 60px + env(safe-area-inset-bottom)))!important;opacity:0;pointer-events:none}
+.fixa{transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s!important}
+
+/* aviso de encomenda na página inicial: uma linha discreta */
+.st-rest .encomenda{display:inline-block;background:none!important;border:0!important;padding:0 0 0 24px!important;margin:10px 0 0!important;font-size:13.5px!important;line-height:1.4}
+.st-rest .encomenda::before{left:0!important;top:1px!important;width:17px!important;height:17px!important}
 /* janela do pedido do restaurante: para hoje, refeição, horário e pessoas sem quebrar */
 #mesa .m-hoje{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:0 0 14px;border-radius:14px;background:#274851;color:#fff}
 #mesa .m-hoje b{font-size:15px}#mesa .m-hoje span{font-size:14px;color:#BFF5E4;text-transform:capitalize}
@@ -2009,7 +2017,7 @@ html.pg-rest .volta-inicio{padding:7px 14px 7px 10px!important;font-size:14px!im
   <div class="wrap">
     <a class="volta-inicio" href="/">‹ Voltar para a pousada</a>
     <div class="st st-rest">
-      <div class="st-topo surge"><p class="etiqueta">Restaurante Maré</p><h2>Do mar <em>para a mesa</em></h2><p class="lede">Bahia, Espanha e Minas na cozinha do Isidro, com peixe e frutos do mar da região. Aberto também a quem não está hospedado.</p><p class="encomenda"><b>Sob encomenda.</b> Faça o pedido com antecedência e aguarde a confirmação do chef pelo WhatsApp.</p></div>
+      <div class="st-topo surge"><p class="etiqueta">Restaurante Maré</p><h2>Do mar <em>para a mesa</em></h2><p class="lede">Bahia, Espanha e Minas na cozinha do Isidro, com peixe e frutos do mar da região. Aberto também a quem não está hospedado.</p><p class="encomenda"><b>Sob encomenda.</b> O chef confirma pelo WhatsApp.</p></div>
       <div class="st-trilho" data-st><figure class="st-c"><img alt="Mesas no jardim do restaurante" data-src="/img/nova/jardim-mesas.jpg"><figcaption><small>Almoço · 12h às 15h</small><b>Mesa no jardim, de frente para o mar</b></figcaption></figure><figure class="st-c"><img alt="Paella de frutos do mar com camarões e vieiras" data-src="/img/nova/paella-mar.jpg"><figcaption><small>Jantar · pedidos das 15h às 19h</small><b>A paella da família do Isidro</b></figcaption></figure><figure class="st-c"><img alt="Espaguete com polvo, camarão, mexilhão e lula" data-src="/img/nova/massa-frutos-mar.jpg"><figcaption><small>Frutos do mar</small><b>Peixe e frutos do mar da região</b></figcaption></figure><figure class="st-c"><img alt="Ceviche de peixe com torradas e pepino" data-src="/img/nova/ceviche.jpg"><figcaption><small>Petiscos</small><b>Ceviche de peixe com torradas</b></figcaption></figure><figure class="st-c"><img alt="Pratos com arroz, feijão, fritas e salada" data-src="/img/nova/prato-feito.jpg"><figcaption><small>Pratos individuais</small><b>Arroz, feijão, fritas e salada</b></figcaption></figure><figure class="st-c"><img alt="A pousada à noite" data-src="/img/nova/noite-fachada.jpg"><figcaption><small>Serviço de quarto</small><b>O pedido chega na sua suíte</b></figcaption></figure><figure class="st-c"><img alt="Frutas do café da manhã" data-src="/img/nova/frutas.jpg"><figcaption><small>Café da manhã</small><b>Incluído na diária</b></figcaption></figure></div>
       <div class="st-pe"><div class="st-dots" aria-hidden="true"></div><div class="btns"><a class="btn" href="#pedir" data-vai-cardapio>Ver o cardápio e pedir</a><button class="btn linha" data-mesa>Reservar mesa</button></div></div>
     </div>
