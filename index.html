@@ -1750,6 +1750,12 @@ html.pg-rest header:not(.solido){background:rgba(255,255,255,.92)!important}
 html.pg-rest .pedir-topo{position:relative;overflow:hidden;padding-bottom:64px!important}
 html.pg-rest .pedir-topo>div{position:relative;z-index:1}
 #cd-mar{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:78px;pointer-events:none;z-index:0}
+
+.encomenda{display:block;position:relative;margin:12px 0 0;padding:10px 12px 10px 38px;border-radius:14px;background:#FFF3DF;color:#7A4A12;font-size:14px;line-height:1.45;border:1px solid #F3D9AE}
+.encomenda::before{content:"";position:absolute;left:12px;top:12px;width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center/contain no-repeat}
+.encomenda b{color:#5E3608}
+html.pg-rest .pedir-topo .encomenda{background:rgba(255,243,223,.12);border-color:rgba(255,243,223,.28);color:#FFE7BF}
+html.pg-rest .pedir-topo .encomenda b{color:#fff!important;background:none!important;display:inline!important;width:auto!important;height:auto!important;font-size:inherit!important;vertical-align:baseline!important}
 /* Restaurante e Piscina: fotos grandes que deslizam com o dedo (a do centro cresce) e foto da piscina que se abre ao rolar */
 .st-topo{max-width:640px}
 .st-topo h2 em,.px-txt h2 em{font-style:italic;color:#0A97B4}
@@ -1902,12 +1908,12 @@ html.pg-rest .pedir-topo>div{position:relative;z-index:1}
   <div class="wrap">
     <a class="volta-inicio" href="/">‹ Voltar para a pousada</a>
     <div class="st st-rest">
-      <div class="st-topo surge"><p class="etiqueta">Restaurante Maré</p><h2>Do mar <em>para a mesa</em></h2><p class="lede">Bahia, Espanha e Minas na cozinha do Isidro, com peixe e frutos do mar da região. Aberto também a quem não está hospedado.</p></div>
+      <div class="st-topo surge"><p class="etiqueta">Restaurante Maré</p><h2>Do mar <em>para a mesa</em></h2><p class="lede">Bahia, Espanha e Minas na cozinha do Isidro, com peixe e frutos do mar da região. Aberto também a quem não está hospedado.</p><p class="encomenda"><b>Sob encomenda.</b> Faça o pedido com antecedência e aguarde a confirmação do chef pelo WhatsApp.</p></div>
       <div class="st-trilho" data-st><figure class="st-c"><img alt="Mesas no jardim do restaurante" data-src="/img/nova/jardim-mesas.jpg"><figcaption><small>Almoço · 12h às 15h</small><b>Mesa no jardim, de frente para o mar</b></figcaption></figure><figure class="st-c"><img alt="Salão do restaurante" data-src="/img/nova/restaurante.jpg"><figcaption><small>Jantar · pedidos das 15h às 19h</small><b>A paella da família do Isidro</b></figcaption></figure><figure class="st-c"><img alt="Cadeiras na areia sob a amendoeira" data-src="/img/nova/mar-amendoeira.jpg"><figcaption><small>À tarde</small><b>Petiscos na areia, sob a amendoeira</b></figcaption></figure><figure class="st-c"><img alt="A pousada à noite" data-src="/img/nova/noite-fachada.jpg"><figcaption><small>Serviço de quarto</small><b>O pedido chega na sua suíte</b></figcaption></figure><figure class="st-c"><img alt="Frutas do café da manhã" data-src="/img/nova/frutas.jpg"><figcaption><small>Café da manhã</small><b>Incluído na diária</b></figcaption></figure></div>
       <div class="st-pe"><div class="st-dots" aria-hidden="true"></div><div class="btns"><a class="btn" href="#pedir" data-vai-cardapio>Ver o cardápio e pedir</a><button class="btn linha" data-mesa>Reservar mesa</button></div></div>
     </div>
     <div class="pedir" id="pedir">
-      <div class="pedir-topo"><canvas id="cd-mar" aria-hidden="true"></canvas><div><h3>Cardápio</h3><p>Toque no <b>+</b> para montar seu pedido. No fim, você escolhe mesa ou suíte e envia pelo WhatsApp.</p></div></div>
+      <div class="pedir-topo"><canvas id="cd-mar" aria-hidden="true"></canvas><div><h3>Cardápio</h3><p>Toque no <b>+</b> para montar seu pedido. No fim, você escolhe mesa ou suíte e envia pelo WhatsApp.</p><p class="encomenda"><b>Sob encomenda.</b> A reserva só fica confirmada depois que o chef responder.</p></div></div>
 
 <div class="cd-fixo">
       <label class="cd-busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="cd-q" type="search" placeholder="Buscar prato ou bebida" autocomplete="off"></label>
@@ -2414,7 +2420,7 @@ function mDesenha(){
       (MS.modo==="mesa"?'<div class="lin-res"><span>Mesa</span><b>'+esc(mDataTxt())+', '+MS.hora+'</b></div><div class="lin-res"><span>Pessoas</span><b>'+mPes()+'</b></div>':'<div class="lin-res"><span>Entrega na suíte</span><b>'+esc(MS.suite)+', '+(MS.quando==="agora"?mT("o quanto antes"):MS.qhora)+'</b></div>')+
       l.map(function(x){return'<div class="lin-res"><span>'+x.q+'× '+esc(mNome(x))+'</span><b>'+(+x.p.preco?brl(x.p.preco*x.q):"consulte")+'</b></div>'}).join("")+
       (l.length?'<div class="lin-res"><span>'+mT(MS.modo==="suite"?"Taxa do serviço de quarto":"Taxa de serviço")+' ('+Math.round(tx*100)+'%)</span><b>'+brl(mTotal()-mSub())+'</b></div><div class="lin-res t"><span>Total estimado</span><b>'+brl(mTotal())+'</b></div>':"")+
-      '<p class="calmo">O restaurante confirma pelo WhatsApp. Alguns itens dependem de consulta prévia; o pagamento é feito no restaurante ou na conta da suíte.</p><p style="font-size:13px;color:var(--muted)">Seu nome e WhatsApp ficam com a pousada só para falar com você sobre reservas. <a href="/privacidade.html" target="_blank">Política de Privacidade</a></p>';
+      '<p class="encomenda"><b>'+mT("Sob encomenda.")+'</b> '+mT("O pedido e a mesa só ficam confirmados depois que o chef responder pelo WhatsApp. Alguns itens dependem de disponibilidade; o pagamento é feito no restaurante ou na conta da suíte.")+'</p><p style="font-size:13px;color:var(--muted)">Seu nome e WhatsApp ficam com a pousada só para falar com você sobre reservas. <a href="/privacidade.html" target="_blank">Política de Privacidade</a></p>';
     ok=MS.nome.trim().length>1&&MS.tel.replace(/\D/g,"").length>=10;
     pe.innerHTML='<button class="link" id="m-v">Voltar</button><div class="tot"><span>'+mT(ok?"Tudo pronto":"Preencha nome e WhatsApp")+'</span></div><button class="act" id="m-env" style="background:#1FAF5C"'+(ok?"":" disabled")+'>Enviar pelo WhatsApp</button>';
   }else{
@@ -2427,7 +2433,7 @@ function mMensagem(){var l=mPratos(),m;
   else m="Olá! Sou hóspede e gostaria de pedir pelo serviço de quarto.\n\n*Suíte:* "+MS.suite.trim()+"\n*Para:* "+(MS.quando==="agora"?"o quanto antes":MS.qhora);
   if(l.length)m+="\n\n*Pedido:*\n"+l.map(function(x){return x.q+"× "+mNome(x)+(+x.p.preco?" ("+brl(x.p.preco*x.q)+")":"")}).join("\n")+"\n*Subtotal:* "+brl(mSub())+"\n*"+(MS.modo==="suite"?"Taxa do serviço de quarto":"Taxa de serviço")+" ("+Math.round(mTaxa()*100)+"%):* "+brl(mTotal()-mSub())+"\n*Total estimado:* "+brl(mTotal());
   else m+="\n\nVamos escolher os pratos na hora.";
-  m+="\n\n*Nome:* "+MS.nome.trim()+"\n*WhatsApp:* "+MS.tel.trim();if(MS.obs.trim())m+="\n*Observações:* "+MS.obs.trim();return m}
+  m+="\n\n*Nome:* "+MS.nome.trim()+"\n*WhatsApp:* "+MS.tel.trim();m+="\n\nSei que o restaurante funciona sob encomenda e vou aguardar a confirmação do chef.";if(MS.obs.trim())m+="\n*Observações:* "+MS.obs.trim();return m}
 function abreMesa(turno){if(turno&&TURNOS[turno]){MS.modo="mesa";if(MS.turno!==turno){MS.turno=turno;MS.hora=""}}mpasso=1;$("#veu").classList.add("on");$("#mesa").classList.add("on");document.body.style.overflow="hidden";mDesenha()}
 function fechaMesa(){$("#mesa").classList.remove("on");if(!$("#reserva").classList.contains("on"))$("#veu").classList.remove("on");if(!$("#cardapio").classList.contains("on"))document.body.style.overflow=""}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-mesa]");if(!b)return;e.preventDefault();$("#menu-tela").classList.remove("on");if($("#cardapio").classList.contains("on"))fechaCardapio();abreMesa(b.dataset.mesa)});
