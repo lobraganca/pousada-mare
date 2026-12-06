@@ -562,6 +562,8 @@
     "pedidos 15h às 19h": ["pedidos de 15h a 19h", "orders 3pm to 7pm"],
     "Aberto também a quem não está hospedado. Servimos na mesa, na suíte ou na areia.": ["Abierto también a quien no se hospeda. Servimos en la mesa, en la suite o en la arena.", "Also open to non-guests. We serve at the table, in your suite or on the sand."],
     "Um mergulho": ["Un chapuzón", "A dip"], "entre as amendoeiras": ["entre los almendros", "among the almond trees"],
+    "Cardápio": ["Menú", "Menu"], "Escolha:": ["Elige:", "Choose:"], "Taxas e regras do restaurante": ["Tasas y reglas del restaurante", "Restaurant fees and rules"],
+    "Toque no": ["Toca el", "Tap"], "para montar seu pedido. No fim, você escolhe mesa ou suíte e envia pelo WhatsApp.": ["para armar tu pedido. Al final eliges mesa o suite y lo envías por WhatsApp.", "to build your order. At the end, choose table or suite and send it on WhatsApp."],
     "Para provar": ["Para probar", "Worth trying"], "pedidos das 15h às 19h": ["pedidos de 15h a 19h", "orders 3pm to 7pm"],
     "Qual a ocasião?": ["¿Cuál es la ocasión?", "What's the occasion?"], "(opcional)": ["(opcional)", "(optional)"],
     "Descanso": ["Descanso", "Rest"], "Lua de mel": ["Luna de miel", "Honeymoon"], "Passeio em família": ["Paseo en familia", "Family trip"],

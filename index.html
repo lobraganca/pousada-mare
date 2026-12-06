@@ -1620,6 +1620,40 @@ html.pg-rest #restaurante{padding-top:150px!important}
 .polas .leg-f{position:absolute;left:0;right:0;bottom:-28px;text-align:center;background:none!important;color:#0B3B45!important;font-family:var(--serif);font-style:italic;font-size:15px;padding:0!important;box-shadow:none!important;backdrop-filter:none!important}
 @media (max-width:620px){.boias{grid-template-columns:repeat(4,1fr)!important;gap:4px!important}.boias li svg{padding:13px;width:22px!important;height:22px!important}.boias li span{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.pis-agua i,.boias li svg{animation:none}}
+
+/* Cardápio limpo: busca e abas fixas, pratos em linhas com botão + */
+html.pg-rest #restaurante .rx,html.pg-rest .cafe-g{display:none!important}
+html.pg-rest #restaurante{overflow:visible!important;overflow-x:clip!important}
+.pedir-topo h3{font-size:clamp(30px,3vw,38px)!important;margin:0}
+.pedir-topo p{font-size:15px;color:var(--muted);margin:6px 0 0}
+.pedir-topo p b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#0A97B4;color:#fff;font-size:15px;line-height:1;vertical-align:-3px}
+.cd-fixo{position:sticky;top:98px;z-index:6;margin:14px calc(-1*clamp(18px,2.4vw,30px)) 0;padding:10px clamp(18px,2.4vw,30px) 6px;background:#F3F8F6;border-bottom:1px solid rgba(11,59,69,.08);box-shadow:0 8px 16px -14px rgba(11,59,69,.4)}
+.cd-fixo .cd-busca{margin:0 0 8px!important;height:44px!important;background:#fff!important}
+.cd-fixo .cats{position:static!important;margin:0!important;padding:0 0 4px!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.cd-fixo .cats button{padding:8px 14px!important;font-size:14px!important}
+.taxas-d{margin:12px 0 0;font-size:13.5px}
+.taxas-d summary{cursor:pointer;color:#077A92;font-weight:700;list-style:none}
+.taxas-d summary::-webkit-details-marker{display:none}
+.taxas-d summary::before{content:"i";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;font-size:11px;margin-right:7px;vertical-align:1px;font-style:italic}
+.taxas-d .taxas{margin-top:8px}
+.grp h4{font-size:24px!important}
+.grp-l{grid-template-columns:1fr 1fr!important;gap:0 28px!important}
+.item{display:flex!important;align-items:center!important;gap:14px!important;background:none!important;border:0!important;border-bottom:1px solid rgba(11,59,69,.1)!important;border-radius:0!important;box-shadow:none!important;padding:14px 0!important}
+.item.tem{box-shadow:none!important}
+.item-t{flex:1;min-width:0}
+.item-t b{display:block;font-size:16px!important;line-height:1.3}
+.item-t small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px!important;color:var(--muted);margin-top:2px}
+.item-t .item-p{display:block;margin-top:6px;font-weight:800;color:#0B3B45;font-size:15px!important}
+.item.tem .item-t b{color:#077A92}
+.mais{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#0A97B4;color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 8px 16px -10px rgba(10,151,180,.9);transition:transform .15s}
+.mais svg{width:20px;height:20px}.mais:active{transform:scale(.92)}
+.mais.tem{background:#0B3B45}.mais.tem b{font-size:16px}
+.item>.passo{flex:none}
+@media (max-width:760px){.grp-l{grid-template-columns:1fr!important}.cd-fixo{top:86px}}
+/* primeira tela: botão Reservar pulsando */
+.barra .btn{position:relative;animation:res-pulsa 2.2s ease-out infinite!important}
+@keyframes res-pulsa{0%{box-shadow:0 0 0 0 rgba(75,227,180,.75),0 10px 24px -12px rgba(75,227,180,.9)}70%{box-shadow:0 0 0 14px rgba(75,227,180,0),0 10px 24px -12px rgba(75,227,180,.9)}100%{box-shadow:0 0 0 0 rgba(75,227,180,0),0 10px 24px -12px rgba(75,227,180,.9)}}
+@media (prefers-reduced-motion:reduce){.barra .btn{animation:none!important}}
 /* Restaurante: fotos em fusão com o título por cima e as três cozinhas em desenho de linha */
 .rx{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
 .rx-foto{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -34px rgba(11,59,69,.6);background:#0B3B45}
@@ -1766,13 +1800,15 @@ html.pg-rest #restaurante{padding-top:150px!important}
       </div>
     </div>
     <div class="pedir" id="pedir">
-      <div class="pedir-topo"><div><h3>Monte seu pedido</h3>
-        <ol class="como-pede"><li><span class="ic-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-1.7 0-3 2.2-3 5s1.3 4 3 4v9"/></svg></span>Escolha os pratos</li><li><span class="ic-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>Mesa ou suíte</li><li><span class="ic-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span>Envie pelo WhatsApp</li></ol></div></div>
+      <div class="pedir-topo"><div><h3>Cardápio</h3><p>Toque no <b>+</b> para montar seu pedido. No fim, você escolhe mesa ou suíte e envia pelo WhatsApp.</p></div></div>
+
+<div class="cd-fixo">
       <label class="cd-busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="cd-q" type="search" placeholder="Buscar prato ou bebida" autocomplete="off"></label>
-      <nav class="cats" id="cats" aria-label="Partes do cardápio"></nav>
+      <nav class="cats" id="cats" aria-label="Partes do cardápio"></nav></div>
+      <details class="taxas-d"><summary>Taxas e regras do restaurante</summary><div class="taxas"><span>Taxa de serviço: 5% para hóspedes e 10% para visitantes.</span><span>Serviço de quarto: taxa de 10% sobre o consumo.</span><span>Taxa de rolha para visitantes (somente vinhos): R$ 25,00. Não é permitido trazer outras bebidas.</span><span>Alguns itens dependem de consulta prévia.</span></div></details>
       <div class="itens" id="itens"><p class="calmo">Carregando o cardápio…</p></div>
       <a class="volta-pedir" href="/">‹ Voltar para o site da pousada</a>
-      <div class="taxas"><b>Bom saber</b><span>Taxa de serviço: 5% para hóspedes e 10% para visitantes.</span><span>Serviço de quarto: taxa de 10% sobre o consumo.</span><span>Taxa de rolha para visitantes (somente vinhos): R$ 25,00. Não é permitido trazer outras bebidas.</span><span>Alguns itens dependem de consulta prévia.</span></div>
+
       <div class="pedido-barra" id="pbarra" hidden><div><b id="pb-n"></b><span id="pb-t"></span></div><button class="btn zapv" id="pb-ok">Ver pedido</button></div>
     </div>
     <div class="cafe-g">
@@ -2216,11 +2252,9 @@ function pDesenha(){var it=SITE.cardapio||[],gs=pGrupos();if(!$("#itens"))return
   var html=gs.map(function(g,gi){if(!q&&gi!==CAT)return"";var ls=it.map(function(p,i){return{p:p,i:i}}).filter(function(x){return(x.p.grupo||"Outros")===g&&bate(x.p)});if(!ls.length)return"";
     var dois=/2 pessoas/.test(g);
     return'<section class="grp" id="g-'+gi+'" data-gi="'+gi+'"><h4>'+esc(g.replace(/ \(2 pessoas\)/,""))+(dois?' <small>'+mT("para 2 pessoas")+'</small>':"")+'<span class="grp-n">'+ls.length+(ls.length>1?" "+mT("opções"):" "+mT("opção"))+'</span></h4><div class="grp-l">'+ls.map(function(x){var p=x.p,i=x.i,o=opc(p),n=pQtdItem(i),preco=+p.preco?brl(p.preco):mT("consulte");
-      var a;if(o.o.length)a='<button type="button" class="add2" data-esc="'+i+'">'+(n?mT("Mais um"):mT("Escolher"))+'</button>';
-      else a=n?mPasso(n,0,40,String(i),p.nome):'<button type="button" class="add2" data-add="'+i+'">'+mT("Adicionar")+'</button>';
-      var ls2=o.o.length?Object.keys(MS.pratos).filter(function(k){return k.indexOf(i+"|")===0}):[];
-      return'<article class="item'+(n?" tem":"")+'"><div class="item-t"><b>'+esc(p.nome)+'</b>'+(o.d?'<small>'+esc(o.d)+'</small>':"")+(o.o.length?'<small class="item-op">'+esc(o.o.join(" · "))+'</small>':"")+'</div><div class="item-a"><span class="item-p">'+preco+'</span>'+a+'</div>'+
-        (ls2.length?'<div class="item-l">'+ls2.map(function(k){return'<div><span>'+esc(k.split("|")[1])+'</span>'+mPasso(MS.pratos[k],0,40,k,p.nome)+'</div>'}).join("")+'</div>':"")+'</article>'}).join("")+'</div></section>'}).join("");
+      var a=(!o.o.length&&n)?mPasso(n,0,40,String(i),p.nome):'<button type="button" class="mais'+(n?" tem":"")+'" '+(o.o.length?'data-esc':'data-add')+'="'+i+'" aria-label="'+esc(mT("Adicionar")+" "+p.nome)+'">'+(n?'<b>'+n+'</b>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>')+'</button>';
+      var dsc=o.d||"";if(o.o.length)dsc=(dsc?dsc+" ":"")+mT("Escolha:")+" "+o.o.join(", ");
+      return'<article class="item'+(n?" tem":"")+'"><div class="item-t"><b>'+esc(p.nome)+'</b>'+(dsc?'<small>'+esc(dsc)+'</small>':"")+'<span class="item-p">'+preco+'</span></div>'+a+'</article>'}).join("")+'</div></section>'}).join("");
   $("#itens").innerHTML=html||'<p class="calmo">Nada encontrado para "'+esc(PQ)+'". Tente outra palavra.</p>';
   var n=mQtd(),b=$("#pbarra");b.hidden=!n||!PVIS;document.body.classList.toggle("com-pedido",!b.hidden);if(n){$("#pb-n").textContent=n+" "+mT(n>1?"itens no pedido":"item no pedido");$("#pb-t").textContent=brl(mSub())+" "+mT("sem a taxa de serviço")}
 }
