@@ -1147,6 +1147,31 @@ html.ja-viu .lg-hero-w .lg-hero{animation-delay:.3s}
 html.pg-rest .volta-inicio{padding:9px 16px 9px 12px;border-radius:999px;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.85);box-shadow:0 10px 24px -16px rgba(11,59,69,.5)}
 .volta-pedir{display:none}
 html.pg-rest .volta-pedir{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-weight:700;color:var(--turqE);text-decoration:none}
+/* piscina: foto grande com reflexo de água e cartão de vidro */
+.pis{display:grid;grid-template-columns:1.25fr 1fr;align-items:center}
+.pis-foto{position:relative;border-radius:30px;aspect-ratio:5/4;box-shadow:0 34px 70px -40px rgba(11,59,69,.65)}
+.pis-luz{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:soft-light;opacity:.85;background:radial-gradient(18% 14% at 30% 40%,rgba(255,255,255,.9),transparent 70%),radial-gradient(14% 10% at 62% 58%,rgba(255,255,255,.8),transparent 70%),radial-gradient(20% 12% at 48% 30%,rgba(127,240,204,.7),transparent 70%);background-size:140% 140%;animation:luz-agua 7s ease-in-out infinite alternate}
+@keyframes luz-agua{0%{background-position:0% 0%,100% 0%,50% 100%}100%{background-position:100% 60%,0% 100%,20% 0%}}
+.pis-card{position:relative;z-index:2;margin-left:-10%;padding:clamp(22px,3vw,38px);border-radius:28px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.8);box-shadow:0 1px 0 #fff inset,0 30px 60px -36px rgba(11,59,69,.55)}
+.pis-card h2{margin-top:6px}
+.pis-card .lede{margin-top:8px}
+.pis-ic{list-style:none;padding:0;margin:20px 0 22px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pis-ic li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);font-weight:700;font-size:14.5px;color:var(--oceano)}
+.pis-ic svg{flex:none;width:36px;height:36px;padding:7px;border-radius:12px;background:linear-gradient(150deg,rgba(10,151,180,.16),rgba(22,180,138,.14));color:var(--turqE)}
+.pis-fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(26px,3vw,40px)}
+.pis-fotos .ph{position:relative;border-radius:22px;aspect-ratio:4/5;box-shadow:0 24px 48px -32px rgba(11,59,69,.6)}
+.pis-fotos .ph:nth-child(even){margin-top:34px}
+@media (max-width:860px){
+  .pis{grid-template-columns:1fr}
+  .pis-foto{aspect-ratio:4/3.3;border-radius:24px}
+  .pis-card{margin:-60px 10px 0;padding:22px 18px}
+  .pis-ic{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pis-ic li{gap:8px;font-size:12.5px;line-height:1.2;padding:8px}.pis-ic svg{width:32px;height:32px;padding:6px}
+  .pis-card .btn{width:100%;justify-content:center}
+  .pis-fotos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:22px calc(-1*var(--gut)) 0;padding:0 var(--gut) 10px;gap:12px}
+  .pis-fotos::-webkit-scrollbar{display:none}
+  .pis-fotos .ph{flex:0 0 66vw;scroll-snap-align:start}.pis-fotos .ph:nth-child(even){margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){.pis-luz{animation:none}}
 </style>
 </head>
 <body>
@@ -1222,15 +1247,26 @@ html.pg-rest .volta-pedir{display:inline-flex;align-items:center;gap:6px;margin-
 <div class="onda-div" aria-hidden="true"><svg viewBox="0 0 2880 48" preserveAspectRatio="none"><path d="M0 24 C 120 4 240 4 360 24 S 600 44 720 24 S 960 4 1080 24 S 1320 44 1440 24 S 1680 4 1800 24 S 2040 44 2160 24 S 2400 4 2520 24 S 2760 44 2880 24"/><path class="o2" d="M0 30 C 160 14 320 14 480 30 S 800 46 960 30 S 1280 14 1440 30 S 1760 46 1920 30 S 2240 14 2400 30 S 2720 46 2880 30"/></svg></div>
 <section class="sec c-agua" id="piscina"><span class="agua-t" aria-hidden="true" data-sem-trad>Piscina</span>
   <div class="wrap">
-    <div class="topo-sec"><div><p class="etiqueta">Piscina e sauna</p><h2>A piscina grande da Maré</h2><p class="lede">Uma piscina ampla no meio do jardim, com espreguiçadeiras e sauna. A praia fica a poucos passos.</p>
-      <ul class="marcas"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Piscina ampla</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sauna</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Espreguiçadeiras</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Entre jardins e amendoeiras</li></ul>
-      <div class="dois-btn"><button class="btn" data-reservar>Reservar hospedagem</button></div></div></div>
-    <div class="piscina-g">
-      <div class="ph a"><img alt="A piscina vista do alto, cercada pelo jardim" data-src="/img/nova/drone-piscina.jpg"><span class="leg-f">Vista do alto</span></div>
-      <div class="ph b surge"><img alt="Espreguiçadeiras ao redor da piscina" data-src="/img/nova/piscina-vertical.jpg"></div>
-      <div class="ph c surge"><img alt="Piscina e jardim em frente aos chalés" data-src="/img/nova/piscina-sauna.jpg"></div>
-      <div class="ph d surge"><img alt="A pousada vista do alto, de frente para o mar" data-src="/img/nova/drone-mar.jpg"><span class="leg-f">A praia logo ali</span></div>
-      <div class="ph e surge"><img alt="Piscina grande com espreguiçadeiras e a pousada ao fundo" data-src="/img/nova/piscina-pousada.jpg"></div>
+    <div class="pis">
+      <div class="pis-foto ph"><img alt="A piscina vista do alto, cercada pelo jardim" data-src="/img/nova/drone-piscina.jpg"><span class="pis-luz" aria-hidden="true"></span><span class="leg-f">Vista do alto</span></div>
+      <div class="pis-card">
+        <p class="etiqueta">Piscina e sauna</p>
+        <h2>A piscina grande da Maré</h2>
+        <p class="lede">No meio do jardim, entre amendoeiras, com a praia a poucos passos.</p>
+        <ul class="pis-ic">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18V6a2.5 2.5 0 0 1 5 0M14 18V6a2.5 2.5 0 0 1 5 0M7 10h7M7 14h7"/><path d="M2 21c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0"/></svg><span>Piscina ampla</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3c-1 1.5 1 2.5 0 4M12 3c-1 1.5 1 2.5 0 4M16 3c-1 1.5 1 2.5 0 4"/><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M3 15h18"/></svg><span>Sauna</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l4-7h6l3 3h3"/><path d="M6 17v3M18 13v7M4 17h16"/></svg><span>Cadeiras ao sol</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c8 0 14-6 14-14C11 5 5 11 5 19z"/><path d="M5 19l8-8"/></svg><span>Jardim e sombra</span></li>
+        </ul>
+        <button class="btn" data-reservar>Reservar hospedagem</button>
+      </div>
+    </div>
+    <div class="pis-fotos">
+      <div class="ph"><img alt="Piscina grande com espreguiçadeiras e a pousada ao fundo" data-src="/img/nova/piscina-pousada.jpg"></div>
+      <div class="ph"><img alt="Espreguiçadeiras ao redor da piscina" data-src="/img/nova/piscina-vertical.jpg"></div>
+      <div class="ph"><img alt="Piscina e jardim em frente aos chalés" data-src="/img/nova/piscina-sauna.jpg"></div>
+      <div class="ph"><img alt="A pousada vista do alto, de frente para o mar" data-src="/img/nova/drone-mar.jpg"><span class="leg-f">A praia logo ali</span></div>
     </div>
   </div>
 </section>
@@ -1770,7 +1806,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")fechaMesa()}
   var alvo=new Map(),io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){(alvo.get(e.target)||[]).forEach(function(el){el.classList.add("vis2");if(el.classList.contains("sobe"))setTimeout(function(){el.classList.add("feito")},1500)});io2.unobserve(e.target)}})},{threshold:.1,rootMargin:"0px 0px -8% 0px"});
   var vigia=function(el,pai){pai=pai||el.parentNode;if(!alvo.has(pai))alvo.set(pai,[]);alvo.get(pai).push(el);io2.observe(pai)};
   $$(".sec h2").forEach(function(h){if(!h.closest(".final"))vigia(h)});
-  $$(".rest-fotos .ph,.piscina-g .ph,.acess-fotos .ph,.motivo .ph,.cafe-g .ph").forEach(function(p){p.classList.add("sobe");vigia(p)});
+  $$(".rest-fotos .ph,.pis-foto,.pis-fotos .ph,.acess-fotos .ph,.motivo .ph,.cafe-g .ph").forEach(function(p){p.classList.add("sobe");vigia(p)});
   if(REDUZ)return;
   var ts=$$(".agua-t"),tk=false;
   var move=function(){tk=false;var vh=innerHeight;ts.forEach(function(t){var r=t.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;var p=(vh-r.top)/(vh+r.height);t.style.setProperty("--ax",(-p*28+6)+"vw")})};

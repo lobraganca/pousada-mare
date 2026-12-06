@@ -26,6 +26,9 @@
   var D = {
 
     /* redesenho: um dia, piscina, acessibilidade, reserva de mesa */
+    "Cadeiras ao sol": ["Reposeras al sol", "Sun loungers"],
+    "Jardim e sombra": ["Jardín y sombra", "Garden and shade"],
+    "No meio do jardim, entre amendoeiras, com a praia a poucos passos.": ["En medio del jardín, entre almendros, con la playa a pocos pasos.", "In the middle of the garden, among almond trees, a few steps from the beach."],
     "Voltar ao site": ["Volver al sitio", "Back to site"],
     "‹ Voltar para o site da pousada": ["‹ Volver al sitio de la posada", "‹ Back to the inn's website"],
     "Um caminho pensado para circular com autonomia": ["Un camino pensado para moverse con autonomía", "A path designed for getting around on your own"],
