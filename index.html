@@ -1829,6 +1829,9 @@ html.pg-rest .volta-inicio{padding:7px 14px 7px 10px!important;font-size:14px!im
 .f-contact .f-act button{position:relative;z-index:2;grid-column:3;grid-row:1;margin:0!important;padding:6px 10px!important;min-height:0!important;height:auto!important;width:auto!important;border-radius:999px!important;font-size:12px!important;font-weight:700!important;background:rgba(244,246,241,.1)!important;color:#F4F6F1!important;border:1px solid rgba(244,246,241,.16)!important}
 .f-contact:hover{background:rgba(244,246,241,.09)!important}
 .f-contact:has(a[href^="mailto"]) b{font-size:12.5px!important;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal!important}
+
+/* vídeo do drone na abertura */
+.fundo .vd-h video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.82) saturate(1.05);pointer-events:none}
 /* janela do pedido do restaurante: para hoje, refeição, horário e pessoas sem quebrar */
 #mesa .m-hoje{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:0 0 14px;border-radius:14px;background:#274851;color:#fff}
 #mesa .m-hoje b{font-size:15px}#mesa .m-hoje span{font-size:14px;color:#BFF5E4;text-transform:capitalize}
@@ -2295,8 +2298,15 @@ $("#selo-mare span").textContent="Agora em Cumuru: "+(viva?"maré viva":"maré c
 
 /* abertura: fotos em fusão */
 var HERO=[NV("drone-mar"),NV("piscina-pousada"),NV("varanda-cabana"),NV("jardim-varanda"),F.sol];
-$("#fundo").innerHTML=HERO.map(function(h,i){return'<div class="ph'+(i===0?" on":"")+'"><img alt="" draggable="false" src="'+esc(foto(h))+'"'+(i?' loading="lazy"':"")+'></div>'}).join("");
-var hi=0;if(!REDUZ)setInterval(function(){var a=$$("#fundo .ph");a[hi].classList.remove("on");hi=(hi+1)%a.length;a[hi].classList.add("on")},6500);
+/* o primeiro quadro é o vídeo do drone (15 s); depois as fotos passam e o vídeo volta do início */
+var VIDH=!REDUZ;
+$("#fundo").innerHTML=(VIDH?'<div class="ph on vd-h"><video muted playsinline autoplay preload="auto" poster="/video/abertura.jpg" src="/video/abertura.mp4" aria-hidden="true"></video></div>':"")+HERO.map(function(h,i){return'<div class="ph'+(i===0&&!VIDH?" on":"")+'"><img alt="" draggable="false" src="'+esc(foto(h))+'"'+(i?' loading="lazy"':"")+'></div>'}).join("");
+var hi=0;if(!REDUZ)(function(){var vh=$("#fundo video");
+  function passa(){var a=$$("#fundo .ph");a[hi].classList.remove("on");hi=(hi+1)%a.length;a[hi].classList.add("on");
+    if(vh&&hi===0){try{vh.currentTime=0;vh.play().catch(function(){})}catch(e){}}
+    setTimeout(passa,vh&&hi===0?15000:6500)}
+  if(vh){vh.play().catch(function(){});vh.addEventListener("ended",function(){})}
+  setTimeout(passa,vh?15000:6500)})();
 
 /* mar animado em canvas (abertura, maré, final) */
 function mar(cv,camadas,opt){if(!cv)return;var c=cv.getContext("2d"),W=0,H=0,t=Math.random()*10,lw=0,on=true,mx=-1;
