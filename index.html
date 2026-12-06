@@ -1883,6 +1883,30 @@ body:not(.rolou) .fixa{transform:translateY(calc(100% + 60px + env(safe-area-ins
 .f-plat b{font-size:13px!important;line-height:1.2}.f-plat small,.f-plat .go{display:none!important}
 
 .ac-nota{margin:10px 0 14px;font-size:14px;color:var(--muted)}
+
+/* reserva, passo 1: tudo cabe na tela do celular, setas dentro do calendário */
+@media (max-width:640px){
+  #reserva .lg-res,#reserva.p1 .r-top small{display:none!important}
+  #reserva .r-top{padding-top:14px!important;padding-bottom:10px!important}
+  #reserva .r-top h3{font-size:24px!important}
+  #reserva .r-passos button{padding-top:10px!important;padding-bottom:10px!important}
+  #reserva.p1 .r-corpo{padding-top:10px!important;padding-bottom:10px!important}
+  #reserva.p1 .cal-nav .fecha{width:32px!important;height:32px!important}
+  #reserva.p1 .cal-nav{margin-bottom:-50px!important;padding:10px 10px 0 0!important}
+  #reserva.p1 .r-corpo>div[style*="margin-top:22px"]{margin-top:4px!important}
+  #reserva.p1 .cal>div{padding:8px 10px 6px!important}
+  #reserva.p1 .cal-top{margin:2px 0 4px!important}#reserva.p1 .cal-top b{font-size:19px!important}
+  #reserva.p1 .sem{margin-bottom:0!important;font-size:11px}
+  #reserva.p1 .dia{height:30px!important;font-size:13px!important}
+  #reserva.p1 .leg{margin:0!important;font-size:11.5px!important}
+  #reserva.p1 .r-corpo .cont{padding:8px 12px!important}
+  #reserva.p1 .r-corpo .cont b{font-size:14px!important}#reserva.p1 .r-corpo .cont small{font-size:11px!important}
+  #reserva.p1 .cont .passo button{width:30px!important;height:30px!important}
+  #reserva .r-pe{padding-top:10px!important;padding-bottom:calc(10px + env(safe-area-inset-bottom))!important}
+}
+
+/* escolha da suíte: sem piscar ao tocar */
+#reserva .op .ph img{animation:none!important;transition:none!important;opacity:1!important}
 /* janela do pedido do restaurante: para hoje, refeição, horário e pessoas sem quebrar */
 #mesa .m-hoje{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:0 0 14px;border-radius:14px;background:#274851;color:#fff}
 #mesa .m-hoje b{font-size:15px}#mesa .m-hoje span{font-size:14px;color:#BFF5E4;text-transform:capitalize}
@@ -2827,12 +2851,12 @@ function calendario(){
       if(R.checkin&&ds===R.checkin)c+=" ini"+(R.checkout?" temfim":"");else if(R.checkout&&ds===R.checkout)c+=" fim";else if(R.checkin&&R.checkout&&ds>R.checkin&&ds<R.checkout)c+=" meio";
       s+='<button type="button" class="'+c+'" data-d="'+ds+'" '+(ds<h?"disabled":"")+' aria-label="'+fd(ds,{day:"numeric",month:"long"})+'">'+d+'</button>'}
     return'<div><div class="cal-top"><b>'+d0.toLocaleDateString("pt-BR",{month:"long",year:"numeric",timeZone:"UTC"})+'</b></div><div class="sem"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div><div class="dias">'+s+'</div></div>'};
-  return'<div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:-36px;position:relative;z-index:1"><button type="button" class="fecha" style="width:36px;height:36px" id="cal-e" '+(base<=m0?"disabled":"")+' aria-label="Mês anterior"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 3 5 9l6 6"/></svg></button><button type="button" class="fecha" style="width:36px;height:36px" id="cal-d" aria-label="Próximo mês"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m7 3 6 6-6 6"/></svg></button></div><div class="cal">'+mes(base)+mes(add(base,32).slice(0,7)+"-01")+'</div><div class="leg"><span><i></i>feriado ou temporada, com valores especiais</span>'+(R.checkin&&!R.checkout?'<span style="color:var(--ink)">Agora toque no dia da saída.</span>':"")+'</div>';
+  return'<div class="cal-nav" style="display:flex;justify-content:flex-end;gap:6px;margin-bottom:-40px;padding:8px 8px 0 0;position:relative;z-index:1"><button type="button" class="fecha" style="width:36px;height:36px" id="cal-e" '+(base<=m0?"disabled":"")+' aria-label="Mês anterior"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 3 5 9l6 6"/></svg></button><button type="button" class="fecha" style="width:36px;height:36px" id="cal-d" aria-label="Próximo mês"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m7 3 6 6-6 6"/></svg></button></div><div class="cal">'+mes(base)+mes(add(base,32).slice(0,7)+"-01")+'</div><div class="leg"><span><i></i>feriado ou temporada, com valores especiais</span>'+(R.checkin&&!R.checkout?'<span style="color:var(--ink)">Agora toque no dia da saída.</span>':"")+'</div>';
 }
 function desenha(){
   $$(".r-passos span").forEach(function(s,i){s.classList.toggle("on",i<passo)});
   $("#r-t").textContent=passo<4?["Sua estadia","Escolha a suíte","Quase lá"][passo-1]:"Pedido enviado";$("#reserva").classList.toggle("p1",passo===1);$("#r-s").textContent=passo<4?SUB[passo-1]:"A recepção responde pelo WhatsApp.";
-  var b=$("#r-corpo");b.scrollTop=0;b.onclick=null;
+  var b=$("#r-corpo"),mesmo=desenha.ult===passo,sy=b.scrollTop;desenha.ult=passo;b.scrollTop=0;b.onclick=null;
   if(passo===1){
     b.innerHTML=calendario()+'<div style="margin-top:22px"><div class="cont"><div><b>Adultos</b><small>a partir de 13 anos</small></div>'+stp("ad",R.adultos,1,40)+'</div><div class="cont"><div><b>Crianças</b><small>até 12 anos</small></div>'+stp("cr",R.criancas,0,30)+'</div><div class="cont"><div><b>Vou levar meu pet</b><small>a recepção explica os cuidados</small></div><button type="button" class="chave'+(R.pet?" on":"")+'" id="pet" aria-pressed="'+!!R.pet+'" aria-label="Vou levar meu pet"></button></div></div>';
     b.onclick=function(e){var d=e.target.closest("[data-d]");if(d&&!d.disabled){var v=d.dataset.d;if(!R.checkin||R.checkout||v<=R.checkin){R.checkin=v;R.checkout=null;if(R._noites){R.checkout=add(v,R._noites);delete R._noites}}else R.checkout=v;desenha();return}
@@ -2842,8 +2866,8 @@ function desenha(){
     var ok=R.checkin&&R.checkout&&noites()<=60;
     pe("Ver as suítes",ok,ok?fd(R.checkin,{weekday:"short",day:"numeric",month:"short"})+" a "+fd(R.checkout,{weekday:"short",day:"numeric",month:"short"})+'<b style="font-size:22px">'+noites()+(noites()>1?" noites":" noite")+'</b>':"Escolha a chegada e a saída");resumoTopo();return}
   if(passo===2){
-    b.innerHTML='<p style="color:var(--muted)">Calculando os valores…</p>';pe("",false);
-    disp(R.checkin,R.checkout).then(function(d){DISP=d;
+    var dk=R.checkin+"|"+R.checkout,pr=disp.k===dk&&disp.v?Promise.resolve(disp.v):(b.innerHTML='<p style="color:var(--muted)">Calculando os valores…</p>',pe("",false),disp(R.checkin,R.checkout).then(function(d){disp.k=dk;disp.v=d;return d}));
+    pr.then(function(d){DISP=d;
       if(R.pref){R.sel={};var c=cat(R.pref);if(c)R.sel[c.id]=Math.max(1,Math.ceil((R.adultos+R.criancas)/c.capacidade));R.pref=null}
       var h="";
       if(d.min_noites>noites())h+='<div class="aviso">Nesse período a estadia mínima é de '+d.min_noites+' noites. <button class="link" id="aj-min">Ajustar a saída</button></div>';
@@ -2869,7 +2893,7 @@ function desenha(){
         var tag=d.fechado?"":lv===0?'<span class="esg-t">Esgotada nessas datas</span>':lv<=2?'<span class="ult-t">'+(lv===1?"Só resta 1 suíte":"Últimas 2 suítes")+'</span>':"";
         h+='<div class="op'+(n?" sel":"")+(lv===0?" esg":"")+'">'+ph(fotosCat(c)[0],"")+'<div><h4>'+esc(c.nome)+'</h4>'+tag+'<div class="meta">Até '+c.capacidade+' pessoas. '+esc(c.resumo||"")+'</div><div class="lin"><span class="pr">'+(p2?brl(p2)+(pm!==p2?' <small>a '+brl(pm)+'</small>':"")+' <small>por '+noites()+(noites()>1?" noites":" noite")+'</small>':'<small>valor sob consulta</small>')+'</span>'+(lv>0?stp("c"+c.id,n,0,lv):"")+'</div></div></div>'});
       if(!simples)h+='<p class="mix-l"><button type="button" class="link" id="mix-x">Voltar para a escolha simples</button></p>';
-      b.innerHTML=h;distribui();
+      b.innerHTML=h;distribui();if(mesmo)b.scrollTop=sy;
       Array.prototype.forEach.call(b.querySelectorAll("[data-esc]"),function(el){el.onclick=function(){var c=cat(el.dataset.esc),o=opc(c);if(!o)return;R.sel={};R.sel[c.id]=o.q;R.dist=[];desenha()}});
       if($("#mix"))$("#mix").onclick=function(){R.mix=true;desenha()};
       if($("#mix-x"))$("#mix-x").onclick=function(){R.mix=false;R.sel={};R.dist=[];desenha()};
