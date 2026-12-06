@@ -1796,6 +1796,20 @@ html.pg-rest .volta-inicio{padding:7px 14px 7px 10px!important;font-size:14px!im
 .ac-txt .lede{margin-top:0}
 @media (max-width:860px){.ac2{grid-template-columns:1fr;gap:18px}.ac-foto{height:min(82svh,640px);margin:0 calc(-1*var(--pad,0px))}}
 @media (prefers-reduced-motion:reduce){.ac-foto{--a:1!important}}
+
+/* seção de vídeo: dois vídeos verticais que tocam sem som quando aparecem na tela */
+.vd-sec{background:#274851;color:#fff}
+.vd-sec .agua-t{display:none}
+.vd-topo{margin-bottom:18px}.vd-topo .etiqueta{color:#4BE3B4!important}
+.vd-topo h2{color:#fff;margin:6px 0 0}.vd-topo h2 em{font-style:italic;color:#BFF5E4}
+.vd-g{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;align-items:end;max-width:900px}
+.vd{position:relative;margin:0;border-radius:22px;overflow:hidden;background:#0B2B30;box-shadow:0 24px 50px -28px rgba(0,0,0,.8)}
+.vd video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.vd-b video{aspect-ratio:9/16}
+.vd figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(180deg,transparent,rgba(4,24,28,.82));pointer-events:none}
+.vd small{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#4BE3B4}
+.vd b{display:block;font-size:15px;line-height:1.25;color:#fff}
+@media (min-width:900px){.vd-sec .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}.vd-topo h2{font-size:clamp(40px,4vw,56px)}}
 /* janela do pedido do restaurante: para hoje, refeição, horário e pessoas sem quebrar */
 #mesa .m-hoje{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:0 0 14px;border-radius:14px;background:#274851;color:#fff}
 #mesa .m-hoje b{font-size:15px}#mesa .m-hoje span{font-size:14px;color:#BFF5E4;text-transform:capitalize}
@@ -1971,7 +1985,7 @@ html.pg-rest .volta-inicio{padding:7px 14px 7px 10px!important;font-size:14px!im
     <a class="volta-inicio" href="/">‹ Voltar para a pousada</a>
     <div class="st st-rest">
       <div class="st-topo surge"><p class="etiqueta">Restaurante Maré</p><h2>Do mar <em>para a mesa</em></h2><p class="lede">Bahia, Espanha e Minas na cozinha do Isidro, com peixe e frutos do mar da região. Aberto também a quem não está hospedado.</p><p class="encomenda"><b>Sob encomenda.</b> Faça o pedido com antecedência e aguarde a confirmação do chef pelo WhatsApp.</p></div>
-      <div class="st-trilho" data-st><figure class="st-c"><img alt="Mesas no jardim do restaurante" data-src="/img/nova/jardim-mesas.jpg"><figcaption><small>Almoço · 12h às 15h</small><b>Mesa no jardim, de frente para o mar</b></figcaption></figure><figure class="st-c"><img alt="Salão do restaurante" data-src="/img/nova/restaurante.jpg"><figcaption><small>Jantar · pedidos das 15h às 19h</small><b>A paella da família do Isidro</b></figcaption></figure><figure class="st-c"><img alt="Cadeiras na areia sob a amendoeira" data-src="/img/nova/mar-amendoeira.jpg"><figcaption><small>À tarde</small><b>Petiscos na areia, sob a amendoeira</b></figcaption></figure><figure class="st-c"><img alt="A pousada à noite" data-src="/img/nova/noite-fachada.jpg"><figcaption><small>Serviço de quarto</small><b>O pedido chega na sua suíte</b></figcaption></figure><figure class="st-c"><img alt="Frutas do café da manhã" data-src="/img/nova/frutas.jpg"><figcaption><small>Café da manhã</small><b>Incluído na diária</b></figcaption></figure></div>
+      <div class="st-trilho" data-st><figure class="st-c"><img alt="Mesas no jardim do restaurante" data-src="/img/nova/jardim-mesas.jpg"><figcaption><small>Almoço · 12h às 15h</small><b>Mesa no jardim, de frente para o mar</b></figcaption></figure><figure class="st-c"><img alt="Paella de frutos do mar com camarões e vieiras" data-src="/img/nova/paella-mar.jpg"><figcaption><small>Jantar · pedidos das 15h às 19h</small><b>A paella da família do Isidro</b></figcaption></figure><figure class="st-c"><img alt="Espaguete com polvo, camarão, mexilhão e lula" data-src="/img/nova/massa-frutos-mar.jpg"><figcaption><small>Frutos do mar</small><b>Peixe e frutos do mar da região</b></figcaption></figure><figure class="st-c"><img alt="Ceviche de peixe com torradas e pepino" data-src="/img/nova/ceviche.jpg"><figcaption><small>Petiscos</small><b>Ceviche de peixe com torradas</b></figcaption></figure><figure class="st-c"><img alt="Pratos com arroz, feijão, fritas e salada" data-src="/img/nova/prato-feito.jpg"><figcaption><small>Pratos individuais</small><b>Arroz, feijão, fritas e salada</b></figcaption></figure><figure class="st-c"><img alt="A pousada à noite" data-src="/img/nova/noite-fachada.jpg"><figcaption><small>Serviço de quarto</small><b>O pedido chega na sua suíte</b></figcaption></figure><figure class="st-c"><img alt="Frutas do café da manhã" data-src="/img/nova/frutas.jpg"><figcaption><small>Café da manhã</small><b>Incluído na diária</b></figcaption></figure></div>
       <div class="st-pe"><div class="st-dots" aria-hidden="true"></div><div class="btns"><a class="btn" href="#pedir" data-vai-cardapio>Ver o cardápio e pedir</a><button class="btn linha" data-mesa>Reservar mesa</button></div></div>
     </div>
     <div class="pedir" id="pedir">
@@ -2002,13 +2016,22 @@ html.pg-rest .volta-inicio{padding:7px 14px 7px 10px!important;font-size:14px!im
       <div class="px-foto" data-px><img alt="A piscina vista do alto, cercada pelo jardim" data-src="/img/nova/drone-piscina.jpg"><div class="px-txt"><p class="etiqueta">Piscina e sauna</p><h2>Um mergulho <em>no meio do jardim</em></h2></div></div>
     </div>
     <div class="st st-pool">
-      <div class="st-trilho" data-st><figure class="st-c"><img alt="Piscina com espreguiçadeiras e a pousada ao fundo" data-src="/img/nova/piscina-pousada.jpg"><figcaption><small>Piscina</small><b>Espreguiçadeiras ao redor da água</b></figcaption></figure><figure class="st-c"><img alt="Piscina e jardim em frente aos chalés" data-src="/img/nova/piscina-sauna.jpg"><figcaption><small>Sauna</small><b>Para fechar o dia de praia</b></figcaption></figure><figure class="st-c"><img alt="Espreguiçadeiras ao redor da piscina" data-src="/img/nova/piscina-vertical.jpg"><figcaption><small>Jardim</small><b>Sombra de amendoeiras</b></figcaption></figure><figure class="st-c"><img alt="A pousada vista do alto, de frente para o mar" data-src="/img/nova/drone-mar.jpg"><figcaption><small>A praia</small><b>A poucos passos da piscina</b></figcaption></figure></div>
+      <div class="st-trilho" data-st><figure class="st-c"><img alt="Piscina com espreguiçadeiras de madeira e a pousada ao fundo" data-src="/img/nova/piscina-dia.jpg"><figcaption><small>Piscina</small><b>Espreguiçadeiras ao redor da água</b></figcaption></figure><figure class="st-c"><img alt="Piscina com cascata e a casa da sauna" data-src="/img/nova/piscina-cascata.jpg"><figcaption><small>Cascata</small><b>Na beira da piscina</b></figcaption></figure><figure class="st-c"><img alt="Piscina e a sauna de vidro" data-src="/img/nova/piscina-sauna2.jpg"><figcaption><small>Sauna</small><b>Para fechar o dia de praia</b></figcaption></figure><figure class="st-c"><img alt="Espreguiçadeiras ao redor da piscina" data-src="/img/nova/piscina-vertical.jpg"><figcaption><small>Jardim</small><b>Sombra de amendoeiras</b></figcaption></figure><figure class="st-c"><img alt="Deck com cadeiras na areia, sob a amendoeira, de frente para o mar" data-src="/img/nova/deck-amendoeira.jpg"><figcaption><small>A praia</small><b>Deck na areia, a poucos passos</b></figcaption></figure></div>
       <div class="st-pe"><div class="st-dots" aria-hidden="true"></div><div class="btns"><button class="btn" data-reservar>Reservar hospedagem</button></div></div>
     </div>
     
   </div>
 </section>
 
+<section class="sec vd-sec" id="video">
+  <div class="wrap">
+    <div class="vd-topo"><p class="etiqueta">Vídeo</p><h2>A Maré <em>de perto</em></h2></div>
+    <div class="vd-g">
+      <figure class="vd vd-a"><video muted loop playsinline preload="none" poster="/video/drone-mare.jpg" data-v="/video/drone-mare.mp4" aria-label="Vídeo aéreo da pousada, do jardim até o mar"></video><figcaption><small>Do alto</small><b>Do jardim até o mar</b></figcaption></figure>
+      <figure class="vd vd-b"><video muted loop playsinline preload="none" poster="/video/restaurante-varanda.jpg" data-v="/video/restaurante-varanda.mp4" aria-label="Vídeo da varanda e do salão do restaurante"></video><figcaption><small>Restaurante</small><b>A varanda de madeira</b></figcaption></figure>
+    </div>
+  </div>
+</section>
 <div id="o3"></div>
 <section class="sec c-oceano" id="mare"><span class="agua-t" aria-hidden="true" data-sem-trad>Maré</span>
   <div class="wrap">
@@ -2311,7 +2334,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-suit
 if($("#t-exp")){$("#t-exp").innerHTML=[[NV("piscina-sauna"),"Piscina ampla com sauna","Para nadar sem pressa, entre jardins e amendoeiras."],[NV("mar-amendoeira"),"Bar na praia","Pé na areia, onde o rio encontra o mar."],[F.praiaGrama,"Quadra de beach tennis","Na areia, para o fim da tarde."],[NV("suite"),"Quartos para famílias","Suítes conjugadas e reversíveis."],[NV("jardim-mesas"),"Acessível de ponta a ponta","Todas as áreas planejadas, suíte adaptada no térreo."],[F.jardim,"Copa baby e salão de jogos","Copa para os pequenos, playground e sinuca."],[NV("cafe-salao"),"Café e chá da tarde","Buffet à beira-mar e chá cortesia da casa."]].map(function(x){return'<article class="cartao-e">'+ph(x[0],x[1])+'<div class="t"><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div></article>'}).join("");
 desliza("t-exp")}
 
-var GAL=["drone-mar","varanda-cabana","piscina-pousada","suite","jardim-varanda","frutas","noite-fachada","piscina-vertical","restaurante","varanda-rede","drone-piscina","cafe-salao","mar-amendoeira","caminho-noite","jardim-mesas","cafe-mesa"];
+var GAL=["drone-mar2","praia-embassuaba","piscina-casa","paella","falesia-moreira","suites-varandas","japara-grande","drone-topo","massa-frutos-mar","piscina-jardim","ceviche","deck-amendoeira","drone-mar","varanda-cabana","piscina-pousada","suite","jardim-varanda","frutas","noite-fachada","piscina-vertical","restaurante","varanda-rede","drone-piscina","cafe-salao","mar-amendoeira","caminho-noite","jardim-mesas","cafe-mesa"];
 var galIt=function(g){return'<button type="button" class="foto-g" data-full="'+NV(g)+'" aria-label="Ver foto maior">'+ph(NV(g,1),"Pousada Maré")+'</button>'},gA=GAL.filter(function(_,i){return i%2===0}),gB=GAL.filter(function(_,i){return i%2===1});
 $("#t-gal").innerHTML='<div class="gal-row"><div class="gal-in">'+gA.concat(gA).map(galIt).join("")+'</div></div><div class="gal-row r"><div class="gal-in">'+gB.concat(gB).map(galIt).join("")+'</div></div>';
 
@@ -2896,6 +2919,14 @@ document.querySelectorAll("[data-st]").forEach(function(tr){var cs=tr.querySelec
 var pxs=document.querySelectorAll("[data-px]");if(!pxs.length)return;if(R){pxs.forEach(function(px){px.style.setProperty("--a",1)});return}
 var pp=false;function abre(){pp=false;var h=innerHeight;pxs.forEach(function(px){var b=px.getBoundingClientRect(),a=(h-b.top)/(h*.85);a=Math.max(0,Math.min(1,a));px.style.setProperty("--a",a.toFixed(3))})}
 addEventListener("scroll",function(){if(!pp){pp=true;requestAnimationFrame(abre)}},{passive:true});addEventListener("resize",abre);abre()})();
+</script>
+<script>/* vídeos: tocam sem som só enquanto estão na tela; tocar no vídeo pausa ou volta a tocar */
+(function(){var vs=document.querySelectorAll(".vd video");if(!vs.length)return;var R=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function carrega(v){if(!v.src&&v.dataset.v){v.src=v.dataset.v}}
+vs.forEach(function(v){v.addEventListener("click",function(){carrega(v);v.dataset.parado=v.paused?"":"1";if(v.paused)v.play().catch(function(){});else v.pause()})});
+if(R||!("IntersectionObserver" in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(v.dataset.parado)return;carrega(v);v.play().catch(function(){})}else v.pause()})},{threshold:.35});
+vs.forEach(function(v){io.observe(v)})})();
 </script>
 <script>/* cardápio: a faixa verde do topo vai até o fim do título */
 (function(){if(!document.documentElement.classList.contains("pg-rest"))return;var s=document.getElementById("restaurante");
