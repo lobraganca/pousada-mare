@@ -26,6 +26,11 @@
   var D = {
 
     /* redesenho: um dia, piscina, acessibilidade, reserva de mesa */
+    "Carregando o mapa…": ["Cargando el mapa…", "Loading map…"],
+    "Traçar rota": ["Trazar ruta", "Get directions"],
+    "Sem carro? Táxi ou transfer em Prado": ["¿Sin auto? Taxi o traslado en Prado", "No car? Taxi or transfer from Prado"],
+    "Vindo do norte, saia em Itamaraju; do sul, em Teixeira de Freitas. De ônibus, desça em Prado.": ["Desde el norte, sal en Itamaraju; desde el sur, en Teixeira de Freitas. En bus, baja en Prado.", "From the north, exit at Itamaraju; from the south, at Teixeira de Freitas. By bus, get off in Prado."],
+    "De carro ou ônibus": ["En auto o bus", "By car or bus"],
     "piscina": ["piscina", "pool"],
     "restaurante": ["restaurante", "restaurant"],
     "suíte": ["suite", "suite"],
