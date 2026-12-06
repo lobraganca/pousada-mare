@@ -268,7 +268,7 @@ body.rolou .zap{opacity:1;transform:none}
 .menu-tela a{font-family:var(--serif);font-size:34px;text-decoration:none;color:var(--oceano);padding:6px 0}
 .menu-tela .btn{margin-top:18px;align-self:flex-start}
 .menu-tela .fecha-m{position:absolute;top:22px;right:22px;width:48px;height:48px;border-radius:50%;border:0;background:var(--branco);box-shadow:0 6px 20px -8px rgba(0,0,0,.3);font-size:22px}
-.lb{position:fixed;inset:0;z-index:80;background:rgba(5,30,36,.94);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .4s}
+.lb{position:fixed;inset:0;z-index:80;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;background:rgba(5,30,36,.94);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .4s}
 .lb.on{opacity:1;pointer-events:auto}
 .lb img{max-width:92vw;max-height:86vh;border-radius:14px}
 .lb .fecha{position:absolute;top:20px;right:20px;color:#fff}
@@ -1044,6 +1044,18 @@ html.pg-rest header nav a{color:var(--tx)}html.pg-rest header nav a.on{backgroun
 .cartao-s .pts button::after{content:"";position:absolute;inset:-14px -8px}
 @media (max-width:860px){.agua-t{-webkit-text-stroke-color:rgba(10,151,180,.09)}.c-oceano .agua-t{-webkit-text-stroke-color:rgba(255,255,255,.07)}}
 @media (max-width:480px){.vg-dicas{grid-template-columns:1fr}}
+/* celular e tablet (toque): nada de movimento ao tocar nas fotos */
+@media (hover:none),(pointer:coarse){
+  .cartao-s,.cartao-e,.prato,.foto-g,.motivo{animation:none!important;translate:none!important}
+  .cartao-s:hover,.motivo:hover{transform:none!important}
+  .motivo:hover .ph img,.galeria-c .foto-g:hover img,.galeria-m .foto-g:hover .ph img{transform:none!important}
+  .btn:hover{transform:none}.btn:hover::after{animation:none}
+  .barra button.cp:hover{transform:none}
+  .ph img{-webkit-tap-highlight-color:transparent}
+  .foto-g,.fotos,.cartao-s,.motivo,.hb{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .gota{display:none}
+}
+.galeria-c.parada .gal-in{animation-play-state:paused}
 </style>
 </head>
 <body>
@@ -1435,8 +1447,8 @@ $("#t-gal").innerHTML='<div class="gal-row"><div class="gal-in">'+gA.concat(gA).
 
 var LBL=GAL.map(function(g){return NV(g)}),lbI=0;
 function lbMostra(k){lbI=(k+LBL.length)%LBL.length;var im=$("#lb-i");im.classList.add("troca");setTimeout(function(){im.src=LBL[lbI];im.onload=function(){im.classList.remove("troca")};if(im.complete)im.classList.remove("troca")},150);$("#lb-c").textContent=(lbI+1)+" / "+LBL.length}
-$("#t-gal").addEventListener("click",function(e){var p=e.target.closest(".foto-g");if(!p)return;var k=LBL.indexOf(p.dataset.full);lbMostra(k<0?0:k);$("#lb").classList.add("on")});
-$("#lb").onclick=function(e){if(e.target.closest("#lb-a")){lbMostra(lbI-1);return}if(e.target.closest("#lb-p")){lbMostra(lbI+1);return}if(e.target.id!=="lb-i")$("#lb").classList.remove("on")};
+$("#t-gal").addEventListener("click",function(e){var p=e.target.closest(".foto-g");if(!p)return;$("#t-gal").classList.add("parada");var k=LBL.indexOf(p.dataset.full);lbMostra(k<0?0:k);$("#lb").classList.add("on");document.body.style.overflow="hidden"});
+$("#lb").onclick=function(e){if(e.target.closest("#lb-a")){lbMostra(lbI-1);return}if(e.target.closest("#lb-p")){lbMostra(lbI+1);return}if(e.target.id!=="lb-i"){$("#lb").classList.remove("on");document.body.style.overflow="";setTimeout(function(){$("#t-gal").classList.remove("parada")},600)}};
 document.addEventListener("keydown",function(e){if(!$("#lb").classList.contains("on"))return;if(e.key==="ArrowLeft")lbMostra(lbI-1);if(e.key==="ArrowRight")lbMostra(lbI+1)});
 (function(){var x0=null;$("#lb").addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});$("#lb").addEventListener("touchend",function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45)lbMostra(lbI+(dx<0?1:-1));x0=null},{passive:true})})();
 var fr=["Pé na areia","Piscina com sauna","Bar na praia","Beach tennis","Café à beira-mar","Chá da tarde","Restaurante Maré","Copa baby"].map(function(x){return"<span>"+x+"</span>"}).join("");if($("#faixa"))$("#faixa").innerHTML=fr+fr;
@@ -1716,7 +1728,7 @@ function abreReserva(p){passo=p||1;$("#veu").classList.add("on");$("#reserva").c
 function fechaReserva(){$("#veu").classList.remove("on");$("#reserva").classList.remove("on");document.body.style.overflow="";guarda();resumoTopo()}
 $("#veu").onclick=fechaReserva;$("#r-x").onclick=fechaReserva;
 document.addEventListener("click",function(e){if(e.target.closest("[data-reservar]")){e.preventDefault();$("#menu-tela").classList.remove("on");R.pref=null;abreReserva(1)}});
-document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;fechaReserva();fechaCardapio();$("#vm").classList.remove("on");$("#vm-b").innerHTML="";$("#lb").classList.remove("on");$("#menu-tela").classList.remove("on")});
+document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;fechaReserva();fechaCardapio();$("#vm").classList.remove("on");$("#vm-b").innerHTML="";$("#lb").classList.remove("on");$("#t-gal").classList.remove("parada");if(!$("#reserva").classList.contains("on")&&!$("#mesa").classList.contains("on"))document.body.style.overflow="";$("#menu-tela").classList.remove("on")});
 var stp=function(id,v,mn,mx){return'<span class="passo"><button type="button" data-m="'+id+'" '+(v<=mn?"disabled":"")+' aria-label="Menos">−</button><span>'+v+'</span><button type="button" data-p="'+id+'" '+(v>=mx?"disabled":"")+' aria-label="Mais">+</button></span>'};
 var SUB=["Escolha as datas e quantas pessoas vêm.","Toque na suíte que preferir. O valor já é o total da estadia.","Falta pouco: seu nome e WhatsApp para a recepção confirmar."];
 function pe(txt,ok,esq){var t=total();$("#r-pe").innerHTML=(passo>1&&passo<4?'<button class="link" id="r-v">Voltar</button>':"")+'<div class="tot">'+(t&&passo>1&&passo<4?noites()+(noites()>1?" noites":" noite")+'<b>'+brl(t)+'</b>':(esq||""))+'</div>'+(txt?'<button class="act" id="r-n" '+(ok?"":"disabled")+'>'+txt+'</button>':"");if($("#r-v"))$("#r-v").onclick=function(){passo--;desenha()};if($("#r-n"))$("#r-n").onclick=function(){passo++;desenha()}}
