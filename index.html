@@ -713,9 +713,9 @@ body.rolou .regua{opacity:1}
 .modos button.on{box-shadow:inset 0 0 0 2px var(--turq);background:var(--agua)}
 @media (max-width:860px){.itens{grid-template-columns:1fr;height:min(400px,calc(100svh - 330px))}.cats{top:auto}.pedido-barra{bottom:84px;padding:10px 10px 10px 16px}.pedido-barra .btn{padding:0 16px;min-height:44px}.pedido-barra span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item{grid-template-columns:1fr auto}.item-p{grid-column:1;grid-row:2;font-size:15px}.item .add,.item>.passo{grid-column:2;grid-row:1/3}}
 .onda-div{position:relative;height:34px;margin:-17px 0;z-index:3;overflow:hidden;pointer-events:none}
-.onda-div svg{position:absolute;left:0;top:0;width:200%;height:100%;animation:onda-corre 22s linear infinite}
-.onda-div path{fill:none;stroke:rgba(10,151,180,.45);stroke-width:2.2;vector-effect:non-scaling-stroke}
-.onda-div path.o2{stroke:rgba(22,180,138,.3);stroke-width:1.6}
+.onda-div>svg{position:absolute;left:0;top:0;width:200%;height:100%;animation:onda-corre 22s linear infinite}
+.onda-div>svg path{fill:none;stroke:rgba(10,151,180,.45);stroke-width:2.2;vector-effect:non-scaling-stroke}
+.onda-div>svg path.o2{stroke:rgba(22,180,138,.3);stroke-width:1.6}
 @keyframes onda-corre{to{transform:translateX(-50%)}}
 .abertura .mare-chip{position:absolute;z-index:4;left:var(--gut);top:96px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:8px 16px 8px 12px;font-weight:700;font-size:14px;max-width:calc(100% - 2*var(--gut))}
 .abertura .mare-chip svg{width:22px;height:22px;flex:none}
@@ -735,7 +735,7 @@ body.rolou .regua{opacity:1}
 .mc-leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13px;color:rgba(255,255,255,.75)}
 .mc-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 @media (max-width:700px){.mc-dias{grid-template-columns:repeat(14,52px)}}
-@media (prefers-reduced-motion:reduce){.onda-div svg{animation:none}}
+@media (prefers-reduced-motion:reduce){.onda-div>svg{animation:none}}
 .hub{display:flex;gap:12px;height:clamp(380px,46vw,520px);margin-top:34px}
 .hb{position:relative;flex:1;min-width:0;border-radius:26px;overflow:hidden;color:#fff;text-decoration:none;transition:flex .8s cubic-bezier(.2,.7,.2,1);border:1px solid rgba(255,255,255,.6);box-shadow:0 24px 48px -30px rgba(11,59,69,.6)}
 .hb.on{flex:3.4}
@@ -995,6 +995,50 @@ html.pg-rest header nav a{color:var(--tx)}html.pg-rest header nav a.on{backgroun
 .motivo .ph img{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
 @media (prefers-reduced-motion:reduce){.topo-sec h2,.sec h2,.sobe{clip-path:none!important;transform:none!important}.sobe img{transform:none!important}.agua-t{transform:none!important}.gota,.bolhas{display:none}}
 @media (max-width:860px){.agua-t{-webkit-text-stroke-width:1px}}
+#p-regras,#p-clima{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0}
+.regras{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;gap:12px}
+.regras>div{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:22px;background:rgba(255,255,255,.5)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.8);box-shadow:0 20px 40px -32px rgba(11,59,69,.5)}
+.regras h4{font-family:var(--sans);font-weight:700;font-size:16px;margin:2px 0 4px}
+.regras p{font-size:14.5px;line-height:1.5}
+.rg-i{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(150deg,rgba(10,151,180,.16),rgba(22,180,138,.14));color:var(--turqE)}
+.rg-i svg{width:24px;height:24px}
+.abas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 2px}
+.abas::-webkit-scrollbar{display:none}
+.abas button{flex:none}
+@media (max-width:860px){.regras{grid-template-columns:1fr}.regras>div{padding:14px 16px}.abas button{padding:9px 15px;font-size:14px}}
+/* fotos ampliadas: anterior, próxima e contador */
+.lb-n{position:absolute;top:50%;margin-top:-26px;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;display:grid;place-items:center;z-index:2;transition:background .3s}
+.lb-n:hover{background:rgba(255,255,255,.32)}
+.lb-n.ant{left:18px}.lb-n.prox{right:18px}
+.lb-n svg{width:22px;height:22px}
+.lb-c{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#fff;font-weight:700;font-size:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.lb img{transition:opacity .25s,transform .35s}
+.lb img.troca{opacity:0;transform:scale(.97)}
+@media (max-width:640px){.lb-n{top:auto;bottom:16px;margin-top:0;width:46px;height:46px}.lb-c{bottom:26px}}
+.regras>div>div{background:transparent!important;padding:0!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important}
+/* logo espalhada pelo site */
+.lg-onda-w{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:block;line-height:0;padding:6px 14px;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.9);border-radius:999px;box-sizing:content-box;box-shadow:0 10px 24px -14px rgba(11,59,69,.5)}
+.onda-div{overflow:visible}.onda-div>svg{clip-path:inset(0)}
+.lg-onda{width:96px;height:auto;display:block}.onda-div .lg-onda .t1{fill:#0B3B45}
+.lg-rest{display:block;width:120px;height:auto;margin:-4px 0 10px}.lg-rest .t1{fill:#0B3B45}
+.lg-mesa{display:block;width:92px;height:auto;margin-bottom:4px}.lg-mesa .t1{fill:#0B3B45}
+.lg-lb{position:absolute;top:22px;left:22px;width:110px;height:auto;opacity:.9}.lg-lb .t1{fill:#fff}
+.lg-pedir{float:right;width:92px;height:auto;margin:0 0 6px 12px;opacity:.9}.lg-pedir .t1{fill:#0B3B45}
+.lg-cel{display:block;width:150px;height:auto;margin:0 auto 6px}.lg-cel .t1{fill:#0B3B45}
+@media (max-width:640px){.lg-onda{width:78px!important}.lg-pedir{width:74px}}
+/* abertura: só a logo, em destaque */
+.so-leitor{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.abertura .risco{display:none}
+.lg-hero-w{display:inline-block;padding:clamp(16px,2.2vw,26px) clamp(26px,3.4vw,44px) clamp(10px,1.4vw,16px);margin-bottom:clamp(14px,2vw,22px);border-radius:clamp(28px,3vw,40px);background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(226,243,244,.78));-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 0 #fff inset,0 30px 80px -30px rgba(0,0,0,.55);opacity:0;transform:translateY(26px) scale(.94);animation:lg-entra 1.2s .2s cubic-bezier(.2,.7,.2,1) forwards}
+.lg-hero-w .lg-hero{width:clamp(230px,30vw,420px);margin:0;filter:none}
+.lg-hero-w .lg-hero .t1{fill:#0B3B45}
+.lg-hero-w .lg-hero path{stroke-dasharray:400;stroke-dashoffset:400;animation:lg-traco 1.6s .6s ease-out forwards}
+.lg-hero-w .lg-hero path:nth-of-type(2){animation-delay:.8s}.lg-hero-w .lg-hero path:nth-of-type(3){animation-delay:1.1s}
+@keyframes lg-entra{to{opacity:1;transform:none}}
+@keyframes lg-traco{to{stroke-dashoffset:0}}
+.abertura .sub{font-size:clamp(17px,1.6vw,22px)}
+@media (max-width:640px){.lg-hero-w .lg-hero{width:min(64vw,260px)}}
+@media (prefers-reduced-motion:reduce){.lg-hero-w{opacity:1;transform:none}.lg-hero-w .lg-hero path{stroke-dasharray:none}}
 </style>
 </head>
 <body>
@@ -1014,7 +1058,7 @@ html.pg-rest header nav a{color:var(--tx)}html.pg-rest header nav a.on{backgroun
   <div class="selo-mare" id="selo-mare"><i></i><span>Agora em Cumuru</span></div>
   <div class="txt">
     <svg class="risco" viewBox="0 0 200 24" aria-hidden="true"><path d="M4 12c12-14 24-14 36 0s24 14 36 0 24-14 36 0 24 14 36 0 24-14 36 0" fill="none" stroke="#4BE3B4" stroke-width="4" stroke-linecap="round"/></svg>
-    <h1 aria-label="Pousada Maré"><span class="p" aria-hidden="true">Pousada</span> <span class="p" aria-hidden="true">Maré</span></h1>
+    <h1 class="so-leitor">Pousada Maré</h1>
     <p class="sub">Pé na areia em Cumuruxatiba, Bahia</p>
 <div class="inclui"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 10h12v4a6 6 0 0 1-6 6h0a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M9 3c0 1.5 1.5 1.5 1.5 3M13 3c0 1.5 1.5 1.5 1.5 3"/></svg>Café da manhã incluído</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h13v3a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z"/><path d="M17 10h1a2.5 2.5 0 0 1 0 5h-1.5M3 21h17"/></svg>Chá da tarde de cortesia</span></div>
   </div>
@@ -1170,10 +1214,10 @@ html.pg-rest header nav a{color:var(--tx)}html.pg-rest header nav a.on{backgroun
     </div>
     <div class="painel" id="p-regras" role="tabpanel">
       <div class="regras">
-        <div><h4>Sinal e pagamento</h4><p id="r-sinal">Pedimos um sinal para garantir a reserva; o saldo é pago no check-in.</p></div>
-        <div><h4>Cancelamento</h4><p id="r-cancel">Consulte a política de cancelamento com a recepção.</p></div>
-        <div><h4>Pets</h4><p id="r-pets">Fale com a recepção antes de trazer seu pet.</p></div>
-        <div><h4>Horários</h4><p id="r-hor">Check-in a partir das 14h e check-out até as 12h.</p></div>
+        <div><span class="rg-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v11H3zM3 11h18"/><path d="M7 15h3"/></svg></span><div><h4>Sinal e pagamento</h4><p id="r-sinal">Pedimos um sinal para garantir a reserva; o saldo é pago no check-in.</p></div></div>
+        <div><span class="rg-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity=".0"/><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><div><h4>Cancelamento</h4><p id="r-cancel">Consulte a política de cancelamento com a recepção.</p></div></div>
+        <div><span class="rg-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="9" r="1.8"/><circle cx="17" cy="9" r="1.8"/><circle cx="10" cy="5.5" r="1.8"/><circle cx="14" cy="5.5" r="1.8"/><path d="M12 12c-3 0-5.5 3.2-5.5 5.2 0 1.6 1.4 2.3 3 1.8 1-.3 1.7-.5 2.5-.5s1.5.2 2.5.5c1.6.5 3-.2 3-1.8C17.5 15.2 15 12 12 12z"/></svg></span><div><h4>Pets</h4><p id="r-pets">Fale com a recepção antes de trazer seu pet.</p></div></div>
+        <div><span class="rg-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M10 21v-5h4v5"/></svg></span><div><h4>Horários</h4><p id="r-hor">Check-in a partir das 14h e check-out até as 12h.</p></div></div>
       </div>
     </div>
   </div>
@@ -1264,7 +1308,7 @@ html.pg-rest header nav a{color:var(--tx)}html.pg-rest header nav a.on{backgroun
 </aside>
 
 <div class="vmodal" id="vm"><button class="fecha" id="vm-x" aria-label="Fechar vídeo"><svg width="16" height="16" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5"><path d="M3 3l12 12M15 3 3 15"/></svg></button><div class="box" id="vm-b"></div></div>
-<div class="lb" id="lb"><button class="fecha" aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5"><path d="M3 3l12 12M15 3 3 15"/></svg></button><img id="lb-i" alt=""></div>
+<div class="lb" id="lb"><button class="fecha" aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5"><path d="M3 3l12 12M15 3 3 15"/></svg></button><img id="lb-i" alt=""><button type="button" class="lb-n ant" id="lb-a" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="lb-n prox" id="lb-p" aria-label="Próxima foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button><span class="lb-c" id="lb-c"></span></div>
 
 <script>
 (function(){
@@ -1384,8 +1428,12 @@ var GAL=["drone-mar","varanda-cabana","piscina-pousada","suite","jardim-varanda"
 var galIt=function(g){return'<button type="button" class="foto-g" data-full="'+NV(g)+'" aria-label="Ver foto maior">'+ph(NV(g,1),"Pousada Maré")+'</button>'},gA=GAL.filter(function(_,i){return i%2===0}),gB=GAL.filter(function(_,i){return i%2===1});
 $("#t-gal").innerHTML='<div class="gal-row"><div class="gal-in">'+gA.concat(gA).map(galIt).join("")+'</div></div><div class="gal-row r"><div class="gal-in">'+gB.concat(gB).map(galIt).join("")+'</div></div>';
 
-$("#t-gal").addEventListener("click",function(e){var p=e.target.closest(".foto-g");if(!p)return;var im=$("img",p);if(!im.classList.contains("ok"))return;$("#lb-i").src=p.dataset.full||im.src;$("#lb").classList.add("on")});
-$("#lb").onclick=function(e){if(e.target.id!=="lb-i")$("#lb").classList.remove("on")};
+var LBL=GAL.map(function(g){return NV(g)}),lbI=0;
+function lbMostra(k){lbI=(k+LBL.length)%LBL.length;var im=$("#lb-i");im.classList.add("troca");setTimeout(function(){im.src=LBL[lbI];im.onload=function(){im.classList.remove("troca")};if(im.complete)im.classList.remove("troca")},150);$("#lb-c").textContent=(lbI+1)+" / "+LBL.length}
+$("#t-gal").addEventListener("click",function(e){var p=e.target.closest(".foto-g");if(!p)return;var k=LBL.indexOf(p.dataset.full);lbMostra(k<0?0:k);$("#lb").classList.add("on")});
+$("#lb").onclick=function(e){if(e.target.closest("#lb-a")){lbMostra(lbI-1);return}if(e.target.closest("#lb-p")){lbMostra(lbI+1);return}if(e.target.id!=="lb-i")$("#lb").classList.remove("on")};
+document.addEventListener("keydown",function(e){if(!$("#lb").classList.contains("on"))return;if(e.key==="ArrowLeft")lbMostra(lbI-1);if(e.key==="ArrowRight")lbMostra(lbI+1)});
+(function(){var x0=null;$("#lb").addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});$("#lb").addEventListener("touchend",function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45)lbMostra(lbI+(dx<0?1:-1));x0=null},{passive:true})})();
 var fr=["Pé na areia","Piscina com sauna","Bar na praia","Beach tennis","Café à beira-mar","Chá da tarde","Restaurante Maré","Copa baby"].map(function(x){return"<span>"+x+"</span>"}).join("");if($("#faixa"))$("#faixa").innerHTML=fr+fr;
 
 /* vídeos */
@@ -1772,7 +1820,7 @@ resumoTopo=resumoBarra;resumoBarra();
 /* copiar contato */
 document.addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(!b)return;var v=b.dataset.copy,ok=function(){var t=b.textContent;b.textContent="Copiado";setTimeout(function(){b.textContent=t},1500)};if(navigator.clipboard)navigator.clipboard.writeText(v).then(ok,function(){});else ok()});
 carregaSite().then(function(s){SITE=s||SITE;renderSuites();renderVideos();observa();pDesenha();
-  var cd=cfg("condicoes","");if(cd){var partes=cd.split(/\.\s+/).map(function(x){return x.replace(/\.$/,"")+"."});var s1=partes.filter(function(p){return/sinal|saldo/i.test(p)}).join(" ");if(s1)$("#r-sinal").textContent=s1;var c2=partes.filter(function(p){return/cancel|remarc|crédito/i.test(p)}).join(" ");if(c2)$("#r-cancel").textContent=c2}
+  var cd=cfg("condicoes","");if(cd){var partes=cd.split(/\.\s+/).map(function(x){return x.replace(/\.$/,"")+"."});var s1=partes.filter(function(p){return/sinal|saldo/i.test(p)&&!/cancel|remarc|crédito|devolu/i.test(p)}).join(" ");if(s1)$("#r-sinal").textContent=s1;var c2=partes.filter(function(p){return/cancel|remarc|crédito/i.test(p)}).join(" ");if(c2)$("#r-cancel").textContent=c2}
   var pets=cfg("politica_pets","");if(pets)$("#r-pets").textContent=pets;
   var em=[cfg("empresa_razao",""),cfg("empresa_cnpj","")?"CNPJ "+cfg("empresa_cnpj",""):"",cfg("empresa_endereco",""),cfg("empresa_cadastur","")?"Cadastur "+cfg("empresa_cadastur",""):""].filter(Boolean);if(em.length&&$("#ft-emp"))$("#ft-emp").textContent=em.join(" · ");
   $("#r-hor").textContent="Check-in a partir das "+cfg("checkin_hora","14h")+" e check-out até as "+cfg("checkout_hora","12h")+". Portaria das 7h às 19h.";
@@ -1826,12 +1874,14 @@ br.insertAdjacentHTML("afterbegin",'<span class="barra-dica"><i></i>Toque para m
 (function(){
 var L=function(c){return'<svg class="'+c+'" viewBox="0 0 260 120" role="img" aria-label="Pousada Maré"><path d="M14 34c6-8 14-8 20 0s14 8 20 0 14-8 20 0 14 8 20 0" fill="none" stroke="#16B48A" stroke-width="5" stroke-linecap="round"/><path d="M17 78V56a12 12 0 0 1 24 0v22M41 56a12 12 0 0 1 24 0v22M65 56a12 12 0 0 1 24 0v22" fill="none" stroke="#0A97B4" stroke-width="8" stroke-linecap="round"/><text class="t1" x="96" y="78" font-family="Quicksand,Nunito,sans-serif" font-weight="700" font-size="54" letter-spacing="-1">aré</text><path d="M110 82c-2 18 10 30 32 30 24 0 46-14 60-36" fill="none" stroke="#0A97B4" stroke-width="6" stroke-linecap="round"/><text class="t1" x="150" y="100" font-family="Quicksand,Nunito,sans-serif" font-weight="600" font-size="15" letter-spacing="1">pousada</text></svg>'};
 var put=function(sel,how,c){var el=document.querySelector(sel);if(el&&!document.querySelector("."+c))el.insertAdjacentHTML(how,L(c))};
-var run=function(){put(".abertura .txt","afterbegin","lg-hero");
+var run=function(){(function(){var t=document.querySelector(".abertura .txt");if(t&&!t.querySelector(".lg-hero"))t.insertAdjacentHTML("afterbegin",'<div class="lg-hero-w">'+L("lg-hero")+'</div>')})();
 put(".reserva .r-top>div","afterbegin","lg-res");
 put(".cd-capa .wrap","afterbegin","lg-cd");
 put(".final .wrap","afterbegin","lg-final");
 put(".pre-d .cx","afterbegin","lg-pre");
 put("#menu-tela .fecha-m","afterend","lg-menu");
+put(".rest-card","afterbegin","lg-rest");put("#mesa .r-top>div","afterbegin","lg-mesa");put("#lb","afterbegin","lg-lb");put(".pedir-topo","afterbegin","lg-pedir");
+document.querySelectorAll(".onda-div").forEach(function(o){if(!o.querySelector(".lg-onda"))o.insertAdjacentHTML("beforeend",'<span class="lg-onda-w">'+L("lg-onda")+'</span>')});
 var ps=document.getElementById("pousada");if(ps&&!ps.querySelector(".marca-agua")){ps.insertAdjacentHTML("beforeend",L("marca-agua"));ps.style.overflow="hidden"}var lu=document.querySelector(".mare-g .lua");if(lu&&!document.querySelector(".lg-lua")){var w=document.createElement("div");w.className="lua-par";lu.parentNode.insertBefore(w,lu);w.appendChild(lu);w.insertAdjacentHTML("beforeend",L("lg-lua"))}};run();setTimeout(run,1500);
 })();
 </script>
