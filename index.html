@@ -791,6 +791,44 @@ header.solido #pg{opacity:1}
 .rest-card{position:relative;z-index:2;margin-left:-8%;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.75);border-radius:28px;padding:clamp(22px,3vw,38px);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 30px 60px -36px rgba(11,59,69,.55)}
 .rest-card h2{margin-top:6px}
 @media (max-width:860px){.rest-b{grid-template-columns:1fr}.rest-fotos{height:auto;aspect-ratio:1/0.92}.rest-fotos .rf1{inset:0 10% 16% 0}.rest-card{margin:-56px 10px 0}}
+.viagem{background:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.75);border-radius:26px;padding:clamp(18px,2.6vw,32px);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 28px 56px -36px rgba(11,59,69,.55)}
+.vg-topo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.vg-origens{display:flex;flex-wrap:wrap;gap:8px}
+.vg-origens button{border:1px solid rgba(11,59,69,.18);background:rgba(255,255,255,.75);border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;color:var(--oceano)}
+.vg-origens button.on{background:var(--oceano);color:#fff;border-color:var(--oceano)}
+.vg-resumo{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-end;margin:22px 0 8px}
+.vg-resumo b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(30px,3.4vw,44px);line-height:1;color:var(--oceano)}
+.vg-resumo span{font-size:13.5px;color:var(--muted)}
+.vg-chega{margin-left:auto;font-size:14.5px;font-weight:600;color:var(--oceano);background:rgba(10,151,180,.1);border-radius:14px;padding:10px 14px;max-width:420px}
+.vg-chega.alerta{background:rgba(227,163,59,.16);color:#7A4E06}
+.vg-rota{list-style:none;margin:26px 0 8px;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:relative}
+.vg-p{position:relative;padding-top:46px;padding-right:12px}
+.vg-p::before{content:"";position:absolute;left:0;right:0;top:15px;height:6px;border-radius:3px;background:rgba(11,59,69,.12)}
+.vg-p.terra::before{background:repeating-linear-gradient(90deg,#D9BE8C 0 10px,transparent 10px 16px)}
+.vg-p::after{content:"";position:absolute;left:0;top:15px;height:6px;border-radius:3px;width:0;background:linear-gradient(90deg,var(--turq),#16B48A);transition:width .9s linear}
+.vg-p.terra::after{background:linear-gradient(90deg,#C99A52,#E3A33B)}
+.vg-p.passou::after{width:100%}
+.vg-p:last-child::before,.vg-p:last-child::after{display:none}
+.vg-p .pin{position:absolute;left:-2px;top:2px;width:32px;height:32px;border-radius:50%;background:#fff;border:3px solid rgba(11,59,69,.2);display:grid;place-items:center;font-size:15px;transition:border-color .4s,transform .4s;z-index:2}
+.vg-p.chegou .pin{border-color:var(--turq);transform:scale(1.12)}
+.vg-p:last-child .pin{background:var(--oceano);border-color:var(--oceano);color:#fff}
+.vg-p b{display:block;font-size:15px;line-height:1.25}.vg-p small{display:block;color:var(--muted);font-size:13px;margin-top:3px;line-height:1.35}
+.vg-p .km{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--turqE)}
+.vg-carro{position:absolute;top:-6px;left:0;font-size:24px;z-index:3;transition:left .9s linear;transform:scaleX(-1);pointer-events:none}
+.vg-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.vg-dicas{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.vg-dicas li{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.42);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.75);border-radius:18px;padding:14px}
+.vg-dicas li>span{font-size:22px;line-height:1}
+.vg-dicas b{display:block;font-size:14.5px}.vg-dicas small{display:block;color:var(--muted);font-size:13px;line-height:1.4;margin-top:2px}
+@media (max-width:860px){.vg-rota{grid-auto-flow:row;grid-auto-columns:auto;margin-left:6px}
+  .vg-p{padding:0 0 26px 48px}
+  .vg-p::before,.vg-p::after{left:13px;right:auto;top:30px;bottom:0;width:6px;height:auto}
+  .vg-p.terra::before{background:repeating-linear-gradient(180deg,#D9BE8C 0 10px,transparent 10px 16px)}
+  .vg-p::after{height:0;transition:height .9s linear}.vg-p.passou::after{width:6px;height:calc(100% - 30px)}
+  .vg-p .pin{left:0;top:0}
+  .vg-carro{display:none}
+  .vg-chega{margin-left:0}.vg-dicas{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.vg-p::after,.vg-carro{transition:none}}
 .motivos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
 .motivo{background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 50px -34px rgba(11,59,69,.55)}
 .motivo .ph{aspect-ratio:4/3.3}
@@ -1066,14 +1104,14 @@ body::before{content:"";position:fixed;inset:-15vmax;z-index:-1;pointer-events:n
       <button data-aba="p-regras" role="tab">Regras e pets</button>
     </div>
     <div class="painel on" id="p-chegar" role="tabpanel">
-      <div class="rotas">
-        <div><b>230 km</b><span>Aeroporto de Porto Seguro, cerca de 4 h</span></div>
-        <div><b>110 km</b><span>Aeroporto de Teixeira de Freitas, cerca de 2 h</span></div>
-        <div><b>32 km</b><span>Centro de Prado</span></div>
-        <div><b>2,5 km</b><span>Vila de Cumuruxatiba</span></div>
+      <div class="viagem">
+        <div class="vg-topo"><span class="m-rot" style="margin:0">De onde você sai?</span>
+          <div class="vg-origens" id="vg-o"><button type="button" class="on" data-o="ps">Aeroporto de Porto Seguro</button><button type="button" data-o="tf">Aeroporto de Teixeira de Freitas</button><button type="button" data-o="pr">Centro de Prado</button></div></div>
+        <div class="vg-resumo"><div><b id="vg-km">230 km</b><span>até a pousada</span></div><div><b id="vg-t">cerca de 4 h</b><span>de carro</span></div><div class="vg-chega" id="vg-chega"></div></div>
+        <ol class="vg-rota" id="vg-rota"></ol>
+        <div class="vg-btns"><a class="btn" id="vg-maps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Pousada+Mar%C3%A9+Cumuruxatiba">Traçar rota no Google Maps</a><a class="btn linha" target="_blank" rel="noopener" href="https://waze.com/ul?q=Pousada%20Mar%C3%A9%20Cumuruxatiba&navigate=yes">Abrir no Waze</a><button type="button" class="btn linha" id="vg-rep">Ver o caminho de novo</button></div>
       </div>
-      <ul class="notas"><li>O trecho final, de cerca de 30 km, é de estrada de terra.</li><li>Portaria das 7h às 19h. Chegando mais tarde, avise pelo WhatsApp.</li><li>Internet limitada na região: só a Vivo tem sinal na praia. Rede 220 V.</li></ul>
-      <div class="btns"><a class="btn linha" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Pousada+Mar%C3%A9+Cumuruxatiba">Abrir no Google Maps</a></div>
+      <ul class="vg-dicas"><li><span>🚙</span><div><b>Estrada de terra</b><small>O trecho final, de cerca de 30 km, é de terra. Dirija com calma.</small></div></li><li><span>🕖</span><div><b>Portaria das 7h às 19h</b><small>Chegando mais tarde, avise pelo WhatsApp.</small></div></li><li><span>📶</span><div><b>Sinal de celular</b><small>Na praia, só a Vivo pega. Baixe o mapa antes de sair.</small></div></li><li><span>🔌</span><div><b>Rede 220 V</b><small>Traga adaptador se precisar.</small></div></li></ul>
     </div>
     <div class="painel" id="p-clima" role="tabpanel">
       <p style="margin:0 0 14px;color:var(--tx2)">Calor o ano todo, com meses mais secos de junho a setembro. Máxima média e chuva do mês em Prado (Climatempo).</p>
@@ -1486,6 +1524,28 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")fechaMesa()}
   var ob=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var id=e.target.id,a=mapa[id]||mapa[grupo[id]];ls.forEach(function(x){x.classList.toggle("on",x===a)})})},{rootMargin:"-45% 0px -50% 0px"});
   $$("main section[id], body > section[id]").forEach(function(x){ob.observe(x)});
   var pg=$("#pg i"),tk=false;addEventListener("scroll",function(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;var m=document.documentElement.scrollHeight-innerHeight;pg.style.transform="scaleX("+(m>0?scrollY/m:0)+")"})},{passive:true})})();
+
+/* como chegar: a viagem passo a passo, com hora de chegada estimada */
+(function(){if(!$("#vg-rota"))return;
+  var O={ps:{n:"Aeroporto de Porto Seguro",km:230,h:4,q:"Aeroporto+de+Porto+Seguro"},tf:{n:"Aeroporto de Teixeira de Freitas",km:110,h:2,q:"Aeroporto+de+Teixeira+de+Freitas"},pr:{n:"Centro de Prado",km:32,h:0,q:"Prado,+Bahia"}},at="ps",tm=[];
+  var hh=function(d){return d.getHours()+"h"+(d.getMinutes()?String(d.getMinutes()).padStart(2,"0"):"")};
+  function monta(){var o=O[at],P=[];
+    if(at!=="pr")P.push({i:"✈️",b:o.n,s:mT("Saída"),km:(o.km-32)+" km "+mT("até Prado")});
+    P.push({i:"🏘️",b:mT("Prado"),s:mT(at==="pr"?"Saída":"Última cidade grande: abasteça e faça compras"),km:mT("cerca de 30 km de terra"),terra:1});
+    P.push({i:"🌴",b:mT("Vila de Cumuruxatiba"),s:mT("Quase lá"),km:"2,5 km"});
+    P.push({i:"🌊",b:mT("Pousada Maré"),s:mT("Pé na areia. Bem-vindo!")});
+    $("#vg-rota").innerHTML='<span class="vg-carro" id="vg-carro" aria-hidden="true">🚙</span>'+P.map(function(p){return'<li class="vg-p'+(p.terra?" terra":"")+'"><span class="pin" aria-hidden="true">'+p.i+'</span><b>'+esc(p.b)+'</b><small>'+esc(p.s)+'</small>'+(p.km?'<span class="km">'+esc(p.km)+'</span>':"")+'</li>'}).join("");
+    $("#vg-km").textContent=o.km+" km";$("#vg-t").textContent=o.h?mT("cerca de")+" "+o.h+" h":mT("perto");
+    var c=$("#vg-chega");if(o.h){var d=new Date(Date.now()+o.h*36e5),fora=d.getHours()>=19||d.getHours()<7;c.className="vg-chega"+(fora?" alerta":"");c.textContent=mT("Saindo agora, você chega por volta das")+" "+hh(d)+(fora?". "+mT("Depois das 19h, avise a portaria pelo WhatsApp."):".")}else{c.className="vg-chega";c.textContent=mT("Atenção: quase todo o caminho a partir de Prado é de terra.")}
+    $("#vg-maps").href="https://www.google.com/maps/dir/?api=1&origin="+o.q+"&destination=Pousada+Mar%C3%A9+Cumuruxatiba";
+    anda()}
+  function anda(){tm.forEach(clearTimeout);tm=[];var ps=$$("#vg-rota .vg-p"),car=$("#vg-carro");ps.forEach(function(p){p.classList.remove("passou","chegou")});if(car)car.style.left="0px";
+    var passo=REDUZ?0:950;ps.forEach(function(p,k){tm.push(setTimeout(function(){p.classList.add("chegou");if(k<ps.length-1){p.classList.add("passou");if(car){var nx=ps[k+1];car.style.left=(nx.offsetLeft-4)+"px"}}},300+k*passo))})}
+  $("#vg-o").addEventListener("click",function(e){var b=e.target.closest("[data-o]");if(!b)return;at=b.dataset.o;$$("#vg-o button").forEach(function(x){x.classList.toggle("on",x===b)});monta()});
+  $("#vg-rep").onclick=anda;
+  var vis=false;new IntersectionObserver(function(es){if(es[0].isIntersecting&&!vis){vis=true;monta()}},{threshold:.35}).observe($("#vg-rota").parentNode);
+  monta();
+})();
 /* casamentos e temporada das baleias */
 $("#zap-cas").href=zap(cfg("whatsapp","5573998456129"),"Olá! Vim pelo site e gostaria de saber como fazer meu casamento na Pousada Maré.");
 (function(){var m=new Date().getMonth();if(m>=6&&m<=10){var q=$("#baleia-q");q.textContent="Estamos na temporada das baleias";q.classList.add("ja")}})();
