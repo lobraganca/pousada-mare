@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pousada Maré · Cumuruxatiba, Bahia</title>
 <script src="/i18n.js"></script>
-<script src="/duvidas.js" defer></script>
 <meta name="description" content="Pousada pé na areia na praia do Rio do Peixe Grande, em Cumuruxatiba, Bahia. Suítes com vista para o mar, piscina ampla com sauna, bar na praia, restaurante e café da manhã à beira-mar.">
 <meta name="theme-color" content="#0A97B4">
 <link rel="canonical" href="https://pousadamarecumuru.com.br/">
@@ -920,7 +919,7 @@ body::before{content:"";position:fixed;inset:-15vmax;z-index:-1;pointer-events:n
   <button class="btn" data-reservar>Montar reserva</button>
   <button class="abre" id="abre" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
 </div></header>
-<nav class="menu-tela" id="menu-tela" aria-label="Menu"><button class="fecha-m" id="fecha-m" aria-label="Fechar menu">×</button><a href="#suites">Suítes</a><a href="#restaurante">Restaurante e cardápio</a><a href="#piscina">Piscina e sauna</a><a href="#mare">A maré</a><a href="#acessivel">Acessibilidade</a><a href="#celebre">Casamentos, pets e baleias</a><a href="#galeria-s">Fotos e vídeos</a><a href="#chegar">Como chegar</a><a href="#duvidas">Dúvidas</a><button class="btn" data-reservar>Montar reserva</button></nav>
+<nav class="menu-tela" id="menu-tela" aria-label="Menu"><button class="fecha-m" id="fecha-m" aria-label="Fechar menu">×</button><a href="#suites">Suítes</a><a href="#restaurante">Restaurante e cardápio</a><a href="#piscina">Piscina e sauna</a><a href="#mare">A maré</a><a href="#acessivel">Acessibilidade</a><a href="#celebre">Casamentos, pets e baleias</a><a href="#galeria-s">Fotos e vídeos</a><a href="#chegar">Como chegar</a><button class="btn" data-reservar>Montar reserva</button></nav>
 
 <section class="abertura" id="inicio">
   <div class="fundo" id="fundo"></div>
@@ -1090,7 +1089,6 @@ body::before{content:"";position:fixed;inset:-15vmax;z-index:-1;pointer-events:n
     </div>
   </div>
 </section>
-<section class="sec c-branco" id="duvidas" data-sem-trad></section>
 
 <section class="final">
   <div class="ph"><img alt="Nascer do sol na praia" data-src="slides/original_1642195005-pousada-em-cumuruxatiba-prado-bahia-2.jpg"></div>
@@ -1484,7 +1482,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")fechaMesa()}
   if(!REDUZ)setInterval(function(){if(!parou&&vis&&innerWidth>860)ab((i+1)%bs.length)},3600)})();
 /* menu acompanha a seção que está na tela e a linha mostra o quanto já rolou */
 (function(){var ls=$$("header nav a"),mapa={};ls.forEach(function(a){mapa[a.getAttribute("href").slice(1)]=a});
-  var grupo={acessivel:"mare","galeria-s":"celebre",videos:"celebre",duvidas:"chegar"};
+  var grupo={acessivel:"mare","galeria-s":"celebre",videos:"celebre"};
   var ob=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var id=e.target.id,a=mapa[id]||mapa[grupo[id]];ls.forEach(function(x){x.classList.toggle("on",x===a)})})},{rootMargin:"-45% 0px -50% 0px"});
   $$("main section[id], body > section[id]").forEach(function(x){ob.observe(x)});
   var pg=$("#pg i"),tk=false;addEventListener("scroll",function(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;var m=document.documentElement.scrollHeight-innerHeight;pg.style.transform="scaleX("+(m>0?scrollY/m:0)+")"})},{passive:true})})();
