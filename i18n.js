@@ -26,6 +26,8 @@
   var D = {
 
     /* redesenho: um dia, piscina, acessibilidade, reserva de mesa */
+    "Voltar ao site": ["Volver al sitio", "Back to site"],
+    "‹ Voltar para o site da pousada": ["‹ Volver al sitio de la posada", "‹ Back to the inn's website"],
     "Um caminho pensado para circular com autonomia": ["Un camino pensado para moverse con autonomía", "A path designed for getting around on your own"],
     "a maré está baixando…": ["la marea está bajando…", "the tide is going out…"],
     "Ver o cardápio e pedir": ["Ver el menú y pedir", "See the menu and order"],

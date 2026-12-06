@@ -1089,7 +1089,7 @@ html.ja-viu .lg-hero-w .lg-hero{animation-delay:.3s}
 .lg-lb{background:rgba(255,255,255,.85);border-radius:14px;padding:6px 10px;box-sizing:content-box}
 .f-brand .flogo,.lg-final,.lg-lua,.lg-cd{filter:none}
 /* calendário da estadia: mais leve e flutuando */
-.cal>div{background:rgba(255,255,255,.28)!important;-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(255,255,255,.7)!important;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 26px 50px -24px rgba(11,59,69,.45),0 6px 14px -8px rgba(11,59,69,.25);animation:cal-flutua 6s ease-in-out infinite}
+.cal>div{background:rgba(255,255,255,.28)!important;-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(255,255,255,.7)!important;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 34px 60px -26px rgba(11,59,69,.55),0 6px 14px -8px rgba(11,59,69,.25)}
 @keyframes cal-flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @media (prefers-reduced-motion:reduce){.cal>div{animation:none}}
 /* fotos que sobem: depois de aparecer, sem recorte (evita cantos quadrados no iPhone) */
@@ -1116,6 +1116,37 @@ html.ja-viu .lg-hero-w .lg-hero{animation-delay:.3s}
 .trilha li.on>svg{background:var(--turq)!important;color:#fff!important;border-color:var(--turq)}
 .trilha li.on>div{background:rgba(255,255,255,.7);box-shadow:0 20px 40px -28px rgba(11,59,69,.55)}
 @media (prefers-reduced-motion:reduce){.trilha li{opacity:1}}
+/* reserva compacta: o 1º passo cabe numa tela só */
+#reserva .r-top{padding:14px 20px 10px;align-items:center;gap:12px}
+#reserva .r-top h3{font-size:24px}
+#reserva .r-top small{margin-top:2px;font-size:12.5px}
+#reserva .lg-res{width:74px!important;margin:0 0 2px!important}
+#reserva .r-passos{padding:0 20px}
+#reserva .r-passos span{padding:8px 0;font-size:12.5px}
+#reserva .r-corpo{padding:12px 20px 14px}
+#reserva .r-pe{padding:10px 20px calc(10px + env(safe-area-inset-bottom));gap:12px}
+#reserva .r-pe .act{min-height:46px}
+#reserva.p1 .r-corpo{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+#reserva.p1 .r-corpo>*{flex:1 1 100%;min-width:0}
+#reserva.p1 .r-corpo>div:has(>.cont){display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#reserva.p1 .r-corpo .cont{margin:0;padding:8px 10px 8px 12px;gap:6px;flex-wrap:wrap}
+#reserva.p1 .r-corpo .cont:last-child{grid-column:1/-1;flex-wrap:nowrap}
+#reserva.p1 .cont b{font-size:14.5px}#reserva.p1 .cont small{font-size:11.5px;line-height:1.2}
+#reserva.p1 .cont .passo button{width:32px;height:32px}
+#reserva.p1 .cont .passo span{min-width:22px;font-size:18px}
+#reserva.p1 .cal>div{padding:8px 10px}
+#reserva.p1 .dia{aspect-ratio:auto;height:32px;font-size:13.5px}
+#reserva.p1 .dias{row-gap:0}
+#reserva.p1 .sem{margin-bottom:2px}
+#reserva.p1 .leg{margin-top:2px;font-size:12px}
+#reserva.p1 .cal-top{margin-bottom:4px}
+@media (max-height:700px){#reserva .lg-res{display:none}#reserva .r-top small{display:none}#reserva.p1 .dia{height:28px;font-size:12.5px}}
+@media (max-width:640px){#reserva{top:auto!important;max-height:calc(100dvh - 28px)}#reserva .r-corpo{flex:1 1 auto}}
+@media (max-height:700px){#reserva.p1 .leg{display:none}#reserva.p1 .cal>div{padding:6px 8px}#reserva .r-pe .act{min-height:42px}}
+/* página do restaurante: voltar ao site sempre à mão */
+html.pg-rest .volta-inicio{padding:9px 16px 9px 12px;border-radius:999px;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.85);box-shadow:0 10px 24px -16px rgba(11,59,69,.5)}
+.volta-pedir{display:none}
+html.pg-rest .volta-pedir{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-weight:700;color:var(--turqE);text-decoration:none}
 </style>
 </head>
 <body>
@@ -1175,6 +1206,7 @@ html.ja-viu .lg-hero-w .lg-hero{animation-delay:.3s}
       <div class="pedir-topo"><div><h3>Monte seu pedido</h3><p>Escolha os pratos e as quantidades. No fim, o pedido vai pronto para o WhatsApp do restaurante.</p></div></div>
       <div class="cats" id="cats" role="tablist" aria-label="Partes do cardápio"></div>
       <div class="itens" id="itens"><p class="calmo">Carregando o cardápio…</p></div>
+      <a class="volta-pedir" href="/">‹ Voltar para o site da pousada</a>
       <div class="taxas"><b>Bom saber</b><span>Taxa de serviço: 5% para hóspedes e 10% para visitantes.</span><span>Serviço de quarto: taxa de 10% sobre o consumo.</span><span>Taxa de rolha para visitantes (somente vinhos): R$ 25,00. Não é permitido trazer outras bebidas.</span><span>Alguns itens dependem de consulta prévia.</span></div>
       <div class="pedido-barra" id="pbarra" hidden><div><b id="pb-n"></b><span id="pb-t"></span></div><button class="btn zapv" id="pb-ok">Revisar e enviar</button></div>
     </div>
@@ -1730,7 +1762,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")fechaMesa()}
     if(R){if(id!=="pedir"&&id!=="restaurante")a.setAttribute("href","/"+h)}
     else if(id==="pedir"||id==="restaurante")a.setAttribute("href","/restaurante"+(id==="pedir"?"#pedir":""))});
   var m=$('header .marca');if(m&&R)m.setAttribute("href","/");
-  if(R){document.title="Restaurante Maré: cardápio e pedido | Pousada Maré";var nr=$('header nav a[href="/restaurante"],header nav a[href="#restaurante"]');if(nr)nr.classList.add("on")}
+  if(R){var fx=$(".fixa .mesa-f");if(fx){fx.setAttribute("href","/");fx.textContent=mT("Voltar ao site")}document.title="Restaurante Maré: cardápio e pedido | Pousada Maré";var nr=$('header nav a[href="/restaurante"],header nav a[href="#restaurante"]');if(nr)nr.classList.add("on")}
 })();
 
 /* animações: títulos sobem como a maré, fotos se revelam de baixo para cima, letreiro de fundo acompanha a rolagem, gota ao tocar */
@@ -1812,7 +1844,7 @@ function calendario(){
 }
 function desenha(){
   $$(".r-passos span").forEach(function(s,i){s.classList.toggle("on",i<passo)});
-  $("#r-t").textContent=passo<4?["Sua estadia","Escolha a suíte","Quase lá"][passo-1]:"Pedido enviado";$("#r-s").textContent=passo<4?SUB[passo-1]:"A recepção responde pelo WhatsApp.";
+  $("#r-t").textContent=passo<4?["Sua estadia","Escolha a suíte","Quase lá"][passo-1]:"Pedido enviado";$("#reserva").classList.toggle("p1",passo===1);$("#r-s").textContent=passo<4?SUB[passo-1]:"A recepção responde pelo WhatsApp.";
   var b=$("#r-corpo");b.scrollTop=0;b.onclick=null;
   if(passo===1){
     b.innerHTML=calendario()+'<div style="margin-top:22px"><div class="cont"><div><b>Adultos</b><small>a partir de 13 anos</small></div>'+stp("ad",R.adultos,1,40)+'</div><div class="cont"><div><b>Crianças</b><small>até 12 anos</small></div>'+stp("cr",R.criancas,0,30)+'</div><div class="cont"><div><b>Vou levar meu pet</b><small>a recepção explica os cuidados</small></div><button type="button" class="chave'+(R.pet?" on":"")+'" id="pet" aria-pressed="'+!!R.pet+'" aria-label="Vou levar meu pet"></button></div></div>';
