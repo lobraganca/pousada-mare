@@ -1810,6 +1810,15 @@ html.pg-rest .volta-inicio{padding:7px 14px 7px 10px!important;font-size:14px!im
 .vd small{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#4BE3B4}
 .vd b{display:block;font-size:15px;line-height:1.25;color:#fff}
 @media (min-width:900px){.vd-sec .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}.vd-topo h2{font-size:clamp(40px,4vw,56px)}}
+/* vídeos maiores e do mesmo tamanho; no celular deslizam para o lado */
+.vd-g{grid-template-columns:1fr 1fr!important;align-items:stretch!important;max-width:none!important;gap:14px!important}
+.vd video,.vd-b video{aspect-ratio:9/15!important}
+@media (max-width:899px){
+  .vd-g{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--gut,18px));padding:0 var(--gut,18px) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .vd-g::-webkit-scrollbar{display:none}
+  .vd{flex:0 0 84%;scroll-snap-align:center}
+  .vd small{font-size:12.5px}.vd b{font-size:18px}
+}
 
 /* Fale com a pousada: uma linha por contato; tocar na linha abre, o botão pequeno copia ou abre o cardápio */
 .f-contact{position:relative;grid-template-columns:36px minmax(0,1fr) auto!important;gap:0 12px!important;padding:10px 10px 10px 12px!important;border-radius:16px!important}
