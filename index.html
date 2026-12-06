@@ -1560,6 +1560,19 @@ html.ja-viu .lg-hero-w::before{animation-delay:.2s}
 .barra .cp-uni .ic{width:34px!important;height:34px!important}
 .barra .btn{height:42px!important;padding:0 16px 0 18px!important}
 @media (max-width:420px){.barra .cp-uni small{display:none!important}.barra .cp-uni b{font-size:14px!important}.barra .btn{padding:0 14px!important;font-size:15px}.barra .cp-uni .ic{width:32px!important;height:32px!important}}
+
+/* Barra fixa do celular: mesma pílula de vidro da abertura */
+@media (max-width:900px){
+  .fixa{left:12px!important;right:12px!important;gap:6px!important;padding:5px!important;border-radius:999px!important;align-items:center;
+    background:rgba(8,58,72,.55)!important;-webkit-backdrop-filter:blur(14px) saturate(1.5)!important;backdrop-filter:blur(14px) saturate(1.5)!important;
+    border:1px solid rgba(255,255,255,.35)!important;box-shadow:0 14px 34px -16px rgba(0,30,40,.6)!important}
+  .fixa .btn{min-height:44px!important;height:44px;border-radius:999px!important;font-size:15px!important;font-weight:700!important;display:inline-flex!important;align-items:center;justify-content:center;gap:7px;box-shadow:none!important}
+  .fixa .btn svg{width:18px;height:18px;flex:none}
+  .fixa .btn.fx-res{flex:1 1 auto!important;background:#4BE3B4!important;color:#063B46!important;font-weight:800!important}
+  .fixa .btn.mesa-f{flex:0 0 auto!important;padding:0 16px!important;background:rgba(255,255,255,.14)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)!important}
+  .fixa .btn.zapb{flex:0 0 44px!important;width:44px;padding:0!important;background:#25D366!important;color:#fff!important}
+  .fixa .btn.zapb svg{width:22px!important;height:22px!important}
+}
 </style>
 </head>
 <body>
@@ -1862,7 +1875,7 @@ html.ja-viu .lg-hero-w::before{animation-delay:.2s}
 
 
 <a class="zap" id="zap" href="https://wa.me/5573998456129" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg></a>
-<div class="fixa"><button class="btn" data-reservar>Reservar</button><a class="btn mesa-f" href="#pedir" style="display:grid;place-items:center">Cardápio</a><a class="btn zapb" id="zap3" href="https://wa.me/5573998456129" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" style="width:24px;height:24px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg></a></div>
+<div class="fixa"><button class="btn fx-res" data-reservar><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Reservar</span></button><a class="btn mesa-f" href="#pedir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-1.7 0-3 2.2-3 5s1.3 4 3 4v9"/></svg><span>Cardápio</span></a><a class="btn zapb" id="zap3" href="https://wa.me/5573998456129" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" style="width:24px;height:24px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg></a></div>
 
 <div class="veu" id="veu"></div>
 <aside class="reserva" id="reserva" role="dialog" aria-modal="true" aria-labelledby="r-t">
@@ -2266,7 +2279,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")fechaMesa()}
     if(R){if(id!=="pedir"&&id!=="restaurante")a.setAttribute("href","/"+h)}
     else if(id==="pedir"||id==="restaurante")a.setAttribute("href","/restaurante"+(id==="pedir"?"#pedir":""))});
   var m=$('header .marca');if(m&&R)m.setAttribute("href","/");
-  if(R){var fx=$(".fixa .mesa-f");if(fx){fx.setAttribute("href","/");fx.textContent=mT("Voltar ao site")}document.title="Restaurante Maré: cardápio e pedido | Pousada Maré";var nr=$('header nav a[href="/restaurante"],header nav a[href="#restaurante"]');if(nr)nr.classList.add("on")}
+  if(R){var fx=$(".fixa .mesa-f");if(fx){fx.setAttribute("href","/");var fs=fx.querySelector("span");if(fs)fs.textContent=mT("Voltar ao site");else fx.textContent=mT("Voltar ao site")}document.title="Restaurante Maré: cardápio e pedido | Pousada Maré";var nr=$('header nav a[href="/restaurante"],header nav a[href="#restaurante"]');if(nr)nr.classList.add("on")}
 })();
 
 /* animações: títulos sobem como a maré, fotos se revelam de baixo para cima, letreiro de fundo acompanha a rolagem, gota ao tocar */
