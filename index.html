@@ -2446,14 +2446,10 @@ function mDesenha(){
   }else if(mpasso===3){
     var l=mPratos(),tx=mTaxa();
     c.innerHTML='<label class="campo"><span>Seu nome</span><input id="m-nome" autocomplete="name" value="'+esc(MS.nome)+'"></label>'+
-      '<label class="campo"><span>WhatsApp</span><input id="m-tel" type="tel" autocomplete="tel" inputmode="tel" value="'+esc(MS.tel)+'"></label>'+
       '<label class="campo"><span>Observações (alergias, ponto da carne, aniversário)</span><textarea id="m-obs" rows="2">'+esc(MS.obs)+'</textarea></label>'+
-      (MS.modo==="mesa"?'<div class="lin-res"><span>Mesa</span><b>'+esc(mDataTxt())+', '+MS.hora+'</b></div><div class="lin-res"><span>Pessoas</span><b>'+mPes()+'</b></div>':'<div class="lin-res"><span>Entrega na suíte</span><b>'+esc(MS.suite)+' · '+mT(TURNOS[MS.turno][0])+', '+MS.hora+'</b></div>')+
-      l.map(function(x){return'<div class="lin-res"><span>'+x.q+'× '+esc(mNome(x))+'</span><b>'+(+x.p.preco?brl(x.p.preco*x.q):"consulte")+'</b></div>'}).join("")+
-      (l.length?'<div class="lin-res"><span>'+mT(MS.modo==="suite"?"Taxa do serviço de quarto":"Taxa de serviço")+' ('+Math.round(tx*100)+'%)</span><b>'+brl(mTotal()-mSub())+'</b></div><div class="lin-res t"><span>Total estimado</span><b>'+brl(mTotal())+'</b></div>':"")+
       '<p class="encomenda"><b>'+mT("Sob encomenda.")+'</b> '+mT("O pedido e a mesa só ficam confirmados depois que o chef responder pelo WhatsApp. Alguns itens dependem de disponibilidade; o pagamento é feito no restaurante ou na conta da suíte.")+'</p><p style="font-size:13px;color:var(--muted)">Seu nome e WhatsApp ficam com a pousada só para falar com você sobre reservas. <a href="/privacidade.html" target="_blank">Política de Privacidade</a></p>';
-    ok=MS.nome.trim().length>1&&MS.tel.replace(/\D/g,"").length>=10;
-    pe.innerHTML='<button class="link" id="m-v">Voltar</button><div class="tot"><span>'+mT(ok?"Tudo pronto":"Preencha nome e WhatsApp")+'</span></div><button class="act" id="m-env" style="background:#1FAF5C"'+(ok?"":" disabled")+'>Enviar pelo WhatsApp</button>';
+    ok=MS.nome.trim().length>1;
+    pe.innerHTML='<button class="link" id="m-v">Voltar</button><div class="tot"><span>'+mT(ok?"Tudo pronto":"Preencha seu nome")+'</span></div><button class="act" id="m-env" style="background:#1FAF5C"'+(ok?"":" disabled")+'>Enviar pelo WhatsApp</button>';
   }else{
     c.innerHTML='<div class="pronto"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#16B48A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><h4>Pedido enviado</h4><p>Conclua o envio na conversa do WhatsApp que abriu. O restaurante responde para confirmar.</p></div>';
     pe.innerHTML='<div class="tot"></div><button class="act" id="m-fim">Fechar</button>';
@@ -2464,7 +2460,7 @@ function mMensagem(){var l=mPratos(),m;
   else m="Olá! Sou hóspede e gostaria de pedir pelo serviço de quarto.\n\n*Suíte:* "+MS.suite.trim()+"\n*Para hoje:* "+TURNOS[MS.turno][0]+", "+MS.hora;
   if(l.length)m+="\n\n*Pedido:*\n"+l.map(function(x){return x.q+"× "+mNome(x)+(+x.p.preco?" ("+brl(x.p.preco*x.q)+")":"")}).join("\n")+"\n*Subtotal:* "+brl(mSub())+"\n*"+(MS.modo==="suite"?"Taxa do serviço de quarto":"Taxa de serviço")+" ("+Math.round(mTaxa()*100)+"%):* "+brl(mTotal()-mSub())+"\n*Total estimado:* "+brl(mTotal());
   else m+="\n\nVamos escolher os pratos na hora.";
-  m+="\n\n*Nome:* "+MS.nome.trim()+"\n*WhatsApp:* "+MS.tel.trim();m+="\n\nSei que o restaurante funciona sob encomenda e vou aguardar a confirmação do chef.";if(MS.obs.trim())m+="\n*Observações:* "+MS.obs.trim();return m}
+  m+="\n\n*Nome:* "+MS.nome.trim();m+="\n\nSei que o restaurante funciona sob encomenda e vou aguardar a confirmação do chef.";if(MS.obs.trim())m+="\n*Observações:* "+MS.obs.trim();return m}
 function abreMesa(turno){if(turno&&TURNOS[turno]){MS.modo="mesa";if(MS.turno!==turno){MS.turno=turno;MS.hora=""}}mpasso=1;$("#veu").classList.add("on");$("#mesa").classList.add("on");document.body.style.overflow="hidden";mDesenha()}
 function fechaMesa(){$("#mesa").classList.remove("on");if(!$("#reserva").classList.contains("on"))$("#veu").classList.remove("on");if(!$("#cardapio").classList.contains("on"))document.body.style.overflow=""}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-mesa]");if(!b)return;e.preventDefault();$("#menu-tela").classList.remove("on");if($("#cardapio").classList.contains("on"))fechaCardapio();abreMesa(b.dataset.mesa)});
@@ -2487,7 +2483,7 @@ $("#mesa").addEventListener("input",function(e){var t=e.target;
   if(t.id==="m-data"){MS.data=t.value;mDesenha();return}
   if(t.id==="m-hosp"){MS.hosp=t.checked;return}
   if(t.id==="m-suite"||t.id==="m-qh"){if(t.id==="m-suite")MS.suite=t.value;else MS.qhora=t.value;var ok=mComoOk();$("#m-ok").disabled=!ok;$("#m-pe .tot span").textContent=ok?"":mT("Diga a suíte e quando quer receber.");return}
-  if(t.id==="m-nome"||t.id==="m-tel"||t.id==="m-obs"){MS[t.id.slice(2)]=t.value;if(t.id!=="m-obs"){var ok2=MS.nome.trim().length>1&&MS.tel.replace(/\D/g,"").length>=10;$("#m-env").disabled=!ok2;$("#m-pe .tot span").textContent=mT(ok2?"Tudo pronto":"Preencha nome e WhatsApp")}}});
+  if(t.id==="m-nome"||t.id==="m-obs"){MS[t.id.slice(2)]=t.value;if(t.id!=="m-obs"){var ok2=MS.nome.trim().length>1;$("#m-env").disabled=!ok2;$("#m-pe .tot span").textContent=mT(ok2?"Tudo pronto":"Preencha seu nome")}}});
 $("#mesa").addEventListener("change",function(e){if(e.target.id==="m-hosp")MS.hosp=e.target.checked});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")fechaMesa()});
 

@@ -590,7 +590,7 @@
     "Prefere combinar suítes diferentes?": ["¿Prefieres combinar suites diferentes?", "Prefer to mix different suites?"],
     "Voltar para a escolha simples": ["Volver a la elección simple", "Back to the simple choice"],
     "Alterar": ["Cambiar", "Change"], "Cidade e pedidos especiais (opcional)": ["Ciudad y pedidos especiales (opcional)", "City and special requests (optional)"],
-    "Preencha nome e WhatsApp": ["Completa nombre y WhatsApp", "Fill in name and WhatsApp"],
+    "Preencha seu nome": ["Completa tu nombre", "Fill in your name"], "Preencha nome e WhatsApp": ["Completa nombre y WhatsApp", "Fill in name and WhatsApp"],
     /* cardápio */
     "Cardápio do Restaurante Maré": ["Menú del Restaurante Maré", "Maré Restaurant menu"], "Fechar cardápio": ["Cerrar menú", "Close menu"], "Tudo": ["Todo", "All"],
     "Almoço das 12h às 15h, petiscos até as 17h, jantar com pedido das 15h às 19h.": ["Almuerzo de 12 a 15 h, tapas hasta las 17 h, cena con pedido de 15 a 19 h.", "Lunch 12 to 3 pm, snacks until 5 pm, dinner orders 3 to 7 pm."],
