@@ -1810,6 +1810,16 @@ html.pg-rest .volta-inicio{padding:7px 14px 7px 10px!important;font-size:14px!im
 .vd small{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#4BE3B4}
 .vd b{display:block;font-size:15px;line-height:1.25;color:#fff}
 @media (min-width:900px){.vd-sec .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}.vd-topo h2{font-size:clamp(40px,4vw,56px)}}
+
+/* Fale com a pousada: uma linha por contato; tocar na linha abre, o botão pequeno copia ou abre o cardápio */
+.f-contact{position:relative;grid-template-columns:36px minmax(0,1fr) auto!important;gap:0 12px!important;padding:10px 10px 10px 12px!important;border-radius:16px!important}
+.f-contact .f-ic{width:36px!important;height:36px!important;border-radius:11px!important}.f-contact .f-ic svg{width:18px!important;height:18px!important}
+.f-contact small{font-size:11.5px!important}.f-contact b{font-size:14.5px!important;line-height:1.25}
+.f-contact .f-act{display:contents!important}
+.f-contact .f-act a{position:absolute!important;inset:0!important;z-index:1;margin:0!important;padding:0!important;border-radius:inherit!important;background:none!important;border:0!important;box-shadow:none!important;font-size:0!important;color:transparent!important;min-height:0!important;height:auto!important;width:auto!important}
+.f-contact .f-act button{position:relative;z-index:2;grid-column:3;grid-row:1;margin:0!important;padding:6px 10px!important;min-height:0!important;height:auto!important;width:auto!important;border-radius:999px!important;font-size:12px!important;font-weight:700!important;background:rgba(244,246,241,.1)!important;color:#F4F6F1!important;border:1px solid rgba(244,246,241,.16)!important}
+.f-contact:hover{background:rgba(244,246,241,.09)!important}
+.f-contact:has(a[href^="mailto"]) b{font-size:12.5px!important;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal!important}
 /* janela do pedido do restaurante: para hoje, refeição, horário e pessoas sem quebrar */
 #mesa .m-hoje{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:0 0 14px;border-radius:14px;background:#274851;color:#fff}
 #mesa .m-hoje b{font-size:15px}#mesa .m-hoje span{font-size:14px;color:#BFF5E4;text-transform:capitalize}
