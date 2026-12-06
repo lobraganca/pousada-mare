@@ -1622,7 +1622,7 @@ html.pg-rest #restaurante{padding-top:150px!important}
 @media (prefers-reduced-motion:reduce){.pis-agua i,.boias li svg{animation:none}}
 
 /* Cardápio limpo: busca e abas fixas, pratos em linhas com botão + */
-html.pg-rest #restaurante .rx,html.pg-rest .cafe-g{display:none!important}
+html.pg-rest #restaurante .rx,html.pg-rest #restaurante .st-rest,html.pg-rest .cafe-g{display:none!important}
 html.pg-rest #restaurante{overflow:visible!important;overflow-x:clip!important}
 .pedir-topo h3{font-size:clamp(30px,3vw,38px)!important;margin:0}
 .pedir-topo p{font-size:15px;color:var(--muted);margin:6px 0 0}
@@ -1699,6 +1699,32 @@ html.pg-rest .item .passo button{background:#F3EADB!important;color:#0B3B45!impo
 .pedido-barra .btn::before,.pedido-barra .btn::after{display:none!important}
 html.pg-rest .volta-pedir{color:#0B3B45!important}
 html.pg-rest .volta-inicio{color:#0B3B45!important;background:rgba(255,255,255,.28)!important;-webkit-backdrop-filter:blur(16px) saturate(1.6)!important;backdrop-filter:blur(16px) saturate(1.6)!important;border:1px solid rgba(255,255,255,.75)!important;box-shadow:0 10px 26px -14px rgba(11,59,69,.45),inset 0 1px 0 rgba(255,255,255,.9)!important}
+
+/* Cardápio: abas de categoria em texto com sublinhado, rolando de ponta a ponta, com sombra indicando que há mais */
+html.pg-rest .cd-fixo{padding-bottom:0!important}
+html.pg-rest .cd-fixo .cats{position:relative!important;top:auto!important;display:flex!important;gap:2px!important;margin:4px calc(-1*clamp(18px,2.4vw,30px)) 0!important;padding:0 clamp(18px,2.4vw,30px)!important;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 36px),transparent);scroll-padding:0 40px}
+html.pg-rest .cd-fixo .cats button{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:12px 12px 13px!important;font-size:14.5px!important;font-weight:700!important;color:#7D7466!important;position:relative;white-space:nowrap}
+html.pg-rest .cd-fixo .cats button::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:#1FAF7E;transform:scaleX(0);transition:transform .25s}
+html.pg-rest .cd-fixo .cats button.on{background:none!important;color:#0B3B45!important}
+html.pg-rest .cd-fixo .cats button.on::after{transform:scaleX(1)}
+html.pg-rest .cd-fixo .cats button i{margin-left:5px;min-width:18px!important;height:18px!important;font-size:11px!important;background:#1FAF7E!important;color:#fff!important}
+
+/* barra de busca e categorias em verde escuro */
+html.pg-rest .cd-fixo{background:#0E5A4A!important;border-bottom:0!important;box-shadow:0 10px 20px -14px rgba(6,40,32,.6)!important}
+html.pg-rest .cd-fixo .cd-busca{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.22)!important}
+html.pg-rest .cd-fixo .cd-busca input{color:#fff!important}html.pg-rest .cd-fixo .cd-busca input::placeholder{color:rgba(255,255,255,.65)}
+html.pg-rest .cd-fixo .cd-busca svg{color:rgba(255,255,255,.75)!important}
+html.pg-rest .cd-fixo .cats button{color:rgba(255,255,255,.62)!important}
+html.pg-rest .cd-fixo .cats button.on{color:#fff!important}
+html.pg-rest .cd-fixo .cats button::after{background:#4BE3B4!important}
+html.pg-rest .cd-fixo .cats button i{background:#4BE3B4!important;color:#0B3B45!important}
+/* menos respiro em volta do botão Voltar */
+html.pg-rest #restaurante{padding-top:96px!important}
+html.pg-rest .volta-inicio{margin-bottom:12px!important}
+html.pg-rest #restaurante .pedir{margin-top:0!important}
+html.pg-rest #restaurante .wrap>*:empty{display:none}
+@media (max-width:900px){html.pg-rest #restaurante{padding-top:90px!important}}
 /* Restaurante e Piscina: fotos grandes que deslizam com o dedo (a do centro cresce) e foto da piscina que se abre ao rolar */
 .st-topo{max-width:640px}
 .st-topo h2 em,.px-txt h2 em{font-style:italic;color:#0A97B4}
