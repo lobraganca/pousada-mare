@@ -1843,6 +1843,44 @@ body:not(.rolou) .fixa{transform:translateY(calc(100% + 60px + env(safe-area-ins
 /* aviso de encomenda na página inicial: uma linha discreta */
 .st-rest .encomenda{display:inline-block;background:none!important;border:0!important;padding:0 0 0 24px!important;margin:10px 0 0!important;font-size:13.5px!important;line-height:1.4}
 .st-rest .encomenda::before{left:0!important;top:1px!important;width:17px!important;height:17px!important}
+
+/* maré: escolher o dia no gráfico */
+.mb-dica{margin:16px 0 0;font-size:13px;color:rgba(255,255,255,.65)}
+.mb-graf{touch-action:pan-y;cursor:pointer;-webkit-user-select:none;user-select:none;margin-top:8px!important}
+#mg-cur,#mg-dot{transition:all .18s ease-out}
+.mb-dias span{cursor:pointer;transition:background .2s,color .2s}
+.mb-dias span.hj{background:none}
+.mb-dias span.sel{background:#4BE3B4!important;color:#0B3B45}.mb-dias span.sel small{color:#0B3B45!important}
+#lua-tipo[data-t="q"]{background:rgba(255,255,255,.14);color:#fff}
+#lua-tipo[data-t="m"]{background:rgba(95,198,219,.2);color:#9BE3F2}
+
+.mb-graf{position:relative}
+.mg-pts{position:absolute;left:0;right:0;top:0;height:clamp(110px,14vw,150px);pointer-events:none}
+.mg-pts i,.mg-pts b{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;border:2px solid #0B3B45;box-sizing:content-box}
+.mg-pts i.v{background:#4BE3B4}.mg-pts i.m{background:#5FC6DB}.mg-pts i.q{background:rgba(255,255,255,.7)}
+.mg-pts b{width:14px;height:14px;margin:-9px 0 0 -9px;background:#fff;border:3px solid #0B3B45;box-shadow:0 0 0 4px rgba(255,255,255,.25);transition:left .18s ease-out,top .18s ease-out}
+
+/* praias: os cartões se empilham conforme a rolagem */
+.pr-sec{background:#F4EFE4}
+.pr-topo{max-width:640px;margin-bottom:18px}.pr-topo h2 em{font-style:italic;color:#0A97B4}.pr-topo .lede{margin-top:8px}
+.pr-pilha{display:grid;gap:18px}
+.pr-c{position:sticky;top:calc(96px + var(--i,0)*16px);margin:0;height:min(72svh,620px);border-radius:26px;overflow:hidden;background:#0B3B45;box-shadow:0 -18px 40px -24px rgba(11,59,69,.55)}
+.pr-c:nth-child(2){--i:1}.pr-c:nth-child(3){--i:2}
+.pr-c img{width:100%;height:100%;object-fit:cover;display:block}
+.pr-c figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 22px 22px;color:#fff;background:linear-gradient(180deg,transparent,rgba(4,26,30,.78))}
+.pr-c small{display:inline-block;padding:5px 12px;border-radius:999px;background:#4BE3B4;color:#0B3B45;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.pr-c b{display:block;margin-top:10px;font-family:var(--serif);font-size:clamp(28px,4vw,42px);font-weight:400;line-height:1.05}
+.pr-c span{display:block;margin-top:6px;font-size:15px;color:rgba(255,255,255,.85)}
+@media (min-width:900px){.pr-pilha{max-width:1000px}.pr-c{height:min(76vh,640px)}}
+.pr-c{height:min(62svh,560px)!important}
+.pr-c figcaption{top:0;bottom:auto!important;padding:20px 22px 70px!important;background:linear-gradient(180deg,rgba(4,26,30,.72),transparent)!important}
+
+/* Onde estamos: três botões pequenos lado a lado */
+.f-col:has(.f-plat){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+.f-col:has(.f-plat) .f-h{grid-column:1/-1}
+.f-plat{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px!important;padding:10px 6px!important;border-radius:16px!important;background:rgba(244,246,241,.05)!important;border:1px solid rgba(244,246,241,.08)!important;text-align:center;min-height:0!important}
+.f-plat .f-logo{width:34px!important;height:34px!important;border-radius:10px!important;flex:none}.f-plat .f-logo svg{width:18px!important;height:18px!important}
+.f-plat b{font-size:13px!important;line-height:1.2}.f-plat small,.f-plat .go{display:none!important}
 /* janela do pedido do restaurante: para hoje, refeição, horário e pessoas sem quebrar */
 #mesa .m-hoje{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:0 0 14px;border-radius:14px;background:#274851;color:#fff}
 #mesa .m-hoje b{font-size:15px}#mesa .m-hoje span{font-size:14px;color:#BFF5E4;text-transform:capitalize}
@@ -2075,13 +2113,19 @@ body:not(.rolou) .fixa{transform:translateY(calc(100% + 60px + env(safe-area-ins
       </div>
       <p id="lua-p" class="mb-p"></p>
       
-      <div class="mb-graf"><svg id="mare-graf" viewBox="0 0 700 150" preserveAspectRatio="none" aria-label="Força da maré nos próximos 14 dias"></svg><div class="mb-dias" id="mare-cal"></div></div>
+      <p class="mb-dica">Toque num dia ou deslize o dedo pelo gráfico.</p><div class="mb-graf"><svg id="mare-graf" viewBox="0 0 700 150" preserveAspectRatio="none" aria-label="Força da maré nos próximos 14 dias"></svg><div class="mb-dias" id="mare-cal"></div></div>
       <div class="mb-pe"><span><i class="v"></i>Viva: piscinas naturais na baixa</span><span><i class="q"></i>Morta: mar calmo</span><a href="https://www.marinha.mil.br/chm/tabuas-de-mare" target="_blank" rel="noopener">Horários na tábua da Marinha ›</a></div>
     </div>
   </div>
   <canvas id="mare-ondas" aria-hidden="true"></canvas>
 </section>
 
+<section class="sec pr-sec" id="praias">
+  <div class="wrap">
+    <div class="pr-topo"><p class="etiqueta">Praias</p><h2>As praias <em>da região</em></h2><p class="lede">Rio, coqueiros e falésias coloridas. Peça dicas de passeio na recepção.</p></div>
+    <div class="pr-pilha"><figure class="pr-c"><img alt="Rio encontrando o mar entre a areia e os coqueiros na praia de Embassuaba" data-src="/img/nova/praia-embassuaba.jpg"><figcaption><small>Embassuaba</small><b>Onde o rio encontra o mar</b><span>Água escura do rio, areia clara e coqueiros no alto.</span></figcaption></figure><figure class="pr-c"><img alt="Falésias altas e coloridas sobre o mar verde" data-src="/img/nova/falesia-moreira.jpg"><figcaption><small>Moreira</small><b>Falésias coloridas</b><span>Paredões de argila em camadas, vistos do alto.</span></figcaption></figure><figure class="pr-c"><img alt="Rio calmo com a falésia e os coqueiros ao fundo em Japara Grande" data-src="/img/nova/japara-grande.jpg"><figcaption><small>Japara Grande</small><b>Água calma e falésia</b><span>O rio parado reflete a falésia e os coqueiros.</span></figcaption></figure></div>
+  </div>
+</section>
 <section class="sec c-linho" id="acessivel"><span class="agua-t" aria-hidden="true" data-sem-trad>Acesso</span>
   <div class="wrap ac2">
     <div class="ac-foto" data-px><img alt="Caminho plano e pavimentado iluminado à noite, entre o jardim e as suítes" data-src="/img/nova/caminho-noite.jpg">
@@ -2593,9 +2637,30 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")fechaMesa()}
     var d="M"+pts.map(function(p){return p[0]+" "+p[1].toFixed(1)}).join(" L");
     g.innerHTML='<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4BE3B4" stop-opacity=".55"/><stop offset="1" stop-color="#0A97B4" stop-opacity="0"/></linearGradient></defs>'+
       '<path d="'+d+' L'+W+' '+H+' L0 '+H+'Z" fill="url(#mg)" class="mg-a"/><path d="'+d+'" fill="none" stroke="#7FF0CC" stroke-width="2.5" class="mg-l" vector-effect="non-scaling-stroke"/>'+
-      '<line x1="'+px(0)+'" x2="'+px(0)+'" y1="8" y2="'+H+'" stroke="rgba(255,255,255,.55)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>'+
-      K.map(function(k,i){return'<circle cx="'+px(i)+'" cy="'+py(k)+'" r="'+(i===0?6:4)+'" fill="'+(k>.75?"#4BE3B4":k<.35?"rgba(255,255,255,.6)":"#5FC6DB")+'" stroke="#0B3B45" stroke-width="2" vector-effect="non-scaling-stroke"/>'}).join("")}
+      '<line x1="'+px(0)+'" x2="'+px(0)+'" y1="8" y2="'+H+'" stroke="rgba(255,255,255,.55)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>'}
   var mb=$(".mare-box");if(mb)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){mb.classList.add("vis");o.disconnect()}},{threshold:.3}).observe(mb);var el=$("#mare-cal");if(el)el.innerHTML=K.map(function(k,i){var d=new Date(h.getTime()+i*864e5);return'<span class="'+(i===0?"hj":"")+'" title="'+(k>.75?"Maré viva":k<.35?"Maré morta":"Maré média")+'"><small>'+(i===0?mT("hoje"):mT(SEM[d.getDay()]))+'</small><b>'+d.getDate()+'</b></span>'}).join("");
+  /* interação: tocar num dia ou arrastar o dedo pelo gráfico mostra a lua e a maré daquele dia */
+  (function(){var gr=$(".mb-graf"),cal=$("#mare-cal"),cv=$("#lua-c");if(!gr||!g||!cal)return;
+    g.insertAdjacentHTML("beforeend",'<line id="mg-cur" x1="'+px(0)+'" x2="'+px(0)+'" y1="8" y2="'+H+'" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke"/>');
+    var pts=document.createElement("div");pts.className="mg-pts";pts.innerHTML=K.map(function(k,i){return'<i class="'+(k>.75?"v":k<.35?"q":"m")+'" style="left:'+(px(i)/W*100)+'%;top:'+(py(k)/H*100)+'%"></i>'}).join("")+'<b id="mg-dot"></b>';g.parentNode.insertBefore(pts,g.nextSibling);
+    var ln=g.querySelector('line[stroke-dasharray]');if(ln)ln.remove();
+    var NOMES=function(f){return f<.03||f>.97?"Lua nova":f<.22?"Lua crescente":f<.28?"Quarto crescente":f<.47?"Crescente gibosa":f<.53?"Lua cheia":f<.72?"Minguante gibosa":f<.78?"Quarto minguante":"Lua minguante"};
+    var TX={v:"A maré baixa desce mais e aparecem piscinas naturais em frente à pousada. Dia de caminhar na areia.",m:"Entre a viva e a morta: mar bom para nadar e, na baixa, para caminhar na areia.",q:"Mar mais calmo, com pouca diferença entre alta e baixa. Dia de nadar e de rede na varanda."};
+    var lua=function(f){var c=cv.getContext("2d"),W2=cv.width,r=W2/2*.9;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W2,W2);c.translate(W2/2,W2/2);c.beginPath();c.arc(0,0,r,0,7);c.fillStyle="rgba(255,255,255,.1)";c.fill();
+      var k=Math.cos(2*Math.PI*f),cr=f<.5;c.beginPath();for(var y=-r;y<=r;y+=r/80){var w=Math.sqrt(Math.max(0,r*r-y*y));c.lineTo(cr?w:Math.min(-k*w,w),y)}for(var y2=r;y2>=-r;y2-=r/80){var w2=Math.sqrt(Math.max(0,r*r-y2*y2));c.lineTo(cr?Math.max(k*w2,-w2):-w2,y2)}c.closePath();c.fillStyle="#F3EBD3";c.fill()};
+    var at=-1,spans=cal.querySelectorAll("span");
+    function mostra(i){i=Math.max(0,Math.min(N-1,i));if(i===at)return;at=i;var d=new Date(h.getTime()+i*864e5),f=(fa+i/SIN)%1,k=K[i],tp=k>.75?"v":k<.35?"q":"m";
+      $("#mg-cur").setAttribute("x1",px(i));$("#mg-cur").setAttribute("x2",px(i));$("#mg-dot").style.left=(px(i)/W*100)+"%";$("#mg-dot").style.top=(py(k)/H*100)+"%";var et=$(".mb-hoje .etiqueta");if(et)et.textContent=mT(i===0?"A maré de hoje":"A maré do dia");
+      spans.forEach(function(s,j){s.classList.toggle("sel",j===i)});
+      $("#lua-n").textContent=(i===0?mT("Hoje"):mT(["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"][d.getDay()])+" "+d.getDate()+"/"+(d.getMonth()+1))+", "+mT(NOMES(f)).toLowerCase();
+      $("#lua-tipo").textContent=mT(tp==="v"?"Maré viva":tp==="q"?"Maré morta":"Maré média");$("#lua-tipo").dataset.t=tp;
+      $("#lua-p").textContent=mT(TX[tp]);lua(f)}
+    cal.querySelectorAll("span").forEach(function(s,j){s.setAttribute("role","button");s.tabIndex=0;s.onclick=function(){mostra(j)};s.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();mostra(j)}if(e.key==="ArrowRight")mostra(at+1);if(e.key==="ArrowLeft")mostra(at-1)}});
+    var arr=false,idx=function(e){var r=gr.getBoundingClientRect();return Math.floor((e.clientX-r.left)/r.width*N)};
+    gr.addEventListener("pointerdown",function(e){arr=true;mostra(idx(e))});
+    gr.addEventListener("pointermove",function(e){if(arr||e.pointerType==="mouse")mostra(idx(e))});
+    addEventListener("pointerup",function(){arr=false});addEventListener("pointercancel",function(){arr=false});
+    mostra(0)})();
   var k0=K[0],ct=$("#selo-mare span"),sl=$("#selo-mare");if(sl){sl.style.cursor="pointer";sl.setAttribute("role","link");sl.tabIndex=0;sl.onclick=sl.onkeydown=function(e){if(!e.key||e.key==="Enter")$("#mare").scrollIntoView({behavior:REDUZ?"auto":"smooth"})}}if(ct)ct.textContent=mT(k0>.75?"Hoje: maré viva, com piscinas naturais na baixa":k0<.35?"Hoje: maré morta, mar mais calmo":"Hoje: maré média");
 })();
 
