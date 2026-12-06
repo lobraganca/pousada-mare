@@ -1451,7 +1451,8 @@ html.ja-viu .lg-hero-w::before{animation-delay:.2s}
   .rest-b .rest-card{margin:0 0 14px!important}
   .pis .pis-card{margin:0 0 14px!important;width:auto}
   .pis .pis-foto{width:100%}
-  .acess{display:flex!important;flex-direction:column}
+  .acess{display:flex!important;flex-direction:column;align-items:stretch!important}
+  .acess .acess-fotos,.acess>.surge{width:100%}
   .rest-card .btns .btn{flex:1 1 auto;justify-content:center}
   .rest-card h2{font-size:30px}
 }
@@ -1522,6 +1523,13 @@ html.ja-viu .lg-hero-w::before{animation-delay:.2s}
   .destaques .dq-t b{font-size:11.5px!important;line-height:1.2}
   .destaques .dq-t small{display:none!important}
 }
+.mb-cena{position:relative;margin-top:16px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.2)}
+.mb-cena svg{display:block;width:100%;height:clamp(170px,24vw,240px)}
+#ce-pisc1,#ce-pisc2{transition:opacity .8s}
+.ce-rel{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:rgba(11,59,69,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:13px;font-weight:700}
+.ce-rel b{background:#7FF0CC;color:#0B3B45;border-radius:999px;padding:3px 10px;font-variant-numeric:tabular-nums;min-width:44px;text-align:center}
+.ce-nota{position:absolute;right:12px;bottom:8px;margin:0;font-size:11px;color:rgba(11,59,69,.75);font-style:italic}
+@media (max-width:560px){.mb-cena svg{height:185px}.ce-nota{display:none}}
 </style>
 </head>
 <body>
@@ -1631,6 +1639,22 @@ html.ja-viu .lg-hero-w::before{animation-delay:.2s}
         <div><p class="etiqueta">A maré de hoje</p><h3 id="lua-n">Lua de hoje</h3><span class="tipo" id="lua-tipo"></span></div>
       </div>
       <p id="lua-p" class="mb-p"></p>
+      <div class="mb-cena" id="mb-cena">
+        <svg viewBox="0 0 700 230" preserveAspectRatio="xMidYMax slice" aria-label="Ilustração da maré subindo e descendo na praia em frente à pousada">
+          <defs><linearGradient id="ce-ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" id="ce-c1" stop-color="#7FC8DA"/><stop offset="1" id="ce-c2" stop-color="#D9F0EE"/></linearGradient>
+            <linearGradient id="ce-gagua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3BB0C8"/><stop offset="1" stop-color="#0B5566"/></linearGradient></defs>
+          <rect width="700" height="230" fill="url(#ce-ceu)"/>
+          <g id="ce-astro"><circle r="16" fill="#FFE29A"/><circle r="26" fill="rgba(255,226,154,.25)"/></g>
+          <g class="ce-casa" transform="translate(178 106)"><path d="M0 30 L22 12 L44 30" fill="#E07A4F"/><rect x="4" y="30" width="36" height="22" fill="#fff"/><rect x="18" y="38" width="8" height="14" fill="#0B3B45"/><path d="M58 80 q2-12 2-28 q4-26 10-34 M70 18 q-14-4-20 4 M70 18 q12-6 18 2 M70 18 q-4-12 4-16" stroke="#3E8E5A" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+          <path d="M0 138 L120 150 L260 176 L700 226 V230 H0Z" fill="#EEDDB8"/>
+          <g class="ce-recife"><path d="M418 196 q30-18 62-9 q22 5 46 1 L526 204Z" fill="#A88F68"/><path d="M536 207 q22-12 52-4 L588 210Z" fill="#A88F68"/>
+            <ellipse id="ce-pisc1" cx="475" cy="190" rx="22" ry="3.5" fill="#5FC6DB"/><ellipse id="ce-pisc2" cx="563" cy="203" rx="13" ry="2.6" fill="#5FC6DB"/></g>
+          <path id="ce-agua" fill="url(#ce-gagua)" opacity=".92"/>
+          <path id="ce-espuma" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".85"/>
+        </svg>
+        <div class="ce-rel"><b id="ce-hora">06h</b><span id="ce-est">maré baixa</span></div>
+        <p class="ce-nota">Ilustração de um dia de maré em frente à pousada</p>
+      </div>
       <div class="mb-graf"><svg id="mare-graf" viewBox="0 0 700 150" preserveAspectRatio="none" aria-label="Força da maré nos próximos 14 dias"></svg><div class="mb-dias" id="mare-cal"></div></div>
       <div class="mb-pe"><span><i class="v"></i>Viva: piscinas naturais na baixa</span><span><i class="q"></i>Morta: mar calmo</span><a href="https://www.marinha.mil.br/chm/tabuas-de-mare" target="_blank" rel="noopener">Horários na tábua da Marinha ›</a></div>
     </div>
@@ -2254,6 +2278,25 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")fechaMesa()}
 
 /* mapa real (Google Maps) com o endereço, carregado só quando aparece */
 (function(){var f=$("#mr-frame");if(!f)return;new IntersectionObserver(function(es,o){if(!es[0].isIntersecting)return;o.disconnect();var i=document.createElement("iframe");i.src=f.dataset.src;i.title="Mapa da Pousada Maré";i.loading="lazy";i.referrerPolicy="no-referrer-when-downgrade";i.setAttribute("allowfullscreen","");f.appendChild(i)},{rootMargin:"300px"}).observe(f)})();
+
+/* maré: cena animada de um dia na praia (a água sobe e desce, piscinas naturais aparecem na baixa) */
+(function(){var c=$("#mb-cena");if(!c)return;var ag=$("#ce-agua"),es=$("#ce-espuma"),as=$("#ce-astro"),p1=$("#ce-pisc1"),p2=$("#ce-pisc2"),c1=$("#ce-c1"),c2=$("#ce-c2"),hr=$("#ce-hora"),st=$("#ce-est");
+  var h=new Date();h.setHours(12,0,0,0);var f=((h-N0)/864e5/SIN-1.5/SIN)%1;if(f<0)f+=1;var K=Math.abs(Math.cos(2*Math.PI*f)),A=16+K*6,vis=false,t0=performance.now(),last="";
+  new IntersectionObserver(function(e){vis=e[0].isIntersecting},{threshold:.2}).observe(c);
+  var mix=function(a,b,k){return"rgb("+a.map(function(x,i){return Math.round(x+(b[i]-x)*k)}).join(",")+")"};
+  function quadro(t){var hora=(t/12000*24+6)%24,nivel=Math.cos(2*Math.PI*(hora-2)/12.42),y=186-nivel*A,tt=t/700;
+    
+    var praia=function(x){return x<120?138+x/10:x<260?150+(x-120)*26/140:176+(x-260)*50/440};var corte=0;for(var x2=0;x2<=700;x2+=5){if(praia(x2)>=y){corte=x2;break}}
+    var fundo=" L700 230";for(var x3=700;x3>=corte;x3-=5)fundo+=" L"+x3+" "+Math.min(230,praia(x3)+(x3-corte)*.5).toFixed(1);var d="M"+corte+" "+praia(corte).toFixed(1);for(var x=corte+10;x<=700;x+=10){var yy=y+(Math.sin(x/55+tt)*3+Math.sin(x/23-tt*1.4)*1.5)*Math.min(1,(x-corte)/40);d+=" L"+x+" "+yy.toFixed(1)}ag.setAttribute("d",d+fundo+"Z");es.setAttribute("d",d);
+    var baixa=y>195;p1.style.opacity=p2.style.opacity=baixa?1:0;
+    var dia=hora>=6&&hora<18,k=dia?Math.sin(Math.PI*(hora-6)/12):0,ax=dia?40+(hora-6)/12*620:40+((hora+6)%24)/12*620;
+    as.setAttribute("transform","translate("+ax+" "+(110-Math.sin(Math.PI*((dia?hora-6:(hora+6)%24)/12))*80)+")");as.firstChild.setAttribute("fill",dia?"#FFE29A":"#F3EBD3");
+    c1.setAttribute("stop-color",dia?mix([22,70,92],[127,200,218],k):"#0B2A33");c2.setAttribute("stop-color",dia?mix([240,190,150],[217,240,238],k):"#1D4B57");
+    var hh=Math.floor(hora)+"h",lab=nivel>.5?"maré alta":nivel<-.35?"maré baixa, piscinas naturais":nivel>0?"maré enchendo":"maré vazando";
+    if(hh+lab!==last){last=hh+lab;hr.textContent=hh;st.textContent=mT(lab)}}
+  if(REDUZ){quadro(4000);return}
+  (function f(t){if(vis)quadro(t-t0);requestAnimationFrame(f)})(t0);quadro(0);
+})();
 /* casamentos e temporada das baleias */
 $("#zap-cas").href=zap(cfg("whatsapp","5573998456129"),"Olá! Vim pelo site e gostaria de saber como fazer meu casamento na Pousada Maré.");
 (function(){var m=new Date().getMonth();if(m>=6&&m<=10){var q=$("#baleia-q");q.textContent="Estamos na temporada das baleias";q.classList.add("ja")}})();

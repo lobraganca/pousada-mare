@@ -26,6 +26,12 @@
   var D = {
 
     /* redesenho: um dia, piscina, acessibilidade, reserva de mesa */
+    "Ilustração de um dia de maré em frente à pousada": ["Ilustración de un día de marea frente a la posada", "Illustration of a day of tides in front of the inn"],
+    "maré baixa": ["marea baja", "low tide"],
+    "maré vazando": ["marea bajando", "tide falling"],
+    "maré enchendo": ["marea subiendo", "tide rising"],
+    "maré baixa, piscinas naturais": ["marea baja, piscinas naturales", "low tide, natural pools"],
+    "maré alta": ["marea alta", "high tide"],
     "Café e chá": ["Café y té", "Breakfast & tea"],
     "terra": ["tierra", "dirt"],
     "asfalto": ["asfalto", "paved"],
