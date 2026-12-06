@@ -770,6 +770,28 @@ header.solido #pg{opacity:1}
 .galeria-c .foto-g img{transition:transform .8s var(--ease)}
 .galeria-c .foto-g:hover img{transform:scale(1.06)}
 @media (prefers-reduced-motion:reduce){.gal-in{animation:none}.gal-row{overflow-x:auto}}
+.destaques{position:relative;z-index:6;width:min(1120px,calc(100% - 2*var(--gut)));margin:-46px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.75);border-radius:24px;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 26px 50px -30px rgba(11,59,69,.5);overflow:hidden}
+.dq{display:flex;align-items:center;gap:12px;padding:16px 18px;text-decoration:none;color:var(--tx);position:relative;transition:background .3s}
+.dq+.dq::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:1px;background:rgba(11,59,69,.12)}
+.dq:hover{background:rgba(255,255,255,.45)}
+.dq-i{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(150deg,rgba(10,151,180,.16),rgba(22,180,138,.14));color:var(--turqE)}
+.dq-i svg{width:28px;height:28px}
+.dq-t b{display:block;font-size:15px;line-height:1.25}.dq-t small{display:block;font-size:13px;color:var(--muted);line-height:1.35;margin-top:2px}
+.dq .o1,.dq .o2{animation:dq-onda 3.2s ease-in-out infinite}.dq .o2{animation-delay:-1.6s}
+.dq .vap{animation:dq-vapor 2.6s ease-in-out infinite}.dq .sol{animation:dq-sol 6s ease-in-out infinite}
+@keyframes dq-onda{50%{transform:translateX(2px)}}@keyframes dq-vapor{0%,100%{opacity:.35;transform:translateY(1px)}50%{opacity:1;transform:translateY(-1.5px)}}@keyframes dq-sol{50%{transform:translateY(-1.5px)}}
+@media (max-width:860px){.destaques{grid-template-columns:1fr 1fr;margin-top:-30px;border-radius:20px}.dq{padding:12px;gap:10px;align-items:flex-start}.dq-i{width:38px;height:38px;border-radius:12px}.dq-i svg{width:23px;height:23px}.dq-t b{font-size:13.5px}.dq-t small{font-size:12px}
+  .dq+.dq::before{display:none}.dq:nth-child(2n){border-left:1px solid rgba(11,59,69,.1)}.dq:nth-child(n+3){border-top:1px solid rgba(11,59,69,.1)}}
+@media (prefers-reduced-motion:reduce){.dq svg *{animation:none!important}}
+.rest-b{display:grid;grid-template-columns:1.15fr 1fr;gap:0;align-items:center}
+.rest-fotos{position:relative;height:clamp(420px,42vw,560px)}
+.rest-fotos .ph{position:absolute;border-radius:26px;border:1px solid rgba(255,255,255,.7);box-shadow:0 30px 60px -34px rgba(11,59,69,.6)}
+.rest-fotos .rf1{inset:0 14% 12% 0}
+.rest-fotos .rf2{width:36%;aspect-ratio:1;right:0;top:8%;border:5px solid rgba(255,255,255,.65)}
+.rest-fotos .rf3{width:44%;aspect-ratio:4/3;left:10%;bottom:0;border:5px solid rgba(255,255,255,.65)}
+.rest-card{position:relative;z-index:2;margin-left:-8%;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.75);border-radius:28px;padding:clamp(22px,3vw,38px);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 30px 60px -36px rgba(11,59,69,.55)}
+.rest-card h2{margin-top:6px}
+@media (max-width:860px){.rest-b{grid-template-columns:1fr}.rest-fotos{height:auto;aspect-ratio:1/0.92}.rest-fotos .rf1{inset:0 10% 16% 0}.rest-card{margin:-56px 10px 0}}
 .motivos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
 .motivo{background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 50px -34px rgba(11,59,69,.55)}
 .motivo .ph{aspect-ratio:4/3.3}
@@ -805,7 +827,7 @@ header.solido #pg{opacity:1}
 .piscina-g .d{grid-column:span 5;aspect-ratio:3/2}
 .piscina-g .e{grid-column:span 7;aspect-ratio:7/4}
 .piscina-g .a img{transform:scale(1.12);transform-origin:50% 40%}
-.leg{position:absolute;left:14px;bottom:14px;z-index:2;background:rgba(255,255,255,.86);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:700;color:var(--oceano)}
+.leg-f{position:absolute;left:14px;bottom:14px;z-index:2;background:rgba(255,255,255,.86);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:700;color:var(--oceano)}
 .marcas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
 .marcas li{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:9px 16px 9px 12px;font-size:15px;font-weight:600;box-shadow:0 6px 20px -14px rgba(11,59,69,.5)}
 .marcas svg{width:20px;height:20px;color:var(--verde);flex:none}
@@ -862,9 +884,9 @@ body::before{content:"";position:fixed;inset:-15vmax;z-index:-1;pointer-events:n
 .c-linho,.c-branco,.c-areia,.c-agua{background-color:transparent!important;background-image:none!important}
 .c-areia{background:linear-gradient(180deg,rgba(232,213,180,.22),rgba(232,213,180,.1))!important}
 .c-agua{background:linear-gradient(180deg,rgba(10,151,180,.10),rgba(10,151,180,.04))!important}
-.fato,.horas div,.cartao-s,.motivo,.pedir,.marcas li,.acess-lista li svg,.abas button:not(.on),.cats button:not(.on),.modos button,.turnos button,.horas-m button,.cont,.lin-res,.item-l>div,.cafe-g .t,.jor-fotos~*,.momento .hora,.item-o select,.campo input,.campo textarea,.campo select,.leg,.btn.linha,.cd-it,.painel,.box,.clima,.regras,.rotas>*{
+.fato,.horas div,.cartao-s,.motivo,.pedir,.marcas li,.acess-lista li svg,.abas button:not(.on),.cats button:not(.on),.modos button,.turnos button,.horas-m button,.cont,.lin-res,.item-l>div,.cafe-g .t,.jor-fotos~*,.momento .hora,.item-o select,.campo input,.campo textarea,.campo select,.leg-f,.btn.linha,.cd-it,.painel,.box,.clima,.regras,.rotas>*{
   background:var(--vd)!important;-webkit-backdrop-filter:var(--vdf);backdrop-filter:var(--vdf);border:1px solid var(--vdb);box-shadow:var(--vds)}
-.momento .hora,.leg{box-shadow:none}
+.momento .hora,.leg-f{box-shadow:none}
 .pedir{background:rgba(255,255,255,.38)!important}
 .cartao-s,.motivo{background:rgba(255,255,255,.5)!important}
 .horas div,.fato{background:var(--vd2)!important}
@@ -919,6 +941,7 @@ body::before{content:"";position:fixed;inset:-15vmax;z-index:-1;pointer-events:n
   </div>
 </section>
 
+<div class="destaques" id="destaques"><a class="dq" href="#mare"><span class="dq-i"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="22" cy="9" r="3.5" class="sol"/><path class="o1" d="M3 20c3-3 6-3 9 0s6 3 9 0 6-3 8-1"/><path class="o2" d="M3 26c3-3 6-3 9 0s6 3 9 0 6-3 8-1"/></svg></span><span class="dq-t"><b>Pé na areia</b><small>Praia do Rio do Peixe Grande</small></span></a><a class="dq" href="#piscina"><span class="dq-i"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21V7a3 3 0 0 1 6 0M17 21V7a3 3 0 0 1 6 0M9 12h8M9 17h8"/><path class="o1" d="M3 25c3-2.5 6-2.5 9 0s6 2.5 9 0 6-2.5 8-1"/></svg></span><span class="dq-t"><b>Piscina ampla com sauna</b><small>Entre jardins e amendoeiras</small></span></a><a class="dq" href="#restaurante"><span class="dq-i"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 14h16v5a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z"/><path d="M22 15h2a3 3 0 0 1 0 6h-2"/><path class="vap" d="M11 10c-1-1.5 1-2.5 0-4M15 10c-1-1.5 1-2.5 0-4"/></svg></span><span class="dq-t"><b>Café e chá da tarde</b><small>Incluídos na diária</small></span></a><a class="dq" href="#acessivel"><span class="dq-i"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="5.5" r="2.5"/><path d="M16 9v8h6l3 7M10 13h12"/><path d="M13.5 16.5a6.5 6.5 0 1 0 8.6 8"/></svg></span><span class="dq-t"><b>Acessível de ponta a ponta</b><small>Suíte adaptada no térreo</small></span></a></div>
 <section class="sec c-branco" id="suites">
   <div class="wrap">
     <div class="topo-sec"><div><p class="etiqueta">Acomodações</p><h2>Escolha sua suíte</h2><p class="lede">Arraste para o lado e toque em "Reservar" para ver o valor das suas datas.</p></div><div class="setas" data-para="t-suites"></div></div>
@@ -929,9 +952,9 @@ body::before{content:"";position:fixed;inset:-15vmax;z-index:-1;pointer-events:n
 <div class="onda-div" aria-hidden="true"><svg viewBox="0 0 2880 48" preserveAspectRatio="none"><path d="M0 24 C 120 4 240 4 360 24 S 600 44 720 24 S 960 4 1080 24 S 1320 44 1440 24 S 1680 4 1800 24 S 2040 44 2160 24 S 2400 4 2520 24 S 2760 44 2880 24"/><path class="o2" d="M0 30 C 160 14 320 14 480 30 S 800 46 960 30 S 1280 14 1440 30 S 1760 46 1920 30 S 2240 14 2400 30 S 2720 46 2880 30"/></svg></div>
 <section class="sec c-areia" id="restaurante">
   <div class="wrap">
-    <div class="rest">
-      <div class="ph grande surge"><img alt="Mesa do Restaurante Maré de frente para o mar" data-src="/img/nova/restaurante.jpg"></div>
-      <div class="surge">
+    <div class="rest rest-b">
+      <div class="rest-fotos" aria-hidden="true"><div class="ph rf1"><img alt="" data-src="/img/nova/restaurante.jpg"></div><div class="ph rf2"><img alt="" data-src="/img/nova/frutas.jpg"></div><div class="ph rf3"><img alt="" data-src="/img/nova/cafe-mesa.jpg"></div></div>
+      <div class="rest-card surge">
         <p class="etiqueta">Restaurante Maré</p>
         <h2>Bahia, Espanha e Minas à mesa</h2>
         <p class="lede">A cozinha do Isidro, com ingredientes frescos da região. Aberto também a quem não está hospedado.</p>
@@ -962,10 +985,10 @@ body::before{content:"";position:fixed;inset:-15vmax;z-index:-1;pointer-events:n
       <ul class="marcas"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Piscina ampla</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sauna</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Espreguiçadeiras</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Entre jardins e amendoeiras</li></ul>
       <div class="dois-btn"><button class="btn" data-reservar>Reservar hospedagem</button></div></div></div>
     <div class="piscina-g">
-      <div class="ph a"><img alt="A piscina vista do alto, cercada pelo jardim" data-src="/img/nova/drone-piscina.jpg"><span class="leg">Vista do alto</span></div>
+      <div class="ph a"><img alt="A piscina vista do alto, cercada pelo jardim" data-src="/img/nova/drone-piscina.jpg"><span class="leg-f">Vista do alto</span></div>
       <div class="ph b surge"><img alt="Espreguiçadeiras ao redor da piscina" data-src="/img/nova/piscina-vertical.jpg"></div>
       <div class="ph c surge"><img alt="Piscina e jardim em frente aos chalés" data-src="/img/nova/piscina-sauna.jpg"></div>
-      <div class="ph d surge"><img alt="A pousada vista do alto, de frente para o mar" data-src="/img/nova/drone-mar.jpg"><span class="leg">A praia logo ali</span></div>
+      <div class="ph d surge"><img alt="A pousada vista do alto, de frente para o mar" data-src="/img/nova/drone-mar.jpg"><span class="leg-f">A praia logo ali</span></div>
       <div class="ph e surge"><img alt="Piscina grande com espreguiçadeiras e a pousada ao fundo" data-src="/img/nova/piscina-pousada.jpg"></div>
     </div>
   </div>
