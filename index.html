@@ -1995,6 +1995,13 @@ html:not(.carregou) .abertura .wrap,html:not(.carregou) .abertura .barra,html:no
 @media (max-height:700px){#reserva.p1 .dia{height:34px!important}}
 #reserva.p1 .r-corpo>div[style*="margin-top"]{width:100%!important;max-width:100%!important;box-sizing:border-box;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
 #reserva.p1 .r-corpo .cont{min-width:0!important;box-sizing:border-box!important;width:auto!important}
+
+/* reserva no celular: a janela tem sempre a mesma altura em todos os passos (não pula ao trocar de passo);
+   no passo das datas o calendário usa o espaço */
+@media (max-width:640px){
+  #reserva{top:max(14px,env(safe-area-inset-top))!important}
+  #reserva.p1 .dia{height:clamp(34px,calc((100svh - 390px)/6.4),64px)!important;font-size:16px!important}
+}
 /* janela do pedido do restaurante: para hoje, refeição, horário e pessoas sem quebrar */
 #mesa .m-hoje{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:0 0 14px;border-radius:14px;background:#274851;color:#fff}
 #mesa .m-hoje b{font-size:15px}#mesa .m-hoje span{font-size:14px;color:#BFF5E4;text-transform:capitalize}
@@ -2963,6 +2970,7 @@ function desenha(){
   $$(".r-passos span").forEach(function(s,i){s.classList.toggle("on",i<passo)});
   $("#r-t").textContent=passo<4?["Sua estadia","Escolha a suíte","Quase lá"][passo-1]:"Pedido enviado";$("#reserva").classList.toggle("p1",passo===1);$("#r-s").textContent=passo<4?SUB[passo-1]:"A recepção responde pelo WhatsApp.";
   var b=$("#r-corpo"),mesmo=desenha.ult===passo,sy=b.scrollTop;desenha.ult=passo;b.scrollTop=0;b.onclick=null;
+  var pr0;if(passo===1&&R.checkin&&R.checkout){var pk=R.checkin+"|"+R.checkout;if(disp.pk!==pk){disp.pk=pk;disp.p=disp(R.checkin,R.checkout).then(function(d){if(disp.pk===pk){disp.k=pk;disp.v=d}return d});disp.p.catch(function(){})}}
   if(passo===1){
     b.innerHTML=calendario()+'<div style="margin-top:22px"><div class="cont"><div><b>Adultos</b><small>a partir de 13 anos</small></div>'+stp("ad",R.adultos,1,40)+'</div><div class="cont"><div><b>Crianças</b><small>até 12 anos</small></div>'+stp("cr",R.criancas,0,30)+'</div><div class="cont"><div><b>Vou levar meu pet</b><small>a recepção explica os cuidados</small></div><button type="button" class="chave'+(R.pet?" on":"")+'" id="pet" aria-pressed="'+!!R.pet+'" aria-label="Vou levar meu pet"></button></div></div>';
     b.onclick=function(e){var d=e.target.closest("[data-d]");if(d&&!d.disabled){var v=d.dataset.d;if(!R.checkin||R.checkout||v<=R.checkin){R.checkin=v;R.checkout=null;if(R._noites){R.checkout=add(v,R._noites);delete R._noites}}else R.checkout=v;desenha();return}
@@ -2972,7 +2980,7 @@ function desenha(){
     var ok=R.checkin&&R.checkout&&noites()<=60;
     pe("Ver as suítes",ok,ok?fd(R.checkin,{weekday:"short",day:"numeric",month:"short"})+" a "+fd(R.checkout,{weekday:"short",day:"numeric",month:"short"})+'<b style="font-size:22px">'+noites()+(noites()>1?" noites":" noite")+'</b>':"Escolha a chegada e a saída");resumoTopo();return}
   if(passo===2){
-    var dk=R.checkin+"|"+R.checkout,pr=disp.k===dk&&disp.v?Promise.resolve(disp.v):(b.innerHTML='<p style="color:var(--muted)">Calculando os valores…</p>',pe("",false),disp(R.checkin,R.checkout).then(function(d){disp.k=dk;disp.v=d;return d}));
+    var dk=R.checkin+"|"+R.checkout;if(disp.p&&disp.pk===dk&&!(disp.k===dk&&disp.v))pr0=disp.p;var pr=disp.k===dk&&disp.v?Promise.resolve(disp.v):(b.innerHTML='<p style="color:var(--muted)">Calculando os valores…</p>',pe("",false),(typeof pr0!=="undefined"&&pr0||disp(R.checkin,R.checkout)).then(function(d){disp.k=dk;disp.v=d;return d}));
     pr.then(function(d){DISP=d;
       if(R.pref){R.sel={};var c=cat(R.pref);if(c)R.sel[c.id]=Math.max(1,Math.ceil((R.adultos+R.criancas)/c.capacidade));R.pref=null}
       var h="";
