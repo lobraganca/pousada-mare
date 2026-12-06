@@ -26,6 +26,22 @@
   var D = {
 
     /* redesenho: um dia, piscina, acessibilidade, reserva de mesa */
+    "A maré": ["La marea", "The tide"],
+    "As próximas duas semanas": ["Las próximas dos semanas", "The next two weeks"],
+    "Maré viva: a maré baixa desce mais e aparecem piscinas naturais. Maré morta: mar mais calmo, com pouca diferença entre alta e baixa.": ["Marea viva: la bajamar baja más y aparecen piscinas naturales. Marea muerta: mar más calmo, con poca diferencia entre alta y baja.", "Spring tide: low tide drops further and natural pools appear. Neap tide: calmer sea, with little difference between high and low."],
+    "Maré média": ["Marea media", "Average tide"],
+    "Maré morta": ["Marea muerta", "Neap tide"],
+    "hoje": ["hoy", "today"],
+    "Hoje: maré viva, com piscinas naturais na baixa": ["Hoy: marea viva, con piscinas naturales en la bajamar", "Today: spring tide, natural pools at low tide"],
+    "Hoje: maré morta, mar mais calmo": ["Hoy: marea muerta, mar más calmo", "Today: neap tide, calmer sea"],
+    "Hoje: maré média": ["Hoy: marea media", "Today: average tide"],
+    "dom": ["dom", "Sun"],
+    "seg": ["lun", "Mon"],
+    "ter": ["mar", "Tue"],
+    "qua": ["mié", "Wed"],
+    "qui": ["jue", "Thu"],
+    "sex": ["vie", "Fri"],
+    "sáb": ["sáb", "Sat"],
     "Monte seu pedido": ["Arma tu pedido", "Build your order"],
     "Escolha os pratos e as quantidades. No fim, o pedido vai pronto para o WhatsApp do restaurante.": ["Elige los platos y las cantidades. Al final, el pedido va listo al WhatsApp del restaurante.", "Choose dishes and quantities. At the end, your order goes ready-made to the restaurant's WhatsApp."],
     "Escolher os pratos": ["Elegir los platos", "Choose dishes"],

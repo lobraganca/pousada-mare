@@ -680,28 +680,28 @@ body.rolou .regua{opacity:1}
 .cond-r summary b{display:inline;margin:0;color:var(--turq)}.cond-r>span{display:block;margin-top:6px}
 .ac-dica{font-size:12.5px;color:var(--muted);line-height:1.3;display:block;max-width:22ch}
 /* ===== redesenho dez/2026: um dia na Maré, piscina, acessibilidade, mesa ===== */
-.pedir{margin-top:clamp(36px,5vw,64px);background:#fff;border-radius:28px;padding:clamp(20px,3vw,36px);box-shadow:0 30px 60px -44px rgba(11,59,69,.55);position:relative}
-.pedir-topo h3{font-size:clamp(26px,2.6vw,34px)}.pedir-topo p{color:var(--tx2);margin:8px 0 0;max-width:60ch}
-.cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:22px calc(-1*clamp(20px,3vw,36px)) 6px;padding:4px clamp(20px,3vw,36px);position:sticky;top:72px;z-index:3;background:#fff}
+.pedir{margin-top:clamp(28px,4vw,48px);background:#fff;border-radius:28px;padding:clamp(18px,2.4vw,30px);scroll-margin-top:84px;box-shadow:0 30px 60px -44px rgba(11,59,69,.55);position:relative}
+.pedir-topo h3{font-size:clamp(24px,2.4vw,30px)}.pedir-topo p{color:var(--tx2);margin:4px 0 0;max-width:70ch;font-size:15px}
+.cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:16px 0 0;padding:2px 0 10px}
 .cats::-webkit-scrollbar{display:none}
 .cats button{flex:none;border:0;border-radius:999px;padding:10px 16px;background:var(--linho);color:var(--oceano);font-weight:700;font-size:14.5px;white-space:nowrap;display:flex;align-items:center;gap:8px}
 .cats button.on{background:var(--oceano);color:#fff}
 .cats button i{font-style:normal;background:var(--turq);color:#fff;border-radius:999px;min-width:20px;height:20px;font-size:12px;display:grid;place-items:center;padding:0 6px}
-.itens{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
-.item{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:6px 14px;padding:16px 0;border-bottom:1px solid var(--areia)}
-.item-t b{display:block;font-weight:700;font-size:16.5px;line-height:1.3}
-.item-t small{display:block;color:var(--muted);font-size:14px;margin-top:3px;line-height:1.4}
+.itens{display:grid;grid-template-columns:1fr 1fr;column-gap:36px;align-content:start;height:min(430px,52vh);overflow-y:auto;overscroll-behavior:contain;border-top:1px solid var(--areia);border-bottom:1px solid var(--areia);padding-right:8px;scrollbar-width:thin;scrollbar-color:var(--turq) transparent;-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent)}
+.item{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:6px 14px;padding:12px 0;border-bottom:1px solid var(--areia)}
+.item-t b{display:block;font-weight:700;font-size:15.5px;line-height:1.3}
+.item-t small{display:block;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.35}
 .item.tem .item-t b{color:var(--turqE)}
 .item-p{font-weight:700;white-space:nowrap;color:var(--oceano)}
-.item .add{width:40px;height:40px;border-radius:50%;border:0;background:var(--turq);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center;padding:0;flex:none}
+.item .add{width:36px;height:36px;border-radius:50%;border:0;background:var(--turq);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center;padding:0;flex:none}
 .item .add:hover{background:var(--oceano)}
 .item .passo button{width:36px;height:36px}
 .item-o{grid-column:1/-1;display:flex;gap:10px;align-items:center}
 .item-o select{flex:1;min-width:0;border:1px solid var(--areia);border-radius:12px;padding:9px 12px;background:#fff;font:inherit;font-size:15px;color:var(--tx)}
 .item-l{grid-column:1/-1;display:grid;gap:6px}
 .item-l>div{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--agua);border-radius:12px;padding:6px 6px 6px 14px;font-weight:600;font-size:14.5px}
-.taxas{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:13.5px;color:var(--muted)}
-.taxas b{width:100%;color:var(--oceano);font-size:14px}
+.taxas{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.45}
+.taxas b{color:var(--oceano)}
 .pedido-barra{position:fixed;left:50%;transform:translateX(-50%);width:min(720px,calc(100% - 24px));bottom:18px;z-index:40;margin:0;display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--oceano);color:#fff;border-radius:18px;padding:12px 12px 12px 20px;box-shadow:0 20px 40px -20px rgba(11,59,69,.8)}
 .pedido-barra b{display:block;font-size:17px}.pedido-barra span{font-size:13.5px;opacity:.85}
 .pedido-barra .btn{background:#1FAF5C;color:#fff;flex:none}
@@ -711,7 +711,31 @@ body.rolou .regua{opacity:1}
 .modos button{border:0;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--areia);padding:14px 12px;text-align:left;line-height:1.3}
 .modos button small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
 .modos button.on{box-shadow:inset 0 0 0 2px var(--turq);background:var(--agua)}
-@media (max-width:860px){.itens{grid-template-columns:1fr}.cats{top:64px}.pedido-barra{bottom:84px;padding:10px 10px 10px 16px}.pedido-barra .btn{padding:0 16px;min-height:44px}.pedido-barra span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item{grid-template-columns:1fr auto}.item-p{grid-column:1;grid-row:2;font-size:15px}.item .add,.item>.passo{grid-column:2;grid-row:1/3}}
+@media (max-width:860px){.itens{grid-template-columns:1fr;height:min(400px,calc(100svh - 330px))}.cats{top:auto}.pedido-barra{bottom:84px;padding:10px 10px 10px 16px}.pedido-barra .btn{padding:0 16px;min-height:44px}.pedido-barra span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item{grid-template-columns:1fr auto}.item-p{grid-column:1;grid-row:2;font-size:15px}.item .add,.item>.passo{grid-column:2;grid-row:1/3}}
+.onda-div{position:relative;height:34px;margin:-17px 0;z-index:3;overflow:hidden;pointer-events:none}
+.onda-div svg{position:absolute;left:0;top:0;width:200%;height:100%;animation:onda-corre 22s linear infinite}
+.onda-div path{fill:none;stroke:rgba(10,151,180,.45);stroke-width:2.2;vector-effect:non-scaling-stroke}
+.onda-div path.o2{stroke:rgba(22,180,138,.3);stroke-width:1.6}
+@keyframes onda-corre{to{transform:translateX(-50%)}}
+.abertura .mare-chip{position:absolute;z-index:4;left:var(--gut);top:96px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:8px 16px 8px 12px;font-weight:700;font-size:14px;max-width:calc(100% - 2*var(--gut))}
+.abertura .mare-chip svg{width:22px;height:22px;flex:none}
+.abertura .mare-chip:hover{background:rgba(255,255,255,.32)}
+@media (max-width:640px){.abertura .mare-chip{top:88px;font-size:12.5px;padding:6px 12px 6px 10px}}
+.mare-cal{position:relative;z-index:2;margin-top:clamp(30px,4vw,48px);background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:clamp(18px,2.4vw,28px)}
+.mc-topo h3{font-size:clamp(20px,2vw,26px);color:#fff}.mc-topo p{margin:6px 0 0;color:rgba(255,255,255,.75);font-size:14.5px;max-width:70ch}
+.mc-dias{display:grid;grid-template-columns:repeat(14,minmax(44px,1fr));gap:6px;margin-top:18px;overflow-x:auto;scrollbar-width:none}
+.mc-dias::-webkit-scrollbar{display:none}
+.mc-d{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:14px;background:rgba(255,255,255,.06);color:#fff;text-align:center}
+.mc-d.hj{background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.mc-d small{font-size:11.5px;color:rgba(255,255,255,.7);text-transform:lowercase}.mc-d b{font-size:16px}
+.mc-l{font-size:17px;line-height:1}
+.mc-b{height:64px;width:12px;border-radius:6px;background:rgba(255,255,255,.12);display:flex;align-items:flex-end;overflow:hidden}
+.mc-b i{display:block;width:100%;border-radius:6px}
+.mc-b i.v,.mc-leg i.v{background:#4BE3B4}.mc-b i.m,.mc-leg i.m{background:#5FC6DB}.mc-b i.q,.mc-leg i.q{background:rgba(255,255,255,.55)}
+.mc-leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13px;color:rgba(255,255,255,.75)}
+.mc-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media (max-width:700px){.mc-dias{grid-template-columns:repeat(14,52px)}}
+@media (prefers-reduced-motion:reduce){.onda-div svg{animation:none}}
 .motivos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
 .motivo{background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 50px -34px rgba(11,59,69,.55)}
 .motivo .ph{aspect-ratio:4/3.3}
@@ -792,6 +816,38 @@ body.rolou .regua{opacity:1}
 .cd-it .mais{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:var(--turq);color:#fff;font-size:20px;line-height:1;display:grid;place-items:center;align-self:center;padding:0}
 .cd-it .mais.tem{background:var(--oceano)}
 @media (prefers-reduced-motion:reduce){.jor-fotos .ph,.jor-fotos .ph img,.momento{transition:none}}
+/* ===== Vidro: elementos translúcidos sobre um fundo de mar em movimento lento ===== */
+:root{--vd:rgba(255,255,255,.42);--vd2:rgba(255,255,255,.28);--vdb:rgba(255,255,255,.7);--vdf:blur(22px) saturate(170%);--vds:0 1px 0 rgba(255,255,255,.75) inset,0 24px 48px -30px rgba(11,59,69,.45)}
+html{background:#E9F3F1}
+body{background:transparent}
+body::before{content:"";position:fixed;inset:-15vmax;z-index:-1;pointer-events:none;
+  background:radial-gradient(34% 30% at 14% 16%,rgba(10,151,180,.34),transparent 70%),radial-gradient(30% 28% at 86% 24%,rgba(22,180,138,.26),transparent 70%),
+  radial-gradient(38% 34% at 26% 82%,rgba(226,200,160,.55),transparent 70%),radial-gradient(32% 30% at 82% 80%,rgba(10,151,180,.26),transparent 70%),#EDF5F3;
+  animation:mar-fundo 38s ease-in-out infinite alternate}
+@keyframes mar-fundo{to{transform:translate3d(4vmax,-3vmax,0) rotate(4deg)}}
+.c-linho,.c-branco,.c-areia,.c-agua{background-color:transparent!important;background-image:none!important}
+.c-areia{background:linear-gradient(180deg,rgba(232,213,180,.22),rgba(232,213,180,.1))!important}
+.c-agua{background:linear-gradient(180deg,rgba(10,151,180,.10),rgba(10,151,180,.04))!important}
+.fato,.horas div,.cartao-s,.motivo,.pedir,.marcas li,.acess-lista li svg,.abas button:not(.on),.cats button:not(.on),.modos button,.turnos button,.horas-m button,.cont,.lin-res,.item-l>div,.cafe-g .t,.jor-fotos~*,.momento .hora,.item-o select,.campo input,.campo textarea,.campo select,.leg,.btn.linha,.cd-it,.painel,.box,.clima,.regras,.rotas>*{
+  background:var(--vd)!important;-webkit-backdrop-filter:var(--vdf);backdrop-filter:var(--vdf);border:1px solid var(--vdb);box-shadow:var(--vds)}
+.momento .hora,.leg{box-shadow:none}
+.pedir{background:rgba(255,255,255,.38)!important}
+.cartao-s,.motivo{background:rgba(255,255,255,.5)!important}
+.horas div,.fato{background:var(--vd2)!important}
+.item{border-bottom-color:rgba(255,255,255,.75)}
+.itens{border-color:rgba(255,255,255,.8)}
+.cats button.on,.abas button.on{background:rgba(11,59,69,.86)!important;-webkit-backdrop-filter:var(--vdf);backdrop-filter:var(--vdf);border:1px solid rgba(255,255,255,.25)}
+.btn:not(.linha){box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 14px 28px -16px rgba(10,151,180,.7)}
+.btn.linha{color:var(--oceano)}
+.ph{box-shadow:0 0 0 1px rgba(255,255,255,.55)}
+.pedido-barra{background:rgba(11,59,69,.78);-webkit-backdrop-filter:var(--vdf);backdrop-filter:var(--vdf);border:1px solid rgba(255,255,255,.22)}
+.fixa{background:rgba(255,255,255,.38)!important;-webkit-backdrop-filter:var(--vdf)!important;backdrop-filter:var(--vdf)!important;border:1px solid var(--vdb)!important}
+.fixa .btn.mesa-f{background:rgba(255,255,255,.5)!important}
+.reserva{background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(226,243,244,.5))!important}
+.c-turq .fato,.c-oceano .fato,.c-oceano .box,.c-oceano .painel,.c-oceano .clima{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.22)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.fato,.horas div,.cartao-s,.motivo,.pedir,.marcas li,.cont,.lin-res,.cd-it{background:rgba(255,255,255,.9)!important}}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
+@media (prefers-reduced-transparency:reduce){.fato,.horas div,.cartao-s,.motivo,.pedir,.marcas li,.cont,.lin-res,.cd-it{background:#fff!important}}
 </style>
 </head>
 <body>
@@ -800,7 +856,7 @@ body.rolou .regua{opacity:1}
   <a class="marca" href="#inicio" aria-label="Pousada Maré, início">
     <svg viewBox="0 0 260 120" aria-hidden="true"><path d="M14 34c6-8 14-8 20 0s14 8 20 0 14-8 20 0 14 8 20 0" fill="none" stroke="#16B48A" stroke-width="5" stroke-linecap="round"/><path d="M17 78V56a12 12 0 0 1 24 0v22M41 56a12 12 0 0 1 24 0v22M65 56a12 12 0 0 1 24 0v22" fill="none" stroke="#0A97B4" stroke-width="8" stroke-linecap="round"/><text class="t1" x="96" y="78" font-family="Quicksand,Nunito,sans-serif" font-weight="700" font-size="54" letter-spacing="-1">aré</text><path d="M110 82c-2 18 10 30 32 30 24 0 46-14 60-36" fill="none" stroke="#0A97B4" stroke-width="6" stroke-linecap="round"/><text class="t1" x="150" y="100" font-family="Quicksand,Nunito,sans-serif" font-weight="600" font-size="15" letter-spacing="1">pousada</text></svg>
   </a>
-  <nav aria-label="Principal"><a href="#suites">Suítes</a><a href="#piscina">Piscina</a><a href="#restaurante">Restaurante</a><a href="#acessivel">Acessibilidade</a><a href="#chegar">Como chegar</a><a href="#pedir">Pedir no restaurante</a></nav>
+  <nav aria-label="Principal"><a href="#suites">Suítes</a><a href="#piscina">Piscina</a><a href="#restaurante">Restaurante</a><a href="#acessivel">Acessibilidade</a><a href="#mare">A maré</a><a href="#chegar">Como chegar</a><a href="#pedir">Pedir no restaurante</a></nav>
   <button class="btn" data-reservar>Montar reserva</button>
   <button class="abre" id="abre" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
 </div></header>
@@ -864,6 +920,7 @@ body.rolou .regua{opacity:1}
   </div>
 </section>
 
+<div class="onda-div" aria-hidden="true"><svg viewBox="0 0 2880 48" preserveAspectRatio="none"><path d="M0 24 C 120 4 240 4 360 24 S 600 44 720 24 S 960 4 1080 24 S 1320 44 1440 24 S 1680 4 1800 24 S 2040 44 2160 24 S 2400 4 2520 24 S 2760 44 2880 24"/><path class="o2" d="M0 30 C 160 14 320 14 480 30 S 800 46 960 30 S 1280 14 1440 30 S 1760 46 1920 30 S 2240 14 2400 30 S 2720 46 2880 30"/></svg></div>
 <section class="sec c-branco" id="dia">
   <div class="wrap">
     <div class="topo-sec"><div><p class="etiqueta">Um dia na Maré</p><h2>Do café ao jantar, sem sair do pé na areia</h2><p class="lede">Escolha o seu momento. Cada um tem o botão certo para reservar.</p></div></div>
@@ -885,6 +942,7 @@ body.rolou .regua{opacity:1}
 <div class="faixa" aria-hidden="true"><div class="corre" id="faixa"></div></div>
 
 
+<div class="onda-div" aria-hidden="true"><svg viewBox="0 0 2880 48" preserveAspectRatio="none"><path d="M0 24 C 120 4 240 4 360 24 S 600 44 720 24 S 960 4 1080 24 S 1320 44 1440 24 S 1680 4 1800 24 S 2040 44 2160 24 S 2400 4 2520 24 S 2760 44 2880 24"/><path class="o2" d="M0 30 C 160 14 320 14 480 30 S 800 46 960 30 S 1280 14 1440 30 S 1760 46 1920 30 S 2240 14 2400 30 S 2720 46 2880 30"/></svg></div>
 <section class="sec c-agua" id="piscina">
   <div class="wrap">
     <div class="topo-sec"><div><p class="etiqueta">Piscina e sauna</p><h2>A piscina grande da Maré</h2><p class="lede">Uma piscina ampla no meio do jardim, com espreguiçadeiras e sauna. A praia fica a poucos passos.</p>
@@ -908,6 +966,7 @@ body.rolou .regua{opacity:1}
   </div>
 </section>
 
+<div class="onda-div" aria-hidden="true"><svg viewBox="0 0 2880 48" preserveAspectRatio="none"><path d="M0 24 C 120 4 240 4 360 24 S 600 44 720 24 S 960 4 1080 24 S 1320 44 1440 24 S 1680 4 1800 24 S 2040 44 2160 24 S 2400 4 2520 24 S 2760 44 2880 24"/><path class="o2" d="M0 30 C 160 14 320 14 480 30 S 800 46 960 30 S 1280 14 1440 30 S 1760 46 1920 30 S 2240 14 2400 30 S 2720 46 2880 30"/></svg></div>
 <section class="sec c-linho" id="acessivel">
   <div class="wrap acess">
     <div class="acess-fotos surge"><div class="ph x"><img alt="Caminho plano e pavimentado entre o jardim e as mesas" data-src="/img/nova/jardim-mesas.jpg"></div><div class="ph y"><img alt="Caminho pavimentado iluminado à noite" data-src="/img/nova/caminho-noite.jpg"></div></div>
@@ -927,6 +986,7 @@ body.rolou .regua{opacity:1}
   </div>
 </section>
 
+<div class="onda-div" aria-hidden="true"><svg viewBox="0 0 2880 48" preserveAspectRatio="none"><path d="M0 24 C 120 4 240 4 360 24 S 600 44 720 24 S 960 4 1080 24 S 1320 44 1440 24 S 1680 4 1800 24 S 2040 44 2160 24 S 2400 4 2520 24 S 2760 44 2880 24"/><path class="o2" d="M0 30 C 160 14 320 14 480 30 S 800 46 960 30 S 1280 14 1440 30 S 1760 46 1920 30 S 2240 14 2400 30 S 2720 46 2880 30"/></svg></div>
 <section class="sec c-areia" id="celebre">
   <div class="wrap">
     <div class="topo-sec"><div><p class="etiqueta">Mais motivos para vir</p><h2>Casamento, pet e baleias</h2></div></div>
@@ -951,10 +1011,12 @@ body.rolou .regua{opacity:1}
         <p class="fonte">Calculado pela fase da lua. Horários exatos na <a href="https://www.marinha.mil.br/chm/tabuas-de-mare" target="_blank" rel="noopener">tábua de marés da Marinha</a>.</p>
       </div>
     </div>
+    <div class="mare-cal surge"><div class="mc-topo"><h3>As próximas duas semanas</h3><p>Maré viva: a maré baixa desce mais e aparecem piscinas naturais. Maré morta: mar mais calmo, com pouca diferença entre alta e baixa.</p></div><div class="mc-dias" id="mare-cal"></div><div class="mc-leg"><span><i class="v"></i>Maré viva</span><span><i class="m"></i>Maré média</span><span><i class="q"></i>Maré morta</span></div></div>
   </div>
   <canvas id="mare-ondas" aria-hidden="true"></canvas>
 </section>
 
+<div class="onda-div" aria-hidden="true"><svg viewBox="0 0 2880 48" preserveAspectRatio="none"><path d="M0 24 C 120 4 240 4 360 24 S 600 44 720 24 S 960 4 1080 24 S 1320 44 1440 24 S 1680 4 1800 24 S 2040 44 2160 24 S 2400 4 2520 24 S 2760 44 2880 24"/><path class="o2" d="M0 30 C 160 14 320 14 480 30 S 800 46 960 30 S 1280 14 1440 30 S 1760 46 1920 30 S 2240 14 2400 30 S 2720 46 2880 30"/></svg></div>
 <section class="sec c-linho" id="chegar" style="padding-top:clamp(30px,4vw,50px)">
   <div class="wrap">
     <div class="topo-sec"><div><p class="etiqueta">Antes de vir</p><h2>Tudo para planejar</h2></div></div>
@@ -1144,7 +1206,7 @@ $$("#menu-tela a,#menu-tela .btn").forEach(function(a){a.addEventListener("click
 
 /* lua e maré */
 var SIN=29.530588853,N0=Date.UTC(2000,0,6,18,14),fa=((Date.now()-N0)/864e5/SIN)%1;if(fa<0)fa+=1;
-var viva=Math.min(fa,Math.abs(fa-.5),1-fa)<.07,AMP=viva?1.3:1;
+var viva=Math.abs(Math.cos(2*Math.PI*(fa-1.5/SIN)))>.75,AMP=viva?1.3:1;
 $("#selo-mare span").textContent="Agora em Cumuru: "+(viva?"maré viva":"maré calma");
 
 /* abertura: fotos em fusão */
@@ -1299,10 +1361,10 @@ function pDesenha(){var it=SITE.cardapio||[],gs=pGrupos();if(!$("#itens"))return
 }
 $("#pedir").addEventListener("change",function(e){var t=e.target;if(t.dataset&&t.dataset.op!=null)MS.sel[t.dataset.op]=t.value});
 $("#pedir").addEventListener("click",function(e){var t=e.target;
-  var c=t.closest("[data-cat]");if(c){CAT=+c.dataset.cat;pDesenha();var bt=$('#cats [data-cat="'+CAT+'"]');if(bt&&bt.scrollIntoView)bt.scrollIntoView({block:"nearest",inline:"center"});return}
-  var a=t.closest("[data-add]");if(a){mMuda(a.dataset.add,1);pDesenha();if(window.CONTA)CONTA.envia("cardapio");return}
-  var ao=t.closest("[data-addop]");if(ao){var i=ao.dataset.addop,v=$('[data-op="'+i+'"]').value;mMuda(i+"|"+v,1);pDesenha();return}
-  var st=t.closest("[data-st]");if(st){mMuda(st.dataset.st,+st.dataset.d);pDesenha();return}
+  var c=t.closest("[data-cat]");if(c){CAT=+c.dataset.cat;pDesenha();$("#itens").scrollTop=0;var bt=$('#cats [data-cat="'+CAT+'"]');if(bt&&bt.scrollIntoView)bt.scrollIntoView({block:"nearest",inline:"center"});return}
+  var a=t.closest("[data-add]");if(a){var y0=$("#itens").scrollTop;mMuda(a.dataset.add,1);pDesenha();$("#itens").scrollTop=y0;if(window.CONTA)CONTA.envia("cardapio");return}
+  var ao=t.closest("[data-addop]");if(ao){var y1=$("#itens").scrollTop,i=ao.dataset.addop,v=$('[data-op="'+i+'"]').value;mMuda(i+"|"+v,1);pDesenha();$("#itens").scrollTop=y1;return}
+  var st=t.closest("[data-st]");if(st){var y2=$("#itens").scrollTop;mMuda(st.dataset.st,+st.dataset.d);pDesenha();$("#itens").scrollTop=y2;return}
   if(t.closest("#pb-ok")){mpasso=1;abreMesa()}
 });
 
@@ -1379,6 +1441,14 @@ $("#mesa").addEventListener("input",function(e){var t=e.target;
 $("#mesa").addEventListener("change",function(e){if(e.target.id==="m-hosp")MS.hosp=e.target.checked});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")fechaMesa()});
 
+
+/* calendário da maré (pela fase da lua: viva perto da cheia e da nova, morta nos quartos) */
+(function(){var FAS=["🌑","🌒","🌓","🌔","🌕","🌖","🌗","🌘"],SEM=["dom","seg","ter","qua","qui","sex","sáb"],h=new Date();h.setHours(12,0,0,0);
+  var forca=function(t){var f=((t-N0)/864e5/SIN-1.5/SIN)%1;if(f<0)f+=1;return Math.abs(Math.cos(2*Math.PI*f))},fase=function(t){var f=((t-N0)/864e5/SIN)%1;if(f<0)f+=1;return f};
+  var dias=[];for(var i=0;i<14;i++){var t=h.getTime()+i*864e5,d=new Date(t),k=forca(t),f=fase(t);dias.push('<div class="mc-d'+(i===0?" hj":"")+'" title="'+(k>.75?"Maré viva":k<.35?"Maré morta":"Maré média")+'"><small>'+(i===0?mT("hoje"):mT(SEM[d.getDay()]))+'</small><b>'+d.getDate()+'</b><span class="mc-l">'+FAS[Math.round(f*8)%8]+'</span><span class="mc-b"><i class="'+(k>.75?"v":k<.35?"q":"m")+'" style="height:'+Math.round(22+k*78)+'%"></i></span></div>')}
+  var el=$("#mare-cal");if(el)el.innerHTML=dias.join("");
+  var k0=forca(h.getTime()),ct=$("#selo-mare span"),sl=$("#selo-mare");if(sl){sl.style.cursor="pointer";sl.setAttribute("role","link");sl.tabIndex=0;sl.onclick=sl.onkeydown=function(e){if(!e.key||e.key==="Enter")$("#mare").scrollIntoView({behavior:REDUZ?"auto":"smooth"})}}if(ct)ct.textContent=mT(k0>.75?"Hoje: maré viva, com piscinas naturais na baixa":k0<.35?"Hoje: maré morta, mar mais calmo":"Hoje: maré média");
+})();
 /* casamentos e temporada das baleias */
 $("#zap-cas").href=zap(cfg("whatsapp","5573998456129"),"Olá! Vim pelo site e gostaria de saber como fazer meu casamento na Pousada Maré.");
 (function(){var m=new Date().getMonth();if(m>=6&&m<=10){var q=$("#baleia-q");q.textContent="Estamos na temporada das baleias";q.classList.add("ja")}})();
