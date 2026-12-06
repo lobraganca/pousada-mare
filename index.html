@@ -1510,6 +1510,9 @@ html.ja-viu .lg-hero-w::before{animation-delay:.2s}
 .mr-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .mr-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:14px}
 @media (max-width:560px){.mr-end{flex-wrap:wrap}.mr-end .btn{width:100%;justify-content:center}}
+.mp-leg text{font-size:13px;font-weight:700;fill:#0B3B45}
+.mp-veic.no-ar circle{fill:#fff;stroke:#0B3B45}.mp-veic.no-ar #mp-veic-i{stroke:#0B3B45}
+.rt.voo{stroke-width:2.5!important;opacity:.85}
 </style>
 </head>
 <body>
@@ -1709,7 +1712,7 @@ html.ja-viu .lg-hero-w::before{animation-delay:.2s}
             <text x="545" y="200" class="mp-oceano" transform="rotate(78 545 200)">Oceano Atlântico</text>
             <path d="M170 0 L202 40 L222 170 L232 296 L196 410 L150 470 L118 492 L90 560" fill="none" stroke="#D9DED3" stroke-width="10" stroke-linecap="round"/>
             <text x="150" y="215" class="mp-br" transform="rotate(-82 150 215)">BR-101</text>
-            <g class="mp-rotas"></g>
+            <g class="mp-rotas"></g><g class="mp-leg" transform="translate(18 520)"><rect x="-8" y="-20" width="300" height="34" rx="17" fill="rgba(255,255,255,.85)"/><path d="M4 -3h26" stroke="#0B3B45" stroke-width="2.5" stroke-dasharray="4 5"/><text x="36" y="2">voo</text><path d="M80 -3h26" stroke="#0A97B4" stroke-width="6" stroke-linecap="round"/><text x="112" y="2">asfalto</text><path d="M178 -3h26" stroke="#C99A52" stroke-width="6" stroke-dasharray="6 6"/><text x="210" y="2">terra</text></g>
             <g class="mp-pontos"></g>
             <g class="mp-pousada" transform="translate(424 322)"><circle r="20" class="mp-pulso"/><circle r="13" fill="#0B3B45"/><path d="M-6 2c2-2 4-2 6 0s4 2 6 0" fill="none" stroke="#7FF0CC" stroke-width="2.2" stroke-linecap="round"/><path d="M-6-3c2-2 4-2 6 0s4 2 6 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></g>
             <g class="mp-tag" transform="translate(470 368)"><path d="M-46 -18 L-50 -30 L-36 -18Z" fill="#0B3B45"/><rect x="-61" y="-18" width="122" height="30" rx="15" fill="#0B3B45"/><text x="0" y="2" text-anchor="middle" fill="#fff" class="mp-tagt">Pousada Maré</text></g>
@@ -2190,7 +2193,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")fechaMesa()}
   $(".mp-modos").addEventListener("click",function(e){var b=e.target.closest("[data-modo-c]");if(!b)return;modo=b.dataset.modoC;$$(".mp-modos button").forEach(function(x){x.classList.toggle("on",x===b)});desenha();anima()});
   var raf=null;function anima(){var v=$("#mp-veic"),ps=$$(".rt",svg);if(REDUZ||!ps.length)return;var seq=ps.filter(function(p){var c=p.getAttribute("class");return modo==="aviao"?!/asf$/.test(c)||c.indexOf("asf")>=0&&p===ps[2]:!/asf2|bus2/.test(c)});
     if(modo==="aviao")seq=[ps[0],ps[2],ps[4]];var dur=seq.map(function(p){return Math.max(900,p.getTotalLength()*5)}),tot=dur.reduce(function(a,b){return a+b},0),t0=performance.now()+600;cancelAnimationFrame(raf);
-    (function f(t){var e=Math.max(0,t-t0)%(tot+1400),acc=0,q=null;for(var i=0;i<seq.length;i++){if(e<acc+dur[i]){q=seq[i].getPointAtLength(seq[i].getTotalLength()*(e-acc)/dur[i]);break}acc+=dur[i]}if(!q)q={x:P.cu[0],y:P.cu[1]-20};v.setAttribute("transform","translate("+q.x+" "+q.y+")");raf=requestAnimationFrame(f)})(performance.now())}
+    (function f(t){var e=Math.max(0,t-t0)%(tot+1400),acc=0,q=null;for(var i=0;i<seq.length;i++){if(e<acc+dur[i]){q=seq[i].getPointAtLength(seq[i].getTotalLength()*(e-acc)/dur[i]);var voo=seq[i].classList.contains("voo");if(voo!==v._voo){v._voo=voo;$("#mp-veic-i").innerHTML=voo?ICS.av:ICS.car;v.classList.toggle("no-ar",voo)}break}acc+=dur[i]}if(!q)q={x:P.cu[0],y:P.cu[1]-20};v.setAttribute("transform","translate("+q.x+" "+q.y+")");raf=requestAnimationFrame(f)})(performance.now())}
   var vis=false;new IntersectionObserver(function(es){if(es[0].isIntersecting&&!vis){vis=true;desenha();anima()}},{threshold:.3}).observe(svg);
 })();
 

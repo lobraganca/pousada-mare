@@ -26,6 +26,9 @@
   var D = {
 
     /* redesenho: um dia, piscina, acessibilidade, reserva de mesa */
+    "terra": ["tierra", "dirt"],
+    "asfalto": ["asfalto", "paved"],
+    "voo": ["vuelo", "flight"],
     "Carregando o mapa…": ["Cargando el mapa…", "Loading map…"],
     "Traçar rota": ["Trazar ruta", "Get directions"],
     "Sem carro? Táxi ou transfer em Prado": ["¿Sin auto? Taxi o traslado en Prado", "No car? Taxi or transfer from Prado"],
