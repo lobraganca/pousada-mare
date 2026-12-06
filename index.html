@@ -1376,6 +1376,50 @@ html.ja-viu .lg-hero-w::before{animation-delay:.2s}
 @media (prefers-reduced-motion:reduce){.mp-ondas,.mp-pulso{animation:none}.mp-passos li{opacity:1;transform:none;animation:none}}
 #p-chegar{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important}
 .mp-c text{paint-order:stroke;stroke:#EEF3E8;stroke-width:4px;stroke-linejoin:round}
+/* selo giratório com a logo oficial */
+.onda-div .arcos{display:none!important}
+.selo{position:absolute;z-index:6;width:clamp(96px,10vw,136px);aspect-ratio:1;pointer-events:none;opacity:0;transform:scale(.6) rotate(-30deg);transition:opacity .8s,transform 1.1s cubic-bezier(.2,.8,.2,1.2)}
+.selo.vis{opacity:1;transform:none}
+.selo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sl-f{fill:rgba(255,255,255,.82);stroke:rgba(255,255,255,.95);stroke-width:2;filter:drop-shadow(0 10px 18px rgba(11,59,69,.28))}
+.sl-c{fill:none;stroke:#38BA87;stroke-width:1.5;stroke-dasharray:3 5}
+.sl-t{font-family:var(--sans);font-size:13.5px;font-weight:800;letter-spacing:2.2px;fill:#3399B5}
+.sl-gira{transform-origin:100px 100px;animation:sl-gira 22s linear infinite}
+@keyframes sl-gira{to{transform:rotate(360deg)}}
+.selo img{position:absolute;left:50%;top:50%;width:52%;height:auto;transform:translate(-50%,-50%)}
+.sl-suites{right:0;top:-20px}
+.sl-rest{left:-30px;top:-34px}
+.sl-pis{right:-26px;top:-30px}
+.sl-mare{right:-22px;top:-40px}.sl-mare .sl-f{fill:rgba(255,255,255,.92)}
+.sl-cel{left:-20px;top:-26px}
+.sl-mapa{right:10px;bottom:10px;width:clamp(80px,8vw,104px)}
+.ce-a,.mp-mapa{overflow:visible!important}
+.ce-a .ph{border-radius:28px;overflow:hidden}
+.mp-mapa svg#mp-svg{border-radius:22px}
+@media (max-width:860px){
+  .selo{width:84px}
+  .sl-suites{right:0;top:-6px}
+  .sl-rest{left:auto;right:-6px;top:-24px}
+  .sl-pis{right:-4px;top:-22px}
+  .sl-mare{right:-4px;top:-30px}
+  .sl-cel{display:none}
+  .sl-mapa{width:68px;right:8px;bottom:8px}
+}
+@media (prefers-reduced-motion:reduce){.sl-gira{animation:none}.selo{opacity:1;transform:none}}
+/* celebrações: três cartões iguais */
+.celeb{display:grid!important;grid-template-columns:repeat(3,1fr)!important;grid-template-rows:none!important;height:auto!important;gap:16px}
+.ce,.ce-a,.ce-b,.ce-c{grid-row:auto!important;height:clamp(500px,44vw,560px)!important;display:flex;flex-direction:column;justify-content:flex-end}
+.ce-v,.ce-b .ce-v,.ce-c .ce-v{position:absolute;left:12px!important;right:12px!important;bottom:12px;max-width:none!important;padding:20px 18px 18px!important;min-height:222px;display:flex;flex-direction:column;box-sizing:border-box}
+.ce-v h3,.ce-b .ce-v h3,.ce-c .ce-v h3{font-size:22px!important;margin:4px 0 6px!important}
+.ce-v p,.ce-b .ce-v p,.ce-c .ce-v p{font-size:14px!important}
+.ce-v .btn,.ce-b .btn{margin-top:auto!important;align-self:flex-start;min-height:44px!important;padding:0 18px!important;font-size:14.5px!important}
+.ce .quando{margin:8px 0 10px!important;align-self:flex-start}
+.ce-i,.ce-b .ce-i,.ce-c .ce-i{right:16px!important;top:-20px!important;width:42px!important;height:42px!important}
+@media (max-width:860px){
+  .celeb{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--gut));padding:4px var(--gut) 10px}
+  .ce,.ce-a,.ce-b,.ce-c{flex:0 0 82vw;height:min(124vw,520px)!important}
+}
+@media (min-width:561px) and (max-width:860px){.ce,.ce-a,.ce-b,.ce-c{flex-basis:56vw;height:min(80vw,540px)!important}}
 </style>
 </head>
 <body>
@@ -1517,8 +1561,8 @@ html.ja-viu .lg-hero-w::before{animation-delay:.2s}
     <div class="topo-sec"><div><p class="etiqueta">Celebrações</p><h2>Casamento, pet e baleias</h2></div></div>
     <div class="celeb">
       <article class="ce ce-a"><div class="ph"><img alt="Duas cadeiras de frente para o mar sob uma amendoeira" data-src="/img/nova/mar-amendoeira.jpg"></div><div class="ce-v"><span class="ce-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></span><h3>Casamentos pé na areia</h3><p>Cerimônia no jardim de frente para o mar, hospedagem para os convidados e o Restaurante Maré na mesa.</p><a class="btn" id="zap-cas" target="_blank" rel="noopener" href="https://wa.me/5573998456129">Planejar meu casamento</a></div></article>
-      <article class="ce ce-b"><div class="ph"><img alt="Varanda com plantas e caminho de madeira" data-src="/img/nova/jardim-varanda.jpg"></div><div class="ce-v"><span class="ce-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="9" r="1.8"/><circle cx="17" cy="9" r="1.8"/><circle cx="10" cy="5.5" r="1.8"/><circle cx="14" cy="5.5" r="1.8"/><path d="M12 12c-3 0-5.5 3.2-5.5 5.2 0 1.6 1.4 2.3 3 1.8 1-.3 1.7-.5 2.5-.5s1.5.2 2.5.5c1.6.5 3-.2 3-1.8C17.5 15.2 15 12 12 12z"/></svg></span><h3>Seu pet é bem-vindo</h3><p>Avise na reserva e conte o porte. A equipe prepara tudo.</p><button class="btn linha" data-reservar>Reservar com meu pet</button></div></article>
-      <article class="ce ce-c"><div class="ph"><img alt="O mar de Cumuruxatiba visto do alto da pousada" data-src="/img/nova/drone-mar.jpg"></div><div class="ce-v"><span class="ce-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13c3 0 5-3 9-3s6 2 7 4"/><path d="M19 14c1-2 2.5-3 3-5-1.5.5-2.5 1.5-3 2.5-.5-1-1.5-2-3-2.5.5 2 2 3 3 5z"/><path d="M3 13c0 3 3 5 7 5s7-2 9-4"/></svg></span><h3>Baleias-jubarte</h3><p>Saltos no mar em frente a Cumuruxatiba. A recepção indica passeios de barco.</p><span class="quando" id="baleia-q">Temporada: de julho a novembro</span></div></article>
+      <article class="ce ce-b"><div class="ph"><img alt="Varanda com plantas e caminho de madeira" data-src="/img/nova/jardim-varanda.jpg"></div><div class="ce-v"><span class="ce-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="9" r="1.8"/><circle cx="17" cy="9" r="1.8"/><circle cx="10" cy="5.5" r="1.8"/><circle cx="14" cy="5.5" r="1.8"/><path d="M12 12c-3 0-5.5 3.2-5.5 5.2 0 1.6 1.4 2.3 3 1.8 1-.3 1.7-.5 2.5-.5s1.5.2 2.5.5c1.6.5 3-.2 3-1.8C17.5 15.2 15 12 12 12z"/></svg></span><h3>Seu pet é bem-vindo</h3><p>Avise na reserva e conte o porte. A equipe prepara tudo.</p><button class="btn" data-reservar>Reservar com meu pet</button></div></article>
+      <article class="ce ce-c"><div class="ph"><img alt="O mar de Cumuruxatiba visto do alto da pousada" data-src="/img/nova/drone-mar.jpg"></div><div class="ce-v"><span class="ce-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13c3 0 5-3 9-3s6 2 7 4"/><path d="M19 14c1-2 2.5-3 3-5-1.5.5-2.5 1.5-3 2.5-.5-1-1.5-2-3-2.5.5 2 2 3 3 5z"/><path d="M3 13c0 3 3 5 7 5s7-2 9-4"/></svg></span><h3>Baleias-jubarte</h3><p>Saltos no mar em frente a Cumuruxatiba. A recepção indica passeios de barco.</p><span class="quando" id="baleia-q">Temporada: de julho a novembro</span><button class="btn" data-reservar>Reservar na temporada</button></div></article>
     </div>
   </div>
 </section>
@@ -2066,6 +2110,12 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")fechaMesa()}
 
 
 (function(){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("vis3");o.unobserve(e.target)}})},{threshold:.6});$$(".onda-div").forEach(function(d){o.observe(d)})})();
+
+/* selo da Maré: a logo oficial no centro e o nome girando em volta, espalhado pelo site */
+(function(){var n=0,selo=function(cls){n++;var id="sl"+n;return'<div class="selo '+cls+'" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="'+id+'" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs><circle cx="100" cy="100" r="96" class="sl-f"/><circle cx="100" cy="100" r="62" class="sl-c"/><g class="sl-gira"><text class="sl-t"><textPath href="#'+id+'" startOffset="0">POUSADA MARÉ · CUMURUXATIBA · BAHIA · PÉ NA AREIA ·</textPath></text></g></svg><img src="/img/logo-mare.svg" alt=""></div>'};
+  [["#suites .topo-sec","sl-suites"],[".rest-fotos","sl-rest"],[".pis-foto","sl-pis"],[".mare-box","sl-mare"],[".celeb .ce-a","sl-cel"],[".mp-mapa","sl-mapa"]].forEach(function(x){var el=$(x[0]);if(el&&!el.querySelector(".selo")){el.style.position=el.style.position||"relative";el.insertAdjacentHTML("beforeend",selo(x[1]))}});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}})},{threshold:.4});$$(".selo").forEach(function(x){io.observe(x)});
+})();
 /* casamentos e temporada das baleias */
 $("#zap-cas").href=zap(cfg("whatsapp","5573998456129"),"Olá! Vim pelo site e gostaria de saber como fazer meu casamento na Pousada Maré.");
 (function(){var m=new Date().getMonth();if(m>=6&&m<=10){var q=$("#baleia-q");q.textContent="Estamos na temporada das baleias";q.classList.add("ja")}})();
