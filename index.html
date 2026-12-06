@@ -1244,6 +1244,18 @@ body.com-pedido .fixa{transform:translateY(140%)!important}
 #mesa div.cont{display:inline-flex;width:calc(50% - 4px);vertical-align:top;flex-wrap:wrap;gap:6px;box-sizing:border-box}
 #mesa div.cont+div.cont{margin-left:8px}
 #mesa div.cont .passo button{width:32px;height:32px}
+/* marca das ondas (os arcos verdes da logo) nas divisórias */
+.lg-onda-w,.bolhas{display:none!important}
+.onda-div .arcos{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:14px;z-index:2}
+.onda-div .arcos img{width:clamp(90px,9vw,120px);height:auto;filter:drop-shadow(0 6px 14px rgba(22,180,138,.35));transform-origin:50% 100%}
+.onda-div .arcos i{display:block;width:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#38BA87)}
+.onda-div .arcos i:last-child{background:linear-gradient(90deg,#38BA87,transparent)}
+.onda-div.vis3 .arcos i{width:clamp(40px,10vw,120px);transition:width 1.2s .2s cubic-bezier(.2,.7,.2,1)}
+.onda-div .arcos img{opacity:0;transform:translateY(10px) scale(.8)}
+.onda-div.vis3 .arcos img{opacity:1;transform:none;transition:opacity .8s,transform 1s cubic-bezier(.2,.7,.2,1);animation:arcos-onda 4s 1.2s ease-in-out infinite}
+@keyframes arcos-onda{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-3px) scaleY(1.08)}}
+.mare-g .lg-lua{display:none}
+@media (prefers-reduced-motion:reduce){.onda-div .arcos img{opacity:1;transform:none;animation:none}.onda-div .arcos i{width:60px}}
 </style>
 </head>
 <body>
@@ -1347,7 +1359,7 @@ body.com-pedido .fixa{transform:translateY(140%)!important}
 </section>
 
 <div id="o3"></div>
-<section class="sec c-oceano" id="mare"><div class="bolhas" aria-hidden="true"><i style="--s:10px;--d:14s;--a:-2s;--x:8%;--dx:30px"></i><i style="--s:18px;--d:19s;--a:-9s;--x:22%;--dx:-40px"></i><i style="--s:8px;--d:12s;--a:-5s;--x:37%;--dx:20px"></i><i style="--s:14px;--d:17s;--a:-12s;--x:51%;--dx:-25px"></i><i style="--s:22px;--d:23s;--a:-4s;--x:66%;--dx:35px"></i><i style="--s:9px;--d:13s;--a:-8s;--x:78%;--dx:-15px"></i><i style="--s:16px;--d:21s;--a:-15s;--x:90%;--dx:25px"></i><i style="--s:12px;--d:16s;--a:-1s;--x:30%;--dx:-30px"></i></div><span class="agua-t" aria-hidden="true" data-sem-trad>Maré</span>
+<section class="sec c-oceano" id="mare"><span class="agua-t" aria-hidden="true" data-sem-trad>Maré</span>
   <div class="wrap">
     <div class="mare-g surge">
       <div class="lua"><canvas id="lua-c" width="400" height="400" aria-label="Fase da lua hoje"></canvas></div>
@@ -1920,6 +1932,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")fechaMesa()}
   var f=function(){tk=false;var r=t.getBoundingClientRect(),c=innerHeight*.55,p=Math.max(0,Math.min(1,(c-r.top-26)/(r.height-52)));if(REDUZ)p=1;t.style.setProperty("--p",p.toFixed(3));
     li.forEach(function(x,k){var y=x.offsetTop+x.offsetHeight/2;x.classList.toggle("on",y<=26+p*(r.height-52)+20)})};
   addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(f)}},{passive:true});addEventListener("resize",f);f()})();
+(function(){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("vis3");o.unobserve(e.target)}})},{threshold:.6});$$(".onda-div").forEach(function(d){o.observe(d)})})();
 /* casamentos e temporada das baleias */
 $("#zap-cas").href=zap(cfg("whatsapp","5573998456129"),"Olá! Vim pelo site e gostaria de saber como fazer meu casamento na Pousada Maré.");
 (function(){var m=new Date().getMonth();if(m>=6&&m<=10){var q=$("#baleia-q");q.textContent="Estamos na temporada das baleias";q.classList.add("ja")}})();
@@ -2131,8 +2144,8 @@ put(".cd-capa .wrap","afterbegin","lg-cd");
 put(".final .wrap","afterbegin","lg-final");
 put(".pre-d .cx","afterbegin","lg-pre");
 put("#menu-tela .fecha-m","afterend","lg-menu");
-put("#mesa .r-top>div","afterbegin","lg-mesa");put("#lb","afterbegin","lg-lb");put(".pedir-topo","afterbegin","lg-pedir");
-document.querySelectorAll(".onda-div").forEach(function(o){if(!o.querySelector(".lg-onda"))o.insertAdjacentHTML("beforeend",'<span class="lg-onda-w">'+L("lg-onda")+'</span>')});
+put("#mesa .r-top>div","afterbegin","lg-mesa");
+document.querySelectorAll(".onda-div").forEach(function(o){if(!o.querySelector(".arcos"))o.insertAdjacentHTML("beforeend",'<span class="arcos" aria-hidden="true"><i></i><img src="/img/logo-arcos.svg" alt="" width="200" height="60"><i></i></span>')});
 var ps=document.getElementById("pousada");if(ps&&!ps.querySelector(".marca-agua")){ps.insertAdjacentHTML("beforeend",L("marca-agua"));ps.style.overflow="hidden"}var lu=document.querySelector(".mare-g .lua");if(lu&&!document.querySelector(".lg-lua")){var w=document.createElement("div");w.className="lua-par";lu.parentNode.insertBefore(w,lu);w.appendChild(lu);w.insertAdjacentHTML("beforeend",L("lg-lua"))}};run();setTimeout(run,1500);
 })();
 </script>
