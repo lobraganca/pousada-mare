@@ -1567,6 +1567,11 @@ html.ja-viu .lg-hero-w::before{animation-delay:.2s}
 .barra .btn{height:42px!important;padding:0 16px 0 18px!important}
 @media (max-width:420px){.barra .cp-uni small{display:none!important}.barra .cp-uni b{font-size:14px!important}.barra .btn{padding:0 14px!important;font-size:15px}.barra .cp-uni .ic{width:32px!important;height:32px!important}}
 
+/* A abertura e a faixa de ícones (Pé na areia, Piscina…) cabem juntas na primeira tela */
+.abertura{height:calc(100svh - var(--dq-vis,70px))!important;min-height:540px!important}
+@media (max-width:900px){.abertura{min-height:500px!important}
+  .abertura .txt{top:calc(50% + 34px)!important;transform:translateY(-62%)!important}}
+@media (max-width:900px) and (max-height:700px){.abertura .txt{top:calc(50% + 40px)!important;transform:translateY(-58%) scale(.9)!important}}
 /* Fotos da abertura são só fundo: tocar, segurar ou arrastar não abre nem amplia a imagem */
 #fundo,#fundo .ph,#fundo img{pointer-events:none!important;-webkit-touch-callout:none!important;-webkit-user-select:none!important;user-select:none!important;-webkit-user-drag:none!important}
 .abertura{-webkit-touch-callout:none}
@@ -2583,6 +2588,11 @@ var mv=function(e,s){e.preventDefault();e.stopPropagation();var bs=f.querySelect
 f.querySelector(".fa").addEventListener("click",function(e){mv(e,-1)});f.querySelector(".fp").addEventListener("click",function(e){mv(e,1)})})}
 var n=0,run=function(){trilhos();fotos();if(++n<12)setTimeout(run,700)};run();
 new MutationObserver(function(){trilhos();fotos()}).observe(document.body,{childList:true,subtree:true})})();
+</script>
+<script>/* mede quanto da faixa de ícones fica abaixo da abertura, para as duas caberem na tela */
+(function(){var dq=document.getElementById("destaques"),ab=document.getElementById("inicio");if(!dq||!ab)return;
+function mede(){var m=parseFloat(getComputedStyle(dq).marginTop)||0,v=Math.max(0,dq.offsetHeight+m)+12;document.documentElement.style.setProperty("--dq-vis",v+"px")}
+mede();addEventListener("resize",mede);addEventListener("load",mede);if(window.ResizeObserver)new ResizeObserver(mede).observe(dq)})();
 </script>
 </body>
 </html>
