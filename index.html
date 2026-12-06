@@ -1172,6 +1172,78 @@ html.pg-rest .volta-pedir{display:inline-flex;align-items:center;gap:6px;margin-
   .pis-fotos .ph{flex:0 0 66vw;scroll-snap-align:start}.pis-fotos .ph:nth-child(even){margin-top:0}
 }
 @media (prefers-reduced-motion:reduce){.pis-luz{animation:none}}
+/* cardápio intuitivo */
+html.pg-rest .itens{height:auto!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;border:0!important;padding:0!important;display:block!important}
+.itens{height:auto!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;border:0!important;padding:0!important;display:block!important}
+.como-pede{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.como-pede li{display:flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:999px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);font-weight:700;font-size:13.5px;color:var(--oceano)}
+.como-pede li+li::before{content:"";width:14px;height:2px;background:rgba(10,151,180,.4);margin-left:-16px;margin-right:2px}
+.como-pede span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#fff;font-size:15px}
+.cd-busca{display:flex;align-items:center;gap:10px;margin:18px 0 6px;padding:0 16px;height:48px;border-radius:16px;background:rgba(255,255,255,.75);border:1px solid rgba(11,59,69,.12)}
+.cd-busca svg{width:20px;height:20px;color:var(--muted);flex:none}
+.cd-busca input{flex:1;border:0;background:none;font:inherit;font-size:16px;outline:none;min-width:0}
+.cats{position:sticky;top:84px;z-index:5;margin:8px calc(-1*clamp(18px,2.4vw,30px)) 0!important;padding:10px clamp(18px,2.4vw,30px)!important;background:rgba(244,249,248,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid rgba(11,59,69,.08)}
+.grp{scroll-margin-top:170px;padding-top:18px}
+.grp h4{font-family:var(--serif);font-weight:500;font-size:clamp(22px,2vw,28px);color:var(--oceano);margin:0 0 6px;display:flex;align-items:baseline;gap:10px}
+.grp h4 small{font-family:var(--sans);font-size:13px;font-weight:700;color:var(--turqE);background:var(--agua);border-radius:999px;padding:3px 10px}
+.grp-l{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+.item{display:grid!important;grid-template-columns:1fr auto!important;gap:6px 14px!important;align-items:center!important;padding:14px 0!important}
+.item-t b{font-size:16px!important}
+.item-op{color:var(--turqE)!important;font-weight:600}
+.item-a{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.item-a .item-p{font-size:15px}
+.add2{border:0;border-radius:999px;background:var(--turq);color:#fff;font-weight:700;font-size:14px;padding:9px 16px;min-width:104px}
+.add2:active{transform:scale(.97)}
+.item.tem{background:linear-gradient(90deg,rgba(10,151,180,.07),transparent 70%);border-radius:14px}
+.item-l{grid-column:1/-1}
+.pedido-barra .btn{min-width:120px}
+.sabor-v{position:fixed;inset:0;z-index:90;background:rgba(5,30,36,.45);opacity:0;pointer-events:none;transition:opacity .3s}
+.sabor-v.on{opacity:1;pointer-events:auto}
+.sabor{position:fixed;z-index:91;left:50%;bottom:16px;width:min(520px,calc(100% - 20px));max-height:calc(100dvh - 40px);overflow:auto;transform:translate(-50%,110%);transition:transform .45s cubic-bezier(.2,.7,.2,1);background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid #fff;border-radius:26px;padding:20px;box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
+.sabor.on{transform:translate(-50%,0)}
+.sb-top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.sb-top small{color:var(--turqE);font-weight:700;font-size:12.5px}.sb-top h3{font-size:24px;margin:2px 0 0}.sb-top p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.sb-ops{display:grid;gap:8px;margin:6px 0 16px}
+.sb-ops button{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid rgba(11,59,69,.14);background:#fff;border-radius:14px;padding:12px 14px;font-size:15.5px;font-weight:600;color:var(--tx)}
+.sb-ops button i{width:20px;height:20px;border-radius:50%;border:2px solid rgba(11,59,69,.3);flex:none;position:relative}
+.sb-ops button.on{border-color:var(--turq);background:var(--agua)}
+.sb-ops button.on i{border-color:var(--turq)}.sb-ops button.on i::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--turq)}
+.sb-pe{display:flex;gap:12px;align-items:center}
+.sb-pe .btn{flex:1;justify-content:center}
+@media (max-width:860px){.grp-l{grid-template-columns:1fr}.cats{top:76px}.grp{scroll-margin-top:150px}.como-pede li{font-size:12.5px}.como-pede li+li::before{display:none}
+  .item-a{flex-direction:column}.add2{min-width:96px;padding:9px 14px}}
+/* botão do cardápio na abertura */
+.cta-cardapio{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:11px 20px;border-radius:999px;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.55);color:#fff;font-weight:700;text-decoration:none;font-size:15px}
+.cta-cardapio:hover{background:rgba(255,255,255,.3)}
+.cta-cardapio svg{width:20px;height:20px}
+.fixa{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+body.com-pedido .fixa{transform:translateY(140%)!important}
+@media (max-width:860px){
+  .pedido-barra{bottom:calc(12px + env(safe-area-inset-bottom))!important;z-index:60}
+  .como-pede{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .como-pede li{flex-direction:column;text-align:center;gap:4px;padding:8px 4px;border-radius:14px;font-size:11.5px;line-height:1.2}
+}
+/* janela do restaurante: compacta, sem nada saindo para o lado */
+#mesa .r-corpo{overflow-x:hidden;padding:12px 20px 14px}
+#mesa .r-top{padding:14px 20px 10px;align-items:center}
+#mesa .r-top h3{font-size:24px}#mesa .r-top small{font-size:12.5px;margin-top:2px}
+#mesa .lg-mesa{width:70px!important;margin:0 0 2px!important}
+#mesa .r-passos{padding:0 20px}#mesa .r-passos span{padding:8px 0;font-size:12.5px}
+#mesa .r-pe{padding:10px 20px calc(10px + env(safe-area-inset-bottom))}
+#mesa input,#mesa textarea,#mesa select{font-size:16px!important;max-width:100%;min-width:0;box-sizing:border-box}
+#mesa .modos{margin-bottom:12px}#mesa .modos button{padding:10px 12px}
+#mesa .turnos{margin:4px 0 12px}#mesa .turnos button{padding:9px 6px}
+#mesa .horas-m{margin:4px 0 12px}
+#mesa .cont{padding:8px 12px;margin-top:6px}
+.m-dias{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:4px -20px 12px;padding:2px 20px 4px;scroll-snap-type:x proximity}
+.m-dias::-webkit-scrollbar{display:none}
+.m-dias button{flex:none;width:58px;border:0;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--areia);padding:7px 0;display:flex;flex-direction:column;align-items:center;line-height:1.15;scroll-snap-align:start}
+.m-dias button small{font-size:11px;color:var(--muted)}.m-dias button b{font-size:19px;font-family:var(--serif);font-weight:500}
+.m-dias button.on{background:var(--turq);box-shadow:none;color:#fff}.m-dias button.on small{color:rgba(255,255,255,.85)}
+@media (max-width:640px){#mesa{top:auto!important;max-height:calc(100dvh - 28px)}}
+#mesa div.cont{display:inline-flex;width:calc(50% - 4px);vertical-align:top;flex-wrap:wrap;gap:6px;box-sizing:border-box}
+#mesa div.cont+div.cont{margin-left:8px}
+#mesa div.cont .passo button{width:32px;height:32px}
 </style>
 </head>
 <body>
@@ -1194,6 +1266,7 @@ html.pg-rest .volta-pedir{display:inline-flex;align-items:center;gap:6px;margin-
     <svg class="risco" viewBox="0 0 200 24" aria-hidden="true"><path d="M4 12c12-14 24-14 36 0s24 14 36 0 24-14 36 0 24 14 36 0 24-14 36 0" fill="none" stroke="#4BE3B4" stroke-width="4" stroke-linecap="round"/></svg>
     <h1 class="so-leitor">Pousada Maré</h1>
     <p class="sub">Pé na areia em Cumuruxatiba, Bahia</p>
+    <a class="cta-cardapio" href="#pedir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-1.7 0-3 2.2-3 5s1.3 4 3 4v9"/></svg>Ver o cardápio do restaurante</a>
   </div>
   <a class="mesa-chip" href="#pedir">Pedir no restaurante</a>
   <canvas id="mar-c" aria-hidden="true"></canvas>
@@ -1228,12 +1301,14 @@ html.pg-rest .volta-pedir{display:inline-flex;align-items:center;gap:6px;margin-
       </div>
     </div>
     <div class="pedir" id="pedir">
-      <div class="pedir-topo"><div><h3>Monte seu pedido</h3><p>Escolha os pratos e as quantidades. No fim, o pedido vai pronto para o WhatsApp do restaurante.</p></div></div>
-      <div class="cats" id="cats" role="tablist" aria-label="Partes do cardápio"></div>
+      <div class="pedir-topo"><div><h3>Monte seu pedido</h3>
+        <ol class="como-pede"><li><span>🍽️</span>Escolha os pratos</li><li><span>📍</span>Mesa ou suíte</li><li><span>💬</span>Envie pelo WhatsApp</li></ol></div></div>
+      <label class="cd-busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="cd-q" type="search" placeholder="Buscar prato ou bebida" autocomplete="off"></label>
+      <nav class="cats" id="cats" aria-label="Partes do cardápio"></nav>
       <div class="itens" id="itens"><p class="calmo">Carregando o cardápio…</p></div>
       <a class="volta-pedir" href="/">‹ Voltar para o site da pousada</a>
       <div class="taxas"><b>Bom saber</b><span>Taxa de serviço: 5% para hóspedes e 10% para visitantes.</span><span>Serviço de quarto: taxa de 10% sobre o consumo.</span><span>Taxa de rolha para visitantes (somente vinhos): R$ 25,00. Não é permitido trazer outras bebidas.</span><span>Alguns itens dependem de consulta prévia.</span></div>
-      <div class="pedido-barra" id="pbarra" hidden><div><b id="pb-n"></b><span id="pb-t"></span></div><button class="btn zapv" id="pb-ok">Revisar e enviar</button></div>
+      <div class="pedido-barra" id="pbarra" hidden><div><b id="pb-n"></b><span id="pb-t"></span></div><button class="btn zapv" id="pb-ok">Ver pedido</button></div>
     </div>
     <div class="cafe-g">
       <div class="t surge"><h3>Café da manhã incluído</h3><p class="lede" style="margin-top:8px">Buffet de frutas da estação, bolos, pães e quitutes, servido de frente para o mar.</p></div>
@@ -1647,33 +1722,56 @@ function mPes(){return MS.ad+" "+(MS.ad>1?"adultos":"adulto")+(MS.cr?" e "+MS.cr
 function mPasso(n,m,max,k,rot){return'<div class="passo"><button type="button" data-st="'+esc(k)+'" data-d="-1" aria-label="'+mT("Menos")+(rot?" "+esc(rot):"")+'"'+(n<=m?" disabled":"")+'>−</button><span>'+n+'</span><button type="button" data-st="'+esc(k)+'" data-d="1" aria-label="'+mT("Mais")+(rot?" "+esc(rot):"")+'"'+(n>=max?" disabled":"")+'>+</button></div>'}
 function mMuda(k,d){var a=k.split("|");if(k==="ad")MS.ad=Math.max(1,Math.min(30,MS.ad+d));else if(k==="cr")MS.cr=Math.max(0,Math.min(20,MS.cr+d));else{MS.pratos[k]=Math.max(0,Math.min(40,(MS.pratos[k]||0)+d));if(!MS.pratos[k])delete MS.pratos[k]}}
 function mHoje(){var h=new Date();h.setMinutes(h.getMinutes()-h.getTimezoneOffset());return h.toISOString().slice(0,10)}
+function mDias(){var h=new Date(),S=["dom","seg","ter","qua","qui","sex","sáb"],o="";for(var i=0;i<21;i++){var d=new Date(h.getFullYear(),h.getMonth(),h.getDate()+i),v=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");o+='<button type="button" data-dia="'+v+'" class="'+(MS.data===v?"on":"")+'"><small>'+(i===0?mT("hoje"):i===1?mT("amanhã"):mT(S[d.getDay()]))+'</small><b>'+d.getDate()+'</b><small>'+["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][d.getMonth()]+'</small></button>'}return o}
 function mComoOk(){return MS.modo==="suite"?!!MS.suite.trim()&&(MS.quando==="agora"||!!MS.qhora):!!(MS.data&&MS.turno&&MS.hora)}
 
-/* cardápio na página */
-var PVIS=false;if(window.IntersectionObserver)new IntersectionObserver(function(es){PVIS=es[0].isIntersecting;$("#pbarra").hidden=!PVIS||!mQtd()},{rootMargin:"0px 0px -120px 0px"}).observe($("#pedir"));
+/* cardápio na página: todas as partes em sequência, busca, "Adicionar" claro e escolha de sabor numa janelinha */
+var PVIS=false,PQ="";if(window.IntersectionObserver)new IntersectionObserver(function(es){PVIS=es[0].isIntersecting;$("#pbarra").hidden=!PVIS||!mQtd();document.body.classList.toggle("com-pedido",!$("#pbarra").hidden)},{rootMargin:"0px 0px -80px 0px"}).observe($("#pedir"));
 function pGrupos(){var it=SITE.cardapio||[],gs=[];it.forEach(function(p){var g=p.grupo||"Outros";if(gs.indexOf(g)<0)gs.push(g)});return gs}
+function pNorm(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
+function pQtdItem(i){var n=MS.pratos[i]||0;Object.keys(MS.pratos).forEach(function(k){if(k.indexOf(i+"|")===0)n+=MS.pratos[k]});return n}
 function pDesenha(){var it=SITE.cardapio||[],gs=pGrupos();if(!$("#itens"))return;
   if(!it.length){$("#cats").innerHTML="";$("#itens").innerHTML='<p class="calmo">O cardápio está sendo atualizado. Chame o restaurante no WhatsApp.</p>';return}
-  if(CAT>=gs.length)CAT=0;
-  $("#cats").innerHTML=gs.map(function(g,i){var n=mPratos().filter(function(x){return(x.p.grupo||"Outros")===g}).reduce(function(a,x){return a+x.q},0);return'<button type="button" role="tab" aria-selected="'+(i===CAT)+'" data-cat="'+i+'" class="'+(i===CAT?"on":"")+'">'+esc(g)+(n?'<i>'+n+'</i>':"")+'</button>'}).join("");
-  var g=gs[CAT];
-  $("#itens").innerHTML=it.map(function(p,i){if((p.grupo||"Outros")!==g)return"";var o=opc(p),preco=+p.preco?brl(p.preco):mT("consulte");
-    var h='<div class="item'+(MS.pratos[i]||Object.keys(MS.pratos).some(function(k){return k.indexOf(i+"|")===0})?" tem":"")+'"><div class="item-t"><b>'+esc(p.nome)+'</b>'+(o.d?'<small>'+esc(o.d)+'</small>':"")+'</div><span class="item-p">'+preco+'</span>';
-    if(!o.o.length)h+=(MS.pratos[i]?mPasso(MS.pratos[i],0,40,String(i),p.nome):'<button type="button" class="add" data-add="'+i+'" aria-label="'+mT("Adicionar")+' '+esc(p.nome)+'">+</button>');
-    else{h+='<div class="item-o"><select data-op="'+i+'" aria-label="'+mT("Escolha")+' – '+esc(p.nome)+'">'+o.o.map(function(x){return'<option'+(MS.sel[i]===x?" selected":"")+'>'+esc(x)+'</option>'}).join("")+'</select><button type="button" class="add" data-addop="'+i+'" aria-label="'+mT("Adicionar")+' '+esc(p.nome)+'">+</button></div>';
-      var ls=Object.keys(MS.pratos).filter(function(k){return k.indexOf(i+"|")===0});
-      if(ls.length)h+='<div class="item-l">'+ls.map(function(k){return'<div><span>'+esc(k.split("|")[1])+'</span>'+mPasso(MS.pratos[k],0,40,k,p.nome)+'</div>'}).join("")+'</div>'}
-    return h+'</div>'}).join("");
-  var n=mQtd(),b=$("#pbarra");b.hidden=!n||!PVIS;if(n){$("#pb-n").textContent=n+" "+mT(n>1?"itens":"item");$("#pb-t").textContent=brl(mSub())+" "+mT("sem a taxa de serviço")}
+  var q=pNorm(PQ),bate=function(p){return!q||pNorm(p.nome+" "+(p.descricao||"")+" "+p.grupo).indexOf(q)>=0};
+  $("#cats").innerHTML=gs.map(function(g,i){var n=0;it.forEach(function(p,k){if((p.grupo||"Outros")===g)n+=pQtdItem(k)});var tem=it.some(function(p){return(p.grupo||"Outros")===g&&bate(p)});return tem?'<button type="button" data-cat="'+i+'" class="'+(i===CAT?"on":"")+'">'+esc(g.replace(/ \(2 pessoas\)/,""))+(n?'<i>'+n+'</i>':"")+'</button>':""}).join("");
+  var html=gs.map(function(g,gi){var ls=it.map(function(p,i){return{p:p,i:i}}).filter(function(x){return(x.p.grupo||"Outros")===g&&bate(x.p)});if(!ls.length)return"";
+    var dois=/2 pessoas/.test(g);
+    return'<section class="grp" id="g-'+gi+'" data-gi="'+gi+'"><h4>'+esc(g.replace(/ \(2 pessoas\)/,""))+(dois?' <small>'+mT("para 2 pessoas")+'</small>':"")+'</h4><div class="grp-l">'+ls.map(function(x){var p=x.p,i=x.i,o=opc(p),n=pQtdItem(i),preco=+p.preco?brl(p.preco):mT("consulte");
+      var a;if(o.o.length)a='<button type="button" class="add2" data-esc="'+i+'">'+(n?mT("Mais um"):mT("Escolher"))+'</button>';
+      else a=n?mPasso(n,0,40,String(i),p.nome):'<button type="button" class="add2" data-add="'+i+'">'+mT("Adicionar")+'</button>';
+      var ls2=o.o.length?Object.keys(MS.pratos).filter(function(k){return k.indexOf(i+"|")===0}):[];
+      return'<article class="item'+(n?" tem":"")+'"><div class="item-t"><b>'+esc(p.nome)+'</b>'+(o.d?'<small>'+esc(o.d)+'</small>':"")+(o.o.length?'<small class="item-op">'+esc(o.o.join(" · "))+'</small>':"")+'</div><div class="item-a"><span class="item-p">'+preco+'</span>'+a+'</div>'+
+        (ls2.length?'<div class="item-l">'+ls2.map(function(k){return'<div><span>'+esc(k.split("|")[1])+'</span>'+mPasso(MS.pratos[k],0,40,k,p.nome)+'</div>'}).join("")+'</div>':"")+'</article>'}).join("")+'</div></section>'}).join("");
+  $("#itens").innerHTML=html||'<p class="calmo">Nada encontrado para "'+esc(PQ)+'". Tente outra palavra.</p>';
+  var n=mQtd(),b=$("#pbarra");b.hidden=!n||!PVIS;document.body.classList.toggle("com-pedido",!b.hidden);if(n){$("#pb-n").textContent=n+" "+mT(n>1?"itens no pedido":"item no pedido");$("#pb-t").textContent=brl(mSub())+" "+mT("sem a taxa de serviço")}
+  pSpy();
 }
-$("#pedir").addEventListener("change",function(e){var t=e.target;if(t.dataset&&t.dataset.op!=null)MS.sel[t.dataset.op]=t.value});
+/* aba acompanha a parte do cardápio que está na tela */
+var pObs=null;function pSpy(){if(!window.IntersectionObserver)return;if(pObs)pObs.disconnect();pObs=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;CAT=+e.target.dataset.gi;$$("#cats button").forEach(function(b){var on=+b.dataset.cat===CAT;b.classList.toggle("on",on);if(on&&b.scrollIntoView){var c=$("#cats");c.scrollTo({left:b.offsetLeft-c.clientWidth/2+b.clientWidth/2,behavior:"smooth"})}})})},{rootMargin:"-30% 0px -60% 0px"});$$("#itens .grp").forEach(function(g){pObs.observe(g)})}
+/* janelinha de sabor */
+function pSabor(i){var p=(SITE.cardapio||[])[i];if(!p)return;var o=opc(p),sel=MS.sel[i]||o.o[0],q=1;
+  var el=$("#sabor");if(!el){document.body.insertAdjacentHTML("beforeend",'<div class="sabor-v" id="sabor-v"></div><div class="sabor" id="sabor" role="dialog" aria-modal="true" aria-labelledby="sb-t"></div>');el=$("#sabor");
+    $("#sabor-v").onclick=pSaborFecha;
+    el.addEventListener("click",function(e){var t=e.target,r=t.closest("[data-sb]");if(r){el.dataset.sel=r.dataset.sb;$$("#sabor [data-sb]").forEach(function(x){x.classList.toggle("on",x===r);x.setAttribute("aria-checked",x===r)});return}
+      var d=t.closest("[data-sq]");if(d){var v=Math.max(1,Math.min(20,(+el.dataset.q)+(+d.dataset.sq)));el.dataset.q=v;$("#sb-q").textContent=v;$("#sb-ok").textContent=mT("Adicionar ao pedido")+" · "+brl(v*(+$("#sabor").dataset.preco||0));return}
+      if(t.closest("#sb-x")){pSaborFecha();return}
+      if(t.closest("#sb-ok")){var k=el.dataset.i,s=el.dataset.sel,v2=+el.dataset.q;MS.sel[k]=s;mMuda(k+"|"+s,v2);pSaborFecha();pDesenha();if(window.CONTA)CONTA.envia("cardapio")}})}
+  el.dataset.i=i;el.dataset.sel=sel;el.dataset.q=1;el.dataset.preco=+p.preco||0;
+  el.innerHTML='<div class="sb-top"><div><small>'+esc(p.grupo)+'</small><h3 id="sb-t">'+esc(p.nome)+'</h3>'+(o.d?'<p>'+esc(o.d)+'</p>':"")+'</div><button type="button" class="fecha" id="sb-x" aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5"><path d="M3 3l12 12M15 3 3 15"/></svg></button></div>'+
+    '<span class="m-rot">'+mT("Escolha uma opção")+'</span><div class="sb-ops" role="radiogroup">'+o.o.map(function(x){return'<button type="button" role="radio" aria-checked="'+(x===sel)+'" data-sb="'+esc(x)+'" class="'+(x===sel?"on":"")+'"><i></i>'+esc(x)+'</button>'}).join("")+'</div>'+
+    '<div class="sb-pe"><div class="passo"><button type="button" data-sq="-1" aria-label="'+mT("Menos")+'">−</button><span id="sb-q">1</span><button type="button" data-sq="1" aria-label="'+mT("Mais")+'">+</button></div><button type="button" class="btn" id="sb-ok">'+mT("Adicionar ao pedido")+' · '+(+p.preco?brl(p.preco):mT("consulte"))+'</button></div>';
+  $("#sabor-v").classList.add("on");el.classList.add("on");setTimeout(function(){var b=$("#sabor [data-sb].on");if(b)b.focus()},50)}
+function pSaborFecha(){var el=$("#sabor");if(el)el.classList.remove("on");var v=$("#sabor-v");if(v)v.classList.remove("on")}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")pSaborFecha()});
+$("#cd-q")&&$("#cd-q").addEventListener("input",function(e){PQ=e.target.value;pDesenha()});
 $("#pedir").addEventListener("click",function(e){var t=e.target;
-  var c=t.closest("[data-cat]");if(c){CAT=+c.dataset.cat;pDesenha();$("#itens").scrollTop=0;var bt=$('#cats [data-cat="'+CAT+'"]');if(bt&&bt.scrollIntoView)bt.scrollIntoView({block:"nearest",inline:"center"});return}
-  var a=t.closest("[data-add]");if(a){var y0=$("#itens").scrollTop;mMuda(a.dataset.add,1);pDesenha();$("#itens").scrollTop=y0;if(window.CONTA)CONTA.envia("cardapio");return}
-  var ao=t.closest("[data-addop]");if(ao){var y1=$("#itens").scrollTop,i=ao.dataset.addop,v=$('[data-op="'+i+'"]').value;mMuda(i+"|"+v,1);pDesenha();$("#itens").scrollTop=y1;return}
-  var st=t.closest("[data-st]");if(st){var y2=$("#itens").scrollTop;mMuda(st.dataset.st,+st.dataset.d);pDesenha();$("#itens").scrollTop=y2;return}
-  if(t.closest("#pb-ok")){mpasso=1;abreMesa()}
+  var c=t.closest("[data-cat]");if(c){var g=$("#g-"+c.dataset.cat);if(g){var y=g.getBoundingClientRect().top+scrollY-($("#cats").getBoundingClientRect().height+96);scrollTo({top:y,behavior:REDUZ?"auto":"smooth"})}return}
+  var a=t.closest("[data-add]");if(a){mMuda(a.dataset.add,1);pDesenha();if(window.CONTA)CONTA.envia("cardapio");return}
+  var es=t.closest("[data-esc]");if(es){pSabor(+es.dataset.esc);return}
+  var st=t.closest("[data-st]");if(st){mMuda(st.dataset.st,+st.dataset.d);pDesenha();return}
 });
+/* a barra do pedido fica no corpo da página (o vidro do cardápio prenderia a posição fixa) */
+document.body.appendChild($("#pbarra"));$("#pb-ok").onclick=function(){mpasso=1;abreMesa()};
 
 /* janela: 1 como (mesa ou suíte), 2 pedido, 3 enviar */
 function mDesenha(){
@@ -1682,7 +1780,7 @@ function mDesenha(){
   if(mpasso===1){
     c.innerHTML='<div class="modos"><button type="button" data-modo="mesa" class="'+(MS.modo==="mesa"?"on":"")+'"><b>No restaurante</b><small>Reservo a mesa e deixo o pedido</small></button><button type="button" data-modo="suite" class="'+(MS.modo==="suite"?"on":"")+'"><b>Na minha suíte</b><small>Sou hóspede: serviço de quarto</small></button></div>'+
       (MS.modo==="mesa"?
-        '<label class="campo"><span>Dia</span><input type="date" id="m-data" min="'+mHoje()+'" value="'+esc(MS.data)+'"></label>'+
+        '<span class="m-rot">Dia</span><div class="m-dias">'+mDias()+'</div>'+
         '<span class="m-rot">Refeição</span><div class="turnos">'+Object.keys(TURNOS).map(function(k){var t=TURNOS[k];return'<button type="button" data-turno="'+k+'" class="'+(MS.turno===k?"on":"")+'">'+t[0]+'<small>'+t[1]+'</small></button>'}).join("")+'</div>'+
         (MS.turno?'<span class="m-rot">Horário de chegada</span><div class="horas-m">'+TURNOS[MS.turno][2].map(function(h){return'<button type="button" data-hora="'+h+'" class="'+(MS.hora===h?"on":"")+'">'+h+'</button>'}).join("")+'</div>':"")+
         '<div class="cont"><div><b>Adultos</b></div>'+mPasso(MS.ad,1,30,"ad")+'</div>'+
@@ -1732,6 +1830,7 @@ $("#mesa").addEventListener("click",function(e){var t=e.target;
   var mo=t.closest("[data-modo]");if(mo){MS.modo=mo.dataset.modo;mDesenha();return}
   var qd=t.closest("[data-quando]");if(qd){MS.quando=qd.dataset.quando;mDesenha();return}
   var tu=t.closest("[data-turno]");if(tu){if(MS.turno!==tu.dataset.turno)MS.hora="";MS.turno=tu.dataset.turno;mDesenha();return}
+  var dd=t.closest("[data-dia]");if(dd){MS.data=dd.dataset.dia;var sl=$("#mesa .m-dias").scrollLeft,y=$("#m-corpo").scrollTop;mDesenha();$("#mesa .m-dias").scrollLeft=sl;$("#m-corpo").scrollTop=y;return}
   var h=t.closest("[data-hora]");if(h){MS.hora=h.dataset.hora;mDesenha();return}
   if(t.closest("#m-mais")){fechaMesa();if(!document.documentElement.classList.contains("pg-rest")){location.href="/restaurante#pedir";return}$("#pedir").scrollIntoView({behavior:REDUZ?"auto":"smooth"});return}
   if(t.closest("#m-ok")){mpasso++;mDesenha();$("#m-corpo").scrollTop=0;return}
@@ -1971,7 +2070,7 @@ resumoTopo=resumoBarra;resumoBarra();
 
 /* copiar contato */
 document.addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(!b)return;var v=b.dataset.copy,ok=function(){var t=b.textContent;b.textContent="Copiado";setTimeout(function(){b.textContent=t},1500)};if(navigator.clipboard)navigator.clipboard.writeText(v).then(ok,function(){});else ok()});
-carregaSite().then(function(s){SITE=s||SITE;renderSuites();renderVideos();observa();pDesenha();
+carregaSite().then(function(s){SITE=s||SITE;renderSuites();renderVideos();observa();pDesenha();if(document.documentElement.classList.contains("pg-rest")&&location.hash==="#pedir")setTimeout(function(){$("#pedir").scrollIntoView()},80);
   var cd=cfg("condicoes","");if(cd){var partes=cd.split(/\.\s+/).map(function(x){return x.replace(/\.$/,"")+"."});var s1=partes.filter(function(p){return/sinal|saldo/i.test(p)&&!/cancel|remarc|crédito|devolu/i.test(p)}).join(" ");if(s1)$("#r-sinal").textContent=s1;var c2=partes.filter(function(p){return/cancel|remarc|crédito/i.test(p)}).join(" ");if(c2)$("#r-cancel").textContent=c2}
   var pets=cfg("politica_pets","");if(pets)$("#r-pets").textContent=pets;
   var em=[cfg("empresa_razao",""),cfg("empresa_cnpj","")?"CNPJ "+cfg("empresa_cnpj",""):"",cfg("empresa_endereco",""),cfg("empresa_cadastur","")?"Cadastur "+cfg("empresa_cadastur",""):""].filter(Boolean);if(em.length&&$("#ft-emp"))$("#ft-emp").textContent=em.join(" · ");

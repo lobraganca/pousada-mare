@@ -26,6 +26,20 @@
   var D = {
 
     /* redesenho: um dia, piscina, acessibilidade, reserva de mesa */
+    "amanhã": ["mañana", "tomorrow"],
+    "Frutos do mar, peixes e carnes": ["Mariscos, pescados y carnes", "Seafood, fish and meat"],
+    "Ver o cardápio do restaurante": ["Ver el menú del restaurante", "See the restaurant menu"],
+    "Escolha uma opção": ["Elige una opción", "Choose an option"],
+    "Adicionar ao pedido": ["Añadir al pedido", "Add to order"],
+    "item no pedido": ["ítem en el pedido", "item in your order"],
+    "itens no pedido": ["ítems en el pedido", "items in your order"],
+    "Mais um": ["Uno más", "Add another"],
+    "para 2 pessoas": ["para 2 personas", "serves 2"],
+    "Ver pedido": ["Ver pedido", "View order"],
+    "Buscar prato ou bebida": ["Buscar plato o bebida", "Search dishes or drinks"],
+    "Envie pelo WhatsApp": ["Envía por WhatsApp", "Send on WhatsApp"],
+    "Mesa ou suíte": ["Mesa o suite", "Table or suite"],
+    "Escolha os pratos": ["Elige los platos", "Pick your dishes"],
     "Cadeiras ao sol": ["Reposeras al sol", "Sun loungers"],
     "Jardim e sombra": ["Jardín y sombra", "Garden and shade"],
     "No meio do jardim, entre amendoeiras, com a praia a poucos passos.": ["En medio del jardín, entre almendros, con la playa a pocos pasos.", "In the middle of the garden, among almond trees, a few steps from the beach."],
