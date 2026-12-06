@@ -26,6 +26,7 @@
   var D = {
 
     /* redesenho: um dia, piscina, acessibilidade, reserva de mesa */
+    "Café e chá": ["Café y té", "Breakfast & tea"],
     "terra": ["tierra", "dirt"],
     "asfalto": ["asfalto", "paved"],
     "voo": ["vuelo", "flight"],
