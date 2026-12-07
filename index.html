@@ -2495,15 +2495,23 @@ $("#selo-mare span").textContent="Agora em Cumuru: "+(viva?"maré viva":"maré c
 var HERO=[NV("drone-mar"),NV("piscina-pousada"),NV("varanda-cabana"),NV("jardim-varanda"),F.sol];
 /* o primeiro quadro é o vídeo do drone (15 s); depois as fotos passam e o vídeo volta do início */
 var VIDH=!REDUZ;
-$("#fundo").innerHTML=(VIDH?'<div class="ph on vd-h" style="background:#0B2B30 url(/video/abertura.jpg) center/cover no-repeat"><video muted playsinline autoplay preload="auto" poster="/video/abertura.jpg" src="/video/abertura.mp4" aria-hidden="true"></video></div>':"")+HERO.map(function(h,i){return'<div class="ph'+(i===0&&!VIDH?" on":"")+'"><img alt="" draggable="false" src="'+esc(foto(h))+'"'+(i?' loading="lazy"':"")+'></div>'}).join("");
-var hi=0;if(!REDUZ)(function(){var vh=$("#fundo video");
-  function passa(){$("#fundo").classList.add("ciclou");var a=$$("#fundo .ph"),sai=hi;a[hi].classList.remove("on");hi=(hi+1)%a.length;a[hi].classList.add("on");
+$("#fundo").innerHTML=(VIDH?'<div class="ph on vd-h" style="background:#0B2B30 url(/video/abertura.jpg) center/cover no-repeat"><video muted playsinline preload="auto" poster="/video/abertura.jpg" src="/video/abertura.mp4" aria-hidden="true"></video></div>':"")+HERO.map(function(h,i){return'<div class="ph'+(i===0&&!VIDH?" on":"")+'"><img alt="" draggable="false" src="'+esc(foto(h))+'"'+(i?' loading="lazy"':"")+'></div>'}).join("");
+var hi=0;if(!REDUZ)(function(){var vh=$("#fundo video"),tm=0,vez=0;
+  /* o vídeo é sempre o primeiro: as fotos só passam quando ele termina */
+  function passa(){clearTimeout(tm);vez++;$("#fundo").classList.add("ciclou");var a=$$("#fundo .ph"),sai=hi;a[hi].classList.remove("on");hi=(hi+1)%a.length;a[hi].classList.add("on");
     if(vh&&sai===0)setTimeout(function(){try{vh.pause();vh.currentTime=0}catch(e){}},1900);
-    if(vh&&hi===0){try{vh.play().catch(function(){})}catch(e){}}
-    setTimeout(passa,vh&&hi===0?15000:6500)}
-  var tm=setTimeout(passa,vh?15000:6500);
-  /* se o celular bloquear o vídeo (modo economia de bateria), mostra a capa e segue para as fotos */
-  if(vh){var p=vh.play();if(p&&p.catch)p.catch(function(){clearTimeout(tm);tm=setTimeout(passa,4000)})}})();
+    if(vh&&hi===0)toca();else tm=setTimeout(passa,6500)}
+  function toca(){var v0=vez;try{vh.currentTime=0}catch(e){}var p;try{p=vh.play()}catch(e){}
+    if(p&&p.catch)p.catch(function(){espera()});
+    tm=setTimeout(function(){if(vez===v0&&!vh.paused)passa()},17000)}
+  /* celular bloqueou o vídeo (modo economia): a capa fica e o vídeo começa no primeiro toque ou rolagem */
+  var esperando=false;function espera(){if(esperando)return;esperando=true;clearTimeout(tm);
+    var ev=["touchstart","pointerdown","keydown","scroll","wheel"],vai=function(){ev.forEach(function(n){removeEventListener(n,vai,true)});esperando=false;if(hi===0)toca()};
+    ev.forEach(function(n){addEventListener(n,vai,{capture:true,passive:true})})}
+  if(vh){vh.removeAttribute("autoplay");vh.addEventListener("ended",function(){if(hi===0)passa()});
+    /* com a abertura da maré, o vídeo começa quando a água baixa, do início */
+    setTimeout(toca,document.documentElement.classList.contains("ja-viu")?0:2600)}
+  else tm=setTimeout(passa,6500)})();
 
 /* mar animado em canvas (abertura, maré, final) */
 function mar(cv,camadas,opt){if(!cv)return;var c=cv.getContext("2d"),W=0,H=0,t=Math.random()*10,lw=0,on=true,mx=-1;
