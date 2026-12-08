@@ -2133,6 +2133,8 @@ html:not(.carregou) .abertura .wrap,html:not(.carregou) .abertura .barra,html:no
   .fixa .btn.zapb{flex:0 0 44px!important;width:44px;padding:0!important;background:#25D366!important;color:#fff!important}
   .fixa .btn.zapb svg{width:22px!important;height:22px!important}
 }
+/* iPhone: sem o botão de play por cima dos vídeos (eles começam sozinhos) */
+video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit-media-controls-overlay-play-button,video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none!important;opacity:0!important}
 </style>
 <script>setTimeout(function(){document.documentElement.classList.add("carregou")},3000);/* aba reaberta da memória do celular: carrega a versão atual */addEventListener("pageshow",function(e){if(e.persisted)location.reload()});var _sai=0;document.addEventListener("visibilitychange",function(){if(document.hidden)_sai=Date.now();else if(_sai&&Date.now()-_sai>30*60e3&&!document.querySelector(".on#reserva,.on#mesa"))location.reload()})</script>
 </head>
@@ -2503,7 +2505,7 @@ var hi=0;if(!REDUZ)(function(){var vh=$("#fundo video");
     setTimeout(passa,vh&&hi===0?15000:6500)}
   var t0=setTimeout(passa,vh?15000:6500);
   /* celular bloqueou o vídeo (modo economia): a capa fica e o vídeo começa no primeiro toque */
-  if(vh){var pr=vh.play();if(pr&&pr.catch)pr.catch(function(){setTimeout(function(){if(!vh.paused)return;clearTimeout(t0);var ev=["touchstart","pointerdown","keydown"],vai=function(){ev.forEach(function(n){removeEventListener(n,vai,true)});vh.play().catch(function(){});t0=setTimeout(passa,15000)};ev.forEach(function(n){addEventListener(n,vai,{capture:true,passive:true})})},600)})}})();
+  if(vh){try{vh.muted=true;vh.defaultMuted=true;vh.playsInline=true;vh.setAttribute("webkit-playsinline","")}catch(e){}var pr=vh.play();if(pr&&pr.catch)pr.catch(function(){setTimeout(function(){if(!vh.paused)return;clearTimeout(t0);var ev=["touchstart","pointerdown","keydown"],vai=function(){ev.forEach(function(n){removeEventListener(n,vai,true)});vh.play().catch(function(){});t0=setTimeout(passa,15000)};ev.forEach(function(n){addEventListener(n,vai,{capture:true,passive:true})})},600)})}})();
 
 /* mar animado em canvas (abertura, maré, final) */
 function mar(cv,camadas,opt){if(!cv)return;var c=cv.getContext("2d"),W=0,H=0,t=Math.random()*10,lw=0,on=true,mx=-1;
