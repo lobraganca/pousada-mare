@@ -3223,6 +3223,17 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")fechaMesa()}
 /* Chalé: miniaturas trocam a foto grande */
 (function(){var m=$(".ch-mini");if(!m)return;var big=$(".chale .ch1 img");m.firstChild.classList.add("on");
   m.addEventListener("click",function(e){var b=e.target.closest("[data-ch]");if(!b)return;$$(".ch-mini button").forEach(function(x){x.classList.toggle("on",x===b)});big.src=NV(b.dataset.ch);big.alt=b.getAttribute("aria-label")})})();
+
+/* cardápio: a barra das categorias rola sozinha devagar; para quando a pessoa toca nela ou rola o cardápio e volta depois de alguns segundos */
+(function(){var c=document.getElementById("cats");if(!c||REDUZ)return;var para=0,vis=false,pos=0,ant=0;
+  var pausa=function(ms){para=Date.now()+ms};
+  ["pointerdown","touchstart","wheel"].forEach(function(e){c.addEventListener(e,function(){pausa(6000)},{passive:true})});
+  c.addEventListener("click",function(){pausa(9000)});
+  addEventListener("scroll",function(){pausa(2500)},{passive:true});
+  if("IntersectionObserver" in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting},{threshold:.5}).observe(c);
+  (function lp(t){requestAnimationFrame(lp);if(!vis||document.hidden||Date.now()<para){pos=c.scrollLeft;ant=t;return}
+    var dt=Math.min(50,t-ant||16);ant=t;var max=c.scrollWidth-c.clientWidth;if(max<=0)return;
+    pos+=dt*.03;if(pos>=max){pausa(1500);c.scrollTo({left:0,behavior:"smooth"});pos=0;return}c.scrollLeft=pos})(0)})();
 /* casamentos e temporada das baleias */
 $("#zap-cas").href=zap(cfg("whatsapp","5573998456129"),"Olá! Vim pelo site e gostaria de saber como fazer meu casamento na Pousada Maré.");
 (function(){var m=new Date().getMonth();if(m>=6&&m<=9){var q=$("#baleia-q");q.textContent="Estamos na temporada das baleias";q.classList.add("ja")}})();
