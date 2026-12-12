@@ -2370,6 +2370,20 @@ body:not(.rolou) .fixa .fx-res{animation:none!important}
   .fundo .vd-h,.fundo .vd-h video{will-change:auto!important;transform:none!important;filter:none!important}
 }
 @media (max-width:860px){#sorveteria .cc-txt{padding-top:0!important}#sorveteria .cc-foto{margin-bottom:34px}}
+/* versão web: cartões em fileira cheia, rodapé e praias proporcionais */
+html,body{overflow-x:clip}
+@media (min-width:1000px){
+  .st-trilho{margin:22px 0 0!important;padding:6px 2px 12px!important;scroll-padding:0;gap:16px!important}
+  .st-c{flex:0 0 calc((100% - 48px)/4)!important;width:auto!important;scroll-snap-align:start!important}
+  .f-tag{font-size:17px!important;line-height:1.4!important;max-width:260px}
+  .pr-pilha{max-width:none!important}
+  .pr-c{height:min(70vh,560px)!important}
+  .pr-c figcaption{padding:80px 32px 30px!important}
+}
+@media (min-width:1500px){.st-c{flex-basis:calc((100% - 64px)/5)!important}}
+header nav a{white-space:nowrap}
+@media (min-width:861px) and (max-width:1180px){header nav{gap:2px!important}header nav a{padding:8px 9px!important;font-size:13.5px!important}header .lang,header .idiomas{transform:scale(.92)}header .marca img{width:96px!important;height:auto}}
+@media (min-width:861px) and (max-width:960px){header nav a[href="#mare"],header nav a[href="#celebre"]{display:none}}
 </style>
 <script>setTimeout(function(){document.documentElement.classList.add("carregou")},3000);/* aba reaberta da memória do celular: carrega a versão atual */addEventListener("pageshow",function(e){if(e.persisted)location.reload()});var _sai=0;document.addEventListener("visibilitychange",function(){if(document.hidden)_sai=Date.now();else if(_sai&&Date.now()-_sai>30*60e3&&!document.querySelector(".on#reserva,.on#mesa"))location.reload()})</script>
 </head>
