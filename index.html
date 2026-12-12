@@ -2596,7 +2596,7 @@ function fotosCat(c){var l=(c.fotos||[]).filter(function(u){return/^https:/.test
 function desde(c){var v=Object.keys(c.tarifas||{}).map(function(k){return+c.tarifas[k]}).filter(Boolean);return v.length?Math.min.apply(null,v):0}
 /* suítes: acomodações e tarifas de baixa temporada do guia da pousada */
 var GUIA_SUITES=[
- {n:"Suíte Vista Mar",a:"Térreo ou piso superior",c:3,v:680,base:2,f:["g-suite-vista-mar"],slug:"dupla-vista-mar"},
+ {n:"Suíte Vista Mar",a:"Térreo ou piso superior",c:3,v:680,base:2,f:["vm-quarto","vm-rede","g-suite-vista-mar","vm-tv","vm-pia","vm-banheiro"],slug:"dupla-vista-mar"},
  {n:"Suíte Varanda Reservada",a:"Térreo ou piso superior",c:4,v:590,base:2,f:["g-suite-varanda"],slug:"varanda-acessivel"},
  {n:"Suíte Panorâmica",a:"Piso superior",c:4,v:650,base:2,f:["g-suite-panoramica"]},
  {n:"Suíte Vista Piscina",a:"Térreo ou piso superior",c:3,v:620,base:2,f:["g-suite-vista-piscina"]},
