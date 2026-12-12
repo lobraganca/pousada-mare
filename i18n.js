@@ -26,6 +26,15 @@
   var D = {
 
     /* redesenho: um dia, piscina, acessibilidade, reserva de mesa */
+    "Na praia": ["En la playa", "On the beach"],
+    "Na varanda": ["En la terraza", "On the porch"],
+    "No salão": ["En el salón", "Indoors"],
+    "Onde prefere a mesa": ["Dónde prefieres la mesa", "Where would you like to sit"],
+    "A quadra de areia": ["La cancha de arena", "The sand court"],
+    "Vídeo da quadra de areia": ["Video de la cancha de arena", "Video of the sand court"],
+    "Chegando à Maré": ["Llegando a Maré", "Arriving at Maré"],
+    "Bem-vindo": ["Bienvenido", "Welcome"],
+    "Vídeo chegando à pousada pelo jardim": ["Video llegando a la posada por el jardín", "Video arriving at the inn through the garden"],
     "Assistir ao vídeo": ["Ver el video", "Watch the video"],
     "Bancos no jardim à sombra das amendoeiras": ["Bancos en el jardín a la sombra de los almendros", "Benches in the garden under the almond trees"],
     "Jantar · pedidos até 19h": ["Cena · pedidos hasta las 19 h", "Dinner · order by 7 pm"],
