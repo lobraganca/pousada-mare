@@ -2172,6 +2172,10 @@ video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit
 .pet-dupla img:nth-child(2){object-position:22% 50%;animation:pet-troca 10s ease-in-out infinite}
 @keyframes pet-troca{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.pet-dupla img:nth-child(2){animation:none;opacity:0}}
+.ch-g{min-width:0}
+.ch-mini{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.ch-mini::-webkit-scrollbar{display:none}
+.ch-mini button{flex:0 0 auto;width:58px;height:58px;padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;background:none}
+.ch-mini button.on{border-color:var(--turq,#0A97B4)}.ch-mini img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 <script>setTimeout(function(){document.documentElement.classList.add("carregou")},3000);/* aba reaberta da memória do celular: carrega a versão atual */addEventListener("pageshow",function(e){if(e.persisted)location.reload()});var _sai=0;document.addEventListener("visibilitychange",function(){if(document.hidden)_sai=Date.now();else if(_sai&&Date.now()-_sai>30*60e3&&!document.querySelector(".on#reserva,.on#mesa"))location.reload()})</script>
 </head>
@@ -2211,7 +2215,7 @@ video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit
     <div class="topo-sec"><div><p class="etiqueta">Acomodações</p><h2>Escolha sua suíte</h2><p class="lede">Tarifas de baixa temporada. Arraste para o lado e toque em "Reservar" para ver o valor das suas datas.</p></div><div class="setas" data-para="t-suites"></div></div>
     <div class="desliza"><div class="trilho" id="t-suites"></div><div class="progresso" data-de="t-suites"><i></i></div></div>
     <div class="chale surge">
-      <div class="ch-fotos"><div class="ph ch1"><img alt="Varanda do Chalé Maré com rede, de frente para o jardim" data-src="/img/nova/g-chale-varanda.jpg"></div><div class="ph ch2"><img alt="Da sala do Chalé, a vista para o mar" data-src="/img/nova/g-chale-vista.jpg"></div><div class="ph ch3"><img alt="Quarto do Chalé Maré" data-src="/img/nova/g-chale-quarto.jpg"></div></div>
+      <div class="ch-g"><div class="ch-fotos"><div class="ph ch1"><img alt="Fachada do Chalé Maré com rede na varanda" data-src="/img/nova/ch-fachada.jpg"></div><div class="ph ch2"><img alt="Sala do Chalé com a porta aberta para a varanda e o mar" data-src="/img/nova/ch-sala.jpg"></div><div class="ph ch3"><img alt="Quarto do Chalé com cama de casal e teto de madeira" data-src="/img/nova/ch-quarto.jpg"></div></div><div class="ch-mini" aria-label="Mais fotos do Chalé"><button type="button" data-ch="ch-fachada" aria-label="Fachada do Chalé Maré com rede na varanda"><img alt="" loading="lazy" src="/img/nova/ch-fachada-p.jpg"></button><button type="button" data-ch="ch-sala" aria-label="Sala do Chalé com a porta aberta para a varanda e o mar"><img alt="" loading="lazy" src="/img/nova/ch-sala-p.jpg"></button><button type="button" data-ch="ch-quarto" aria-label="Quarto do Chalé com cama de casal e teto de madeira"><img alt="" loading="lazy" src="/img/nova/ch-quarto-p.jpg"></button><button type="button" data-ch="ch-quarto2" aria-label="Quarto do Chalé com cama de casal e cama de solteiro"><img alt="" loading="lazy" src="/img/nova/ch-quarto2-p.jpg"></button><button type="button" data-ch="ch-sofa" aria-label="Sofá-cama da sala com remos na parede"><img alt="" loading="lazy" src="/img/nova/ch-sofa-p.jpg"></button><button type="button" data-ch="ch-pia" aria-label="Pia do banheiro com espelho de madeira"><img alt="" loading="lazy" src="/img/nova/ch-pia-p.jpg"></button><button type="button" data-ch="ch-banheiro" aria-label="Banheiro do Chalé com box"><img alt="" loading="lazy" src="/img/nova/ch-banheiro-p.jpg"></button></div></div>
       <div class="ch-txt"><p class="etiqueta">Chalé Maré</p><h3>Nossa acomodação mais especial</h3><p>Privacidade e conforto a poucos passos da praia, sem escadas. A sala integrada à cozinha e a suíte têm vista para o mar. Espaço para até 5 pessoas, ideal para famílias.</p>
         <div class="ch-pe"><div class="preco"><small>diária a partir de</small><b>R$ 1.200</b></div><button class="btn" data-reservar>Reservar o Chalé</button></div></div>
     </div>
@@ -2974,6 +2978,10 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")fechaMesa()}
 
 /* pacotes: botão abre o WhatsApp da recepção com a mensagem pronta */
 (function(){var a=$("#zap-pac");if(a)a.href=zap(cfg("whatsapp","5573998456129"),mT("Olá! Gostaria de saber as condições dos pacotes da Pousada Maré."))})();
+
+/* Chalé: miniaturas trocam a foto grande */
+(function(){var m=$(".ch-mini");if(!m)return;var big=$(".chale .ch1 img");m.firstChild.classList.add("on");
+  m.addEventListener("click",function(e){var b=e.target.closest("[data-ch]");if(!b)return;$$(".ch-mini button").forEach(function(x){x.classList.toggle("on",x===b)});big.src=NV(b.dataset.ch);big.alt=b.getAttribute("aria-label")})})();
 /* casamentos e temporada das baleias */
 $("#zap-cas").href=zap(cfg("whatsapp","5573998456129"),"Olá! Vim pelo site e gostaria de saber como fazer meu casamento na Pousada Maré.");
 (function(){var m=new Date().getMonth();if(m>=6&&m<=10){var q=$("#baleia-q");q.textContent="Estamos na temporada das baleias";q.classList.add("ja")}})();

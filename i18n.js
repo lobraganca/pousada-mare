@@ -26,6 +26,14 @@
   var D = {
 
     /* redesenho: um dia, piscina, acessibilidade, reserva de mesa */
+    "Banheiro do Chalé com box": ["Baño del Chalé con mampara", "Chalet bathroom with shower"],
+    "Pia do banheiro com espelho de madeira": ["Lavabo del baño con espejo de madera", "Bathroom sink with wooden mirror"],
+    "Sofá-cama da sala com remos na parede": ["Sofá cama de la sala con remos en la pared", "Living room sofa bed with paddles on the wall"],
+    "Quarto do Chalé com cama de casal e cama de solteiro": ["Habitación del Chalé con cama doble e individual", "Chalet bedroom with a double and a single bed"],
+    "Quarto do Chalé com cama de casal e teto de madeira": ["Habitación del Chalé con cama doble y techo de madera", "Chalet bedroom with a double bed and wooden ceiling"],
+    "Sala do Chalé com a porta aberta para a varanda e o mar": ["Sala del Chalé con la puerta abierta a la terraza y el mar", "Chalet living room opening onto the porch and the sea"],
+    "Fachada do Chalé Maré com rede na varanda": ["Fachada del Chalé Maré con hamaca en la terraza", "Maré Chalet front with a hammock on the porch"],
+    "Mais fotos do Chalé": ["Más fotos del Chalé", "More photos of the Chalet"],
     "Duas cachorrinhas na varanda telada com vista para a piscina": ["Dos perritas en la terraza con malla con vista a la piscina", "Two little dogs on the screened porch overlooking the pool"],
     "Cachorro golden na varanda da suíte, de frente para o mar": ["Perro golden en la terraza de la suite, frente al mar", "Golden retriever on the suite porch facing the sea"],
     "Varanda telada e mais ampla: indicada para famílias com bebês e pets": ["Terraza con malla de protección y más amplia: ideal para familias con bebés y mascotas", "Larger screened porch: ideal for families with babies and pets"],
