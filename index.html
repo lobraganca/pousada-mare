@@ -2072,6 +2072,11 @@ video::-webkit-media-controls{display:none!important}
    Assim o botão de play que o iPhone desenha quando bloqueia o vídeo fica escondido embaixo da capa. */
 .fundo .vd-h .capa-h{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.82) saturate(1.05);pointer-events:none;z-index:1;transition:opacity .6s ease}
 .fundo .vd-h.rodando .capa-h{opacity:0}
+
+/* sorveteria: a logo original, quadrada, pulsando (cresce e diminui) */
+.cc-selo.cc-logo{border-radius:18px!important;border:5px solid #F4EFE4;background:#C4574F;animation:cc-pulsa 2.6s ease-in-out infinite!important;transform-origin:center}
+@keyframes cc-pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.cc-selo.cc-logo{animation:none!important}}
 /* janela do pedido do restaurante: para hoje, refeição, horário e pessoas sem quebrar */
 #mesa .m-hoje{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:0 0 14px;border-radius:14px;background:#274851;color:#fff}
 #mesa .m-hoje b{font-size:15px}#mesa .m-hoje span{font-size:14px;color:#BFF5E4;text-transform:capitalize}
@@ -2414,7 +2419,7 @@ body:not(.rolou) .fixa .fx-res{animation:none!important}
 <div class="onda-div" aria-hidden="true"><svg viewBox="0 0 2880 48" preserveAspectRatio="none"><path d="M0 24 C 120 4 240 4 360 24 S 600 44 720 24 S 960 4 1080 24 S 1320 44 1440 24 S 1680 4 1800 24 S 2040 44 2160 24 S 2400 4 2520 24 S 2760 44 2880 24"/><path class="o2" d="M0 30 C 160 14 320 14 480 30 S 800 46 960 30 S 1280 14 1440 30 S 1760 46 1920 30 S 2240 14 2400 30 S 2720 46 2880 30"/></svg></div>
 <section class="sec cc-sec" id="sorveteria">
   <div class="wrap cc">
-    <div class="cc-foto"><img alt="Quiosque de madeira da sorveteria Coco Caju entre coqueiros, dentro da Pousada Maré" data-src="/img/nova/coco-caju.jpg"><img class="cc-selo" src="/img/nova/coco-caju-selo.png" alt="Coco Caju · Sorveteria artesanal" loading="lazy"></div>
+    <div class="cc-foto"><img alt="Quiosque de madeira da sorveteria Coco Caju entre coqueiros, dentro da Pousada Maré" data-src="/img/nova/coco-caju.jpg"><img class="cc-selo cc-logo" src="/img/nova/coco-caju-logo.jpg" alt="Coco Caju · Sorveteria artesanal" loading="lazy"></div>
     <div class="cc-txt">
       <p class="etiqueta">Sorveteria</p>
       <h2>Coco Caju, <em>sorvete artesanal</em></h2>
