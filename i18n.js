@@ -26,6 +26,10 @@
   var D = {
 
     /* redesenho: um dia, piscina, acessibilidade, reserva de mesa */
+    "Buffet de frutas da estação, bolos, pães e quitutes, servido de frente para o mar. À tarde, o chá da tarde é cortesia para os hóspedes.": ["Buffet de frutas de temporada, pasteles, panes y bocadillos, servido frente al mar. Por la tarde, la merienda es cortesía para los huéspedes.", "A buffet of seasonal fruit, cakes, breads and snacks, served facing the sea. In the afternoon, tea is complimentary for guests."],
+    "Cortesia para os hóspedes": ["Cortesía para los huéspedes", "Complimentary for guests"],
+    "Mesa do café com bolos e frutas": ["Mesa del café con pasteles y frutas", "Café table with cakes and fruit"],
+    "Serviço de quarto: taxa de 15% para pedidos acima de R$ 30,00; abaixo desse valor, taxa mínima de R$ 15,00.": ["Servicio a la habitación: tasa del 15% para pedidos superiores a R$ 30,00; por debajo de ese valor, tasa mínima de R$ 15,00.", "Room service: 15% fee on orders above R$ 30.00; below that, a minimum fee of R$ 15.00."],
     "Pedidos de almoço das 11h às 15h, petiscos até as 17h, jantar com pedido das 15h às 19h.": ["Pedidos de almuerzo de 11 a 15 h, tapas hasta las 17 h, cena con pedido de 15 a 19 h.", "Lunch orders 11 am to 3 pm, snacks until 5 pm, dinner orders 3 to 7 pm."],
     "11h às 15h": ["11 a 15 h", "11 am to 3 pm"],
     "Almoço · pedidos das 11h às 15h": ["Almuerzo · pedidos de 11 a 15 h", "Lunch · orders 11 am to 3 pm"],
