@@ -26,6 +26,12 @@
   var D = {
 
     /* redesenho: um dia, piscina, acessibilidade, reserva de mesa */
+    "suítes": ["suites", "suites"],
+    "de": ["de", "of"],
+    "Próxima suíte": ["Suite siguiente", "Next suite"],
+    "Suíte anterior": ["Suite anterior", "Previous suite"],
+    "Tarifas de baixa temporada. Escolha a suíte e toque em \"Reservar\" para ver o valor das suas datas.": ["Tarifas de temporada baja. Elige la suite y toca \"Reservar\" para ver el valor de tus fechas.", "Low-season rates. Pick a suite and tap \"Book\" to see the price for your dates."],
+    "A pousada vista do alto": ["La posada vista desde arriba", "The inn from above"],
     "Noite de paella à beira-mar": ["Noche de paella frente al mar", "Paella night by the sea"],
     "Buffet de frutas da estação, bolos, pães e quitutes, servido de frente para o mar. À tarde, o chá da tarde é cortesia para os hóspedes.": ["Buffet de frutas de temporada, pasteles, panes y bocadillos, servido frente al mar. Por la tarde, la merienda es cortesía para los huéspedes.", "A buffet of seasonal fruit, cakes, breads and snacks, served facing the sea. In the afternoon, tea is complimentary for guests."],
     "Cortesia para os hóspedes": ["Cortesía para los huéspedes", "Complimentary for guests"],
