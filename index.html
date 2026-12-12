@@ -12,7 +12,7 @@ if(rel||!location.hash){var topo=function(){window.scrollTo(0,0)};topo();documen
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pousada Maré · Cumuruxatiba, Bahia</title>
-<link rel="preload" href="/video/abertura.jpg?v=2" as="image" fetchpriority="high">
+<link rel="preload" href="/video/abertura.jpg?v=3" as="image" fetchpriority="high">
 <script src="/i18n.js"></script>
 <meta name="description" content="Pousada pé na areia na praia do Rio do Peixe Grande, em Cumuruxatiba, Bahia. Suítes com vista para o mar, piscina ampla com sauna, bar na praia, restaurante e café da manhã à beira-mar.">
 <meta name="theme-color" content="#0A97B4">
@@ -1930,7 +1930,7 @@ html:not(.carregou) .abertura .wrap,html:not(.carregou) .abertura .barra,html:no
 
 /* vídeo da abertura: começa já visível, sem escurecer e voltar */
 .fundo:not(.ciclou) .vd-h{transition:none!important}
-.fundo .vd-h{background:#0B3B45 url(/video/abertura.jpg?v=2) center/cover no-repeat;filter:brightness(.82) saturate(1.05)}
+.fundo .vd-h{background:#0B3B45 url(/video/abertura.jpg?v=3) center/cover no-repeat;filter:brightness(.82) saturate(1.05)}
 .fundo .vd-h video{filter:none!important}
 
 /* desempenho: vidro (desfoque) só onde importa; janelas fechadas e cartões grandes sem desfoque */
@@ -2154,7 +2154,7 @@ video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit
 <nav class="menu-tela" id="menu-tela" aria-label="Menu"><button class="fecha-m" id="fecha-m" aria-label="Fechar menu">×</button><a href="#suites">Suítes</a><a href="#restaurante">Restaurante e cardápio</a><a href="#piscina">Piscina e sauna</a><a href="#mare">A maré</a><a href="#acessivel">Acessibilidade</a><a href="#celebre">Casamentos, pets e baleias</a><a href="#galeria-s">Fotos e vídeos</a><a href="#chegar">Como chegar</a><button class="btn" data-reservar>Reservar</button></nav>
 
 <section class="abertura" id="inicio">
-  <div class="fundo" id="fundo"><div class="ph on vd-h"><video muted playsinline autoplay preload="auto" poster="/video/abertura.jpg?v=2" src="/video/abertura.mp4?v=5" aria-hidden="true"></video></div></div>
+  <div class="fundo" id="fundo"><div class="ph on vd-h"><video muted playsinline autoplay preload="auto" poster="/video/abertura.jpg?v=3" src="/video/abertura.mp4?v=6" aria-hidden="true"></video></div></div>
   
   <div class="selo-mare" id="selo-mare"><i></i><span>Agora em Cumuru</span></div>
   <div class="txt">
@@ -2494,7 +2494,7 @@ $("#selo-mare span").textContent="Agora em Cumuru: "+(viva?"maré viva":"maré c
 
 /* abertura: fotos em fusão */
 var HERO=[NV("drone-mar"),NV("piscina-pousada"),NV("varanda-cabana"),NV("jardim-varanda"),F.sol];
-/* o primeiro quadro é o vídeo do drone (13 s); depois as fotos passam e o vídeo volta do início */
+/* o primeiro quadro é o vídeo do drone (12 s); depois as fotos passam e o vídeo volta do início */
 var VIDH=!REDUZ;
 /* o vídeo já vem no HTML para começar a baixar na hora; aqui só entram as fotos */
 if(!VIDH){var _vh=$("#fundo .vd-h");if(_vh)_vh.remove()}
@@ -2503,10 +2503,10 @@ var hi=0;if(!REDUZ)(function(){var vh=$("#fundo video");
   function passa(){$("#fundo").classList.add("ciclou");var a=$$("#fundo .ph"),sai=hi;a[hi].classList.remove("on");hi=(hi+1)%a.length;a[hi].classList.add("on");
     if(vh&&sai===0)setTimeout(function(){try{vh.pause();vh.currentTime=0}catch(e){}},1900);
     if(vh&&hi===0){try{vh.play().catch(function(){})}catch(e){}}
-    setTimeout(passa,vh&&hi===0?13000:6500)}
-  var t0=setTimeout(passa,vh?13000:6500);
+    setTimeout(passa,vh&&hi===0?12000:6500)}
+  var t0=setTimeout(passa,vh?12000:6500);
   /* celular bloqueou o vídeo (modo economia): a capa fica e o vídeo começa no primeiro toque */
-  if(vh){try{vh.muted=true;vh.defaultMuted=true;vh.playsInline=true;vh.setAttribute("webkit-playsinline","")}catch(e){}var pr=vh.play();if(pr&&pr.catch)pr.catch(function(){setTimeout(function(){if(!vh.paused)return;clearTimeout(t0);var ev=["touchstart","pointerdown","keydown"],vai=function(){ev.forEach(function(n){removeEventListener(n,vai,true)});vh.play().catch(function(){});t0=setTimeout(passa,13000)};ev.forEach(function(n){addEventListener(n,vai,{capture:true,passive:true})})},600)})}})();
+  if(vh){try{vh.muted=true;vh.defaultMuted=true;vh.playsInline=true;vh.setAttribute("webkit-playsinline","")}catch(e){}var pr=vh.play();if(pr&&pr.catch)pr.catch(function(){setTimeout(function(){if(!vh.paused)return;clearTimeout(t0);var ev=["touchstart","pointerdown","keydown"],vai=function(){ev.forEach(function(n){removeEventListener(n,vai,true)});vh.play().catch(function(){});t0=setTimeout(passa,12000)};ev.forEach(function(n){addEventListener(n,vai,{capture:true,passive:true})})},600)})}})();
 
 /* mar animado em canvas (abertura, maré, final) */
 function mar(cv,camadas,opt){if(!cv)return;var c=cv.getContext("2d"),W=0,H=0,t=Math.random()*10,lw=0,on=true,mx=-1;
