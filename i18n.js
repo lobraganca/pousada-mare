@@ -470,7 +470,7 @@
     "Reservar com meu pet": ["Reservar con mi mascota", "Book with my pet"],
     "Observação de baleias": ["Avistamiento de ballenas", "Whale watching"],
     "Na temporada das baleias-jubarte, elas passam pela costa de Cumuruxatiba e é comum ver os saltos no mar. A recepção indica passeios de barco para chegar mais perto.": ["En la temporada de las ballenas jorobadas, pasan por la costa de Cumuruxatiba y es común ver sus saltos en el mar. La recepción recomienda paseos en barco para acercarse más.", "During humpback whale season they pass along the Cumuruxatiba coast and it's common to see them breaching. Reception can suggest boat trips to get closer."],
-    "Temporada: de julho a novembro": ["Temporada: de julio a noviembre", "Season: July to November"],
+    "Temporada: de julho a outubro": ["Temporada: de julio a octubre", "Season: July to October"],
     "Estamos na temporada das baleias": ["Estamos en temporada de ballenas", "It's whale season now"],
     "Reservar na temporada": ["Reservar en temporada", "Book for the season"],
     "Casamentos, pets e baleias": ["Bodas, mascotas y ballenas", "Weddings, pets and whales"],
