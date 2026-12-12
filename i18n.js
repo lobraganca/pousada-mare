@@ -545,6 +545,7 @@
     "Agora em Cumuru: maré viva": ["Ahora en Cumuru: marea viva", "Now in Cumuru: spring tide"],
     "Agora em Cumuru": ["Ahora en Cumuru", "Now in Cumuru"],
     "Pé na areia em Cumuruxatiba, Bahia": ["Frente al mar en Cumuruxatiba, Bahía", "Right on the beach in Cumuruxatiba, Bahia"],
+    "Conforto e exclusividade à beira-mar em Cumuruxatiba, Bahia": ["Confort y exclusividad frente al mar en Cumuruxatiba, Bahía", "Comfort and exclusivity by the sea in Cumuruxatiba, Bahia"],
     "Café da manhã incluído": ["Desayuno incluido", "Breakfast included"], "Chá da tarde de cortesia": ["Merienda de cortesía", "Complimentary afternoon tea"],
     "Toque para montar sua reserva": ["Toca para armar tu reserva", "Tap to plan your stay"],
     "Chegada": ["Llegada", "Check-in"], "Saída": ["Salida", "Check-out"], "Hóspedes": ["Huéspedes", "Guests"], "Escolher": ["Elegir", "Choose"],
