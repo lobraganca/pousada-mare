@@ -2233,6 +2233,7 @@ video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit
 .vplay.tocando .play-g{opacity:0;pointer-events:none;transform:scale(.8)}
 .rest-vid .play-g{width:86px;height:86px}
 .st-c{--k:1!important;opacity:1!important;transform:none!important}.st-c img{transform:none!important}
+@media (hover:none){.play-g:hover{transform:none;background:rgba(255,255,255,.22)}}.vplay video{pointer-events:none}.vplay{touch-action:pan-x pan-y;cursor:pointer}
 </style>
 <script>setTimeout(function(){document.documentElement.classList.add("carregou")},3000);/* aba reaberta da memória do celular: carrega a versão atual */addEventListener("pageshow",function(e){if(e.persisted)location.reload()});var _sai=0;document.addEventListener("visibilitychange",function(){if(document.hidden)_sai=Date.now();else if(_sai&&Date.now()-_sai>30*60e3&&!document.querySelector(".on#reserva,.on#mesa"))location.reload()})</script>
 </head>
@@ -3312,11 +3313,13 @@ addEventListener("scroll",function(){if(!pp){pp=true;requestAnimationFrame(abre)
 <script>/* vídeos: começam parados, com botão de play de vidro; tocar no vídeo pausa; saem da tela e pausam */
 (function(){var vs=document.querySelectorAll(".vd video,.rest-vid video");if(!vs.length)return;
 var ic='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
-vs.forEach(function(v){v.removeAttribute("autoplay");v.preload="none";var box=v.parentNode;box.classList.add("vplay");
+vs.forEach(function(v){v.removeAttribute("autoplay");v.preload="metadata";var box=v.parentNode;box.classList.add("vplay");
   var b=document.createElement("button");b.type="button";b.className="play-g";b.setAttribute("aria-label",(window.mT?mT("Assistir ao vídeo"):"Assistir ao vídeo"));b.innerHTML=ic;box.appendChild(b);
   var toca=function(){if(!v.src&&v.dataset.v)v.src=v.dataset.v;v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})};
-  b.addEventListener("click",function(e){e.stopPropagation();toca()});
-  v.addEventListener("click",function(){if(v.paused)toca();else v.pause()});
+  /* um toque só: responde já no toque (pointerup), sem esperar o clique, e ignora o clique repetido logo depois */
+  var ult=0,acao=function(e){if(e){e.preventDefault();e.stopPropagation()}var t=Date.now();if(t-ult<450)return;ult=t;if(v.paused)toca();else v.pause()};
+  b.addEventListener("pointerup",acao);b.addEventListener("click",acao);
+  box.addEventListener("pointerup",function(e){if(e.target.closest(".play-g"))return;if(e.pointerType==="mouse"&&e.button)return;acao()});
   v.addEventListener("playing",function(){box.classList.add("tocando");v.classList.add("tocou")});
   v.addEventListener("pause",function(){box.classList.remove("tocando")})});
 if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting&&!e.target.paused)e.target.pause()})},{threshold:.1});vs.forEach(function(v){io.observe(v)})}})();
