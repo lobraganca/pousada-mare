@@ -3404,7 +3404,13 @@ vs.forEach(function(v){v.removeAttribute("autoplay");v.preload="metadata";var bo
   box.addEventListener("pointerup",function(e){if(e.target.closest(".play-g"))return;if(e.pointerType==="mouse"&&e.button)return;acao()});
   v.addEventListener("playing",function(){box.classList.add("tocando");v.classList.add("tocou")});
   v.addEventListener("pause",function(){box.classList.remove("tocando")})});
-if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting&&!e.target.paused)e.target.pause()})},{threshold:.1});vs.forEach(function(v){io.observe(v)})}})();
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting&&!e.target.paused)e.target.pause()})},{threshold:.1});vs.forEach(function(v){io.observe(v)})}
+/* vídeo dos pratos: começa sozinho, sem som, quando aparece na tela; se a pessoa pausar, fica pausado */
+var rv=document.querySelector(".rest-vid video"),R2=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(rv&&!R2&&"IntersectionObserver" in window){var pausou=false;
+  rv.parentNode.addEventListener("pointerup",function(){setTimeout(function(){pausou=rv.paused},60)});
+  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&rv.paused&&!pausou){rv.muted=true;rv.preload="auto";var p=rv.play();if(p&&p.catch)p.catch(function(){})}})},{threshold:.45}).observe(rv)}
+})();
 </script>
 <script>/* perguntas frequentes: as mesmas cadastradas na gestão (Dúvidas do site), só as principais */
 (function(){var box=document.getElementById("pf-lista"),sec=document.getElementById("perguntas");if(!box)return;
