@@ -12,7 +12,7 @@ if(rel||!location.hash){var topo=function(){window.scrollTo(0,0)};topo();documen
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pousada Maré · Cumuruxatiba, Bahia</title>
-<link rel="preload" href="/video/abertura.jpg?v=3" as="image" fetchpriority="high">
+<link rel="preload" href="/video/abertura.jpg?v=4" as="image" fetchpriority="high">
 <script src="/i18n.js"></script>
 <meta name="description" content="Pousada pé na areia na praia do Rio do Peixe Grande, em Cumuruxatiba, Bahia. Suítes com vista para o mar, piscina ampla com sauna, bar na praia, restaurante e café da manhã à beira-mar.">
 <meta name="theme-color" content="#0A97B4">
@@ -1930,7 +1930,7 @@ html:not(.carregou) .abertura .wrap,html:not(.carregou) .abertura .barra,html:no
 
 /* vídeo da abertura: começa já visível, sem escurecer e voltar */
 .fundo:not(.ciclou) .vd-h{transition:none!important}
-.fundo .vd-h{background:#0B3B45 url(/video/abertura.jpg?v=3) center/cover no-repeat;filter:brightness(.82) saturate(1.05)}
+.fundo .vd-h{background:#0B3B45 url(/video/abertura.jpg?v=4) center/cover no-repeat;filter:brightness(.82) saturate(1.05)}
 .fundo .vd-h video{filter:none!important}
 
 /* desempenho: vidro (desfoque) só onde importa; janelas fechadas e cartões grandes sem desfoque */
@@ -2070,7 +2070,7 @@ video::-webkit-media-controls{display:none!important}
 
 /* abertura: a capa fica POR CIMA do vídeo (que continua visível para o iPhone tocar sozinho) e some quando ele começa a rodar.
    Assim o botão de play que o iPhone desenha quando bloqueia o vídeo fica escondido embaixo da capa. */
-.fundo .vd-h .capa-h{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.82) saturate(1.05);pointer-events:none;z-index:1;transition:opacity .6s ease}
+.fundo .vd-h .capa-h{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:1;transition:opacity .6s ease}
 .fundo .vd-h.rodando .capa-h{opacity:0}
 
 /* sorveteria: a logo original, quadrada, pulsando (cresce e diminui) */
@@ -2078,7 +2078,7 @@ video::-webkit-media-controls{display:none!important}
 @keyframes cc-pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.cc-selo.cc-logo{animation:none!important}}
 
-.fundo .vd-h .img-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.82) saturate(1.05);pointer-events:none;z-index:1}
+.fundo .vd-h .img-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:1}
 .fundo .vd-h.por-img video{visibility:hidden}
 /* janela do pedido do restaurante: para hoje, refeição, horário e pessoas sem quebrar */
 #mesa .m-hoje{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:0 0 14px;border-radius:14px;background:#274851;color:#fff}
@@ -2358,7 +2358,7 @@ body:not(.rolou) .fixa .fx-res{animation:none!important}
 <nav class="menu-tela" id="menu-tela" aria-label="Menu"><button class="fecha-m" id="fecha-m" aria-label="Fechar menu">×</button><a href="#suites">Suítes</a><a href="#restaurante">Restaurante e cardápio</a><a href="#piscina">Piscina e sauna</a><a href="#mare">A maré</a><a href="#acessivel">Acessibilidade</a><a href="#celebre">Casamentos, pets e baleias</a><a href="#galeria-s">Fotos e vídeos</a><a href="#chegar">Como chegar</a><button class="btn" data-reservar>Reservar</button></nav>
 
 <section class="abertura" id="inicio">
-  <div class="fundo" id="fundo"><div class="ph on vd-h"><video muted playsinline autoplay preload="auto" poster="/video/abertura.jpg?v=3" src="/video/abertura.mp4?v=7" aria-hidden="true"></video><img class="capa-h" src="/video/abertura.jpg?v=3" alt="" aria-hidden="true"></div></div>
+  <div class="fundo" id="fundo"><div class="ph on vd-h"><video muted playsinline autoplay preload="auto" poster="/video/abertura.jpg?v=4" src="/video/abertura.mp4?v=7" aria-hidden="true"></video><img class="capa-h" src="/video/abertura.jpg?v=4" alt="" aria-hidden="true"></div></div>
   
   <div class="selo-mare" id="selo-mare"><i></i><span>Agora em Cumuru</span></div>
   <div class="txt">
