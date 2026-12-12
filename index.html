@@ -2042,6 +2042,18 @@ html:not(.carregou) .abertura .wrap,html:not(.carregou) .abertura .barra,html:no
 .sv-pe .preco .sv-ad{display:block;margin-top:2px;font-size:12.5px;opacity:.75}
 .sv-c .sv-pe{flex-wrap:wrap;align-items:flex-end}.sv-c .sv-pe .preco{flex:1 1 auto;min-width:0}.sv-c .sv-pe .preco small{white-space:nowrap}
 @media (max-width:860px){.sv-c .sv-pe .preco{flex-basis:100%}.sv-c .sv-pe .btn{width:100%;margin-top:10px}}
+
+/* sorveteria Coco Caju: tons de terracota e creme do selo, dentro da paleta do site */
+.cc-sec{background:#F4EFE4}
+.cc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,56px);align-items:center}
+.cc-foto{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;background:#C4574F}
+.cc-foto>img:first-child{width:100%;height:100%;object-fit:cover;display:block}
+.cc-selo{position:absolute;right:16px;bottom:16px;width:clamp(92px,22%,130px);border-radius:50%;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+.cc-txt .etiqueta{color:#B4542D!important}
+.cc-txt h2 em{font-style:italic;color:#B4542D}
+.cc-it{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.cc-it li{padding:7px 14px;border-radius:999px;background:#fff;font-size:13.5px;font-weight:600;color:#274851;box-shadow:inset 0 0 0 1px rgba(180,84,45,.25)}
+@media (max-width:860px){.cc{grid-template-columns:1fr;gap:18px}.cc-foto{aspect-ratio:4/4.4}}
 /* janela do pedido do restaurante: para hoje, refeição, horário e pessoas sem quebrar */
 #mesa .m-hoje{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:0 0 14px;border-radius:14px;background:#274851;color:#fff}
 #mesa .m-hoje b{font-size:15px}#mesa .m-hoje span{font-size:14px;color:#BFF5E4;text-transform:capitalize}
@@ -2382,6 +2394,17 @@ body:not(.rolou) .fixa .fx-res{animation:none!important}
 </section>
 
 <div class="onda-div" aria-hidden="true"><svg viewBox="0 0 2880 48" preserveAspectRatio="none"><path d="M0 24 C 120 4 240 4 360 24 S 600 44 720 24 S 960 4 1080 24 S 1320 44 1440 24 S 1680 4 1800 24 S 2040 44 2160 24 S 2400 4 2520 24 S 2760 44 2880 24"/><path class="o2" d="M0 30 C 160 14 320 14 480 30 S 800 46 960 30 S 1280 14 1440 30 S 1760 46 1920 30 S 2240 14 2400 30 S 2720 46 2880 30"/></svg></div>
+<section class="sec cc-sec" id="sorveteria">
+  <div class="wrap cc">
+    <div class="cc-foto"><img alt="Quiosque de madeira da sorveteria Coco Caju entre coqueiros, dentro da Pousada Maré" data-src="/img/nova/coco-caju.jpg"><img class="cc-selo" src="/img/nova/coco-caju-selo.png" alt="Coco Caju · Sorveteria artesanal" loading="lazy"></div>
+    <div class="cc-txt">
+      <p class="etiqueta">Sorveteria</p>
+      <h2>Coco Caju, <em>sorvete artesanal</em></h2>
+      <p class="lede">Sorvetes feitos pelo Chef Isidro, no quiosque entre os coqueiros da pousada.</p>
+      <ul class="cc-it"><li>Receitas do Chef Isidro</li><li>Aberta também a quem não está hospedado</li></ul>
+    </div>
+  </div>
+</section>
 <section class="sec c-agua" id="piscina"><span class="agua-t" aria-hidden="true" data-sem-trad>Piscina</span>
   <div class="wrap">
     <div class="px">
