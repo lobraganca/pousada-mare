@@ -2005,6 +2005,27 @@ html:not(.carregou) .abertura .wrap,html:not(.carregou) .abertura .barra,html:no
 }
 
 #lua-tipo{height:28px;line-height:20px;box-sizing:border-box;white-space:nowrap}
+
+/* suítes: trilho único, cartões do mesmo tamanho, sem piscar */
+.sv-painel,.sv-nav{display:none!important}
+.sv-tr{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:14px calc(-1*var(--gut,18px)) 0;padding:4px var(--gut,18px) 12px;scroll-padding:0 var(--gut,18px);align-items:stretch}
+.sv-tr::-webkit-scrollbar{display:none}
+.sv-c{flex:0 0 min(86%,420px);scroll-snap-align:center;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 18px 40px -28px rgba(11,59,69,.55);border:1px solid rgba(11,59,69,.06)}
+.sv-ft{position:relative;aspect-ratio:4/3;background:#0B3B45;flex:none}
+.sv-ft img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
+.sv-ft img.on{opacity:1}
+.sv-fa{position:absolute;top:50%;translate:0 -50%;left:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#0B3B45;font-size:20px;line-height:1;cursor:pointer;z-index:2}
+.sv-fa.p{left:auto;right:10px}
+.sv-ft .sv-pts{z-index:2}
+.sv-c .sv-info{flex:1;display:flex;flex-direction:column;padding:16px 18px 18px}
+.sv-c .sv-info h3{display:block!important;margin:0 0 8px;font-size:21px}
+@media (max-width:860px){.sv-c .sv-info{padding:14px 16px 16px}.sv-c .sv-info li{font-size:14px}.sv-c .sv-pe{padding-top:10px}.sv-c .sv-pe .preco b{font-size:24px}.sv-fa{width:30px;height:30px;font-size:18px}}
+.sv-c .sv-info ul{min-height:0}
+.sv-c .sv-pe{margin-top:auto}
+.sv-bar{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:4px}
+.sv-bar button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(11,59,69,.18);background:#fff;color:#0B3B45;font-size:22px;line-height:1;cursor:pointer}
+.sv-bar span{min-width:64px;text-align:center;font-size:14px;font-weight:700;color:var(--muted)}
+@media (min-width:861px){.sv-c{flex-basis:calc((100% - 28px)/3)}.sv-tr{margin:16px 0 0;padding:4px 0 12px;scroll-padding:0}.sv-c{scroll-snap-align:start}}
 /* janela do pedido do restaurante: para hoje, refeição, horário e pessoas sem quebrar */
 #mesa .m-hoje{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:0 0 14px;border-radius:14px;background:#274851;color:#fff}
 #mesa .m-hoje b{font-size:15px}#mesa .m-hoje span{font-size:14px;color:#BFF5E4;text-transform:capitalize}
@@ -2696,28 +2717,30 @@ var GUIA_SUITES=[
  {n:"Suíte Tripla",a:"Térreo ou piso superior · 3 camas de solteiro",c:3,v:800,base:3,f:["tr-quarto","g-suite-tripla"]},
  {n:"Suíte Econômica",a:"Piso superior",c:4,v:550,base:2,f:["ec-quarto","ec-janela","ec-pia","ec-banheiro"],slug:"economica"},
  {n:"Suíte Conjugada Vista Mar",a:"Para famílias · térreo ou piso superior",c:5,v:980,base:0,f:["g-conjugada-1","g-conjugada-2"],slug:"quadrupla-conjugada"}];
-function renderSuites(){var atual=0,cs=SITE.categorias||[],porSlug={};cs.forEach(function(c){porSlug[c.slug]=c.id});var box=$("#t-suites");if(!box)return;
-  box.innerHTML='<div class="sv-tabs" role="tablist" aria-label="'+mT("Suítes")+'">'+GUIA_SUITES.map(function(g,k){return'<button type="button" role="tab" data-sv="'+k+'"'+(k===0?' class="on" aria-selected="true"':' aria-selected="false"')+'><b>'+esc(mT(g.n).replace(/^(Suíte|Suite) /,""))+'</b><small>'+brl(g.v)+'</small></button>'}).join("")+'</div><div class="sv-painel" id="sv-p"></div>';
-  var mostra=function(k){var g=GUIA_SUITES[k],id=g.slug&&porSlug[g.slug],fs=g.f.map(function(x){return NV(x)});
+function renderSuites(){var cs=SITE.categorias||[],porSlug={},atual=0,N=GUIA_SUITES.length;cs.forEach(function(c){porSlug[c.slug]=c.id});var box=$("#t-suites");if(!box)return;
+  /* todas as suítes num trilho só, desenhado uma vez: desliza com o dedo, passa sozinho e para quando a pessoa mexe */
+  var card=function(g,k){var id=g.slug&&porSlug[g.slug],fs=g.f.map(function(x){return NV(x)});
     var li=[mT(g.a),g.x?mT(g.x):"",g.base?mT(g.base===3?"Tarifa para 3 pessoas":"Tarifa para 2 pessoas"):mT("Tarifa da suíte inteira"),g.base===2||g.base===0?mT("Pessoa adicional: R$ 120 por diária"):""].filter(Boolean);
-    var p=$("#sv-p");p.classList.remove("in");atual=k;
-    p.innerHTML='<div class="sv-nav"><button type="button" data-svn="-1" aria-label="'+mT("Suíte anterior")+'">‹</button><div><b>'+esc(mT(g.n))+'</b><small>'+(k+1)+' '+mT("de")+' '+GUIA_SUITES.length+' '+mT("suítes")+'</small></div><button type="button" data-svn="1" aria-label="'+mT("Próxima suíte")+'">›</button></div><div class="sv-fotos"><div class="sv-rolo">'+fs.map(function(f,n){return'<img alt="'+esc(mT(g.n))+'" '+(n<2?'':'loading="lazy" ')+'src="'+esc(f)+'">'}).join("")+'</div>'+(fs.length>1?'<button type="button" class="sv-seta a" aria-label="'+mT("Foto anterior")+'">‹</button><button type="button" class="sv-seta p" aria-label="'+mT("Próxima foto")+'">›</button><div class="sv-pts">'+fs.map(function(f,n){return'<i'+(n?'':' class="on"')+'></i>'}).join("")+'</div>':"")+'<span class="cap">'+mT("Até")+' '+g.c+' '+mT("pessoas")+'</span></div>'+
-      '<div class="sv-info"><h3>'+esc(mT(g.n))+'</h3><ul>'+li.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul><div class="sv-pe"><div class="preco"><small>'+mT("diária a partir de")+'</small><b>'+brl(g.v)+'</b></div><button class="btn" '+(id?'data-suite="'+id+'"':"data-reservar")+'>'+mT("Reservar")+'</button></div></div>';
-    requestAnimationFrame(function(){p.classList.add("in")});
-    var r=$(".sv-rolo",p),pts=$$(".sv-pts i",p);if(!r)return;
-    r.addEventListener("scroll",function(){var n=Math.round(r.scrollLeft/r.clientWidth);pts.forEach(function(x,q){x.classList.toggle("on",q===n)})},{passive:true});
-    $$(".sv-seta",p).forEach(function(b){b.onclick=function(){var n=Math.round(r.scrollLeft/r.clientWidth)+(b.classList.contains("p")?1:-1);if(n<0)n=fs.length-1;if(n>=fs.length)n=0;r.scrollTo({left:n*r.clientWidth,behavior:"smooth"})}});
-    /* fotos passam sozinhas até a pessoa tocar na suíte */
-    ["pointerdown","touchstart","wheel"].forEach(function(ev){r.addEventListener(ev,function(){mexeu=true},{passive:true})})};
-  var mexeu=false,visivel=false;
-  /* as suítes passam sozinhas (fotos e depois a próxima suíte); param quando a pessoa usa as setas, as abas ou arrasta as fotos */
-  if("IntersectionObserver" in window)new IntersectionObserver(function(e){visivel=e[0].isIntersecting},{threshold:.4}).observe(box);
-  if(!REDUZ)setInterval(function(){if(mexeu||!visivel||document.hidden)return;var r=$("#sv-p .sv-rolo");if(!r)return;var tot=r.children.length,n=Math.round(r.scrollLeft/r.clientWidth)+1;
-    if(n>=Math.min(tot,3)){var k=(atual+1)%GUIA_SUITES.length;marca(k);mostra(k)}else r.scrollTo({left:n*r.clientWidth,behavior:"smooth"})},3000);
-  var marca=function(k){$$(".sv-tabs button",box).forEach(function(x,q){x.classList.toggle("on",q===k);x.setAttribute("aria-selected",q===k)})};
-  box.querySelector(".sv-tabs").addEventListener("click",function(e){var b=e.target.closest("[data-sv]");if(!b)return;mexeu=true;marca(+b.dataset.sv);mostra(+b.dataset.sv)});
-  box.addEventListener("click",function(e){if(e.target.closest(".sv-seta,[data-suite],[data-reservar]"))mexeu=true;var b=e.target.closest("[data-svn]");if(!b)return;mexeu=true;var k=(atual+(+b.dataset.svn)+GUIA_SUITES.length)%GUIA_SUITES.length;marca(k);mostra(k);var t=$("#sv-p");if(t.getBoundingClientRect().top<70)scrollTo({top:t.getBoundingClientRect().top+scrollY-90,behavior:"smooth"})});
-  mostra(0);
+    return'<article class="sv-c" data-k="'+k+'"><div class="sv-ft">'+fs.map(function(f,n){return'<img alt="'+esc(mT(g.n))+'" '+(k<2&&n===0?'':'loading="lazy" ')+'src="'+esc(f)+'"'+(n?'':' class="on"')+'>'}).join("")+
+      (fs.length>1?'<button type="button" class="sv-fa" data-fa="-1" aria-label="'+mT("Foto anterior")+'">‹</button><button type="button" class="sv-fa p" data-fa="1" aria-label="'+mT("Próxima foto")+'">›</button><div class="sv-pts">'+fs.map(function(f,n){return'<i'+(n?'':' class="on"')+'></i>'}).join("")+'</div>':"")+
+      '<span class="cap">'+mT("Até")+' '+g.c+' '+mT("pessoas")+'</span></div><div class="sv-info"><h3>'+esc(mT(g.n))+'</h3><ul>'+li.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul><div class="sv-pe"><div class="preco"><small>'+mT("diária a partir de")+'</small><b>'+brl(g.v)+'</b></div><button class="btn" '+(id?'data-suite="'+id+'"':"data-reservar")+'>'+mT("Reservar")+'</button></div></div></article>'};
+  box.innerHTML='<div class="sv-tabs" role="tablist" aria-label="'+mT("Suítes")+'">'+GUIA_SUITES.map(function(g,k){return'<button type="button" role="tab" data-sv="'+k+'"'+(k===0?' class="on" aria-selected="true"':' aria-selected="false"')+'><b>'+esc(mT(g.n).replace(/^(Suíte|Suite) /,""))+'</b><small>'+brl(g.v)+'</small></button>'}).join("")+'</div>'+
+    '<div class="sv-tr" id="sv-tr">'+GUIA_SUITES.map(card).join("")+'</div>'+
+    '<div class="sv-bar"><button type="button" data-svn="-1" aria-label="'+mT("Suíte anterior")+'">‹</button><span id="sv-cont">1 '+mT("de")+' '+N+'</span><button type="button" data-svn="1" aria-label="'+mT("Próxima suíte")+'">›</button></div>';
+  var tr=$("#sv-tr",box),cards=$$(".sv-c",tr),parou=false,visivel=false;
+  var marca=function(k){atual=k;$$(".sv-tabs button",box).forEach(function(x,q){x.classList.toggle("on",q===k);x.setAttribute("aria-selected",q===k)});$("#sv-cont").textContent=(k+1)+" "+mT("de")+" "+N};
+  var larg=function(){return innerWidth>860};
+  var pos=function(el){return tr.scrollLeft+el.getBoundingClientRect().left-tr.getBoundingClientRect().left-(larg()?0:(tr.clientWidth-el.offsetWidth)/2)};
+  var vai=function(k){k=(k+N)%N;if(larg()&&k>N-3&&k!==0&&atual>=N-3&&k>atual)k=0;tr.scrollTo({left:Math.max(0,pos(cards[k])),behavior:REDUZ?"auto":"smooth"});marca(k)};
+  var fr=0;tr.addEventListener("scroll",function(){cancelAnimationFrame(fr);fr=requestAnimationFrame(function(){var best=0,bd=1e9;cards.forEach(function(el,q){var d=Math.abs(pos(el)-tr.scrollLeft);if(d<bd){bd=d;best=q}});if(best!==atual)marca(best)})},{passive:true});
+  var para=function(){parou=true};
+  ["pointerdown","touchstart","wheel"].forEach(function(ev){tr.addEventListener(ev,function(e){if(ev!=="wheel"||Math.abs(e.deltaX)>Math.abs(e.deltaY))para()},{passive:true})});
+  box.addEventListener("click",function(e){var b=e.target.closest("[data-svn]");if(b){para();vai(atual+(+b.dataset.svn));return}
+    var t=e.target.closest("[data-sv]");if(t){para();vai(+t.dataset.sv);return}
+    var f=e.target.closest("[data-fa]");if(f){para();var ft=f.closest(".sv-ft"),im=$$("img",ft),pt=$$(".sv-pts i",ft),n=im.findIndex(function(x){return x.classList.contains("on")});n=(n+(+f.dataset.fa)+im.length)%im.length;im.forEach(function(x,q){x.classList.toggle("on",q===n)});pt.forEach(function(x,q){x.classList.toggle("on",q===n)})}
+    if(e.target.closest("[data-suite],[data-reservar]"))para()});
+  if("IntersectionObserver" in window)new IntersectionObserver(function(e){visivel=e[0].isIntersecting},{threshold:.5}).observe(tr);
+  if(!REDUZ)setInterval(function(){if(!parou&&visivel&&!document.hidden)vai(atual+1)},4500);
 }
 document.addEventListener("click",function(e){var b=e.target.closest("[data-suite]");if(b){R.pref=+b.dataset.suite;abreReserva(R.checkin&&R.checkout?2:1)}});
 
