@@ -1976,6 +1976,10 @@ html:not(.carregou) .abertura .wrap,html:not(.carregou) .abertura .barra,html:no
 .vd{background:#0B2B30 center/cover no-repeat}
 .vd video{opacity:0;transition:opacity .4s ease}
 .vd video.tocou{opacity:1}
+/* abertura: o vídeo só aparece depois que já está rodando; antes fica a capa (assim o iPhone nunca mostra o botão de play) */
+.fundo .vd-h{background:#0B3B45 url(/video/abertura.jpg?v=3) center/cover no-repeat}
+.fundo .vd-h video{opacity:0;transition:opacity .5s ease}
+.fundo .vd-h video.tocou{opacity:1}
 
 /* Waze: ícone de navegação na cor do Waze */
 .f-logo.wz{background:#33CCFF;color:#0B3B45}
