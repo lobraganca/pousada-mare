@@ -2687,7 +2687,13 @@ function renderSuites(){var atual=0,cs=SITE.categorias||[],porSlug={};cs.forEach
     requestAnimationFrame(function(){p.classList.add("in")});
     var r=$(".sv-rolo",p),pts=$$(".sv-pts i",p);if(!r)return;
     r.addEventListener("scroll",function(){var n=Math.round(r.scrollLeft/r.clientWidth);pts.forEach(function(x,q){x.classList.toggle("on",q===n)})},{passive:true});
-    $$(".sv-seta",p).forEach(function(b){b.onclick=function(){var n=Math.round(r.scrollLeft/r.clientWidth)+(b.classList.contains("p")?1:-1);if(n<0)n=fs.length-1;if(n>=fs.length)n=0;r.scrollTo({left:n*r.clientWidth,behavior:"smooth"})}})};
+    $$(".sv-seta",p).forEach(function(b){b.onclick=function(){var n=Math.round(r.scrollLeft/r.clientWidth)+(b.classList.contains("p")?1:-1);if(n<0)n=fs.length-1;if(n>=fs.length)n=0;r.scrollTo({left:n*r.clientWidth,behavior:"smooth"})}});
+    /* fotos passam sozinhas até a pessoa tocar na suíte */
+    ["pointerdown","touchstart","wheel"].forEach(function(ev){r.addEventListener(ev,function(){mexeu=true},{passive:true})})};
+  var mexeu=false,visivel=false;
+  ["pointerdown","touchstart","keydown"].forEach(function(ev){box.addEventListener(ev,function(){mexeu=true},{passive:true})});
+  if("IntersectionObserver" in window)new IntersectionObserver(function(e){visivel=e[0].isIntersecting},{threshold:.4}).observe(box);
+  if(!REDUZ)setInterval(function(){if(mexeu||!visivel||document.hidden)return;var r=$("#sv-p .sv-rolo");if(!r)return;var tot=r.children.length;if(tot<2)return;var n=Math.round(r.scrollLeft/r.clientWidth)+1;r.scrollTo({left:(n>=tot?0:n)*r.clientWidth,behavior:"smooth"})},3500);
   var marca=function(k){$$(".sv-tabs button",box).forEach(function(x,q){x.classList.toggle("on",q===k);x.setAttribute("aria-selected",q===k)})};
   box.querySelector(".sv-tabs").addEventListener("click",function(e){var b=e.target.closest("[data-sv]");if(!b)return;marca(+b.dataset.sv);mostra(+b.dataset.sv)});
   box.addEventListener("click",function(e){var b=e.target.closest("[data-svn]");if(!b)return;var k=(atual+(+b.dataset.svn)+GUIA_SUITES.length)%GUIA_SUITES.length;marca(k);mostra(k);var t=$("#sv-p");if(t.getBoundingClientRect().top<70)scrollTo({top:t.getBoundingClientRect().top+scrollY-90,behavior:"smooth"})});
