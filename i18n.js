@@ -26,6 +26,7 @@
   var D = {
 
     /* redesenho: um dia, piscina, acessibilidade, reserva de mesa */
+    "Bancos no jardim à sombra das amendoeiras": ["Bancos en el jardín a la sombra de los almendros", "Benches in the garden under the almond trees"],
     "Jantar · pedidos até 19h": ["Cena · pedidos hasta las 19 h", "Dinner · order by 7 pm"],
     "Almoço · 11h às 15h": ["Almuerzo · 11 a 15 h", "Lunch · 11 am to 3 pm"],
     "Escolha a suíte e toque em \"Reservar\" para ver o valor das suas datas.": ["Elige la suite y toca \"Reservar\" para ver el valor de tus fechas.", "Pick a suite and tap \"Book\" to see the price for your dates."],

@@ -1922,7 +1922,7 @@ html:not(.carregou) .abertura .wrap,html:not(.carregou) .abertura .barra,html:no
 .abertura .wrap,.abertura .barra,#selo-mare,.destaques{transition:opacity .35s ease}
 
 /* animações de rolagem mais leves: só transform e opacity, sem recorte nem zoom da foto a cada quadro */
-.st-c{transition:none!important;will-change:transform,opacity;backface-visibility:hidden}
+.st-c{transition:none!important}
 .st-c img,.st-c figcaption{transform:none!important}.st-c figcaption{opacity:1!important}
 .st-trilho{-webkit-overflow-scrolling:touch;scroll-behavior:auto}
 .px-foto,.ac-foto{clip-path:none!important;border-radius:24px!important;transform:translateZ(0) scale(calc(.92 + .08*var(--a)));will-change:transform;backface-visibility:hidden}
@@ -2223,6 +2223,7 @@ video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit
 .chale{grid-template-columns:1fr 1.25fr!important}
 @media (max-width:860px){.chale{grid-template-columns:1fr!important}.ch-txt{padding:10px 8px 4px}}
 .st-c figcaption small{white-space:nowrap;letter-spacing:.05em;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.st-trilho{scroll-snap-type:x mandatory;overscroll-behavior-x:contain}.st-c img{content-visibility:auto}
 </style>
 <script>setTimeout(function(){document.documentElement.classList.add("carregou")},3000);/* aba reaberta da memória do celular: carrega a versão atual */addEventListener("pageshow",function(e){if(e.persisted)location.reload()});var _sai=0;document.addEventListener("visibilitychange",function(){if(document.hidden)_sai=Date.now();else if(_sai&&Date.now()-_sai>30*60e3&&!document.querySelector(".on#reserva,.on#mesa"))location.reload()})</script>
 </head>
@@ -2307,7 +2308,7 @@ video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit
       <div class="px-foto" data-px><img alt="A piscina vista do alto, cercada pelo jardim" data-src="/img/nova/drone-piscina.jpg"><div class="px-txt"><p class="etiqueta">Piscina · sauna · massagem · salão de jogos</p><h2>Um mergulho <em>no meio do jardim</em></h2></div></div>
     </div>
     <div class="st st-pool">
-      <div class="st-trilho" data-st><figure class="st-c"><img alt="Cascata caindo na piscina" data-src="/img/nova/g-cascata.jpg"><figcaption><small>Piscina</small><b>A cascata da piscina</b></figcaption></figure><figure class="st-c"><img alt="Espaço para massagem entre coqueiros" data-src="/img/nova/g-massagem.jpg"><figcaption><small>Bem-estar</small><b>Espaço para massagem</b></figcaption></figure><figure class="st-c"><img alt="Salão de jogos com mesa de sinuca" data-src="/img/nova/g-salao-jogos.jpg"><figcaption><small>Lazer</small><b>Salão de jogos</b></figcaption></figure><figure class="st-c"><img alt="Hóspede no balanço de frente para o mar" data-src="/img/nova/g-balanco.jpg"><figcaption><small>Pé na areia</small><b>O balanço de frente para o mar</b></figcaption></figure><figure class="st-c"><img alt="Rede na varanda de madeira" data-src="/img/nova/g-rede.jpg"><figcaption><small>Descanso</small><b>Rede na varanda</b></figcaption></figure><figure class="st-c"><img alt="Piscina com espreguiçadeiras de madeira e a pousada ao fundo" data-src="/img/nova/piscina-dia.jpg"><figcaption><small>Piscina</small><b>Espreguiçadeiras ao redor da água</b></figcaption></figure><figure class="st-c"><img alt="Piscina com cascata e a casa da sauna" data-src="/img/nova/piscina-cascata.jpg"><figcaption><small>Cascata</small><b>Na beira da piscina</b></figcaption></figure><figure class="st-c"><img alt="Piscina e a sauna de vidro" data-src="/img/nova/piscina-sauna2.jpg"><figcaption><small>Sauna</small><b>Para fechar o dia de praia</b></figcaption></figure><figure class="st-c"><img alt="Espreguiçadeiras ao redor da piscina" data-src="/img/nova/piscina-vertical.jpg"><figcaption><small>Jardim</small><b>Sombra de amendoeiras</b></figcaption></figure><figure class="st-c"><img alt="Deck com cadeiras na areia, sob a amendoeira, de frente para o mar" data-src="/img/nova/deck-amendoeira.jpg"><figcaption><small>A praia</small><b>Deck na areia, a poucos passos</b></figcaption></figure></div>
+      <div class="st-trilho" data-st><figure class="st-c"><img alt="Cascata caindo na piscina" data-src="/img/nova/g-cascata.jpg"><figcaption><small>Piscina</small><b>A cascata da piscina</b></figcaption></figure><figure class="st-c"><img alt="Espaço para massagem entre coqueiros" data-src="/img/nova/g-massagem.jpg"><figcaption><small>Bem-estar</small><b>Espaço para massagem</b></figcaption></figure><figure class="st-c"><img alt="Salão de jogos com mesa de sinuca" data-src="/img/nova/g-salao-jogos.jpg"><figcaption><small>Lazer</small><b>Salão de jogos</b></figcaption></figure><figure class="st-c"><img alt="Hóspede no balanço de frente para o mar" data-src="/img/nova/g-balanco.jpg"><figcaption><small>Pé na areia</small><b>O balanço de frente para o mar</b></figcaption></figure><figure class="st-c"><img alt="Rede na varanda de madeira" data-src="/img/nova/g-rede.jpg"><figcaption><small>Descanso</small><b>Rede na varanda</b></figcaption></figure><figure class="st-c"><img alt="Piscina com espreguiçadeiras de madeira e a pousada ao fundo" data-src="/img/nova/piscina-dia.jpg"><figcaption><small>Piscina</small><b>Espreguiçadeiras ao redor da água</b></figcaption></figure><figure class="st-c"><img alt="Piscina com cascata e a casa da sauna" data-src="/img/nova/piscina-cascata.jpg"><figcaption><small>Cascata</small><b>Na beira da piscina</b></figcaption></figure><figure class="st-c"><img alt="Piscina e a sauna de vidro" data-src="/img/nova/piscina-sauna2.jpg"><figcaption><small>Sauna</small><b>Para fechar o dia de praia</b></figcaption></figure><figure class="st-c"><img alt="Bancos no jardim à sombra das amendoeiras" data-src="/img/nova/jardim-mesas.jpg"><figcaption><small>Jardim</small><b>Sombra de amendoeiras</b></figcaption></figure><figure class="st-c"><img alt="Deck com cadeiras na areia, sob a amendoeira, de frente para o mar" data-src="/img/nova/deck-amendoeira.jpg"><figcaption><small>A praia</small><b>Deck na areia, a poucos passos</b></figcaption></figure></div>
       <div class="st-pe"><div class="st-dots" aria-hidden="true"></div><div class="btns"><button class="btn" data-reservar>Reservar hospedagem</button></div></div>
     </div>
     
@@ -3290,11 +3291,10 @@ var topo=function(){window.scrollTo(0,0)};topo();addEventListener("load",functio
 document.querySelectorAll("[data-st]").forEach(function(tr){var cs=tr.querySelectorAll(".st-c"),dots=tr.parentNode.querySelector(".st-dots");
   if(dots)dots.innerHTML=Array.prototype.map.call(cs,function(){return"<i></i>"}).join("");
   var ds=dots?dots.querySelectorAll("i"):[],pend=false;
-  function pinta(){pend=false;var r=tr.getBoundingClientRect(),c=r.left+r.width/2,best=0,bk=-1;
-    cs.forEach(function(el,i){var b=el.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-c)/b.width,k=Math.max(0,1-d);if(R)k=1;el.style.transform="translateZ(0) scale("+(.9+.1*k).toFixed(3)+")";el.style.opacity=(.6+.4*k).toFixed(3);if(k>bk){bk=k;best=i}});
-    ds.forEach(function(d,i){d.classList.toggle("on",i===best)})}
-  tr.addEventListener("scroll",function(){if(!pend){pend=true;requestAnimationFrame(pinta)}},{passive:true});
-  addEventListener("resize",pinta);setTimeout(function(){if(cs[1]&&innerWidth>900)tr.scrollLeft=0;pinta()},60);
+  /* rolagem lisa: sem efeito de escala a cada quadro; só marca o ponto do cartão do centro */
+  cs.forEach(function(el){el.style.transform="";el.style.opacity=""});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=Array.prototype.indexOf.call(cs,e.target);ds.forEach(function(d,q){d.classList.toggle("on",q===i)})}})},{root:tr,threshold:.6});
+  cs.forEach(function(el){io.observe(el)});if(cs[1]&&innerWidth>900)setTimeout(function(){tr.scrollLeft=0},60);
   ds.forEach(function(d,i){d.style.cursor="pointer";d.onclick=function(){var el=cs[i];tr.scrollTo({left:el.offsetLeft-(tr.clientWidth-el.clientWidth)/2,behavior:"smooth"})}})});
 var pxs=document.querySelectorAll("[data-px]");if(!pxs.length)return;if(R){pxs.forEach(function(px){px.style.setProperty("--a",1)});return}
 var pp=false;function abre(){pp=false;var h=innerHeight;pxs.forEach(function(px){var b=px.getBoundingClientRect(),a=(h-b.top)/(h*.85);a=Math.max(0,Math.min(1,a));px.style.setProperty("--a",a.toFixed(3))})}
