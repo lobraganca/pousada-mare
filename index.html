@@ -2274,7 +2274,10 @@ video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit
 /* botão Reservar da abertura: o próprio botão pulsa com um brilho suave */
 .barra .btn.pulsa{animation:botao-p 1.6s ease-in-out infinite!important;transform-origin:center}
 @keyframes botao-p{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.08);filter:brightness(1.12)}}
-@media (prefers-reduced-motion:reduce){.barra .btn.pulsa{animation:none}}
+.fixa .fx-res{animation:botao-pf 1.6s ease-in-out infinite!important;transform-origin:center}
+@keyframes botao-pf{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.045);filter:brightness(1.12)}}
+body:not(.rolou) .fixa .fx-res{animation:none!important}
+@media (prefers-reduced-motion:reduce){.barra .btn.pulsa,.fixa .fx-res{animation:none!important}}
 #mesa .turnos{grid-template-columns:1fr 1fr!important}
 /* Celebrações: vidro mais leve e botões menores e transparentes */
 .ce-v{background:rgba(255,255,255,.34)!important;-webkit-backdrop-filter:blur(14px) saturate(160%)!important;backdrop-filter:blur(14px) saturate(160%)!important;border:1px solid rgba(255,255,255,.55)!important;padding:12px 14px!important}
