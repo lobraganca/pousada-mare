@@ -50,7 +50,6 @@ on conflict do nothing;
 
 insert into config (chave, valor) values
 ('whatsapp', '"5573998456129"'),
-('whatsapp_restaurante', '"5573996561413"'),
 ('vendas_ate', '["2027-06-30"]'),
 ('site_pausado', '[false]'),
 ('sinal_pct', '[50]'),

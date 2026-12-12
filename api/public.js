@@ -9,7 +9,7 @@ const VAZIAS = new Set("a o os as um uma uns umas de da do das dos e em no na no
 export const normaliza = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 export const chaveBusca = (s) => { const n = normaliza(s); const k = n.split(" ").filter((w) => w && !VAZIAS.has(w)).join(" "); return (k || n).slice(0, 120); };
 
-const CFG_PUBLICA = ["whatsapp", "whatsapp_restaurante", "vendas_ate", "site_pausado", "sinal_pct", "condicoes", "checkin_hora", "checkout_hora", "politica_pets", "empresa_razao", "empresa_cnpj", "empresa_endereco", "empresa_cadastur"];
+const CFG_PUBLICA = ["whatsapp", "vendas_ate", "site_pausado", "sinal_pct", "condicoes", "checkin_hora", "checkout_hora", "politica_pets", "empresa_razao", "empresa_cnpj", "empresa_endereco", "empresa_cadastur"];
 
 
 

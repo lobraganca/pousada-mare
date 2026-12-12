@@ -602,7 +602,7 @@ const ACOES = {
   }],
   fechamento_del: [D, async (b, u) => { await q(`delete from fechamentos_site where id = $1`, [int(b.id, 1)], u.id); return { ok: true }; }],
   config_salvar: [D, async (b, u) => {
-    const permitidas = { whatsapp: (v) => String(v).replace(/\D/g, "").slice(0, 15), whatsapp_restaurante: (v) => String(v).replace(/\D/g, "").slice(0, 15),
+    const permitidas = { whatsapp: (v) => String(v).replace(/\D/g, "").slice(0, 15),
       vendas_ate: (v) => [isData(v) ? v : ""], site_pausado: (v) => [!!v], sinal_pct: (v) => [num(v, 0, 100)], condicoes: (v) => txt(v, 1200),
       checkin_hora: (v) => txt(v, 10), checkout_hora: (v) => txt(v, 10), politica_pets: (v) => txt(v, 600),
       empresa_razao: (v) => txt(v, 120), empresa_cnpj: (v) => { const d = String(v || "").replace(/\D/g, ""); if (d && d.length !== 14) throw Object.assign(new Error("O CNPJ precisa ter 14 números."), { status: 400 }); return d ? d.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/, "$1.$2.$3/$4-$5") : ""; },

@@ -2377,7 +2377,7 @@ video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit
       </div>
       <div class="f-contact">
         <span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 0-3 2-3 5s1 4 3 4v9"/></svg></span>
-        <div><small>Restaurante Maré</small><b>(73) 99656-1413</b></div>
+        <div><small>Restaurante Maré</small><b>Pedidos pelo WhatsApp da recepção</b></div>
         <div class="f-act"><a href="#" data-mesa>Reservar mesa</a><button type="button" class="copy" data-cardapio>Cardápio</button></div>
       </div>
       <div class="f-contact">
@@ -2426,7 +2426,7 @@ video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit
   <div class="cd-capa"><div class="ph"><img alt="" data-src="upload/images/WhatsApp%20Image%202022-06-08%20at%2012.47.53.jpeg"></div><div class="wrap"><p class="kicker" style="color:#fff;opacity:.85">Restaurante Maré</p><h3>Cardápio</h3><p style="margin:10px 0 0;opacity:.85">Almoço das 12h às 15h, petiscos até as 17h, jantar com pedido das 15h às 19h.</p></div><button class="fecha" id="cd-x" aria-label="Fechar cardápio"><svg width="16" height="16" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5"><path d="M3 3l12 12M15 3 3 15"/></svg></button></div>
   <div class="cd-abas"><div class="wrap" id="cd-abas"></div></div>
   <div class="wrap cd-lista" id="cd-lista"></div>
-  <div class="cd-pe"><div class="wrap"><span>Toque em + para levar o prato à reserva da mesa.</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="act" id="cd-mesa" data-mesa>Reservar mesa</button><a class="act" id="cd-zap" target="_blank" rel="noopener" href="https://wa.me/5573996561413" style="background:#1FAF5C">Pedir pelo WhatsApp</a></span></div></div>
+  <div class="cd-pe"><div class="wrap"><span>Toque em + para levar o prato à reserva da mesa.</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="act" id="cd-mesa" data-mesa>Reservar mesa</button><a class="act" id="cd-zap" target="_blank" rel="noopener" href="https://wa.me/5573998456129" style="background:#1FAF5C">Pedir pelo WhatsApp</a></span></div></div>
 </div>
 
 <aside class="reserva" id="mesa" role="dialog" aria-modal="true" aria-labelledby="m-t">
@@ -2615,7 +2615,7 @@ function abreCardapio(){var it=SITE.cardapio||[],gs=[];it.forEach(function(p){va
   pinta("");$("#cd-abas").onclick=function(e){var b=e.target.closest("[data-g]");if(!b)return;$$("#cd-abas button").forEach(function(x){x.classList.toggle("on",x===b)});pinta(b.dataset.g)};
   var cdm=function(){var n=mQtd();$("#cd-mesa").textContent=mT(n?"Reservar mesa com os pratos":"Reservar mesa")+(n?" ("+n+")":"")};cdm();
   $("#cd-lista").onclick=function(e){var b=e.target.closest("[data-add]");if(!b)return;var i=b.dataset.add;MS.pratos[i]=(MS.pratos[i]||0)+1;b.textContent=MS.pratos[i];b.classList.add("tem");cdm()};
-  $("#cd-zap").href=zap(cfg("whatsapp_restaurante","5573996561413"),"Olá! Vi o cardápio no site e gostaria de fazer um pedido ou reservar uma mesa no Restaurante Maré.");
+  $("#cd-zap").href=zap(cfg("whatsapp","5573998456129"),"Olá! Vi o cardápio no site e gostaria de fazer um pedido ou reservar uma mesa no Restaurante Maré.");
   $("#cardapio").classList.add("on");$("#cardapio").scrollTop=0;document.body.style.overflow="hidden"}
 function fechaCardapio(){$("#cardapio").classList.remove("on");document.body.style.overflow=""}
 document.addEventListener("click",function(e){if(e.target.closest("[data-cardapio]")){e.preventDefault();$("#menu-tela").classList.remove("on");if($("#cardapio").classList.contains("on"))fechaCardapio();if(!document.documentElement.classList.contains("pg-rest")){location.href="/restaurante#pedir";return}$("#pedir").scrollIntoView({behavior:REDUZ?"auto":"smooth"})}});
@@ -2764,7 +2764,7 @@ $("#mesa").addEventListener("click",function(e){var t=e.target;
   if(t.closest("#m-v")){mpasso--;mDesenha();return}
   if(t.closest("#m-fim")){fechaMesa();mpasso=1;MS.pratos={};pDesenha();return}
   if(t.closest("#m-env")){if(window.CONTA)CONTA.envia("mesa");salvaContato({nome:MS.nome.trim(),telefone:MS.tel,origem:"mesa",detalhe:(MS.modo==="mesa"?"Mesa "+TURNOS[MS.turno][0].toLowerCase()+" em "+mDataTxt()+", "+MS.hora+", "+mPes():"Pedido na suíte "+MS.suite.trim())+(mQtd()?", "+mQtd()+" itens ("+brl(mTotal())+")":"")});
-    window.open(zap(cfg("whatsapp_restaurante","5573996561413"),mMensagem()),"_blank","noopener");mpasso=4;mDesenha()}
+    window.open(zap(cfg("whatsapp","5573998456129"),mMensagem()),"_blank","noopener");mpasso=4;mDesenha()}
 });
 $("#mesa").addEventListener("input",function(e){var t=e.target;
   if(t.id==="m-data"){MS.data=t.value;mDesenha();return}
