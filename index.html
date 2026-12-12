@@ -2245,6 +2245,12 @@ video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit
 @keyframes onda-p{0%{opacity:.9;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.35)}}
 @media (prefers-reduced-motion:reduce){.barra .btn.pulsa,.barra .btn.pulsa::after{animation:none}}
 #mesa .turnos{grid-template-columns:1fr 1fr!important}
+/* Celebrações: vidro mais leve e botões menores e transparentes */
+.ce-v{background:rgba(255,255,255,.34)!important;-webkit-backdrop-filter:blur(14px) saturate(160%)!important;backdrop-filter:blur(14px) saturate(160%)!important;border:1px solid rgba(255,255,255,.55)!important;padding:12px 14px!important}
+.ce-v h3{font-size:clamp(18px,4.6vw,22px)!important;margin-top:0!important}
+.ce-v p{font-size:13px!important;line-height:1.45!important;margin-top:4px!important}
+.ce-v .btn{min-height:0!important;padding:7px 14px!important;font-size:13px!important;margin-top:8px!important;background:rgba(10,111,134,.55)!important;color:#fff!important;border:1px solid rgba(255,255,255,.45)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:none!important}
+.ce-v .ce-i{width:38px!important;height:38px!important}
 </style>
 <script>setTimeout(function(){document.documentElement.classList.add("carregou")},3000);/* aba reaberta da memória do celular: carrega a versão atual */addEventListener("pageshow",function(e){if(e.persisted)location.reload()});var _sai=0;document.addEventListener("visibilitychange",function(){if(document.hidden)_sai=Date.now();else if(_sai&&Date.now()-_sai>30*60e3&&!document.querySelector(".on#reserva,.on#mesa"))location.reload()})</script>
 </head>
@@ -2401,7 +2407,7 @@ video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit
 <div class="onda-div" aria-hidden="true"><svg viewBox="0 0 2880 48" preserveAspectRatio="none"><path d="M0 24 C 120 4 240 4 360 24 S 600 44 720 24 S 960 4 1080 24 S 1320 44 1440 24 S 1680 4 1800 24 S 2040 44 2160 24 S 2400 4 2520 24 S 2760 44 2880 24"/><path class="o2" d="M0 30 C 160 14 320 14 480 30 S 800 46 960 30 S 1280 14 1440 30 S 1760 46 1920 30 S 2240 14 2400 30 S 2720 46 2880 30"/></svg></div>
 <section class="sec c-agua" id="galeria-s"><span class="agua-t" aria-hidden="true" data-sem-trad>Momentos</span>
   <div class="wrap">
-    <div class="topo-sec"><div><p class="etiqueta">Galeria</p><h2>Dias na Maré</h2><p class="lede">As fotos passam sozinhas. Pare o mouse em cima ou toque numa foto para ver maior.</p></div></div>
+    <div class="topo-sec"><div><p class="etiqueta">Galeria</p><h2>Dias na Maré</h2></div></div>
     <div class="galeria-c" id="t-gal"></div>
   </div>
 </section>
