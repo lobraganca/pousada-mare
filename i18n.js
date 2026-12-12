@@ -26,6 +26,14 @@
   var D = {
 
     /* redesenho: um dia, piscina, acessibilidade, reserva de mesa */
+    "Conjugada Vista Mar": ["Conjunta Vista al Mar", "Connecting Sea View"],
+    "Econômica": ["Económica", "Economy"],
+    "Tripla": ["Triple", "Triple"],
+    "Vista Piscina": ["Vista a la Piscina", "Pool View"],
+    "Panorâmica": ["Panorámica", "Panoramic"],
+    "Varanda Reservada": ["Terraza Reservada", "Private Porch"],
+    "Vista Mar": ["Vista al Mar", "Sea View"],
+    "Tarifas de baixa temporada. Toque no nome da suíte para ver as fotos e em \"Reservar\" para ver o valor das suas datas.": ["Tarifas de temporada baja. Toca el nombre de la suite para ver las fotos y \"Reservar\" para ver el valor de tus fechas.", "Low-season rates. Tap a suite name to see its photos and \"Book\" to see the price for your dates."],
     "Smart TV": ["Smart TV", "Smart TV"],
     "Todas as suítes e o Chalé têm:": ["Todas las suites y el Chalé tienen:", "All suites and the Chalet have:"],
     "Banheiro do Chalé com box": ["Baño del Chalé con mampara", "Chalet bathroom with shower"],
