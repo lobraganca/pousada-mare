@@ -26,6 +26,7 @@
   var D = {
 
     /* redesenho: um dia, piscina, acessibilidade, reserva de mesa */
+    "Recepção e Restaurante": ["Recepción y Restaurante", "Front desk and Restaurant"],
     "Pedidos pelo WhatsApp da recepção": ["Pedidos por el WhatsApp de la recepción", "Orders via the front desk WhatsApp"],
     "Ilustração de um dia de maré em frente à pousada": ["Ilustración de un día de marea frente a la posada", "Illustration of a day of tides in front of the inn"],
     "maré baixa": ["marea baja", "low tide"],
