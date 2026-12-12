@@ -2682,7 +2682,8 @@ var fr=["Pé na areia","Piscina com sauna","Bar na praia","Beach tennis","Café 
 /* vídeos */
 function renderVideos(){var v=(SITE.videos||[]).filter(function(x){return x.url});
   /* vídeo aéreo da pousada, sempre na 2ª posição */
-  v.splice(Math.min(1,v.length),0,{titulo:mT("A pousada vista do alto"),url:"/video/vista-aerea.mp4",capa:"/video/vista-aerea.jpg"});if(!v.length){$("#videos").remove();return}
+  v.splice(Math.min(1,v.length),0,{titulo:mT("A pousada vista do alto"),url:"/video/vista-aerea.mp4",capa:"/video/vista-aerea.jpg"});
+  v.splice(Math.min(2,v.length),0,{titulo:mT("O balanço de frente para o mar"),url:"/video/balanco.mp4",capa:"/video/balanco.jpg"});if(!v.length){$("#videos").remove();return}
   $("#t-vid").innerHTML=v.map(function(x){var arq=/\.(mp4|webm|mov)(\?|$)/i.test(x.url)||/vercel-storage/.test(x.url);return arq?'<div class="reel"><video muted loop playsinline preload="none" data-src="'+esc(x.url)+'"'+(x.capa?' poster="'+esc(foto(x.capa))+'"':"")+'></video><b>'+esc(x.titulo||"")+'</b></div>':'<a class="reel" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+(x.capa?'<img alt="" src="'+esc(foto(x.capa))+'">':"")+'<b>'+esc(x.titulo||"Ver vídeo")+'</b></a>'}).join("");
   var vo=new IntersectionObserver(function(es){es.forEach(function(e){var vd=e.target;if(e.isIntersecting&&!REDUZ){if(!vd.src)vd.src=vd.dataset.src;var p=vd.play();if(p&&p.catch)p.catch(function(){})}else vd.pause()})},{threshold:.5});
   $$("#t-vid video").forEach(function(x){vo.observe(x)});desliza("t-vid")}
