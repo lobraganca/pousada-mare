@@ -26,6 +26,8 @@
   var D = {
 
     /* redesenho: um dia, piscina, acessibilidade, reserva de mesa */
+    "Smart TV": ["Smart TV", "Smart TV"],
+    "Todas as suítes e o Chalé têm:": ["Todas las suites y el Chalé tienen:", "All suites and the Chalet have:"],
     "Banheiro do Chalé com box": ["Baño del Chalé con mampara", "Chalet bathroom with shower"],
     "Pia do banheiro com espelho de madeira": ["Lavabo del baño con espejo de madera", "Bathroom sink with wooden mirror"],
     "Sofá-cama da sala com remos na parede": ["Sofá cama de la sala con remos en la pared", "Living room sofa bed with paddles on the wall"],
