@@ -26,6 +26,9 @@
   var D = {
 
     /* redesenho: um dia, piscina, acessibilidade, reserva de mesa */
+    "Jantar · pedidos até 19h": ["Cena · pedidos hasta las 19 h", "Dinner · order by 7 pm"],
+    "Almoço · 11h às 15h": ["Almuerzo · 11 a 15 h", "Lunch · 11 am to 3 pm"],
+    "Escolha a suíte e toque em \"Reservar\" para ver o valor das suas datas.": ["Elige la suite y toca \"Reservar\" para ver el valor de tus fechas.", "Pick a suite and tap \"Book\" to see the price for your dates."],
     "Vídeo do balanço de frente para o mar": ["Video del columpio frente al mar", "Video of the swing facing the sea"],
     "Vídeo aéreo da pousada": ["Video aéreo de la posada", "Aerial video of the inn"],
     "Vista aérea": ["Vista aérea", "Aerial view"],
