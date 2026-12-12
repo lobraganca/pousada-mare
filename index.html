@@ -2694,20 +2694,21 @@ $("#selo-mare span").textContent="Agora em Cumuru: "+(viva?"maré viva":"maré c
 /* abertura: fotos em fusão */
 var HERO=[NV("hero-drone"),NV("hero-casa"),NV("hero-praia"),NV("hero-piscina"),NV("hero-sol")];
 /* o primeiro quadro é o vídeo do drone (12 s); depois as fotos passam e o vídeo volta do início */
-var VIDH=!REDUZ;
+var VIDH=true; /* o vídeo da abertura sempre toca sozinho, sem som */
 /* o vídeo já vem no HTML para começar a baixar na hora; aqui só entram as fotos */
 if(!VIDH){var _vh=$("#fundo .vd-h");if(_vh)_vh.remove()}
 $("#fundo").insertAdjacentHTML("beforeend",HERO.map(function(h,i){var ime=i===0&&!VIDH;return'<div class="ph'+(ime?" on":"")+'"><img alt="" draggable="false" '+(ime?'src':'data-hsrc')+'="'+esc(foto(h))+'"></div>'}).join(""));
 /* as fotos da abertura só baixam depois que o vídeo começou, para ele carregar primeiro */
 setTimeout(function(){$$("#fundo img[data-hsrc]").forEach(function(i){i.src=i.dataset.hsrc;i.removeAttribute("data-hsrc")})},VIDH?5000:1500);
-var hi=0;if(!REDUZ)(function(){var vh=$("#fundo video");
+var hi=0;(function(){var vh=$("#fundo video");
   function passa(){$("#fundo").classList.add("ciclou");var a=$$("#fundo .ph"),sai=hi;a[hi].classList.remove("on");hi=(hi+1)%a.length;a[hi].classList.add("on");
     if(vh&&sai===0)setTimeout(function(){try{vh.pause();vh.currentTime=0}catch(e){}},1900);
     if(vh&&hi===0){try{vh.play().catch(function(){})}catch(e){}}
     setTimeout(passa,vh&&hi===0?12000:6500)}
   var t0=setTimeout(passa,vh?12000:6500);
   /* celular bloqueou o vídeo (modo economia): a capa fica e o vídeo começa no primeiro toque */
-  if(vh){try{vh.muted=true;vh.defaultMuted=true;vh.playsInline=true;vh.setAttribute("webkit-playsinline","")}catch(e){}var pr=vh.play();if(pr&&pr.catch)pr.catch(function(){setTimeout(function(){if(!vh.paused)return;clearTimeout(t0);var ev=["touchstart","pointerdown","keydown"],vai=function(){ev.forEach(function(n){removeEventListener(n,vai,true)});vh.play().catch(function(){});t0=setTimeout(passa,12000)};ev.forEach(function(n){addEventListener(n,vai,{capture:true,passive:true})})},600)})}})();
+  if(vh){try{vh.muted=true;vh.defaultMuted=true;vh.playsInline=true;vh.setAttribute("webkit-playsinline","")}catch(e){}var pr=vh.play();if(pr&&pr.catch)pr.catch(function(){setTimeout(function(){if(!vh.paused)return;clearTimeout(t0);var ev=["touchstart","pointerdown","keydown"],vai=function(){ev.forEach(function(n){removeEventListener(n,vai,true)});vh.play().catch(function(){});t0=setTimeout(passa,12000)};ev.forEach(function(n){addEventListener(n,vai,{capture:true,passive:true})})},600)})}
+  if(vh){var tenta=function(){if(vh.paused&&!document.hidden&&$("#fundo .vd-h.on")){var p2=vh.play();if(p2&&p2.catch)p2.catch(function(){})}};vh.addEventListener("canplay",tenta);vh.addEventListener("loadeddata",tenta);document.addEventListener("visibilitychange",tenta);addEventListener("pageshow",tenta);addEventListener("scroll",tenta,{passive:true,once:true})}})();
 
 /* mar animado em canvas (abertura, maré, final) */
 function mar(cv,camadas,opt){if(!cv)return;var c=cv.getContext("2d"),W=0,H=0,t=Math.random()*10,lw=0,on=true,mx=-1;
