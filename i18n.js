@@ -506,6 +506,7 @@
     "A Maré foi pensada para que todos circulem com autonomia: quem usa cadeira de rodas, quem anda com apoio, quem viaja com avós ou com carrinho de bebê.": ["Maré fue pensada para que todos circulen con autonomía: en silla de ruedas, con apoyo, con abuelos o con cochecito de bebé.", "Maré was designed so everyone gets around on their own: wheelchair users, people who walk with support, families with grandparents or strollers."],
     "Com varanda reservada, ar-condicionado e frigobar.": ["Con terraza privada, aire acondicionado y frigobar.", "With a private porch, air conditioning and minibar."],
     "Banheiro adaptado": ["Baño adaptado", "Adapted bathroom"],
+    "Tarifa para 2 pessoas a partir de": ["Tarifa para 2 personas desde", "Rate for 2 guests from"],
     "de terra": ["de tierra", "dirt road"], "portaria": ["portería", "front gate"], "só ela pega": ["solo ella tiene señal", "only one with signal"], "tomadas": ["enchufes", "outlets"],
     "No trecho final. Dirija com calma.": ["En el tramo final. Maneja con calma.", "On the final stretch. Drive slowly."], "Chegada": ["Llegada", "Arrival"], "Energia": ["Energía", "Power"],
     "Sem escadas e com vista para o mar. Até 5 pessoas.": ["Sin escaleras y con vista al mar. Hasta 5 personas.", "No stairs and a sea view. Up to 5 people."],

@@ -2038,6 +2038,10 @@ html:not(.carregou) .abertura .wrap,html:not(.carregou) .abertura .barra,html:no
 .vg2 .vg-t{grid-area:t;margin:4px 0 0;font-size:12.5px;line-height:1.35;color:var(--muted);text-align:left!important}
 .vg2 .vg-t strong{display:none}
 @media (max-width:860px){.vg2{grid-template-columns:1fr 1fr!important}}
+
+.sv-pe .preco .sv-ad{display:block;margin-top:2px;font-size:12.5px;opacity:.75}
+.sv-c .sv-pe{flex-wrap:wrap;align-items:flex-end}.sv-c .sv-pe .preco{flex:1 1 auto;min-width:0}.sv-c .sv-pe .preco small{white-space:nowrap}
+@media (max-width:860px){.sv-c .sv-pe .preco{flex-basis:100%}.sv-c .sv-pe .btn{width:100%;margin-top:10px}}
 /* janela do pedido do restaurante: para hoje, refeição, horário e pessoas sem quebrar */
 #mesa .m-hoje{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:0 0 14px;border-radius:14px;background:#274851;color:#fff}
 #mesa .m-hoje b{font-size:15px}#mesa .m-hoje span{font-size:14px;color:#BFF5E4;text-transform:capitalize}
@@ -2735,10 +2739,10 @@ var GUIA_SUITES=[
 function renderSuites(){var cs=SITE.categorias||[],porSlug={},atual=0,N=GUIA_SUITES.length;cs.forEach(function(c){porSlug[c.slug]=c.id});var box=$("#t-suites");if(!box)return;
   /* todas as suítes num trilho só, desenhado uma vez: desliza com o dedo, passa sozinho e para quando a pessoa mexe */
   var card=function(g,k){var id=g.slug&&porSlug[g.slug],fs=g.f.map(function(x){return NV(x)});
-    var li=[mT(g.a),g.x?mT(g.x):"",g.base?mT(g.base===3?"Tarifa para 3 pessoas":"Tarifa para 2 pessoas"):mT("Tarifa da suíte inteira"),g.base===2||g.base===0?mT("Pessoa adicional: R$ 120 por diária"):""].filter(Boolean);
+    var dois=g.base===2,li=[mT(g.a),g.x?mT(g.x):"",dois?"":g.base?mT(g.base===3?"Tarifa para 3 pessoas":"Tarifa para 2 pessoas"):mT("Tarifa da suíte inteira"),g.base===0?mT("Pessoa adicional: R$ 120 por diária"):""].filter(Boolean);
     return'<article class="sv-c" data-k="'+k+'"><div class="sv-ft">'+fs.map(function(f,n){return'<img alt="'+esc(mT(g.n))+'" '+(k<2&&n===0?'':'loading="lazy" ')+'src="'+esc(f)+'"'+(n?'':' class="on"')+'>'}).join("")+
       (fs.length>1?'<button type="button" class="sv-fa" data-fa="-1" aria-label="'+mT("Foto anterior")+'">‹</button><button type="button" class="sv-fa p" data-fa="1" aria-label="'+mT("Próxima foto")+'">›</button><div class="sv-pts">'+fs.map(function(f,n){return'<i'+(n?'':' class="on"')+'></i>'}).join("")+'</div>':"")+
-      '<span class="cap">'+mT("Até")+' '+g.c+' '+mT("pessoas")+'</span></div><div class="sv-info"><h3>'+esc(mT(g.n))+'</h3><ul>'+li.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul><div class="sv-pe"><div class="preco"><small>'+mT("diária a partir de")+'</small><b>'+brl(g.v)+'</b></div><button class="btn" '+(id?'data-suite="'+id+'"':"data-reservar")+'>'+mT("Reservar")+'</button></div></div></article>'};
+      '<span class="cap">'+mT("Até")+' '+g.c+' '+mT("pessoas")+'</span></div><div class="sv-info"><h3>'+esc(mT(g.n))+'</h3><ul>'+li.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul><div class="sv-pe"><div class="preco"><small>'+mT(dois?"Tarifa para 2 pessoas a partir de":"diária a partir de")+'</small><b>'+brl(g.v)+'</b>'+(dois?'<small class="sv-ad">'+mT("Pessoa adicional: R$ 120 por diária")+'</small>':'')+'</div><button class="btn" '+(id?'data-suite="'+id+'"':"data-reservar")+'>'+mT("Reservar")+'</button></div></div></article>'};
   box.innerHTML='<div class="sv-tabs" role="tablist" aria-label="'+mT("Suítes")+'">'+GUIA_SUITES.map(function(g,k){return'<button type="button" role="tab" data-sv="'+k+'"'+(k===0?' class="on" aria-selected="true"':' aria-selected="false"')+'><b>'+esc(mT(g.n).replace(/^(Suíte|Suite) /,""))+'</b><small>'+brl(g.v)+'</small></button>'}).join("")+'</div>'+
     '<div class="sv-tr" id="sv-tr">'+GUIA_SUITES.map(card).join("")+'</div>'+
     '<div class="sv-bar"><button type="button" data-svn="-1" aria-label="'+mT("Suíte anterior")+'">‹</button><span id="sv-cont">1 '+mT("de")+' '+N+'</span><button type="button" data-svn="1" aria-label="'+mT("Próxima suíte")+'">›</button></div>';
