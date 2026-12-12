@@ -2067,6 +2067,11 @@ video::-webkit-media-controls{display:none!important}
 /* restaurante: Ver o cardápio e Reservar mesa lado a lado */
 .st-rest .st-pe .btns{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:520px;margin-left:auto;margin-right:auto}
 .st-rest .st-pe .btns .btn{width:100%!important;min-width:0;margin:0!important;padding-left:10px!important;padding-right:10px!important;white-space:nowrap;font-size:clamp(13px,3.6vw,16px)!important;justify-content:center;text-align:center}
+
+/* abertura: a capa fica POR CIMA do vídeo (que continua visível para o iPhone tocar sozinho) e some quando ele começa a rodar.
+   Assim o botão de play que o iPhone desenha quando bloqueia o vídeo fica escondido embaixo da capa. */
+.fundo .vd-h .capa-h{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.82) saturate(1.05);pointer-events:none;z-index:1;transition:opacity .6s ease}
+.fundo .vd-h.rodando .capa-h{opacity:0}
 /* janela do pedido do restaurante: para hoje, refeição, horário e pessoas sem quebrar */
 #mesa .m-hoje{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:0 0 14px;border-radius:14px;background:#274851;color:#fff}
 #mesa .m-hoje b{font-size:15px}#mesa .m-hoje span{font-size:14px;color:#BFF5E4;text-transform:capitalize}
@@ -2345,7 +2350,7 @@ body:not(.rolou) .fixa .fx-res{animation:none!important}
 <nav class="menu-tela" id="menu-tela" aria-label="Menu"><button class="fecha-m" id="fecha-m" aria-label="Fechar menu">×</button><a href="#suites">Suítes</a><a href="#restaurante">Restaurante e cardápio</a><a href="#piscina">Piscina e sauna</a><a href="#mare">A maré</a><a href="#acessivel">Acessibilidade</a><a href="#celebre">Casamentos, pets e baleias</a><a href="#galeria-s">Fotos e vídeos</a><a href="#chegar">Como chegar</a><button class="btn" data-reservar>Reservar</button></nav>
 
 <section class="abertura" id="inicio">
-  <div class="fundo" id="fundo"><div class="ph on vd-h"><video muted playsinline autoplay preload="auto" poster="/video/abertura.jpg?v=3" src="/video/abertura.mp4?v=7" aria-hidden="true"></video></div></div>
+  <div class="fundo" id="fundo"><div class="ph on vd-h"><video muted playsinline autoplay preload="auto" poster="/video/abertura.jpg?v=3" src="/video/abertura.mp4?v=7" aria-hidden="true"></video><img class="capa-h" src="/video/abertura.jpg?v=3" alt="" aria-hidden="true"></div></div>
   
   <div class="selo-mare" id="selo-mare"><i></i><span>Agora em Cumuru</span></div>
   <div class="txt">
@@ -3472,6 +3477,11 @@ pega().then(mostra)})();
 new MutationObserver(function(){var v=document.querySelector("#fundo video");if(v&&!v._lig)liga(v)}).observe(document.getElementById("fundo")||document.body,{childList:true});
 function liga(v){if(v._lig)return;v._lig=1;var mostra=function(){if(v.currentTime>0.05&&!v.paused)v.classList.add("tocou")};
   v.addEventListener("timeupdate",mostra);v.addEventListener("playing",function(){setTimeout(mostra,120)})}})();
+</script>
+<script>/* abertura: tira a capa de cima quando o vídeo realmente começa a rodar */
+(function(){var v=document.querySelector("#fundo .vd-h video");if(!v)return;var box=v.parentNode;
+function ok(){if(!v.paused&&v.currentTime>0.05)box.classList.add("rodando")}
+v.addEventListener("timeupdate",ok);v.addEventListener("playing",function(){setTimeout(ok,150)})})();
 </script>
 <script>/* cardápio: a faixa verde do topo vai até o fim do título */
 (function(){if(!document.documentElement.classList.contains("pg-rest"))return;var s=document.getElementById("restaurante");
