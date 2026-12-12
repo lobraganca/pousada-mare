@@ -3502,10 +3502,11 @@ var p=v.play();if(p&&p.catch)p.catch(function(){setTimeout(troca,150)});
 setTimeout(troca,2500)})();</script>
 <script>/* abertura: tira a capa só quando o vídeo já está andando; volta a capa quando ele pausa */
 (function(){var v=document.querySelector("#fundo .vd-h video");if(!v)return;var box=v.parentNode;
-function ve(){if(!v.paused&&v.currentTime>0.04&&v.style.visibility!=="hidden")box.classList.add("rodando")}
+function ve(){if(!v.paused&&v.currentTime>0.04&&v.style.visibility!=="hidden"&&!box.classList.contains("rodando"))box.classList.add("rodando")}
 v.addEventListener("timeupdate",ve);v.addEventListener("playing",function(){setTimeout(ve,80)});
 v.addEventListener("pause",function(){if(!box.querySelector(".vd-img.ok"))box.classList.remove("rodando")});
-new MutationObserver(function(){if(box.querySelector(".vd-img.ok"))box.classList.add("rodando")}).observe(box,{subtree:true,attributes:true,attributeFilter:["class"],childList:true})})();</script>
+var mo=new MutationObserver(function(){var im=box.querySelector(".vd-img.ok");if(im){mo.disconnect();if(!box.classList.contains("rodando"))box.classList.add("rodando")}});mo.observe(box,{childList:true});
+var chk=setInterval(function(){if(box.querySelector(".vd-img.ok")){clearInterval(chk);if(!box.classList.contains("rodando"))box.classList.add("rodando")}},200);setTimeout(function(){clearInterval(chk)},15000)})();</script>
 <script>/* cardápio: a faixa verde do topo vai até o fim do título */
 (function(){if(!document.documentElement.classList.contains("pg-rest"))return;var s=document.getElementById("restaurante");
 function mede(){var fx=document.querySelector(".cd-fixo"),nx=fx&&fx.nextElementSibling;if(!nx||!s)return;var y=nx.getBoundingClientRect().top-s.getBoundingClientRect().top;s.style.setProperty("--faixa",Math.round(y)+"px")}
