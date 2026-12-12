@@ -2223,7 +2223,7 @@ video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit
 .chale{grid-template-columns:1fr 1.25fr!important}
 @media (max-width:860px){.chale{grid-template-columns:1fr!important}.ch-txt{padding:10px 8px 4px}}
 .st-c figcaption small{white-space:nowrap;letter-spacing:.05em;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.st-trilho{scroll-snap-type:x mandatory;overscroll-behavior-x:contain}.st-c img{content-visibility:auto}
+.st-trilho{scroll-snap-type:x mandatory;overscroll-behavior-x:contain;touch-action:pan-x pan-y}.st-c{scroll-snap-stop:always;contain:layout paint}.st-c img{content-visibility:visible}
 /* botão de play de vidro */
 .vplay{position:relative}
 .vd video,.rest-vid video{opacity:1!important}
@@ -3329,6 +3329,9 @@ document.querySelectorAll("[data-st]").forEach(function(tr){var cs=tr.querySelec
   if(dots)dots.innerHTML=Array.prototype.map.call(cs,function(){return"<i></i>"}).join("");
   var ds=dots?dots.querySelectorAll("i"):[],pend=false;
   /* rolagem lisa: sem efeito de escala a cada quadro; só marca o ponto do cartão do centro */
+  /* fotos do trilho baixam todas juntas quando o trilho chega perto da tela, para não carregar no meio do deslizar */
+  (function(){var feito=false,pre=function(){if(feito)return;feito=true;tr.querySelectorAll("img").forEach(function(im){im.loading="eager";im.decoding="async";if(im.decode)im.decode().catch(function(){})})};
+    if("IntersectionObserver" in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){pre();o.disconnect()}},{rootMargin:"600px 0px"});o.observe(tr)}else pre()})();
   cs.forEach(function(el){el.style.transform="";el.style.opacity=""});
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=Array.prototype.indexOf.call(cs,e.target);ds.forEach(function(d,q){d.classList.toggle("on",q===i)})}})},{root:tr,threshold:.6});
   cs.forEach(function(el){io.observe(el)});if(cs[1]&&innerWidth>900)setTimeout(function(){tr.scrollLeft=0},60);
