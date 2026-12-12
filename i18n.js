@@ -26,6 +26,9 @@
   var D = {
 
     /* redesenho: um dia, piscina, acessibilidade, reserva de mesa */
+    "Duas cachorrinhas na varanda telada com vista para a piscina": ["Dos perritas en la terraza con malla con vista a la piscina", "Two little dogs on the screened porch overlooking the pool"],
+    "Cachorro golden na varanda da suíte, de frente para o mar": ["Perro golden en la terraza de la suite, frente al mar", "Golden retriever on the suite porch facing the sea"],
+    "Varanda telada e mais ampla: indicada para famílias com bebês e pets": ["Terraza con malla de protección y más amplia: ideal para familias con bebés y mascotas", "Larger screened porch: ideal for families with babies and pets"],
     "Olá! Gostaria de saber as condições dos pacotes da Pousada Maré.": ["¡Hola! Me gustaría conocer las condiciones de los paquetes de la Pousada Maré.", "Hi! I'd like to know about the packages at Pousada Maré."],
     "Consultar pacotes": ["Consultar paquetes", "Ask about packages"],
     "Para quem prefere sossego: dias de praia e descanso.": ["Para quien prefiere tranquilidad: días de playa y descanso.", "For those who prefer peace: beach days and rest."],
