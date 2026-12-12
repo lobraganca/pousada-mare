@@ -2059,6 +2059,10 @@ html:not(.carregou) .abertura .wrap,html:not(.carregou) .abertura .barra,html:no
 .vplay:not(.bloq) .play-g{display:none!important}
 video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 video::-webkit-media-controls{display:none!important}
+
+/* restaurante: Ver o cardápio e Reservar mesa lado a lado */
+.st-rest .st-pe .btns{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:520px;margin-left:auto;margin-right:auto}
+.st-rest .st-pe .btns .btn{width:100%!important;min-width:0;margin:0!important;padding-left:10px!important;padding-right:10px!important;white-space:nowrap;font-size:clamp(13px,3.6vw,16px)!important;justify-content:center;text-align:center}
 /* janela do pedido do restaurante: para hoje, refeição, horário e pessoas sem quebrar */
 #mesa .m-hoje{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:0 0 14px;border-radius:14px;background:#274851;color:#fff}
 #mesa .m-hoje b{font-size:15px}#mesa .m-hoje span{font-size:14px;color:#BFF5E4;text-transform:capitalize}
