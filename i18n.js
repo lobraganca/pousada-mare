@@ -26,6 +26,10 @@
   var D = {
 
     /* redesenho: um dia, piscina, acessibilidade, reserva de mesa */
+    "Pedidos de almoço das 11h às 15h, petiscos até as 17h, jantar com pedido das 15h às 19h.": ["Pedidos de almuerzo de 11 a 15 h, tapas hasta las 17 h, cena con pedido de 15 a 19 h.", "Lunch orders 11 am to 3 pm, snacks until 5 pm, dinner orders 3 to 7 pm."],
+    "11h às 15h": ["11 a 15 h", "11 am to 3 pm"],
+    "Almoço · pedidos das 11h às 15h": ["Almuerzo · pedidos de 11 a 15 h", "Lunch · orders 11 am to 3 pm"],
+    "Espreguiçadeiras de frente para o mar sob a amendoeira": ["Tumbonas frente al mar bajo el almendro", "Loungers facing the sea under the almond tree"],
     "Conjugada Vista Mar": ["Conjunta Vista al Mar", "Connecting Sea View"],
     "Econômica": ["Económica", "Economy"],
     "Tripla": ["Triple", "Triple"],
