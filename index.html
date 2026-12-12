@@ -1930,7 +1930,10 @@ html:not(.carregou) .abertura .wrap,html:not(.carregou) .abertura .barra,html:no
 
 /* vídeo da abertura: começa já visível, sem escurecer e voltar */
 .fundo:not(.ciclou) .vd-h{transition:none!important}
-.fundo .vd-h{background:#0B3B45 url(/video/abertura.jpg?v=4) center/cover no-repeat;filter:brightness(.82) saturate(1.05)}
+.fundo .vd-h{background:#0B3B45 url(/video/abertura.jpg?v=4) center/cover no-repeat;filter:none!important}
+/* no iPhone, "filter" num vídeo ou em volta dele faz a imagem piscar: o escurecimento agora é uma película por cima */
+.fundo .vd-h::after{content:"";position:absolute;inset:0;background:rgba(6,24,28,.2);pointer-events:none;z-index:1}
+.fundo .vd-h video{filter:none!important;transform:none!important}
 .fundo .vd-h video{filter:none!important}
 
 /* desempenho: vidro (desfoque) só onde importa; janelas fechadas e cartões grandes sem desfoque */
