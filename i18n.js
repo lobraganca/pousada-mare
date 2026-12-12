@@ -26,6 +26,9 @@
   var D = {
 
     /* redesenho: um dia, piscina, acessibilidade, reserva de mesa */
+    "Vídeo do balanço de frente para o mar": ["Video del columpio frente al mar", "Video of the swing facing the sea"],
+    "Vídeo aéreo da pousada": ["Video aéreo de la posada", "Aerial video of the inn"],
+    "Vista aérea": ["Vista aérea", "Aerial view"],
     "suítes": ["suites", "suites"],
     "de": ["de", "of"],
     "Próxima suíte": ["Suite siguiente", "Next suite"],

@@ -2219,6 +2219,7 @@ video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit
   .sv-nav button{width:44px;height:44px;border-radius:50%;border:0;background:var(--fundo,#0B3B45);color:#fff;font-size:26px;line-height:1;cursor:pointer}
   .sv-info h3{display:none}
 }
+@media (min-width:861px){#video .wrap{display:block!important}#video .vd-g{grid-template-columns:repeat(4,1fr)!important;max-width:none!important;width:100%!important;margin-top:22px}}
 </style>
 <script>setTimeout(function(){document.documentElement.classList.add("carregou")},3000);/* aba reaberta da memória do celular: carrega a versão atual */addEventListener("pageshow",function(e){if(e.persisted)location.reload()});var _sai=0;document.addEventListener("visibilitychange",function(){if(document.hidden)_sai=Date.now();else if(_sai&&Date.now()-_sai>30*60e3&&!document.querySelector(".on#reserva,.on#mesa"))location.reload()})</script>
 </head>
@@ -2315,6 +2316,8 @@ video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit
     <div class="vd-topo"><p class="etiqueta">Vídeo</p><h2>A Maré <em>de perto</em></h2></div>
     <div class="vd-g">
       <figure class="vd vd-a" style="background-image:url(/video/drone-mare.jpg)"><video muted loop playsinline preload="metadata" poster="/video/drone-mare.jpg" src="/video/drone-mare.mp4" aria-label="Vídeo aéreo da pousada, do jardim até o mar"></video><figcaption><small>Do alto</small><b>Do jardim até o mar</b></figcaption></figure>
+      <figure class="vd vd-c" style="background-image:url(/video/vista-aerea.jpg)"><video muted loop playsinline preload="none" poster="/video/vista-aerea.jpg" src="/video/vista-aerea.mp4" aria-label="Vídeo aéreo da pousada"></video><figcaption><small>Vista aérea</small><b>A pousada vista do alto</b></figcaption></figure>
+      <figure class="vd vd-d" style="background-image:url(/video/balanco.jpg)"><video muted loop playsinline preload="none" poster="/video/balanco.jpg" src="/video/balanco.mp4" aria-label="Vídeo do balanço de frente para o mar"></video><figcaption><small>Pé na areia</small><b>O balanço de frente para o mar</b></figcaption></figure>
       <figure class="vd vd-b" style="background-image:url(/video/restaurante-varanda.jpg)"><video muted loop playsinline preload="metadata" poster="/video/restaurante-varanda.jpg" src="/video/restaurante-varanda.mp4" aria-label="Vídeo da varanda e do salão do restaurante"></video><figcaption><small>Restaurante</small><b>A varanda de madeira</b></figcaption></figure>
     </div>
   </div>
@@ -2680,10 +2683,7 @@ document.addEventListener("keydown",function(e){if(!$("#lb").classList.contains(
 var fr=["Pé na areia","Piscina com sauna","Bar na praia","Beach tennis","Café à beira-mar","Chá da tarde","Restaurante Maré","Copa baby"].map(function(x){return"<span>"+x+"</span>"}).join("");if($("#faixa"))$("#faixa").innerHTML=fr+fr;
 
 /* vídeos */
-function renderVideos(){var v=(SITE.videos||[]).filter(function(x){return x.url});
-  /* vídeo aéreo da pousada, sempre na 2ª posição */
-  v.splice(Math.min(1,v.length),0,{titulo:mT("A pousada vista do alto"),url:"/video/vista-aerea.mp4",capa:"/video/vista-aerea.jpg"});
-  v.splice(Math.min(2,v.length),0,{titulo:mT("O balanço de frente para o mar"),url:"/video/balanco.mp4",capa:"/video/balanco.jpg"});if(!v.length){$("#videos").remove();return}
+function renderVideos(){var v=(SITE.videos||[]).filter(function(x){return x.url});if(!v.length){$("#videos").remove();return}
   $("#t-vid").innerHTML=v.map(function(x){var arq=/\.(mp4|webm|mov)(\?|$)/i.test(x.url)||/vercel-storage/.test(x.url);return arq?'<div class="reel"><video muted loop playsinline preload="none" data-src="'+esc(x.url)+'"'+(x.capa?' poster="'+esc(foto(x.capa))+'"':"")+'></video><b>'+esc(x.titulo||"")+'</b></div>':'<a class="reel" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+(x.capa?'<img alt="" src="'+esc(foto(x.capa))+'">':"")+'<b>'+esc(x.titulo||"Ver vídeo")+'</b></a>'}).join("");
   var vo=new IntersectionObserver(function(es){es.forEach(function(e){var vd=e.target;if(e.isIntersecting&&!REDUZ){if(!vd.src)vd.src=vd.dataset.src;var p=vd.play();if(p&&p.catch)p.catch(function(){})}else vd.pause()})},{threshold:.5});
   $$("#t-vid video").forEach(function(x){vo.observe(x)});desliza("t-vid")}
