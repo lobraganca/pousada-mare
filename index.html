@@ -2183,7 +2183,7 @@ video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit
 <nav class="menu-tela" id="menu-tela" aria-label="Menu"><button class="fecha-m" id="fecha-m" aria-label="Fechar menu">×</button><a href="#suites">Suítes</a><a href="#restaurante">Restaurante e cardápio</a><a href="#piscina">Piscina e sauna</a><a href="#mare">A maré</a><a href="#acessivel">Acessibilidade</a><a href="#celebre">Casamentos, pets e baleias</a><a href="#pacotes">Pacotes e temporadas</a><a href="#galeria-s">Fotos e vídeos</a><a href="#chegar">Como chegar</a><button class="btn" data-reservar>Reservar</button></nav>
 
 <section class="abertura" id="inicio">
-  <div class="fundo" id="fundo"><div class="ph on vd-h"><video muted playsinline autoplay preload="auto" poster="/video/abertura.jpg?v=3" src="/video/abertura.mp4?v=6" aria-hidden="true"></video></div></div>
+  <div class="fundo" id="fundo"><div class="ph on vd-h"><video muted playsinline autoplay preload="auto" poster="/video/abertura.jpg?v=3" src="/video/abertura.mp4?v=7" aria-hidden="true"></video></div></div>
   
   <div class="selo-mare" id="selo-mare"><i></i><span>Agora em Cumuru</span></div>
   <div class="txt">
@@ -2208,7 +2208,7 @@ video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit
     <div class="chale surge">
       <div class="ch-fotos"><div class="ph ch1"><img alt="Varanda do Chalé Maré com rede, de frente para o jardim" data-src="/img/nova/g-chale-varanda.jpg"></div><div class="ph ch2"><img alt="Da sala do Chalé, a vista para o mar" data-src="/img/nova/g-chale-vista.jpg"></div><div class="ph ch3"><img alt="Quarto do Chalé Maré" data-src="/img/nova/g-chale-quarto.jpg"></div></div>
       <div class="ch-txt"><p class="etiqueta">Chalé Maré</p><h3>Nossa acomodação mais especial</h3><p>Privacidade e conforto a poucos passos da praia, sem escadas. A sala integrada à cozinha e a suíte têm vista para o mar. Espaço para até 5 pessoas, ideal para famílias.</p>
-        <div class="ch-pe"><div class="preco"><small>diária, até 5 pessoas</small><b>R$ 1.200</b></div><button class="btn" data-reservar>Reservar o Chalé</button></div></div>
+        <div class="ch-pe"><div class="preco"><small>diária a partir de</small><b>R$ 1.200</b></div><button class="btn" data-reservar>Reservar o Chalé</button></div></div>
     </div>
   </div>
 </section>
@@ -2596,8 +2596,8 @@ function fotosCat(c){var l=(c.fotos||[]).filter(function(u){return/^https:/.test
 function desde(c){var v=Object.keys(c.tarifas||{}).map(function(k){return+c.tarifas[k]}).filter(Boolean);return v.length?Math.min.apply(null,v):0}
 /* suítes: acomodações e tarifas de baixa temporada do guia da pousada */
 var GUIA_SUITES=[
- {n:"Suíte Vista Mar",a:"Térreo ou piso superior",c:3,v:680,base:2,f:["vm-quarto","vm-rede","g-suite-vista-mar","vm-tv","vm-pia","vm-banheiro"],slug:"dupla-vista-mar"},
- {n:"Suíte Varanda Reservada",a:"Térreo ou piso superior",c:4,v:590,base:2,f:["vr-quarto","vr-rede","g-suite-varanda","vr-bicama","vr-banheiro"],slug:"varanda-acessivel"},
+ {n:"Suíte Vista Mar",a:"Térreo ou piso superior",c:3,v:680,base:2,f:["vm-quarto","vm-rede","vm-tv","vm-pia","vm-banheiro"],slug:"dupla-vista-mar"},
+ {n:"Suíte Varanda Reservada",a:"Térreo ou piso superior",c:4,v:590,base:2,f:["vr-quarto","vr-rede","vr-bicama","vr-banheiro"],slug:"varanda-acessivel"},
  {n:"Suíte Panorâmica",a:"Piso superior",c:4,v:650,base:2,f:["g-suite-panoramica"]},
  {n:"Suíte Vista Piscina",a:"Térreo ou piso superior",c:3,v:620,base:2,f:["g-suite-vista-piscina"]},
  {n:"Suíte Tripla",a:"Térreo ou piso superior · 3 camas de solteiro",c:3,v:800,base:3,f:["g-suite-tripla"]},
@@ -2607,7 +2607,7 @@ function renderSuites(){var cs=SITE.categorias||[],porSlug={};cs.forEach(functio
   $("#t-suites").innerHTML=GUIA_SUITES.map(function(g){var fs=g.f.map(function(x){return NV(x)});var id=g.slug&&porSlug[g.slug];
     var li=[mT(g.a),g.base?mT(g.base===3?"Tarifa para 3 pessoas":"Tarifa para 2 pessoas"):mT("Tarifa da suíte inteira"),g.base===2||g.base===0?mT("Pessoa adicional: R$ 120 por diária"):""].filter(Boolean);
     return'<article class="cartao-s"><div class="fotos" data-fotos>'+fs.map(function(f,k){return ph(f,g.n,k===0?"on":"")}).join("")+'<span class="cap">'+mT("Até")+' '+g.c+' '+mT("pessoas")+'</span>'+(fs.length>1?'<div class="pts">'+fs.map(function(f,k){return'<button class="'+(k===0?"on":"")+'" data-k="'+k+'" aria-label="Foto '+(k+1)+'"></button>'}).join("")+'</div>':"")+'</div>'+
-    '<div class="corpo"><h3>'+esc(mT(g.n))+'</h3><ul>'+li.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul><div class="pe"><div class="preco"><small>'+mT("por diária")+'</small><b>'+brl(g.v)+'</b></div><button class="btn" '+(id?'data-suite="'+id+'"':"data-reservar")+'>'+mT("Reservar")+'</button></div></div></article>'}).join("");
+    '<div class="corpo"><h3>'+esc(mT(g.n))+'</h3><ul>'+li.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul><div class="pe"><div class="preco"><small>'+mT("diária a partir de")+'</small><b>'+brl(g.v)+'</b></div><button class="btn" '+(id?'data-suite="'+id+'"':"data-reservar")+'>'+mT("Reservar")+'</button></div></div></article>'}).join("");
   $$("#t-suites [data-fotos]").forEach(function(box){var l=$$(".ph",box),b=$$(".pts button",box),i=0;var vai=function(n){l[i].classList.remove("on");if(b[i])b[i].classList.remove("on");i=(n+l.length)%l.length;l[i].classList.add("on");if(b[i])b[i].classList.add("on")};
     box.addEventListener("click",function(e){var k=e.target.closest("[data-k]");if(k){vai(+k.dataset.k);return}vai(i+1)})});
   desliza("t-suites");
