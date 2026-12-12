@@ -2027,18 +2027,16 @@ html:not(.carregou) .abertura .wrap,html:not(.carregou) .abertura .barra,html:no
 .sv-bar span{min-width:64px;text-align:center;font-size:14px;font-weight:700;color:var(--muted)}
 @media (min-width:861px){.sv-c{flex-basis:calc((100% - 28px)/3)}.sv-tr{margin:16px 0 0;padding:4px 0 12px;scroll-padding:0}.sv-c{scroll-snap-align:start}}
 
-/* Como chegar: dicas como placas grandes e coloridas, com o número em destaque */
-.vg2{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
-.vg2 li{position:relative;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:6px!important;padding:16px!important;border-radius:22px!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:hidden;min-height:150px}
-.vg2 li::after{content:"";position:absolute;right:-22px;bottom:-22px;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.12)}
-.vg2 .t1{background:#B4542D;color:#FFF3EA}.vg2 .t2{background:#274851;color:#EAF6F4}.vg2 .t3{background:#4BE3B4;color:#0B3B45}.vg2 .t4{background:#F2C26B;color:#4A2E0C}
-.vg2 .ic-l{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2)!important;color:inherit!important}
-.vg2 .ic-l svg{width:18px;height:18px}
-.vg2 .vg-n{margin:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%}.vg2 li,.vg2 .vg-t{text-align:left!important;width:100%}
-.vg2 .vg-n b{font-family:var(--serif,Georgia,serif)!important;font-weight:400!important;font-size:clamp(32px,9vw,44px)!important;line-height:1!important;letter-spacing:-.02em;display:block!important}
-.vg2 .vg-n em{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.8;margin-top:4px}
-.vg2 .vg-t{margin:auto 0 0;font-size:13px;line-height:1.35;opacity:.92}
-.vg2 .vg-t strong{display:block;font-size:13.5px}.vg2 .vg-t{position:relative;z-index:1}
+/* Como chegar: dicas compactas na paleta do site (branco, oceano e menta), com o número em destaque */
+.vg2{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+.vg2 li{position:relative;display:grid!important;grid-template-columns:auto 1fr;grid-template-areas:"ic n" "t t";align-items:center!important;gap:4px 10px!important;padding:12px!important;border-radius:16px!important;background:#fff!important;border:1px solid rgba(11,59,69,.08)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;min-height:0;text-align:left!important;box-shadow:0 10px 24px -20px rgba(11,59,69,.5)}
+.vg2 .ic-l{grid-area:ic;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#E2F3F4!important;color:#0A97B4!important}
+.vg2 .ic-l svg{width:17px;height:17px}
+.vg2 .vg-n{grid-area:n;margin:0;display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
+.vg2 .vg-n b{font-family:inherit!important;font-weight:800!important;font-size:17px!important;line-height:1.1!important;color:#274851;display:block!important}
+.vg2 .vg-n em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0A97B4}
+.vg2 .vg-t{grid-area:t;margin:4px 0 0;font-size:12.5px;line-height:1.35;color:var(--muted);text-align:left!important}
+.vg2 .vg-t strong{display:none}
 @media (max-width:860px){.vg2{grid-template-columns:1fr 1fr!important}}
 /* janela do pedido do restaurante: para hoje, refeição, horário e pessoas sem quebrar */
 #mesa .m-hoje{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:0 0 14px;border-radius:14px;background:#274851;color:#fff}
