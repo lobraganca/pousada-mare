@@ -26,6 +26,7 @@
   var D = {
 
     /* redesenho: um dia, piscina, acessibilidade, reserva de mesa */
+    "Noite de paella à beira-mar": ["Noche de paella frente al mar", "Paella night by the sea"],
     "Buffet de frutas da estação, bolos, pães e quitutes, servido de frente para o mar. À tarde, o chá da tarde é cortesia para os hóspedes.": ["Buffet de frutas de temporada, pasteles, panes y bocadillos, servido frente al mar. Por la tarde, la merienda es cortesía para los huéspedes.", "A buffet of seasonal fruit, cakes, breads and snacks, served facing the sea. In the afternoon, tea is complimentary for guests."],
     "Cortesia para os hóspedes": ["Cortesía para los huéspedes", "Complimentary for guests"],
     "Mesa do café com bolos e frutas": ["Mesa del café con pasteles y frutas", "Café table with cakes and fruit"],
