@@ -506,6 +506,7 @@
     "A Maré foi pensada para que todos circulem com autonomia: quem usa cadeira de rodas, quem anda com apoio, quem viaja com avós ou com carrinho de bebê.": ["Maré fue pensada para que todos circulen con autonomía: en silla de ruedas, con apoyo, con abuelos o con cochecito de bebé.", "Maré was designed so everyone gets around on their own: wheelchair users, people who walk with support, families with grandparents or strollers."],
     "Com varanda reservada, ar-condicionado e frigobar.": ["Con terraza privada, aire acondicionado y frigobar.", "With a private porch, air conditioning and minibar."],
     "Banheiro adaptado": ["Baño adaptado", "Adapted bathroom"],
+    "Rio, mangue e mar": ["Río, manglar y mar", "River, mangrove and sea"], "O rio corre entre o mangue até encontrar o mar.": ["El río corre entre el manglar hasta encontrarse con el mar.", "The river winds through the mangrove to meet the sea."],
     "Moqueca e um bom vinho": ["Moqueca y un buen vino", "Moqueca and a good wine"],
     "Valor para 1 a 5 pessoas a partir de": ["Precio para 1 a 5 personas desde", "Price for 1 to 5 guests from"],
     "De frente para o mar, com vista": ["Frente al mar, con vista", "Right on the sea, with an"], "exclusiva": ["exclusiva", "exclusive view"], "e sem escadas. Até 5 pessoas.": ["y sin escaleras. Hasta 5 personas.", "and no stairs. Up to 5 people."],
