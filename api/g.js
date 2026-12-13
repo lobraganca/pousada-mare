@@ -151,6 +151,38 @@ const ACOES = {
     if (b.novo_link) await q(`delete from config where chave = 'equipe_token'`);
     return { ok: true };
   }],
+  // ---- Escala e folgas da equipe (pessoas ficam em config.escala_pessoas; dias na tabela escala) ----
+  escala_get: [T, async (b) => {
+    await garanteColunas();
+    const ini = isData(b.ini) ? b.ini : hoje(), fim = isData(b.fim) ? b.fim : ini;
+    const [p, itens] = await Promise.all([
+      q1(`select valor from config where chave = 'escala_pessoas'`),
+      q(`select pessoa, dia, turno, obs from escala where dia between $1::date and $2::date and $2::date - $1::date <= 62`, [ini, fim]),
+    ]);
+    return { pessoas: p ? p.valor : null, itens };
+  }],
+  escala_pessoas_salvar: [DR, async (b) => {
+    const ps = (Array.isArray(b.pessoas) ? b.pessoas : []).slice(0, 40).map((x, i) => ({ id: int(x.id || i + 1, 1), nome: txt(x.nome, 40), funcao: txt(x.funcao, 40) })).filter((x) => x.nome);
+    await q(`insert into config(chave, valor) values ('escala_pessoas', $1::jsonb) on conflict (chave) do update set valor = excluded.valor, atualizado_em = now()`, [JSON.stringify(ps)]);
+    return { ok: true };
+  }],
+  escala_set: [DR, async (b) => {
+    await garanteColunas();
+    const dias = (Array.isArray(b.dias) ? b.dias : [b.dia]).filter(isData).slice(0, 62), p = int(b.pessoa, 1);
+    for (const d of dias) {
+      if (!b.turno) await q(`delete from escala where pessoa = $1 and dia = $2`, [p, d]);
+      else await q(`insert into escala(pessoa, dia, turno, obs) values ($1,$2,$3,$4) on conflict (pessoa, dia) do update set turno = excluded.turno, obs = excluded.obs`,
+        [p, d, umDe(b.turno, ["manha", "tarde", "noite", "integral", "folga", "ferias", "atestado"]), txt(b.obs, 120)]);
+    }
+    return { ok: true };
+  }],
+  escala_copiar: [DR, async (b) => {
+    await garanteColunas();
+    const de = data(b.de), para = data(b.para);
+    await q(`insert into escala(pessoa, dia, turno, obs) select pessoa, dia + ($2::date - $1::date), turno, obs from escala where dia between $1::date and $1::date + 6
+             on conflict (pessoa, dia) do update set turno = excluded.turno, obs = excluded.obs`, [de, para]);
+    return { ok: true };
+  }],
   // ---- Lista de espera: quem queria datas lotadas; o sistema mostra quando abre vaga ----
   espera_lista: [DR, async (b) => {
     const todos = b.todos === true;

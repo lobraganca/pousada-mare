@@ -244,7 +244,8 @@ export default async function handler(req, res) {
            and upper(o.periodo) >= $1::date and lower(o.periodo) <= coalesce($2::date, $1::date + 62)
          order by lower(o.periodo), o.quarto_id`, [ini, fim]);
       res.setHeader("Cache-Control", "no-store");
-      return responde(res, 200, { equipes: eq ? eq.valor : null, quartos, itens, limpeza: await listaLimpeza() });
+      const [ep, esc] = await Promise.all([q1(`select valor from config where chave = 'escala_pessoas'`), q(`select pessoa, dia, turno, obs from escala where dia between $1::date and $1::date + 45`, [ini]).catch(() => [])]);
+      return responde(res, 200, { equipes: eq ? eq.valor : null, quartos, itens, limpeza: await listaLimpeza(), escala: { pessoas: ep ? ep.valor : [], itens: esc } });
     }
     if (req.method === "GET" && a === "faq") {
       const [itens, cfg] = await Promise.all([

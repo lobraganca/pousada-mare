@@ -72,12 +72,15 @@ button,input,select{font:inherit;color:inherit}
 .ob{margin:0;background:#F4F0FF;border-radius:8px;padding:6px 9px;font-size:13.5px}.qd{color:var(--txt2);font-size:11.5px}
 .bt{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:4px}.bt button{border:1.5px solid var(--linha);background:#fff;border-radius:12px;padding:11px 4px;font-weight:800;font-size:13.5px;cursor:pointer}
 .bt button.on{background:var(--mar);border-color:var(--mar);color:#fff}.bt button:disabled{opacity:.5}
+.esc{overflow-x:auto;background:#fff;border-radius:14px;padding:8px}.esc table{border-collapse:separate;border-spacing:3px;min-width:900px}
+.esc th{font-size:12px;font-weight:700;color:var(--txt2);text-transform:capitalize}.esc th small{display:block;font-weight:500}.esc tbody th{text-align:left;position:sticky;left:0;background:#fff;padding-right:8px;font-size:14px;color:var(--txt);white-space:nowrap}
+.esc th.hj,.esc td.hj{background:#E2F3F4;border-radius:8px}.esc td{height:38px;min-width:58px;text-align:center}.esc td span{display:block;color:#fff;border-radius:8px;padding:8px 2px;font-size:12px;font-weight:800}
 @media (max-width:1100px){.grade{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){
   .grade{grid-template-columns:1fr}
   .cab{grid-template-columns:1fr;gap:4px;text-align:center}.cab img{margin:auto}
   .cafe{grid-template-columns:1fr}.cafe .via+.via{display:none}
-  .topo img{height:28px}.atual{margin-left:0;width:100%}
+  .topo img{height:28px}.abas{order:3;width:100%;overflow-x:auto}.abas button{flex:1;padding:8px 10px;white-space:nowrap}.imp{padding:8px 12px;font-size:13px}.atual{margin-left:0;width:100%}
 }
 @media print{
   @page{size:A4 landscape;margin:8mm}
@@ -98,7 +101,7 @@ button,input,select{font:inherit;color:inherit}
 <body>
 <div class="topo">
   <img src="/img/logo-mare.svg" alt="Pousada Maré">
-  <div class="abas" id="abas"><button data-v="suites">Suítes hoje</button><button data-v="limpeza">Cronograma</button><button data-v="cafe">Café da manhã</button></div>
+  <div class="abas" id="abas"><button data-v="suites">Suítes</button><button data-v="limpeza">Cronograma</button><button data-v="cafe">Café</button><button data-v="escala">Escala</button></div>
   <span class="sp"></span>
   <button class="imp" id="imp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimir ou salvar PDF</button>
 </div>
@@ -106,7 +109,7 @@ button,input,select{font:inherit;color:inherit}
 <script>
 (function(){
 "use strict";
-var P=new URLSearchParams(location.search),TK=P.get("t")||"",V=["cafe","suites"].indexOf(P.get("v"))>=0?P.get("v"):"limpeza";
+var P=new URLSearchParams(location.search),TK=P.get("t")||"",V=["cafe","suites","escala"].indexOf(P.get("v"))>=0?P.get("v"):"limpeza";
 var hoje=function(){var d=new Date(Date.now()-3*3600e3);return d.toISOString().slice(0,10)};
 var add=function(s,n){var d=new Date(s+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
 var dias=function(a,b){return Math.round((Date.parse(b+"T12:00:00Z")-Date.parse(a+"T12:00:00Z"))/864e5)};
@@ -195,11 +198,20 @@ function suites(){
     if(st==="manutencao"){obs=prompt("O que precisa de manutenção em "+nomeQ(+b.dataset.q)+"?");if(obs===null)return;if(obs.trim().length<3){alert("Escreva o problema, por favor.");return}}
     b.disabled=true;envStatus({t:TK,quarto_id:+b.dataset.q,status:st,obs:obs,nome:e.nome}).then(recarrega).catch(function(x){b.disabled=false;alert(x.message)})}});
 }
+var TURNO={manha:["Manhã","#0A97B4"],tarde:["Tarde","#E8743B"],noite:["Noite","#4B3F9E"],integral:["Integral","#0B3B45"],folga:["Folga","#1E9E6A"],ferias:["Férias","#9C6ADE"],atestado:["Atestado","#B3261E"]};
+function escala(){
+  var e=S.dados.escala||{pessoas:[],itens:[]},hj=hoje(),M={};e.itens.forEach(function(x){M[x.pessoa+"|"+String(x.dia).slice(0,10)]=x});
+  if(!e.pessoas||!e.pessoas.length){$("#app").innerHTML='<div class="msg">A escala ainda não foi montada na gestão.</div>';return}
+  var ds=[];for(var i=0;i<14;i++)ds.push(add(hj,i));
+  $("#app").innerHTML='<div class="ctrl"><span class="atual" style="margin-left:0">Próximos 14 dias · atualizado agora</span></div><div class="esc"><table><thead><tr><th></th>'+ds.map(function(d){return'<th'+(d===hj?' class="hj"':'')+'>'+["dom","seg","ter","qua","qui","sex","sáb"][new Date(d+"T12:00:00Z").getUTCDay()]+'<small>'+dCurto(d)+'</small></th>'}).join("")+'</tr></thead><tbody>'+
+    e.pessoas.map(function(p){return'<tr><th>'+esc(p.nome)+'<small>'+esc(p.funcao||"")+'</small></th>'+ds.map(function(d){var x=M[p.id+"|"+d],t=x&&TURNO[x.turno];return'<td'+(d===hj?' class="hj"':'')+'>'+(t?'<span style="background:'+t[1]+'" title="'+esc(x.obs||"")+'">'+t[0]+(x.obs?' *':'')+'</span>':'')+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div><p class="dica">* tem observação: toque para ver. Dúvidas sobre a escala, fale com a recepção.</p>';
+  document.querySelectorAll(".esc span[title]").forEach(function(s){if(s.title)s.onclick=function(){alert(s.title)}});
+}
 function url(){var q=new URLSearchParams({t:TK,v:V});if(V!=="cafe"){q.set("p",S.pes);q.set("m",S.mes)}else q.set("d",S.dia);try{history.replaceState(null,"","?"+q)}catch(e){}}
 function recarrega(){
   url();document.querySelectorAll("#abas button").forEach(function(b){b.classList.toggle("on",b.dataset.v===V)});document.body.className="v-"+V;
-  var ini=V==="limpeza"?add(S.mes+"-01",-40):V==="suites"?add(hoje(),-40):add(S.dia,-40),fim=V==="limpeza"?add(add(S.mes+"-01",32).slice(0,8)+"01",-1):V==="suites"?add(hoje(),1):add(S.dia,1);
-  return busca(ini,fim).then(function(d){S.dados=d;(V==="limpeza"?limpeza:V==="suites"?suites:cafe)()}).catch(function(e){$("#app").innerHTML='<div class="msg">'+esc(e.message)+'</div>'});
+  var ini=V==="limpeza"?add(S.mes+"-01",-40):V==="suites"||V==="escala"?add(hoje(),-40):add(S.dia,-40),fim=V==="limpeza"?add(add(S.mes+"-01",32).slice(0,8)+"01",-1):V==="suites"?add(hoje(),1):V==="escala"?add(hoje(),14):add(S.dia,1);
+  return busca(ini,fim).then(function(d){S.dados=d;(V==="limpeza"?limpeza:V==="suites"?suites:V==="escala"?escala:cafe)()}).catch(function(e){$("#app").innerHTML='<div class="msg">'+esc(e.message)+'</div>'});
 }
 document.querySelectorAll("#abas button").forEach(function(b){b.onclick=function(){V=b.dataset.v;recarrega()}});
 $("#imp").onclick=function(){var st=document.getElementById("pg");if(!st){st=document.createElement("style");st.id="pg";document.head.appendChild(st)}st.textContent="@page{size:A4 "+(V==="cafe"?"landscape":"landscape")+";margin:8mm}";window.print()};

@@ -961,6 +961,17 @@ button.md-c{cursor:pointer}button.md-c:hover{border-color:var(--agua,#0A97B4);ba
 .es-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.card.es{margin:0}.es-h{display:flex;justify-content:space-between;align-items:center;gap:8px}.es-h b{font-size:16px}
 .card.es.vaga{border-left:4px solid #1E9E6A}.es-v{margin-top:8px;font-size:13.5px;font-weight:700}.card.es.vaga .es-v{color:#0E7A57}
 .stk{display:flex;height:10px;border-radius:999px;overflow:hidden;margin-top:12px;gap:2px}.stk i{display:block;height:100%}.hb-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.ec-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.nav-s{display:flex;align-items:center;gap:8px}.nav-s b{min-width:150px;text-align:center}
+.ec-hj{margin-bottom:12px}.ec-c{padding:12px}.ec-t{border-collapse:separate;border-spacing:4px;width:100%;min-width:640px}
+.ec-t thead th{font-size:12.5px;font-weight:700;text-transform:capitalize;color:var(--txt2);padding:4px}.ec-t thead th small{display:block;font-weight:500}.ec-t th.hj{color:var(--agua,#0A97B4)}
+.ec-t tbody th{text-align:left;padding:4px 8px;white-space:nowrap;position:sticky;left:0;background:#fff;z-index:1}.ec-t tbody th b{display:block;font-size:14px}.ec-t tbody th small{font-weight:500;color:var(--txt3,#7b8b8e);font-size:11.5px}
+.ec-t td{padding:0}.ec-b{width:100%;min-height:44px;border-radius:10px;border:1.5px dashed #D3DEDD;background:#fff;cursor:pointer;font:inherit;font-weight:700;font-size:12.5px;position:relative;color:var(--txt3,#7b8b8e)}
+.ec-b.on{border:0;background:var(--c);color:#fff}.ec-b .s{display:none}.ec-b:disabled{cursor:default}.ec-t td.hj .ec-b:not(.on){border-color:var(--agua,#0A97B4)}.ec-b .ob{position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:#fff}
+.ec-leg{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12px;color:var(--txt2)}.ec-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.ec-op{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ec-op button{border:2px solid var(--c,#ccc);background:#fff;color:var(--c,#555);border-radius:12px;padding:11px 4px;font:inherit;font-weight:800;cursor:pointer}.ec-op button.on{background:var(--c);color:#fff}.ec-op .lp{--c:#8A9A9D}
+@media (max-width:700px){.ec-t{min-width:0;border-spacing:2px}.ec-b .l{display:none}.ec-b .s{display:inline}.ec-b{min-height:40px}.ec-t tbody th{padding:4px 4px}.ec-t tbody th b{font-size:13px}.ec-op{grid-template-columns:repeat(2,1fr)}}
+body:has(#modal.on) .tk-av{opacity:0!important;pointer-events:none!important}
+@media (max-width:700px){.ec-c{padding:8px 6px}.ec-t{table-layout:fixed}.ec-t thead th:first-child,.ec-t tbody th{width:74px;max-width:74px}.ec-t tbody th b{overflow:hidden;text-overflow:ellipsis}.ec-t tbody th small{display:block;white-space:normal;line-height:1.2}.ec-t thead th{font-size:11px;padding:2px}.ec-bar .nav-s b{min-width:0;font-size:14px}}
 </style>
 </head>
 <body>
@@ -1071,7 +1082,7 @@ function tenta(p,okMsg){return p.then(function(r){if(okMsg)toast(okMsg);return r
 var S={u:null,boot:null,tab:"hoje",mapIni:hojeStr().slice(0,8)+"01",mapDias:31,mapDia:hojeStr(),mapBusca:"",mapFiltro:"todas"};
 var P=function(){return S.u?S.u.papel:""};
 var podeDR=function(){return P()==="dono"||P()==="recepcao"};
-var TABS=[["hoje","Hoje","*"],["mapa","Mapa","mapa"],["reservas","Reservas","reservas"],["leads","Pré-reservas","leads"],["contatos","Contatos","contatos"],["espera","Lista de espera","leads"],["site","Visitas do site","relatorios"],["consumo","Bar & consumo","consumo"],["tarefas","Tarefas","tarefas"],["equipe","Limpeza e café","tarefas"],["relatorios","Relatórios","relatorios"],["caixa","Caixa","caixa"],["duvidas","Dúvidas do site","duvidas"],["ajustes","Ajustes","ajustes"]];
+var TABS=[["hoje","Hoje","*"],["mapa","Mapa","mapa"],["reservas","Reservas","reservas"],["leads","Pré-reservas","leads"],["contatos","Contatos","contatos"],["espera","Lista de espera","leads"],["site","Visitas do site","relatorios"],["consumo","Bar & consumo","consumo"],["tarefas","Tarefas","tarefas"],["equipe","Limpeza e café","tarefas"],["escala","Escala e folgas","*"],["relatorios","Relatórios","relatorios"],["caixa","Caixa","caixa"],["duvidas","Dúvidas do site","duvidas"],["ajustes","Ajustes","ajustes"]];
 var AREAS=[["mapa","Mapa de quartos","ver o mapa, mover reservas e bloquear quartos"],["reservas","Reservas","criar, editar, check-in e check-out"],["leads","Pré-reservas do site","pedidos que chegam pelo site"],["contatos","Contatos de clientes","nome e WhatsApp de quem pediu reserva, mesa ou casamento pelo site"],["consumo","Bar: lançar pedidos","lançar o que o hóspede pediu"],["pagamentos","Valores e pagamentos","ver contas, receber pagamentos, cancelar lançamentos"],["tarefas","Tarefas","ver e concluir as próprias tarefas"],["tarefas_gerir","Distribuir tarefas","criar tarefas para a equipe e ver as de todos"],["relatorios","Relatórios","faturamento e ocupação"],["caixa","Caixa","entradas, saídas e saldo do dinheiro da pousada"],["ajustes","Ajustes","preços, temporadas, site, quartos e cardápio"],["duvidas","Dúvidas do site","ver o que procuram no site e cadastrar respostas"]];
 var AREAS_PADRAO={recepcao:["mapa","reservas","leads","contatos","consumo","pagamentos","tarefas","tarefas_gerir"],equipe:["consumo","tarefas"]};
 function minhasAreas(){var u=(S.boot&&S.boot.usuario)||S.u||{};if(u.papel==="dono")return AREAS.map(function(a){return a[0]});return u.areas&&u.areas.length?u.areas:(AREAS_PADRAO[u.papel]||[])}
@@ -1079,8 +1090,8 @@ function pode(a){return P()==="dono"||minhasAreas().indexOf(a)>=0}
 function permitido(r){return r==="*"||(r==="tarefas"?pode("tarefas")||pode("tarefas_gerir"):pode(r))}
 
 /* Menu enxuto: 5 grupos; cada grupo tem subabas no topo da tela */
-var GRUPOS=[["hoje","Hoje",["hoje","tarefas","equipe"]],["reservas","Reservas",["mapa","reservas","leads","espera","contatos"]],["consumo","Bar",["consumo"]],["dinheiro","Dinheiro",["caixa","relatorios","site"]],["ajustes","Ajustes",["ajustes","duvidas"]]];
-var SUBN={espera:"Lista de espera",hoje:"Hoje",tarefas:"Tarefas",equipe:"Limpeza e café",mapa:"Mapa",reservas:"Lista",leads:"Pedidos do site",contatos:"Contatos",site:"Site",consumo:"Bar",caixa:"Caixa",relatorios:"Relatórios",ajustes:"Ajustes",duvidas:"Dúvidas do site"};
+var GRUPOS=[["hoje","Hoje",["hoje","tarefas","equipe","escala"]],["reservas","Reservas",["mapa","reservas","leads","espera","contatos"]],["consumo","Bar",["consumo"]],["dinheiro","Dinheiro",["caixa","relatorios","site"]],["ajustes","Ajustes",["ajustes","duvidas"]]];
+var SUBN={escala:"Escala",espera:"Lista de espera",hoje:"Hoje",tarefas:"Tarefas",equipe:"Limpeza e café",mapa:"Mapa",reservas:"Lista",leads:"Pedidos do site",contatos:"Contatos",site:"Site",consumo:"Bar",caixa:"Caixa",relatorios:"Relatórios",ajustes:"Ajustes",duvidas:"Dúvidas do site"};
 function tabOk(id){var tt=TABS.filter(function(x){return x[0]===id})[0];return !!tt&&permitido(tt[2])}
 function grupoDe(id){return GRUPOS.filter(function(g){return g[2].indexOf(id)>=0})[0]}
 function membros(g){return g[2].filter(tabOk)}
@@ -1841,6 +1852,44 @@ VIEWS.contatos=function(){
       var csv="﻿"+lin.map(function(x){return x.map(function(v){return'"'+String(v==null?"":v).replace(/"/g,'""')+'"'}).join(";")}).join("\r\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="contatos-pousada-mare.csv";a.click()};
   }).catch(function(e){$("#cl").innerHTML='<div class="empty">'+esc(e.message)+'</div>'});
 };
+/* =================== ESCALA E FOLGAS =================== */
+var TURNOS=[["manha","Manhã","M","#0A97B4"],["tarde","Tarde","T","#E8743B"],["noite","Noite","N","#4B3F9E"],["integral","Integral","I","#0B3B45"],["folga","Folga","F","#1E9E6A"],["ferias","Férias","Fé","#9C6ADE"],["atestado","Atestado","At","#B3261E"]];
+var TURNO={};TURNOS.forEach(function(t){TURNO[t[0]]=t});
+function segunda(d){var w=new Date(d+"T12:00:00Z").getUTCDay();return add(d,-((w+6)%7))}
+function escalaPadrao(){var ps=[],id=1;((S.boot.config.limpeza_equipes)||[{nome:"Marília"},{nome:"Jeizy"}]).forEach(function(e){if(e.nome&&e.nome!=="Sem responsável")ps.push({id:id++,nome:e.nome,funcao:"Camareira"})});
+  (S.boot.usuarios||[]).forEach(function(u){if(u.papel!=="dono")ps.push({id:id++,nome:String(u.nome).split(" ")[0],funcao:u.papel==="recepcao"?"Recepção":"Equipe"})});return ps}
+VIEWS.escala=function(){
+  S._esc=S._esc||segunda(hojeStr());var ini=S._esc,fim=add(ini,6),H=hojeStr(),ed=pode("reservas")||P()==="dono";
+  V.innerHTML=topo("Escala e folgas",ed?'<button class="btn sec" id="ec-p">Pessoas</button>':"")+'<div class="ec-bar"><div class="nav-s"><button class="btn sec sm" id="ec-a" aria-label="Semana anterior">'+ic("l",16)+'</button><b>'+fd(ini,{day:"2-digit",month:"short"})+' – '+fd(fim,{day:"2-digit",month:"short"})+'</b><button class="btn sec sm" id="ec-d" aria-label="Próxima semana">'+ic("r",16)+'</button>'+(ini!==segunda(H)?'<button class="btn ghost sm" id="ec-h">Esta semana</button>':"")+'</div>'+(ed?'<button class="btn ghost sm" id="ec-c">Copiar a semana anterior</button>':"")+'</div><div id="ec-o"><div class="card empty">Carregando…</div></div>';
+  $("#ec-a").onclick=function(){S._esc=add(ini,-7);VIEWS.escala()};$("#ec-d").onclick=function(){S._esc=add(ini,7);VIEWS.escala()};if($("#ec-h"))$("#ec-h").onclick=function(){S._esc=segunda(H);VIEWS.escala()};
+  if($("#ec-c"))$("#ec-c").onclick=function(){confirma("Copiar a semana anterior?","Os turnos de "+fd(add(ini,-7),{day:"2-digit",month:"2-digit"})+" a "+fd(add(ini,-1),{day:"2-digit",month:"2-digit"})+" são repetidos nesta semana. O que já estiver marcado aqui é substituído.","Copiar").then(function(v){if(v)tenta(G("escala_copiar",{de:add(ini,-7),para:ini}),"Semana copiada ✓").then(VIEWS.escala)})};
+  G("escala_get",{ini:ini,fim:fim}).then(function(r){
+    var ps=r.pessoas&&r.pessoas.length?r.pessoas:escalaPadrao(),M={};if(!(r.pessoas&&r.pessoas.length)&&ed)G("escala_pessoas_salvar",{pessoas:ps}).catch(function(){});r.itens.forEach(function(e){M[e.pessoa+"|"+String(e.dia).slice(0,10)]=e});
+    if($("#ec-p"))$("#ec-p").onclick=function(){editaPessoas(ps)};
+    var ds=[];for(var i=0;i<7;i++)ds.push(add(ini,i));
+    var hj=ps.map(function(p){var e=M[p.id+"|"+H];return e&&["manha","tarde","noite","integral"].indexOf(e.turno)>=0?esc(p.nome)+" ("+TURNO[e.turno][1].toLowerCase()+")":null}).filter(Boolean);
+    var h=(ini<=H&&H<=fim?'<div class="card ec-hj"><b>Trabalham hoje:</b> '+(hj.length?hj.join(", "):'<span class="muted">ninguém escalado ainda</span>')+'</div>':"");
+    var avisos=[];
+    h+='<div class="card ec-c"><div class="scroll-x"><table class="ec-t"><thead><tr><th>Equipe</th>'+ds.map(function(d){return'<th class="'+(d===H?"hj":"")+'">'+["dom","seg","ter","qua","qui","sex","sáb"][new Date(d+"T12:00:00Z").getUTCDay()]+'<small>'+d.slice(8)+'/'+d.slice(5,7)+'</small></th>'}).join("")+'</tr></thead><tbody>'+
+      ps.map(function(p){var fol=0,trab=0;var cel=ds.map(function(d){var e=M[p.id+"|"+d],t=e&&TURNO[e.turno];if(e&&e.turno==="folga")fol++;if(e&&["manha","tarde","noite","integral"].indexOf(e.turno)>=0)trab++;
+          return'<td class="'+(d===H?"hj":"")+'"><button class="ec-b'+(t?" on":"")+'" '+(ed?'data-ep="'+p.id+'" data-ed="'+d+'"':"disabled")+(t?' style="--c:'+t[3]+'"':"")+' title="'+(e&&e.obs?esc(e.obs):"")+'">'+(t?'<span class="l">'+t[1]+'</span><span class="s">'+t[2]+'</span>':'<span class="v">+</span>')+(e&&e.obs?'<i class="ob"></i>':"")+'</button></td>'}).join("");
+        if(trab>=6&&fol===0)avisos.push(p.nome);
+        return'<tr><th><b>'+esc(p.nome)+'</b><small>'+esc(p.funcao||"")+' · '+fol+(fol===1?" folga":" folgas")+'</small></th>'+cel+'</tr>'}).join("")+'</tbody></table></div><div class="ec-leg">'+TURNOS.map(function(t){return'<span><i style="background:'+t[3]+'"></i>'+t[1]+'</span>'}).join("")+'</div></div>';
+    if(avisos.length)h='<div class="card" style="border-left:4px solid #E0A100"><b>⚠️ Sem folga nesta semana:</b> '+avisos.map(esc).join(", ")+'. A lei pede um descanso semanal de 24 horas.</div>'+h;
+    if(!ed)h+='<p class="tiny muted">Só a recepção e o dono alteram a escala.</p>';
+    $("#ec-o").innerHTML=h;
+    $$("[data-ep]").forEach(function(b){b.onclick=function(){var pid=+b.dataset.ep,d=b.dataset.ed,e=M[pid+"|"+d]||{},p=ps.filter(function(x){return x.id===pid})[0];
+      modal('<h3>'+esc(p.nome)+' · '+fd(d,{weekday:"long",day:"2-digit",month:"2-digit"})+'</h3><div class="ec-op">'+TURNOS.map(function(t){return'<button class="'+(e.turno===t[0]?"on":"")+'" data-t="'+t[0]+'" style="--c:'+t[3]+'">'+t[1]+'</button>'}).join("")+'<button data-t="" class="lp">Limpar</button></div><label class="f" style="margin-top:12px">Observação (opcional)<input id="ec-ob" maxlength="120" value="'+esc(e.obs||"")+'" placeholder="Ex.: troca com a Jeizy; entra às 10h"></label><label class="ck" style="margin-top:10px;display:flex;gap:8px;align-items:center"><input type="checkbox" id="ec-sm"> Aplicar de '+fd(d,{weekday:"short"})+' até domingo</label><div class="acts"><button class="btn sec" id="ec-x">Fechar</button></div>');
+      $("#ec-x").onclick=fechaModal;
+      $$(".ec-op button").forEach(function(o){o.onclick=function(){var dias=[d];if($("#ec-sm").checked)for(var x=add(d,1);x<=fim;x=add(x,1))dias.push(x);tenta(G("escala_set",{pessoa:pid,dias:dias,turno:o.dataset.t,obs:$("#ec-ob").value.trim()}),"Escala salva ✓").then(function(){fechaModal();VIEWS.escala()})}})}});
+  }).catch(function(e){$("#ec-o").innerHTML='<div class="card empty">'+esc(e.message)+'</div>'});
+};
+function editaPessoas(ps){var l=ps.map(function(p){return{id:p.id,nome:p.nome,funcao:p.funcao||""}});
+  var desenha=function(){$("#pp-l").innerHTML=l.map(function(p,i){return'<div class="row" style="gap:8px;align-items:end"><label class="f" style="flex:2">Nome<input data-i="'+i+'" data-k="nome" value="'+esc(p.nome)+'" maxlength="40"></label><label class="f" style="flex:2">Função<input data-i="'+i+'" data-k="funcao" value="'+esc(p.funcao)+'" maxlength="40" placeholder="Camareira, cozinha…"></label><button class="btn ghost sm" data-rm="'+i+'" aria-label="Remover">✕</button></div>'}).join("");
+    $$("#pp-l input").forEach(function(x){x.oninput=function(){l[+x.dataset.i][x.dataset.k]=x.value}});$$("[data-rm]").forEach(function(x){x.onclick=function(){l.splice(+x.dataset.rm,1);desenha()}})};
+  modal('<h3>Pessoas da escala</h3><p class="tiny muted" style="margin:-6px 0 10px">Inclua quem trabalha na pousada, mesmo sem acesso à gestão.</p><div id="pp-l" class="grid" style="gap:8px"></div><button class="btn ghost sm" id="pp-a" style="margin-top:8px">+ Pessoa</button><div class="acts"><button class="btn sec" id="pp-n">Cancelar</button><button class="btn agua" id="pp-s">Salvar</button></div>');desenha();
+  $("#pp-a").onclick=function(){l.push({id:l.reduce(function(m,x){return Math.max(m,x.id)},0)+1,nome:"",funcao:""});desenha();var ii=$$("#pp-l input[data-k=nome]");ii[ii.length-1].focus()};
+  $("#pp-n").onclick=fechaModal;$("#pp-s").onclick=function(){tenta(G("escala_pessoas_salvar",{pessoas:l.filter(function(x){return x.nome.trim()})}),"Salvo ✓").then(function(){fechaModal();VIEWS.escala()})}}
 /* =================== LISTA DE ESPERA =================== */
 var ESP_ST={aguardando:"Aguardando",avisado:"Avisado",reservou:"Reservou",desistiu:"Desistiu"};
 VIEWS.espera=function(){

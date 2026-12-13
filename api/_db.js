@@ -54,6 +54,16 @@ const COLUNAS = [
 ];
 // Tabelas novas, criadas sozinhas na primeira vez
 const TABELAS = {
+  escala: [
+    `create table if not exists escala (
+  id serial primary key,
+  pessoa int not null,
+  dia date not null,
+  turno text not null check (turno in ('manha','tarde','noite','integral','folga','ferias','atestado')),
+  obs text not null default '',
+  unique (pessoa, dia)
+)`,
+  ],
   lista_espera: [
     `create table if not exists lista_espera (
   id serial primary key,
