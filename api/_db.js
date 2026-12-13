@@ -41,6 +41,7 @@ const COLUNAS = [
   ["quartos", "limpeza_por", "text not null default ''"],
   ["quartos", "limpeza_em", "timestamptz"],
   ["reservas", "conta_token", "text"],
+  ["usuarios", "link_token", "text"],
   ["hospedes", "preferencias", "text not null default ''"],
   ["hospedes", "alerta", "text not null default ''"],
   ["hospedes", "alerta_nivel", "text not null default ''"],

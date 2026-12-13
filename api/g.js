@@ -31,7 +31,7 @@ const AREA_DE = {
   config_salvar: ["ajustes"], quarto_salvar: ["ajustes"], categoria_salvar: ["ajustes"], video_salvar: ["ajustes"], video_del: ["ajustes"], produto_salvar: ["ajustes"],
   precos_mes: ["ajustes"], precos_salvar: ["ajustes"],
   channex_info: ["ajustes"], channex_listas: ["ajustes"], channex_mapa_salvar: ["ajustes"], channex_enviar: ["ajustes"], channex_puxar: ["ajustes"],
-  equipe_info: ["mapa", "reservas", "tarefas"], equipe_salvar: ["mapa", "reservas"], camas_salvar: ["mapa", "reservas", "tarefas"], restricoes_salvar: ["reservas", "mapa"], hospede_perfil: ["reservas"], espera_lista: ["leads", "reservas"], espera_salvar: ["leads", "reservas"], espera_status: ["leads", "reservas"], quarto_limpeza: ["mapa", "tarefas", "reservas"],
+  equipe_info: ["mapa", "reservas", "tarefas"], equipe_salvar: ["mapa", "reservas"], camas_salvar: ["mapa", "reservas", "tarefas"], restricoes_salvar: ["reservas", "mapa"], hospede_perfil: ["reservas"], garcom_lista: ["pagamentos"], garcom_salvar: ["pagamentos"], espera_lista: ["leads", "reservas"], espera_salvar: ["leads", "reservas"], espera_status: ["leads", "reservas"], quarto_limpeza: ["mapa", "tarefas", "reservas"],
   faq_painel: ["duvidas"], faq_salvar: ["duvidas"], faq_del: ["duvidas"], faq_termo: ["duvidas"],
 };
 export const areasDe = (u) => u.papel === "dono" ? AREAS.slice() : (Array.isArray(u.areas) && u.areas.length ? u.areas.filter((x) => AREAS.includes(x)) : (AREAS_PADRAO[u.papel] || []));
@@ -828,6 +828,32 @@ const ACOES = {
     return { ok: true };
   }],
 
+  // Links do garçom: um acesso só ao Bar (lançar consumo na conta do hóspede), sem senha
+  garcom_lista: [DR, async () => {
+    await garanteColunas();
+    return { itens: await q(`select id, nome, link_token, ativo from usuarios where papel = 'equipe' and areas = array['consumo']::text[] and link_token is not null order by nome`) };
+  }],
+  garcom_salvar: [DR, async (b, u) => {
+    await garanteColunas();
+    const tk = crypto.randomBytes(24).toString("base64url");
+    if (b.id) {
+      const id = int(b.id, 1);
+      const g = await q1(`select id from usuarios where id = $1 and papel = 'equipe' and areas = array['consumo']::text[]`, [id]);
+      if (!g) throw Object.assign(new Error("Garçom não encontrado."), { status: 404 });
+      if (b.remover) { await q(`update usuarios set ativo = false, link_token = null where id = $1`, [id], u.id); await q(`delete from sessoes where usuario_id = $1`, [id]); return { ok: true }; }
+      if (b.nome) await q(`update usuarios set nome = $2 where id = $1`, [id, txt(b.nome, 80)], u.id);
+      if (b.novo_link) { await q(`update usuarios set link_token = $2 where id = $1`, [id, tk], u.id); await q(`delete from sessoes where usuario_id = $1`, [id]); }
+      return { ok: true };
+    }
+    const nome = txt(b.nome, 80);
+    if (nome.length < 2) throw Object.assign(new Error("Escreva o nome do garçom."), { status: 400 });
+    const base = "garcom-" + nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 24);
+    let login = base, n = 1;
+    while (await q1(`select 1 from usuarios where login = $1`, [login])) login = `${base}-${++n}`;
+    await q(`insert into usuarios(nome, login, senha_hash, papel, areas, link_token) values ($1,$2,$3,'equipe',array['consumo']::text[],$4)`,
+      [nome, login, hashSenha(crypto.randomBytes(18).toString("base64url") + "a1"), tk], u.id);
+    return { ok: true };
+  }],
   usuario_salvar: [D, async (b, u) => {
     const login = txt(b.login, 40).toLowerCase(), papel = umDe(b.papel, ["dono", "recepcao", "equipe"]);
     if (!/^[a-z0-9._-]{3,40}$/.test(login)) throw Object.assign(new Error("Login: use 3 a 40 letras minúsculas, números, ponto ou traço."), { status: 400 });

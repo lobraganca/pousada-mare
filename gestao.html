@@ -981,6 +981,9 @@ body:has(#modal.on) .tk-av{opacity:0!important;pointer-events:none!important}
 .av-l{display:flex;flex-direction:column}.av-t{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px solid #EEF2F1;cursor:pointer;font-size:14.5px}
 .av-t input{position:absolute;opacity:0;pointer-events:none}.av-t i{flex:none;width:44px;height:26px;border-radius:999px;background:#D3DEDD;position:relative;transition:.2s}.av-t i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .av-t input:checked+i{background:#0A97B4}.av-t input:checked+i::after{left:21px}.av-t input:focus-visible+i{outline:2px solid #0A97B4;outline-offset:2px}
+body.modo-garcom #nav,body.modo-garcom #bnav,body.modo-garcom .subt,body.modo-garcom #demo-bar{display:none!important}
+body.modo-garcom #app{grid-template-columns:1fr!important;background:var(--bg)!important}body.modo-garcom main{padding:18px 16px 40px;max-width:1100px;margin:0 auto;width:100%}
+.gc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--mar);color:#fff;border-radius:18px;padding:12px 16px;margin-bottom:14px}.gc-top b{font-size:16px}.gc-top small{display:block;opacity:.8}.gc-top button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1120,7 +1123,8 @@ $("#lgf").addEventListener("submit",function(e){e.preventDefault();$("#lg-msg").
   api("/api/auth",{acao:"login",login:$("#lg-u").value.trim(),senha:$("#lg-p").value}).then(function(r){$("#lg-p").value="";$("#lg-msg").textContent="";inicia(r.usuario)}).catch(function(e){if(e.status===503&&!/pousadamarecumuru\.com\.br$/.test(location.hostname)&&!DEMO){var u=$("#lg-u").value.trim(),pw=$("#lg-p").value;var sc=document.createElement("script");sc.src="demo.js";sc.onload=function(){DEMO=true;api("/api/auth",{acao:"login",login:u,senha:pw}).then(function(r){$("#lg-p").value="";$("#lg-msg").textContent="";inicia(r.usuario)}).catch(function(x){$("#lg-msg").innerHTML="Demonstração: entre com <b>dono</b>, <b>brenda</b> ou <b>jaci</b> e a senha <b>mare2026</b>."})};document.head.appendChild(sc);return}$("#lg-msg").textContent=e.message})});
 $("#sair").onclick=function(){api("/api/auth",{acao:"logout"}).finally(function(){S.u=null;mostraLogin()})};
 $("#demo-reset").onclick=function(){confirma("Recomeçar a demonstração?","Tudo o que foi feito aqui é apagado e os dados de exemplo voltam.","Recomeçar","danger").then(function(v){if(v){MareDemo.reset();location.reload()}})};
-function inicia(u){S.u=u;G("boot").then(function(b){S.boot=b;$("#login").classList.add("hide");$("#app").classList.remove("hide");$("#demo-bar").classList.toggle("hide",!DEMO);
+function modoGarcom(){return S.u&&S.u.papel==="equipe"&&minhasAreas().join()==="consumo"}
+function inicia(u){S.u=u;G("boot").then(function(b){S.boot=b;document.body.classList.toggle("modo-garcom",modoGarcom());if(modoGarcom())location.hash="consumo";$("#login").classList.add("hide");$("#app").classList.remove("hide");$("#demo-bar").classList.toggle("hide",!DEMO);
   var h=(location.hash||"").slice(1);var t=TABS.filter(function(x){return x[0]===h&&permitido(x[2])})[0];S.tab=t?h:"hoje";renderNav();VIEWS[S.tab]();contaLeads();avisoTarefas();avisoNovas()})}
 /* ---- aviso de tarefas novas para a equipe ---- */
 function avisoTarefas(){
@@ -1211,12 +1215,18 @@ function avisoNovas(){
 }
 function contaLeads(){if(!pode("leads"))return;G("leads",{filtro:"abertos"}).then(function(r){S.nLeads=r.itens.filter(function(l){return l.status==="novo"}).length;renderNav()}).catch(function(){})}
 function boot(){
+  // Link direto do garçom: /gestao?g=CÓDIGO → entra sem senha, só no Bar
+  var gm=location.search.match(/[?&]g=([A-Za-z0-9_-]{20,64})/),GT=gm?gm[1]:"";
+  if(GT){try{history.replaceState(null,"",location.pathname+location.search.replace(/([?&])g=[^&]*&?/,"$1").replace(/[?&]$/,"")+"#consumo")}catch(e){}}
+  var porLink=function(viaDemo){if(!GT)return null;return viaDemo?Promise.resolve().then(function(){return MareDemo.auth({acao:"link",t:GT}).usuario}):fetch("/api/auth",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({acao:"link",t:GT})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.erro||"Link inválido.");return j.usuario})})};
+  var falhaLink=function(e){mostraLogin();$("#lg-msg").textContent=e.message||"Este link não vale mais. Peça o link novo à recepção."};
   var prod=/pousadamarecumuru\.com\.br$/.test(location.hostname);
   // Fora do domínio da pousada, a gestão é só demonstração (dados de exemplo no navegador).
   var soDemo=!prod&&!/[?&]real=1/.test(location.search);
+  if(GT&&!soDemo){porLink(false).then(inicia).catch(falhaLink);return}
   (soDemo?Promise.reject(new Error("demo")):fetch("/api/auth",{credentials:"same-origin"}).then(function(r){var ct=r.headers.get("content-type")||"";if(ct.indexOf("json")<0)throw new Error("sem api");return r.json().then(function(j){if(r.ok)inicia(j.usuario);else if(r.status===503&&!prod)throw new Error("sem banco");else mostraLogin()})}))
   .catch(function(){if(prod){document.body.innerHTML='<p style="padding:40px;font-family:sans-serif">Não foi possível falar com o servidor. Verifique a internet e recarregue a página.</p>';return}
-    var s=document.createElement("script");s.src="demo.js";s.onload=function(){DEMO=true;try{inicia(MareDemo.auth().usuario)}catch(e){mostraLogin();$("#lg-msg").innerHTML="Demonstração: entre com <b>dono</b>, <b>brenda</b> ou <b>jaci</b> e a senha <b>mare2026</b>."}};document.head.appendChild(s)});
+    var s=document.createElement("script");s.src="demo.js";s.onload=function(){DEMO=true;if(GT){porLink(true).then(inicia).catch(falhaLink);return}try{inicia(MareDemo.auth().usuario)}catch(e){mostraLogin();$("#lg-msg").innerHTML="Demonstração: entre com <b>dono</b>, <b>brenda</b> ou <b>jaci</b> e a senha <b>mare2026</b>."}};document.head.appendChild(s)});
 }
 
 /* =================== Painel lateral & modal =================== */
@@ -2104,13 +2114,27 @@ function formFaq(f,falta){
 }
 
 /* =================== BAR, RESTAURANTE E CONSUMO =================== */
+/* Links dos garçons: cada um abre direto no Bar, sem senha, e lança na conta do hóspede */
+function linksGarcom(){
+  G("garcom_lista",{}).then(function(r){var base=location.origin+(/\.html$/.test(location.pathname)?"/gestao.html":"/gestao")+"?g=";
+    modal('<h3>🧑‍🍳 Links dos garçons</h3><p class="tiny muted" style="margin:-6px 0 12px">Cada garçom recebe um link que abre só a tela do Bar. Ele escolhe a suíte, toca nos itens e o pedido entra na conta do hóspede. Não vê valores de outras áreas nem dados das reservas.</p>'+
+      (r.itens.length?'<div class="list">'+r.itens.map(function(g){var l=base+g.link_token;return'<div class="li" style="flex-wrap:wrap;gap:8px"><div class="m"><b>'+esc(g.nome)+'</b><small class="tiny muted" style="word-break:break-all">'+esc(l)+'</small></div><div class="msg-bt"><button class="btn sm agua" data-gw="'+esc(l)+'" data-gn="'+esc(g.nome)+'">'+ic("wa",14)+'Enviar</button><button class="btn sm sec" data-gc="'+esc(l)+'">Copiar</button><button class="btn sm ghost" data-gt="'+g.id+'">Trocar link</button><button class="btn sm ghost" data-gx="'+g.id+'" style="color:var(--err)">Remover</button></div></div>'}).join("")+'</div>':'<div class="empty" style="padding:14px 0">Nenhum garçom ainda.</div>')+
+      '<form id="gc-f" class="row" style="margin-top:12px;gap:8px;align-items:end"><label class="f" style="flex:1">Novo garçom<input name="nome" required minlength="2" maxlength="80" placeholder="Nome"></label><button class="btn agua" style="flex:0 0 auto">+ Criar link</button></form><div class="acts"><button class="btn sec" id="gc-x">Fechar</button></div>');
+    $("#gc-x").onclick=fechaModal;
+    $("#gc-f").onsubmit=function(e){e.preventDefault();tenta(G("garcom_salvar",{nome:this.nome.value.trim()}),"Link criado ✓").then(linksGarcom)};
+    $$("[data-gc]").forEach(function(b){b.onclick=function(){var u=b.dataset.gc;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){toast("Link copiado ✓")},function(){prompt("Copie o link:",u)})}});
+    $$("[data-gw]").forEach(function(b){b.onclick=function(){window.open("https://wa.me/?text="+encodeURIComponent("Oi, "+b.dataset.gn.split(" ")[0]+"! Este é o seu link do Bar da Pousada Maré. Abra no celular e salve na tela de início. Ele abre direto na tela de pedidos, e tudo o que você lançar vai para a conta do hóspede:\n"+b.dataset.gw),"_blank","noopener")}});
+    $$("[data-gt]").forEach(function(b){b.onclick=function(){confirma("Trocar o link?","O link antigo para de funcionar na hora. Depois mande o novo para o garçom.","Trocar").then(function(v){if(v)tenta(G("garcom_salvar",{id:+b.dataset.gt,novo_link:true}),"Link novo criado ✓").then(linksGarcom)})}});
+    $$("[data-gx]").forEach(function(b){b.onclick=function(){confirma("Remover este garçom?","O link dele para de funcionar. Os lançamentos que ele fez continuam nas contas.","Remover","danger").then(function(v){if(v)tenta(G("garcom_salvar",{id:+b.dataset.gx,remover:true}),"Removido").then(linksGarcom)})}});
+  }).catch(function(e){toast(e.message,true)})}
 VIEWS.consumo=function(){
   var tipos=[["bar","Bar"],["restaurante","Restaurante"],["produto","Produtos"],["servico","Serviços"]];S._pt=S._pt||"bar";S.cart=S.cart||[];S.posH=S.posH||"";S._pvAb=false;
-  V.innerHTML=topo("Bar",(pode("pagamentos")?'<button class="btn agua" id="pv-contas">'+ic("reservas",16)+'Contas e pagamentos</button>':"")+(P()==="dono"?'<button class="btn sec" id="ed-prod">Editar cardápio</button>':""))+
+  V.innerHTML=(modoGarcom()?'<div class="gc-top"><div><b>Olá, '+esc(primeiroNome(S.u.nome))+'!</b><small>Lance o pedido e ele vai direto para a conta do hóspede.</small></div><button data-ac2="sair">Sair</button></div>':topo("Bar",(pode("pagamentos")?'<button class="btn sec" id="pv-gar">🧑‍🍳 Links dos garçons</button><button class="btn agua" id="pv-contas">'+ic("reservas",16)+'Contas e pagamentos</button>':"")+(P()==="dono"?'<button class="btn sec" id="ed-prod">Editar cardápio</button>':"")))+
   '<section class="pv-p"><h4><span>1</span>Para quem é o pedido?</h4><div class="pv-q" id="pos-h"><div class="empty">Carregando quartos…</div></div><div id="pv-quem"></div><div id="pv-conta"></div></section>'+
   '<section class="pv-p"><h4><span>2</span>Toque no que foi pedido</h4><div class="pv-bar"><div class="seg" id="pos-t">'+tipos.map(function(t){return'<button data-t="'+t[0]+'">'+t[1]+'</button>'}).join("")+'</div><input id="pos-q" type="search" placeholder="Buscar item"></div><div class="prods" id="pos-p"></div><button class="btn ghost sm" id="pos-av" style="margin-top:10px">+ Item fora do cardápio</button></section>'+
   '<div class="pv-res" id="pv-res"><div class="pv-l" id="pos-c"></div><div class="pv-f"><button type="button" class="pv-i" id="pv-ver"><b id="pv-n">Nenhum item</b><span id="pv-t">Escolha o quarto e os itens</span></button><button class="btn sec" id="pos-x">Limpar</button><button class="btn agua" id="pos-ok">Lançar</button></div></div>'+
   (pode("pagamentos")?'<details class="card pv-hj"><summary>Lançamentos do dia</summary><div style="margin:12px 0"><input type="date" id="cs-d" value="'+hojeStr()+'" style="max-width:190px"></div><div id="cs-l"></div></details>':"");
+  if($("#pv-gar"))$("#pv-gar").onclick=linksGarcom;
   var prods=S.boot.produtos.filter(function(p){return p.ativo}),hosp=[];
   var nomeH=function(){var h=hosp.filter(function(x){return x.k===S.posH})[0];return h?h.q:""};
   var dct=function(){var c=$("#pv-conta");if(!c)return;c.innerHTML=S.posH&&pode("pagamentos")&&S.posH.split(":")[0]?'<button type="button" class="btn sec pv-vc" id="pv-vc">'+ic("reservas",16)+'Ver consumo e pagar · '+esc(nomeH())+'</button>':"";if($("#pv-vc"))$("#pv-vc").onclick=verConta};

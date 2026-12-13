@@ -42,6 +42,18 @@ export default async function handler(req, res) {
       return responde(res, 200, { usuario: { id: u.id, nome: u.nome, login: u.login, papel: u.papel } });
     }
 
+    // Link direto (ex.: garçom): entra sem senha, só com as áreas daquele usuário
+    if (b.acao === "link") {
+      const t = String(b.t || "");
+      if (!/^[A-Za-z0-9_-]{24,64}$/.test(t)) return responde(res, 401, { erro: "Link inválido." });
+      const chave = `link:${ipDe(req)}`;
+      if ((await contaLimite(chave)) >= 20) return responde(res, 429, { erro: "Muitas tentativas. Espere 15 minutos." });
+      const u = await q1(`select id, nome, login, papel, areas from usuarios where link_token = $1 and ativo`, [t]).catch(() => null);
+      if (!u) { await limite(chave, 20, 900); return responde(res, 401, { erro: "Este link não vale mais. Peça o link novo à recepção." }); }
+      await criaSessao(res, u.id, req);
+      return responde(res, 200, { usuario: { id: u.id, nome: u.nome, login: u.login, papel: u.papel, areas: u.areas } });
+    }
+
     if (b.acao === "logout") {
       await encerraSessao(req); apagaCookie(res);
       return responde(res, 200, { ok: true });
