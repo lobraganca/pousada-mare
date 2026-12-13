@@ -207,6 +207,20 @@ export default async function handler(req, res) {
       res.setHeader("Cache-Control", "no-store");
       return responde(res, 200, { reserva: r, quartos, lancamentos: lanc, pagamentos: pags, config: Object.fromEntries(cfg.map((x) => [x.chave, x.valor])) });
     }
+    // Site: entrar na lista de espera quando as datas estão lotadas
+    if (req.method === "POST" && a === "espera") {
+      await garanteColunas();
+      if (!(await limite(`espera:${ipDe(req)}`, 8, 3600))) return responde(res, 429, { erro: "Muitas tentativas. Aguarde alguns minutos." });
+      const b = corpo(req);
+      const nome = txt(b.nome, 120), tel = String(b.telefone || "").replace(/\D/g, "").slice(0, 15);
+      if (nome.length < 2) return responde(res, 400, { erro: "Escreva o seu nome." });
+      if (tel.length < 10) return responde(res, 400, { erro: "Informe o WhatsApp com DDD." });
+      if (!isData(b.checkin) || !isData(b.checkout) || b.checkout <= b.checkin || b.checkin < hoje()) return responde(res, 400, { erro: "Datas inválidas." });
+      const ad = Math.min(Math.max(parseInt(b.adultos, 10) || 2, 1), 40), cr = Math.min(Math.max(parseInt(b.criancas, 10) || 0, 0), 40);
+      const ja = await q1(`select id from lista_espera where telefone = $1 and checkin = $2 and checkout = $3 and status in ('aguardando','avisado')`, [tel, b.checkin, b.checkout]);
+      if (!ja) await q(`insert into lista_espera(nome, telefone, checkin, checkout, adultos, criancas, origem) values ($1,$2,$3,$4,$5,$6,'site')`, [nome, tel, b.checkin, b.checkout, ad, cr]);
+      return responde(res, 200, { ok: true });
+    }
     // Camareira marca a situação da suíte pelo link da equipe
     if (req.method === "POST" && a === "equipe_status") {
       await garanteColunas();

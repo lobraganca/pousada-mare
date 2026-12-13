@@ -54,6 +54,24 @@ const COLUNAS = [
 ];
 // Tabelas novas, criadas sozinhas na primeira vez
 const TABELAS = {
+  lista_espera: [
+    `create table if not exists lista_espera (
+  id serial primary key,
+  nome text not null check (length(nome) between 2 and 120),
+  telefone text not null default '' check (telefone ~ '^[0-9]{0,15}$'),
+  checkin date not null,
+  checkout date not null check (checkout > checkin),
+  adultos int not null default 2 check (adultos between 1 and 40),
+  criancas int not null default 0 check (criancas between 0 and 40),
+  categoria_id int,
+  obs text not null default '',
+  origem text not null default 'gestao',
+  status text not null default 'aguardando' check (status in ('aguardando','avisado','reservou','desistiu')),
+  avisado_em timestamptz,
+  criado_em timestamptz not null default now()
+)`,
+    `create index if not exists lista_espera_st on lista_espera(status, checkin)`,
+  ],
   eventos: [
     `create table if not exists eventos (
   id bigserial primary key,

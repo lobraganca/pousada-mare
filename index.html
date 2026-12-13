@@ -2384,6 +2384,7 @@ html,body{overflow-x:clip}
 header nav a{white-space:nowrap}
 @media (min-width:861px) and (max-width:1180px){header nav{gap:2px!important}header nav a{padding:8px 9px!important;font-size:13.5px!important}header .lang,header .idiomas{transform:scale(.92)}header .marca img{width:96px!important;height:auto}}
 @media (min-width:861px) and (max-width:960px){header nav a[href="#mare"],header nav a[href="#celebre"]{display:none}}
+.esp{margin-top:8px}.esp-f{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.esp-f input{flex:1 1 160px;min-width:0;padding:11px 14px;border-radius:12px;border:1.5px solid rgba(11,59,69,.18);font:inherit;background:#fff}.esp-f .btn{flex:0 0 auto}
 </style>
 <script>setTimeout(function(){document.documentElement.classList.add("carregou")},3000);/* aba reaberta da memória do celular: carrega a versão atual */addEventListener("pageshow",function(e){if(e.persisted)location.reload()});var _sai=0;document.addEventListener("visibilitychange",function(){if(document.hidden)_sai=Date.now();else if(_sai&&Date.now()-_sai>30*60e3&&!document.querySelector(".on#reserva,.on#mesa"))location.reload()})</script>
 </head>
@@ -3332,8 +3333,8 @@ function desenha(){
       var cats=(SITE.categorias||[]).slice().sort(function(a,b){return(livres(a)>0?0:1)-(livres(b)>0?0:1)});
       cats.forEach(function(c){if((R.sel[c.id]||0)>livres(c)){if(livres(c)>0)R.sel[c.id]=livres(c);else delete R.sel[c.id]}});
       var capLivre=cats.reduce(function(s,c){return s+livres(c)*c.capacidade},0),pess=R.adultos+R.criancas;
-      if(!d.fechado&&capLivre===0)h+='<div class="aviso">Todas as suítes já estão reservadas nessas datas. <button class="link" id="out-d">Escolher outras datas</button></div>';
-      else if(!d.fechado&&capLivre<pess)h+='<div class="aviso">Nessas datas, as suítes livres acomodam até '+capLivre+(capLivre>1?" pessoas":" pessoa")+'. <button class="link" id="out-d">Escolher outras datas</button></div>';
+      if(!d.fechado&&capLivre===0)h+='<div class="aviso">Todas as suítes já estão reservadas nessas datas. <button class="link" id="out-d">Escolher outras datas</button>'+'<div class="esp" id="esp"><button class="link" id="esp-b">Entrar na lista de espera</button><span class="esp-s"> e avisamos se abrir vaga.</span></div>'+'</div>';
+      else if(!d.fechado&&capLivre<pess)h+='<div class="aviso">Nessas datas, as suítes livres acomodam até '+capLivre+(capLivre>1?" pessoas":" pessoa")+'. <button class="link" id="out-d">Escolher outras datas</button>'+'<div class="esp" id="esp"><button class="link" id="esp-b">Entrar na lista de espera</button><span class="esp-s"> e avisamos se abrir vaga.</span></div>'+'</div>';
       // Modo simples: cada cartão já mostra o total da estadia para o grupo inteiro; um toque escolhe.
       var opc=function(c){var q=Math.ceil(pess/c.capacidade),lv=livres(c);if(q>lv)return null;var a=R.adultos,k=R.criancas,tot=0;for(var i=0;i<q;i++){var vagas=q-i,pa=Math.ceil(a/vagas),pk=Math.min(k,c.capacidade-pa);if(i===q-1)pk=k;a-=pa;k-=pk;tot+=precoQ(c.id,pa+pk)}return{q:q,tot:tot}};
       var selCats=Object.keys(R.sel),simples=!R.mix&&selCats.length<=1&&(!selCats.length||(opc(cat(selCats[0]))||{}).q===R.sel[selCats[0]]);
@@ -3354,6 +3355,11 @@ function desenha(){
       if($("#mix-x"))$("#mix-x").onclick=function(){R.mix=false;R.sel={};R.dist=[];desenha()};
       if($("#aj-min"))$("#aj-min").onclick=function(){R.checkout=add(R.checkin,d.min_noites);desenha()};
       if($("#out-d"))$("#out-d").onclick=function(){R.sel={};R.dist=[];passo=1;desenha()};
+      if($("#esp-b"))$("#esp-b").onclick=function(){var w=$("#esp");w.innerHTML='<form id="esp-f" class="esp-f"><input name="nome" required minlength="2" maxlength="120" placeholder="Seu nome" autocomplete="name"><input name="tel" required inputmode="tel" maxlength="20" placeholder="WhatsApp com DDD" autocomplete="tel"><button class="btn">Entrar na lista</button></form><small>Avisamos pelo WhatsApp se abrir vaga para '+R.adultos+(R.criancas?" + "+R.criancas:"")+(R.adultos+R.criancas>1?" pessoas":" pessoa")+' nessas datas.</small>';w.querySelector("input").focus();
+        $("#esp-f").onsubmit=function(ev){ev.preventDefault();var f=this,body={nome:f.nome.value.trim(),telefone:f.tel.value,checkin:R.checkin,checkout:R.checkout,adultos:R.adultos,criancas:R.criancas},bt=f.querySelector("button");bt.disabled=true;
+          var ok=function(){w.innerHTML='<b>Pronto! Você está na lista de espera.</b> Se abrir vaga, avisamos pelo WhatsApp.'},er=function(m){bt.disabled=false;alert(m||"Não foi possível agora. Tente de novo.")};
+          if(MODO==="demo"){try{MareDemo.espera(body);ok()}catch(e){er(e.message)}return}
+          fetch("/api/public?a=espera",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.erro);ok()})}).catch(function(e){er(e.message)})}};
       var sel=qsel().length,falta=R.adultos+R.criancas-cap();
       if(sel&&falta>0&&!simples)b.insertAdjacentHTML("beforeend",'<div class="aviso">Essas suítes acomodam '+cap()+' pessoas e vocês são '+(R.adultos+R.criancas)+'. Escolha mais uma.</div>');
       if(sel&&falta<=0&&!simples)b.insertAdjacentHTML("beforeend",'<h4 class="serif" style="font-size:22px;margin:26px 0 4px">Quem fica em cada suíte</h4>'+R.dist.map(function(x,i){var c=cat(x.cid);return'<div class="quem"><h5><span>'+esc(c.nome)+'</span><span>'+brl(precoQ(x.cid,x.a+x.c))+'</span></h5><div class="lin"><div>Adultos '+stp("a"+i,x.a,0,c.capacidade-x.c)+'</div><div>Crianças '+stp("k"+i,x.c,0,c.capacidade-x.a)+'</div></div></div>'}).join(""));

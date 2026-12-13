@@ -29,7 +29,7 @@ const AREA_DE = {
   config_salvar: ["ajustes"], quarto_salvar: ["ajustes"], categoria_salvar: ["ajustes"], video_salvar: ["ajustes"], video_del: ["ajustes"], produto_salvar: ["ajustes"],
   precos_mes: ["ajustes"], precos_salvar: ["ajustes"],
   channex_info: ["ajustes"], channex_listas: ["ajustes"], channex_mapa_salvar: ["ajustes"], channex_enviar: ["ajustes"], channex_puxar: ["ajustes"],
-  equipe_info: ["mapa", "reservas", "tarefas"], equipe_salvar: ["mapa", "reservas"], camas_salvar: ["mapa", "reservas", "tarefas"], restricoes_salvar: ["reservas", "mapa"], hospede_perfil: ["reservas"], quarto_limpeza: ["mapa", "tarefas", "reservas"],
+  equipe_info: ["mapa", "reservas", "tarefas"], equipe_salvar: ["mapa", "reservas"], camas_salvar: ["mapa", "reservas", "tarefas"], restricoes_salvar: ["reservas", "mapa"], hospede_perfil: ["reservas"], espera_lista: ["leads", "reservas"], espera_salvar: ["leads", "reservas"], espera_status: ["leads", "reservas"], quarto_limpeza: ["mapa", "tarefas", "reservas"],
   faq_painel: ["duvidas"], faq_salvar: ["duvidas"], faq_del: ["duvidas"], faq_termo: ["duvidas"],
 };
 export const areasDe = (u) => u.papel === "dono" ? AREAS.slice() : (Array.isArray(u.areas) && u.areas.length ? u.areas.filter((x) => AREAS.includes(x)) : (AREAS_PADRAO[u.papel] || []));
@@ -149,6 +149,30 @@ const ACOES = {
     const eq = (Array.isArray(b.equipes) ? b.equipes : []).slice(0, 6).map((e) => ({ nome: txt(e.nome, 40), quartos: (Array.isArray(e.quartos) ? e.quartos : []).map(Number).filter(Boolean).slice(0, 60) })).filter((e) => e.nome);
     await q(`insert into config(chave, valor) values ('limpeza_equipes', $1::jsonb) on conflict (chave) do update set valor = excluded.valor, atualizado_em = now()`, [JSON.stringify(eq)]);
     if (b.novo_link) await q(`delete from config where chave = 'equipe_token'`);
+    return { ok: true };
+  }],
+  // ---- Lista de espera: quem queria datas lotadas; o sistema mostra quando abre vaga ----
+  espera_lista: [DR, async (b) => {
+    const todos = b.todos === true;
+    const itens = await q(`select e.*, c.nome categoria,
+            (select count(*) from quartos q where q.ativo and (e.categoria_id is null or q.categoria_id = e.categoria_id)
+               and not exists (select 1 from ocupacoes x where x.quarto_id = q.id and x.ativo and x.periodo && daterange(e.checkin, e.checkout)))::int livres,
+            (select coalesce(sum(c2.capacidade), 0) from quartos q join categorias c2 on c2.id = q.categoria_id where q.ativo and (e.categoria_id is null or q.categoria_id = e.categoria_id)
+               and not exists (select 1 from ocupacoes x where x.quarto_id = q.id and x.ativo and x.periodo && daterange(e.checkin, e.checkout)))::int cap_livre
+         from lista_espera e left join categorias c on c.id = e.categoria_id where e.checkout >= current_date and ($1 or e.status in ('aguardando','avisado')) order by e.checkin, e.id`, [todos]);
+    return { itens: itens.map((x) => Object.assign(x, { vaga: x.cap_livre >= x.adultos + x.criancas && x.livres > 0 })) };
+  }],
+  espera_salvar: [DR, async (b) => {
+    const v = [txt(b.nome, 120), String(b.telefone || "").replace(/\D/g, "").slice(0, 15), data(b.checkin), data(b.checkout), int(b.adultos, 1, 40), int(b.criancas || 0, 0, 40), b.categoria_id ? int(b.categoria_id, 1) : null, txt(b.obs, 400)];
+    if (v[0].length < 2) throw Object.assign(new Error("Escreva o nome."), { status: 400 });
+    if (v[3] <= v[2]) throw Object.assign(new Error("A saída precisa ser depois da chegada."), { status: 400 });
+    if (b.id) await q(`update lista_espera set nome=$2, telefone=$3, checkin=$4, checkout=$5, adultos=$6, criancas=$7, categoria_id=$8, obs=$9 where id=$1`, [int(b.id, 1), ...v]);
+    else await q(`insert into lista_espera(nome, telefone, checkin, checkout, adultos, criancas, categoria_id, obs) values ($1,$2,$3,$4,$5,$6,$7,$8)`, v);
+    return { ok: true };
+  }],
+  espera_status: [DR, async (b) => {
+    const st = umDe(b.status, ["aguardando", "avisado", "reservou", "desistiu"], "aguardando");
+    await q(`update lista_espera set status = $2, avisado_em = case when $2 = 'avisado' then now() else avisado_em end where id = $1`, [int(b.id, 1), st]);
     return { ok: true };
   }],
   quarto_limpeza: [T, async (b, u) => marcaLimpeza(b.id, b.status, b.obs, u.nome, u.id)],
@@ -360,7 +384,13 @@ const ACOES = {
           where r.criado_em > now() - interval '3 days' and r.criado_por is distinct from $1 and r.status not in ('cancelada','no_show')
           order by r.criado_em desc limit 20`, [u.id]),
     ]);
-    return { leads, reservas };
+    const espera = await q(`select e.*, c.nome categoria,
+            (select count(*) from quartos q where q.ativo and (e.categoria_id is null or q.categoria_id = e.categoria_id)
+               and not exists (select 1 from ocupacoes x where x.quarto_id = q.id and x.ativo and x.periodo && daterange(e.checkin, e.checkout)))::int livres,
+            (select coalesce(sum(c2.capacidade), 0) from quartos q join categorias c2 on c2.id = q.categoria_id where q.ativo and (e.categoria_id is null or q.categoria_id = e.categoria_id)
+               and not exists (select 1 from ocupacoes x where x.quarto_id = q.id and x.ativo and x.periodo && daterange(e.checkin, e.checkout)))::int cap_livre
+         from lista_espera e left join categorias c on c.id = e.categoria_id where e.status = 'aguardando' and e.checkin >= current_date`).then((l) => l.filter((x) => x.cap_livre >= x.adultos + x.criancas && x.livres > 0)).catch(() => []);
+    return { leads, reservas, espera };
   }],
   leads: [DR, async (b) => {
     const f = umDe(b.filtro, ["abertos", "enviados", "abandonados", "todos", "arquivados"], "abertos");
