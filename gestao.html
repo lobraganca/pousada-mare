@@ -954,6 +954,10 @@ button.md-c{cursor:pointer}button.md-c:hover{border-color:var(--agua,#0A97B4);ba
 .mrow:not(.catrow)>.rn b{flex:none;overflow:visible}
 @media (max-width:899px){.mrow:not(.catrow)>.rn{gap:3px;padding-right:6px}.rn .lz span{display:none}.rn .lz i{width:7px;height:7px}}
 .rn .lz{flex:0 1 auto;min-width:10px;font-family:var(--sans,inherit);font-size:10.5px}.rn .lz span{overflow:hidden;text-overflow:ellipsis}
+.pf-cs{display:flex;flex-wrap:wrap;gap:6px}.pf-c{background:var(--areia,#F3EEE4);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600}
+.pf-c.v{background:#E2F3F4;color:#0B3B45}.pf-c.bd{background:#FFE9F0;color:#9C2152}
+.pf-p{margin:10px 0 0;font-size:14px}.pf-al{border-radius:12px;padding:9px 12px;margin-bottom:10px;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.pf-al.atencao{background:#FFF4D6;color:#6B5200}.pf-al.nao_aceitar{background:#FDECEA;color:#8C1D13}.card.pf.nao_aceitar{border-left:4px solid var(--err,#B3261E)}
 </style>
 </head>
 <body>
@@ -1409,7 +1413,7 @@ function abreReserva(id){
     var b='<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">'+stTag(r.status)+orTag(r.origem)+(r.motivo?'<span class="tag tag-mot">'+esc(motivoTxt(r.motivo))+'</span>':"")+(r.grupo_nome?'<span class="tag">👥 '+esc(r.grupo_nome)+'</span>':"")+'<span class="tag" style="background:#F1F4F4;color:var(--txt2)">#'+esc(r.codigo)+'</span></div>'+
       '<div style="font-size:19px;font-weight:800">'+esc(h.nome)+'</div>'+'<div class="muted">'+(h.telefone?'<a href="'+wa(h.telefone)+'" target="_blank" rel="noopener">'+ftel(h.telefone)+'</a>':"sem telefone")+(h.email?' · '+esc(h.email):"")+(h.cidade?' · '+esc(h.cidade):"")+'</div>'+
       '<div style="margin-top:10px;font-weight:700">'+fd(r.checkin,{weekday:"short",day:"2-digit",month:"short"})+' → '+fd(r.checkout,{weekday:"short",day:"2-digit",month:"short"})+' · '+noites+' noites · '+r.adultos+(r.adultos===1?' adulto':' adultos')+(r.criancas?' + '+r.criancas+(r.criancas===1?' criança':' crianças'):"")+'</div>'+'<div class="chips" style="margin-top:8px">'+d.quartos.map(function(q){return'<span class="tag">'+esc(q.quarto)+'</span>'}).join("")+'</div>'+(r.obs?'<div class="rp-obs">'+esc(r.obs)+'</div>':"")+(r.motivo_status?'<div class="tiny muted" style="margin-top:6px">Motivo: '+esc(r.motivo_status)+'</div>':"")+'</div>';
-    var docs="";
+    b+=perfilCard(r,h,d.anteriores||[]);var docs="";
     r.link_checkin=r.checkin_token&&(r.status==="pre"||r.status==="confirmada")?location.origin+(/\.html$/.test(location.pathname)?"/checkin.html":"/checkin")+"?t="+encodeURIComponent(r.checkin_token):"";
     if(["pre","confirmada","hospedada","finalizada"].indexOf(r.status)>=0)docs+=checkinCard(r);
     if(r.status!=="cancelada"&&r.status!=="no_show"){docs+='<div class="card rst-c'+(r.restricoes?" tem":"")+'"><h3>Alimentação <span class="sp"></span>'+(pode("reservas")||pode("mapa")?'<button class="btn sm ghost" id="r-rst">'+(r.restricoes?"Editar":"Anotar")+'</button>':"")+'</h3><p style="margin:0">'+(r.restricoes?"⚠️ "+esc(r.restricoes):'<span class="muted">Nenhuma alergia ou restrição informada.</span>')+'</p><p class="tiny muted" style="margin:6px 0 0">Aparece na lista do café da manhã. O hóspede também responde na ficha.</p></div>';docs+=fichaCard(r)}
@@ -1467,6 +1471,7 @@ function abreReserva(id){
     };
     if($("#r-ckp"))$("#r-ckp").onclick=function(){var c=$("#drawer .ck-card");if(c){c.scrollIntoView({behavior:"smooth",block:"start"});c.classList.add("pisca");setTimeout(function(){c.classList.remove("pisca")},1600)}toast("Complete a ficha de hospedagem para liberar o check-in.",true)};
     $$("[data-msg]",$("#drawer")).forEach(function(x){x.onclick=function(){if(!h.telefone&&x.dataset.msg!=="encaminhar"){toast("Esta reserva não tem WhatsApp cadastrado.",true);return}msgAbre(x.dataset.msg,r,d,function(){abreReserva(id)})}});
+    if($("#r-perf"))$("#r-perf").onclick=function(){editaPerfil(h,re)};
     if($("#r-rst"))$("#r-rst").onclick=function(){modal('<h3>Alergias e restrições alimentares</h3><p class="tiny muted" style="margin:-6px 0 10px">Diga quais e de quem. Deixe em branco se não houver.</p><textarea id="rs-t" rows="3" maxlength="300" style="width:100%" placeholder="Ex.: Ana é celíaca; Pedro tem alergia a camarão">'+esc(r.restricoes||"")+'</textarea><div class="acts"><button class="btn sec" id="rs-n">Cancelar</button><button class="btn agua" id="rs-s">Salvar</button></div>');$("#rs-n").onclick=fechaModal;$("#rs-s").onclick=function(){tenta(G("restricoes_salvar",{id:id,restricoes:$("#rs-t").value.trim()}),"Salvo ✓").then(function(){fechaModal();abreReserva(id)})}};
     if($("#fc-cp"))$("#fc-cp").onclick=function(){var ok=function(){toast("Link copiado ✓")};if(navigator.clipboard)navigator.clipboard.writeText(r.link_checkin).then(ok,function(){prompt("Copie o link:",r.link_checkin)});else prompt("Copie o link:",r.link_checkin)};
     if($("#fc-ok"))$("#fc-ok").onclick=function(){var v=$("#fc-ok").dataset.v==="1";tenta(G0("ficha_conferir",{id:id,ok:v}),v?"Ficha conferida ✓":"Desfeito").then(function(){abreReserva(id)})};
@@ -1611,6 +1616,28 @@ function mudaLimpeza(id,depois){var x=(S.limpeza||{})[id]||{limpeza:"limpa"};
   $$("[data-nlz]").forEach(function(b){b.onclick=function(){var k=b.dataset.nlz;if(k==="manutencao"){$("#lz-o").hidden=false;$("#lz-s").hidden=false;$("#lz-t").focus();$("#lz-s").onclick=function(){salva(k,$("#lz-t").value.trim())};return}salva(k)}});
 }
 document.addEventListener("click",function(e){var b=e.target.closest("[data-lz]");if(!b)return;e.stopPropagation();e.preventDefault();var id=+b.dataset.lz;mudaLimpeza(id,function(){$$('[data-lz="'+id+'"]').forEach(function(x){x.outerHTML=lzPill(id)})})},true);
+/* Perfil do hóspede: histórico, aniversário, preferências e alertas */
+function aniversario(nasc,ini,fim){if(!nasc)return null;nasc=String(nasc).slice(0,10);var md=nasc.slice(5),ano=+String(ini||hojeStr()).slice(0,4),cand=[ano-1,ano,ano+1].map(function(a){return a+"-"+md}),dur=ini&&fim?cand.filter(function(x){return x>=ini&&x<=fim})[0]:null;
+  var prox=cand.filter(function(x){return x>=hojeStr()})[0],ate=prox?dias(hojeStr(),prox):999;return{dia:fd("2000-"+md,{day:"2-digit",month:"long"}),durante:!!dur,ate:ate,idade:dur?(+dur.slice(0,4)-+nasc.slice(0,4)):null}}
+function perfilCard(r,h,ants){
+  var fe=ants.filter(function(x){return x.status==="finalizada"||x.status==="hospedada"}),n=fe.length,cont={};
+  fe.forEach(function(x){String(x.cats||"").split(", ").forEach(function(c){if(c)cont[c]=(cont[c]||0)+1})});
+  var pref=Object.keys(cont).sort(function(a,b){return cont[b]-cont[a]})[0],gasto=fe.reduce(function(s,x){return s+(+x.valor_hospedagem||0)},0),an=aniversario(h.nascimento,r.checkin,r.checkout);
+  var al=h.alerta_nivel?'<div class="pf-al '+h.alerta_nivel+'"><b>'+(h.alerta_nivel==="nao_aceitar"?"⛔ Não aceitar novas reservas":"⚠️ Atenção")+'</b>'+(h.alerta?'<span>'+esc(h.alerta)+'</span>':"")+'</div>':"";
+  var ch=[];
+  ch.push(n?'<span class="pf-c v">↺ '+(n+1)+'ª estadia</span>':'<span class="pf-c">✨ Primeira vez na Maré</span>');
+  if(n)ch.push('<span class="pf-c">Última: '+fd(fe[0].checkout,{month:"short",year:"numeric"})+'</span>');
+  if(n&&gasto)ch.push('<span class="pf-c">Já gastou '+brl(gasto)+' em hospedagem</span>');
+  if(pref)ch.push('<span class="pf-c">Costuma ficar na '+esc(pref)+'</span>');
+  if(an)ch.push('<span class="pf-c'+(an.durante?" bd":"")+'">🎂 '+(an.durante?"Faz "+an.idade+" anos durante a estadia ("+an.dia+")":"Aniversário "+an.dia+(an.ate<=30?" · daqui a "+an.ate+" dias":""))+'</span>');
+  return'<div class="card pf'+(h.alerta_nivel?" "+h.alerta_nivel:"")+'"><h3>Sobre o hóspede<span class="sp"></span>'+(pode("reservas")?'<button class="btn sm ghost" id="r-perf">Editar</button>':"")+'</h3>'+al+'<div class="pf-cs">'+ch.join("")+'</div>'+(h.preferencias?'<p class="pf-p">💙 '+esc(h.preferencias)+'</p>':'<p class="tiny muted" style="margin:8px 0 0">Anote preferências (suíte, travesseiro, bebida, datas especiais) para a próxima visita.</p>')+'</div>'}
+function editaPerfil(h,depois){
+  modal('<h3>Sobre '+esc(String(h.nome||"").split(" ")[0])+'</h3><form id="pf-f" class="grid" style="gap:10px"><label class="f">Preferências e observações<textarea name="preferencias" rows="3" maxlength="500" placeholder="Ex.: gosta da Vista Mar, travesseiro baixo, toma vinho branco, comemora bodas em março">'+esc(h.preferencias||"")+'</textarea></label>'+
+    '<label class="f">Alerta<select name="alerta_nivel"><option value="">Sem alerta</option><option value="atencao"'+(h.alerta_nivel==="atencao"?" selected":"")+'>⚠️ Atenção</option><option value="nao_aceitar"'+(h.alerta_nivel==="nao_aceitar"?" selected":"")+'>⛔ Não aceitar novas reservas</option></select></label>'+
+    '<label class="f" id="pf-am">Motivo do alerta<input name="alerta" maxlength="300" value="'+esc(h.alerta||"")+'" placeholder="Ex.: saiu sem pagar o consumo; danificou a suíte"></label><p class="tiny muted" style="margin:0">Só a equipe da pousada vê. O alerta aparece quando alguém busca este hóspede para fazer uma reserva.</p></form><div class="acts"><button class="btn sec" id="pf-n">Cancelar</button><button class="btn agua" id="pf-s">Salvar</button></div>');
+  var f=$("#pf-f"),sy=function(){$("#pf-am").hidden=!f.alerta_nivel.value};sy();f.alerta_nivel.onchange=sy;$("#pf-n").onclick=fechaModal;
+  $("#pf-s").onclick=function(){tenta(G("hospede_perfil",{id:h.id,preferencias:f.preferencias.value.trim(),alerta_nivel:f.alerta_nivel.value,alerta:f.alerta.value.trim()}),"Salvo ✓").then(function(){fechaModal();(depois||function(){})()})};
+}
 function posCheckout(id){G("reserva_get",{id:id}).then(function(d){var r=d.reserva;if(!r.hospede||!r.hospede.telefone)return;r.link_checkin="";
   modal('<h3>Check-out feito ✓</h3><p class="tiny muted" style="margin:-6px 0 12px">Envie para '+esc(r.hospede.nome)+' pelo WhatsApp:</p><div class="wa-l"><button class="wa-i" id="pc-c"><b>🧾 Extrato e recibo</b><small>link da conta, com opção de salvar em PDF</small></button><button class="wa-i" id="pc-a"><b>⭐ Pedir avaliação no Google</b><small>agradecimento com o link</small></button></div><div class="acts"><button class="btn sec" id="pc-n">Agora não</button></div>');
   $("#pc-n").onclick=fechaModal;$("#pc-c").onclick=function(){fechaModal();msgAbre("conta",r,d,function(){posCheckout(id)})};$("#pc-a").onclick=function(){fechaModal();msgAbre("avaliacao",r,d,function(){})};}).catch(function(){})}
@@ -1687,11 +1714,11 @@ function formReserva(p){
   var nm=$("#fr").nome,acT;
   nm.addEventListener("input",function(){$("#fr").hid.value="";$("#hist").textContent="";clearTimeout(acT);var v=nm.value.trim();if(v.length<3){$("#ac").classList.add("hide");return}
     acT=setTimeout(function(){G("hospede_busca",{q:v}).then(function(r){if(!r.itens.length){$("#ac").classList.add("hide");return}
-      $("#ac").innerHTML=r.itens.map(function(x,i){return'<div data-h="'+i+'"><b>'+esc(x.nome)+'</b> <span class="muted tiny">'+ftel(x.telefone||"")+(x.estadias?' · '+x.estadias+' estadia(s), última '+fd(x.ultima,{day:"2-digit",month:"2-digit",year:"2-digit"}):"")+'</span></div>'}).join("");$("#ac").classList.remove("hide");
-      $("#ac").onclick=function(e){var d=e.target.closest("[data-h]");if(!d)return;var x=r.itens[+d.dataset.h],f=$("#fr");f.nome.value=x.nome;f.hid.value=x.id;f.telefone.value=x.telefone||"";f.cidade.value=x.cidade||"";f.email.value=x.email||"";f.documento.value=x.documento||"";f.nascimento.value=String(x.nascimento||"").slice(0,10);$("#ac").classList.add("hide");if(x.estadias)$("#hist").innerHTML="↺ Hóspede recorrente: <b>"+x.estadias+" estadia(s)</b>. Última saída em "+fd(x.ultima,{day:"2-digit",month:"short",year:"numeric"})+"."}})},280)});
+      $("#ac").innerHTML=r.itens.map(function(x,i){return'<div data-h="'+i+'"><b>'+(x.alerta_nivel==="nao_aceitar"?"⛔ ":x.alerta_nivel?"⚠️ ":"")+esc(x.nome)+'</b> <span class="muted tiny">'+ftel(x.telefone||"")+(x.estadias?' · '+x.estadias+' estadia(s), última '+fd(x.ultima,{day:"2-digit",month:"2-digit",year:"2-digit"}):"")+'</span></div>'}).join("");$("#ac").classList.remove("hide");
+      $("#ac").onclick=function(e){var d=e.target.closest("[data-h]");if(!d)return;var x=r.itens[+d.dataset.h],f=$("#fr");f.nome.value=x.nome;f.hid.value=x.id;f.telefone.value=x.telefone||"";f.cidade.value=x.cidade||"";f.email.value=x.email||"";f.documento.value=x.documento||"";f.nascimento.value=String(x.nascimento||"").slice(0,10);$("#ac").classList.add("hide");var hh="";if(x.alerta_nivel)hh+='<span style="display:block;color:'+(x.alerta_nivel==="nao_aceitar"?"var(--err)":"#8A6A00")+';font-weight:700">'+(x.alerta_nivel==="nao_aceitar"?"⛔ Marcado para não aceitar novas reservas":"⚠️ Atenção")+(x.alerta?": "+esc(x.alerta):"")+'</span>';if(x.estadias)hh+="↺ Hóspede recorrente: <b>"+x.estadias+" estadia(s)</b>. Última saída em "+fd(x.ultima,{day:"2-digit",month:"short",year:"numeric"})+".";if(x.preferencias)hh+='<span style="display:block">💙 '+esc(x.preferencias)+'</span>';$("#hist").innerHTML=hh;$("#fr").dataset.bloq=x.alerta_nivel==="nao_aceitar"?"1":""}})},280)});
   $("#fr-x").onclick=fecha;
   $("#fr-s").onclick=function(){
-    var f=$("#fr");if(!f.reportValidity())return;guardaHosp();
+    var f=$("#fr");if(!f.reportValidity())return;if(f.dataset.bloq==="1"&&!p.id){var me=this;confirma("Este hóspede está marcado para não aceitar","Veja o motivo no aviso acima. Quer salvar a reserva mesmo assim?","Salvar mesmo assim").then(function(v){if(v){f.dataset.bloq="";me.click()}});return}guardaHosp();
     var body={id:p.id||null,lead_id:p.lead_id||null,hospede:{id:f.hid.value||null,nome:f.nome.value.trim(),telefone:f.telefone.value,email:f.email.value,documento:f.documento.value,nascimento:f.nascimento.value,cidade:f.cidade.value},
       origem:f.origem.value,motivo:f.motivo.value,status:f.status.value,grupo_nome:f.grupo_nome.value,desconto:f.desconto.value||0,condicoes_pagamento:f.condicoes_pagamento.value,obs:f.obs.value,
       quartos:lista.map(function(x){return{quarto_id:+x.quarto_id,checkin:x.checkin,checkout:x.checkout,adultos:+x.adultos||0,criancas:+x.criancas||0,valor_diaria:x.valor_diaria===""||x.valor_diaria==null?undefined:+x.valor_diaria}})};

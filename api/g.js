@@ -29,7 +29,7 @@ const AREA_DE = {
   config_salvar: ["ajustes"], quarto_salvar: ["ajustes"], categoria_salvar: ["ajustes"], video_salvar: ["ajustes"], video_del: ["ajustes"], produto_salvar: ["ajustes"],
   precos_mes: ["ajustes"], precos_salvar: ["ajustes"],
   channex_info: ["ajustes"], channex_listas: ["ajustes"], channex_mapa_salvar: ["ajustes"], channex_enviar: ["ajustes"], channex_puxar: ["ajustes"],
-  equipe_info: ["mapa", "reservas", "tarefas"], equipe_salvar: ["mapa", "reservas"], camas_salvar: ["mapa", "reservas", "tarefas"], restricoes_salvar: ["reservas", "mapa"], quarto_limpeza: ["mapa", "tarefas", "reservas"],
+  equipe_info: ["mapa", "reservas", "tarefas"], equipe_salvar: ["mapa", "reservas"], camas_salvar: ["mapa", "reservas", "tarefas"], restricoes_salvar: ["reservas", "mapa"], hospede_perfil: ["reservas"], quarto_limpeza: ["mapa", "tarefas", "reservas"],
   faq_painel: ["duvidas"], faq_salvar: ["duvidas"], faq_del: ["duvidas"], faq_termo: ["duvidas"],
 };
 export const areasDe = (u) => u.papel === "dono" ? AREAS.slice() : (Array.isArray(u.areas) && u.areas.length ? u.areas.filter((x) => AREAS.includes(x)) : (AREAS_PADRAO[u.papel] || []));
@@ -152,6 +152,11 @@ const ACOES = {
     return { ok: true };
   }],
   quarto_limpeza: [T, async (b, u) => marcaLimpeza(b.id, b.status, b.obs, u.nome, u.id)],
+  hospede_perfil: [DR, async (b) => {
+    const nivel = ["", "atencao", "nao_aceitar"].includes(b.alerta_nivel) ? b.alerta_nivel : "";
+    await q(`update hospedes set preferencias = $2, alerta = $3, alerta_nivel = $4 where id = $1`, [int(b.id, 1), txt(b.preferencias, 500), nivel ? txt(b.alerta, 300) : "", nivel]);
+    return { ok: true };
+  }],
   restricoes_salvar: [DR, async (b) => {
     await q(`update reservas set restricoes = $2 where id = $1`, [int(b.id, 1), txt(b.restricoes, 300)]);
     return { ok: true };
@@ -206,7 +211,7 @@ const ACOES = {
           where (a.tabela = 'reservas' and a.registro_id = $1::text)
              or (a.tabela in ('ocupacoes','pagamentos','lancamentos') and (coalesce(a.depois, a.antes)->>'reserva_id') = $1::text)
           order by a.em desc limit 40`, [id]),
-      q(`select r2.id, r2.codigo, r2.checkin, r2.checkout, r2.status, r2.valor_hospedagem from reservas r2 where r2.hospede_id = $1 and r2.id <> $2 order by r2.checkin desc limit 10`, [r.hospede_id, id]),
+      q(`select r2.id, r2.codigo, r2.checkin, r2.checkout, r2.status, r2.valor_hospedagem, (select string_agg(distinct c.nome, ', ') from ocupacoes o join quartos qt on qt.id = o.quarto_id join categorias c on c.id = qt.categoria_id where o.reserva_id = r2.id) cats from reservas r2 where r2.hospede_id = $1 and r2.id <> $2 order by r2.checkin desc limit 10`, [r.hospede_id, id]),
     ]);
     return { reserva: r, quartos, pagamentos, lancamentos, historico, anteriores };
   }],
