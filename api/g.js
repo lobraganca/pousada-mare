@@ -1,4 +1,6 @@
 import { marcaLimpeza, listaLimpeza } from "./_limpeza.js";
+import { avisar, inscrever, ler as lerPush, sair as sairPush, vapid, TIPOS as PUSH_TIPOS } from "./_push.js";
+const br = (d) => (d ? String(d).slice(0, 10).split("-").reverse().slice(0, 2).join("/") : "");
 import { q, q1, garanteColunas, corpo, responde, falha, txt, num, int, data, umDe, hoje, isData } from "./_db.js";
 import { usuarioDe, origemOk, hashSenha, senhaForte } from "./_auth.js";
 import { chaveBusca } from "./public.js";
@@ -151,6 +153,16 @@ const ACOES = {
     if (b.novo_link) await q(`delete from config where chave = 'equipe_token'`);
     return { ok: true };
   }],
+  // ---- Notificações no aparelho (Web Push) ----
+  push_chave: [T, async () => ({ chave: (await vapid()).publicKey, tipos: PUSH_TIPOS })],
+  push_inscrever: [T, async (b, u) => inscrever(u, b.sub, b.prefs)],
+  push_status: [T, async (b) => ({ aparelho: b.endpoint ? await lerPush(b.endpoint) : null, tipos: PUSH_TIPOS })],
+  push_sair: [T, async (b) => { if (b.endpoint) await sairPush(b.endpoint); return { ok: true }; }],
+  push_teste: [T, async (b, u) => {
+    const ap = b.endpoint ? await lerPush(b.endpoint) : null;
+    const r = await avisar(null, { title: "Avisos ligados ✓", body: `Olá, ${String(u.nome || "").split(" ")[0]}! É assim que os avisos da Pousada Maré vão aparecer.`, url: "/gestao", tag: "teste" }, ap ? { so: ap.id } : { usuarios: [u.id] });
+    return r;
+  }],
   // ---- Escala e folgas da equipe (pessoas ficam em config.escala_pessoas; dias na tabela escala) ----
   escala_get: [T, async (b) => {
     await garanteColunas();
@@ -302,6 +314,10 @@ const ACOES = {
       try { await q(`update hospedes h set nascimento = $2::date from reservas r where r.id = $1 and h.id = r.hospede_id`, [r.r.id, nasc], u.id); }
       catch (e) { if (/nascimento/.test(e.message || "")) throw Object.assign(new Error("A reserva foi salva, mas falta atualizar o banco para guardar a data de nascimento. Rode a linha nova do LEIA-ME no Neon."), { status: 400 }); throw e; }
     }
+    if (!b.id && r.r && r.r.id) {
+      const x = await q1(`select r.codigo, r.checkin, r.checkout, r.adultos + r.criancas pes, h.nome from reservas r join hospedes h on h.id = r.hospede_id where r.id = $1`, [r.r.id]).catch(() => null);
+      if (x) await avisar("reservas", { title: "Nova reserva", body: `${x.nome} · ${br(x.checkin instanceof Date ? x.checkin.toISOString() : x.checkin)} a ${br(x.checkout instanceof Date ? x.checkout.toISOString() : x.checkout)} · ${x.pes} pessoas · por ${u.nome}`, url: "/gestao#reservas", tag: "res-" + r.r.id }, { exceto: u.id });
+    }
     return r.r;
   }],
 
@@ -351,6 +367,12 @@ const ACOES = {
     const st = umDe(b.status, STATUS);
     if (st === "hospedada") { const at = await q1(`select status from reservas where id = $1`, [int(b.id, 1)]); if (at && at.status !== "hospedada") await exigeFicha(int(b.id, 1)); }
     const r = await q1(`select reserva_status($1, $2, $3, $4) r`, [int(b.id, 1), st, txt(b.motivo, 300), u.id], u.id);
+    if (st === "cancelada" || st === "no_show") {
+      const vagas = await q(`select e.nome, e.checkin, e.checkout from lista_espera e where e.status = 'aguardando' and e.checkin >= current_date
+          and (select coalesce(sum(c2.capacidade), 0) from quartos q join categorias c2 on c2.id = q.categoria_id where q.ativo and (e.categoria_id is null or q.categoria_id = e.categoria_id)
+               and not exists (select 1 from ocupacoes x where x.quarto_id = q.id and x.ativo and x.periodo && daterange(e.checkin, e.checkout))) >= e.adultos + e.criancas`).catch(() => []);
+      if (vagas.length) await avisar("espera", { title: vagas.length === 1 ? "Abriu vaga para a lista de espera" : `Abriu vaga para ${vagas.length} da lista de espera`, body: vagas.slice(0, 3).map((e) => `${e.nome} (${br(e.checkin instanceof Date ? e.checkin.toISOString() : e.checkin)})`).join(", "), url: "/gestao#espera", tag: "espera" });
+    }
     if (st === "finalizada") await q(`update quartos set limpeza = 'suja', limpeza_obs = '', limpeza_por = $2, limpeza_em = now() where id in (select quarto_id from ocupacoes where reserva_id = $1 and ativo)`, [int(b.id, 1), u.nome || ""]).catch(() => {});
     if (st === "hospedada" || st === "finalizada") {
       const f = await fnrhSincroniza(int(b.id, 1));
@@ -401,6 +423,8 @@ const ACOES = {
   pagamento_add: [DR, async (b, u) => {
     const r = await q1(`insert into pagamentos(reserva_id, tipo, valor, forma, data, obs, criado_por) values ($1,$2,$3,$4,$5,$6,$7) returning id`,
       [int(b.reserva_id, 1), umDe(b.tipo, ["sinal", "saldo", "extra", "reembolso"]), num(b.valor, 0.01, 1e6), umDe(b.forma, ["pix", "cartao", "dinheiro", "transferencia", "booking", "outro"]), isData(b.data) ? b.data : hoje(), txt(b.obs, 300), u.id], u.id);
+    const x = await q1(`select r.codigo, h.nome from reservas r join hospedes h on h.id = r.hospede_id where r.id = $1`, [int(b.reserva_id, 1)]).catch(() => null);
+    if (x && b.tipo !== "reembolso") await avisar("pagamentos", { title: `Pagamento recebido · ${Number(b.valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}`, body: `${x.nome} · #${x.codigo} · ${b.forma || ""} · lançado por ${u.nome}`, url: "/gestao#caixa", tag: "pag-" + r.id }, { exceto: u.id });
     return r;
   }],
   pagamento_del: [D, async (b, u) => { await q(`delete from pagamentos where id = $1`, [int(b.id, 1)], u.id); return { ok: true }; }],
@@ -541,6 +565,7 @@ const ACOES = {
     if (v[0].length < 2) throw Object.assign(new Error("Dê um título para a tarefa."), { status: 400 });
     if (b.id) await q(`update tarefas set titulo=$2, descricao=$3, quarto_id=$4, responsavel_id=$5, prazo=$6, prioridade=$7 where id=$1`, [int(b.id, 1), ...v], u.id);
     else await q(`insert into tarefas(titulo, descricao, quarto_id, responsavel_id, prazo, prioridade, criado_por) values ($1,$2,$3,$4,$5,$6,$7)`, [...v, u.id], u.id);
+    if (v[3] && v[3] !== u.id && !b.id) await avisar("tarefas", { title: "Nova tarefa para você", body: `${v[0]}${v[5] === "alta" ? " · urgente" : ""} · de ${u.nome}`, url: "/gestao#tarefas", tag: "tarefa" }, { usuarios: [v[3]] });
     return { ok: true };
   }],
   tarefa_status: [T, async (b, u) => {

@@ -1,4 +1,6 @@
 import { marcaLimpeza, listaLimpeza } from "./_limpeza.js";
+import { avisar } from "./_push.js";
+const br = (d) => (d ? String(d).slice(0, 10).split("-").reverse().slice(0, 2).join("/") : "");
 import { q, q1, garanteColunas, corpo, responde, falha, ipDe, limite, txt, isData, hoje } from "./_db.js";
 import { validaFicha } from "./_ficha.js";
 import { garanteCardapio } from "./_cardapio.js";
@@ -145,6 +147,7 @@ export default async function handler(req, res) {
       const MOT = ["descanso","lua_de_mel","familia","casal","aniversario","amigos","evento","trabalho","outro"];
       if (MOT.includes(b.motivo)) await q(`update leads set motivo = $2 where id = $1`, [id, b.motivo]).catch(() => {});
       console.log("lead salvo", { novo: !existe, etapa: b.etapa, enviado: !!b.enviado });
+      if (!existe) await avisar("pedidos", { title: "Novo pedido de reserva pelo site", body: [nome || "Sem nome", ci && co ? `${br(ci)} a ${br(co)}` : "", `${(parseInt(b.adultos) || 0) + (parseInt(b.criancas) || 0)} pessoas`].filter(Boolean).join(" · "), url: "/gestao#leads", tag: "lead-" + id });
       if (b.enviado && tel.length >= 10) await guardaContato({ nome, telefone: tel, origem: "hospedagem", idioma: b.idioma, ...local(req, b.tz), fonte: fonteDe(b.r),
         detalhe: "Hospedagem" + (ci && co ? ` de ${ci.split("-").reverse().join("/")} a ${co.split("-").reverse().join("/")}` : "") + `, ${parseInt(b.adultos) || 0} adultos` + ((parseInt(b.criancas) || 0) ? ` e ${parseInt(b.criancas)} crianças` : "") });
       return responde(res, 204, {});
@@ -182,6 +185,7 @@ export default async function handler(req, res) {
                 where id = (select hospede_id from reservas where id = $1)`,
         [r.id, (f.titular.doc_tipo === "cpf" ? "CPF " : f.titular.doc_tipo.toUpperCase() + " ") + f.titular.doc, f.titular.email, [f.titular.cidade, f.titular.uf].filter(Boolean).join(" / ").slice(0, 60)]);
       await q(`update reservas set restricoes = $2 where id = $1`, [r.id, f.restricoes]);
+      await avisar("fichas", { title: "Ficha de hospedagem preenchida", body: `${r.nome} · reserva #${r.codigo} · chega ${br(r.checkin instanceof Date ? r.checkin.toISOString() : r.checkin)}`, url: "/gestao#reservas", tag: "ficha-" + r.id });
       if (f.titular.nascimento) await q(`update hospedes set nascimento = $2::date where id = (select hospede_id from reservas where id = $1)`, [r.id, f.titular.nascimento]).catch(() => {});
       return responde(res, 200, { ok: true });
     }
@@ -218,7 +222,8 @@ export default async function handler(req, res) {
       if (!isData(b.checkin) || !isData(b.checkout) || b.checkout <= b.checkin || b.checkin < hoje()) return responde(res, 400, { erro: "Datas inválidas." });
       const ad = Math.min(Math.max(parseInt(b.adultos, 10) || 2, 1), 40), cr = Math.min(Math.max(parseInt(b.criancas, 10) || 0, 0), 40);
       const ja = await q1(`select id from lista_espera where telefone = $1 and checkin = $2 and checkout = $3 and status in ('aguardando','avisado')`, [tel, b.checkin, b.checkout]);
-      if (!ja) await q(`insert into lista_espera(nome, telefone, checkin, checkout, adultos, criancas, origem) values ($1,$2,$3,$4,$5,$6,'site')`, [nome, tel, b.checkin, b.checkout, ad, cr]);
+      if (!ja) { await q(`insert into lista_espera(nome, telefone, checkin, checkout, adultos, criancas, origem) values ($1,$2,$3,$4,$5,$6,'site')`, [nome, tel, b.checkin, b.checkout, ad, cr]);
+        await avisar("pedidos", { title: "Entrou na lista de espera", body: `${nome} · ${br(b.checkin)} a ${br(b.checkout)} · ${ad + cr} pessoas`, url: "/gestao#espera", tag: "espera-site" }); }
       return responde(res, 200, { ok: true });
     }
     // Camareira marca a situação da suíte pelo link da equipe

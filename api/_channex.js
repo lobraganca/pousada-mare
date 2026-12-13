@@ -1,4 +1,5 @@
 import { q, q1, hoje } from "./_db.js";
+import { avisar } from "./_push.js";
 
 // =====================================================================
 //  Integração com o Channex (channel manager que conversa com o Booking)
@@ -146,6 +147,7 @@ async function aplica(rev) {
     if (ant?.reserva_id) { const st = await q1(`select status from reservas where id = $1`, [ant.reserva_id]); if (st && st.status !== "confirmada") p.status = st.status === "pre" ? "confirmada" : st.status === "hospedada" ? "hospedada" : "confirmada"; }
     const r = await q1(`select reserva_salvar($1::jsonb, null) r`, [JSON.stringify(p)]);
     await guarda(r.r.id, null);
+    if (!ant?.reserva_id) await avisar("reservas", { title: `Nova reserva pelo ${/booking/i.test(ota) ? "Booking" : ota}`, body: `${nome} · ${quartos.length} suíte(s) · ${String(quartos[0].checkin).split("-").reverse().slice(0, 2).join("/")} a ${String(quartos[0].checkout).split("-").reverse().slice(0, 2).join("/")}`, url: "/gestao#reservas", tag: "res-" + r.r.id });
     return { acao: ant?.reserva_id ? "alterada" : "nova", reserva_id: r.r.id };
   } catch (e) {
     if (!e.amigavel) throw e; // erro de rede/banco: não confirma, o Channex reenvia

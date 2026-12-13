@@ -1,4 +1,5 @@
-import { q, hoje, responde, falha } from "./_db.js";
+import { q, q1, hoje, responde, falha } from "./_db.js";
+import { avisar } from "./_push.js";
 import { channexOn, puxaReservas, enviaARI, log } from "./_channex.js";
 
 // Roda todo dia às 7h (horário da Bahia). Configurado em vercel.json.
@@ -69,6 +70,17 @@ export default async function handler(req, res) {
               and not exists (select 1 from reservas r where r.hospede_id = h.id and r.checkout >= current_date - interval '5 years')`).catch(() => {});
     await q(`update hospedes h set documento = '' where documento <> ''
               and not exists (select 1 from reservas r where r.hospede_id = h.id and r.checkout >= current_date - interval '5 years')`);
+    // Resumo do dia no celular da equipe (quem ligou os avisos)
+    try {
+      const x = await q1(`select
+          (select count(distinct r.id) from reservas r where r.checkin = $1::date and r.status in ('pre','confirmada'))::int chegadas,
+          (select count(distinct r.id) from reservas r where r.checkout = $1::date and r.status = 'hospedada')::int saidas,
+          (select coalesce(sum(o.adultos + o.criancas), 0) from ocupacoes o join reservas r on r.id = o.reserva_id where o.ativo and o.tipo = 'reserva' and o.periodo @> ($1::date - 1) and r.status in ('pre','confirmada','hospedada'))::int cafe,
+          (select count(*) from quartos where ativo and to_jsonb(quartos)->>'limpeza' = 'manutencao')::int manut`, [d]);
+      const partes = [`${x.chegadas} chegada${x.chegadas === 1 ? "" : "s"}`, `${x.saidas} saída${x.saidas === 1 ? "" : "s"}`, `${x.cafe} no café`];
+      if (x.manut) partes.push(`${x.manut} suíte${x.manut === 1 ? "" : "s"} em manutenção`);
+      await avisar("chegadas", { title: "Bom dia! Hoje na Maré", body: partes.join(" · "), url: "/gestao", tag: "resumo-dia" });
+    } catch (e) { console.error("resumo push:", e.message); }
     return responde(res, 200, { ok: true });
   } catch (e) { return falha(res, e); }
 }

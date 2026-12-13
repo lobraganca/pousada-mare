@@ -7,6 +7,10 @@
 <meta name="theme-color" content="#0B3B45">
 <title>Gestão · Pousada Maré</title>
 <link rel="manifest" href="/gestao.webmanifest">
+<link rel="apple-touch-icon" href="/img/gestao-apple.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Maré Gestão">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -972,6 +976,11 @@ button.md-c{cursor:pointer}button.md-c:hover{border-color:var(--agua,#0A97B4);ba
 @media (max-width:700px){.ec-t{min-width:0;border-spacing:2px}.ec-b .l{display:none}.ec-b .s{display:inline}.ec-b{min-height:40px}.ec-t tbody th{padding:4px 4px}.ec-t tbody th b{font-size:13px}.ec-op{grid-template-columns:repeat(2,1fr)}}
 body:has(#modal.on) .tk-av{opacity:0!important;pointer-events:none!important}
 @media (max-width:700px){.ec-c{padding:8px 6px}.ec-t{table-layout:fixed}.ec-t thead th:first-child,.ec-t tbody th{width:74px;max-width:74px}.ec-t tbody th b{overflow:hidden;text-overflow:ellipsis}.ec-t tbody th small{display:block;white-space:normal;line-height:1.2}.ec-t thead th{font-size:11px;padding:2px}.ec-bar .nav-s b{min-width:0;font-size:14px}}
+.av-box{background:#E2F3F4;border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.5}.av-box ol{margin:8px 0;padding-left:20px}
+.av-ok{background:#E3F6EE;color:#0E7A57;font-weight:700;border-radius:12px;padding:10px 14px;margin-bottom:10px}
+.av-l{display:flex;flex-direction:column}.av-t{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px solid #EEF2F1;cursor:pointer;font-size:14.5px}
+.av-t input{position:absolute;opacity:0;pointer-events:none}.av-t i{flex:none;width:44px;height:26px;border-radius:999px;background:#D3DEDD;position:relative;transition:.2s}.av-t i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.av-t input:checked+i{background:#0A97B4}.av-t input:checked+i::after{left:21px}.av-t input:focus-visible+i{outline:2px solid #0A97B4;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -1136,6 +1145,39 @@ function avisoTarefas(){
   }).catch(function(){});
 }
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&S.u&&S.boot){avisoTarefas();avisoNovas()}});
+/* ---------- Avisos no aparelho (Web Push): chegam mesmo com a gestão fechada ---------- */
+if("serviceWorker"in navigator){try{navigator.serviceWorker.register("/gestao-sw.js").catch(function(){});navigator.serviceWorker.addEventListener("message",function(e){var u=e.data&&e.data.url;if(u&&u.indexOf("#")>=0){var t=u.split("#")[1];if(VIEWS[t]&&S.u)ir(t)}})}catch(e){}}
+document.addEventListener("click",function(e){if(e.target.closest("[data-avisos]"))painelAvisos()});
+function b64u(s){var p="=".repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,"+").replace(/_/g,"/")),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function painelAvisos(){
+  var ios=/iPhone|iPad|iPod/.test(navigator.userAgent),app=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+  var pode=("serviceWorker"in navigator)&&("PushManager"in window)&&("Notification"in window);
+  var cab='<h3>🔔 Avisos no celular</h3><p class="tiny muted" style="margin:-6px 0 12px">Chegam como as notificações do WhatsApp, mesmo com a gestão fechada. Cada aparelho escolhe o que quer receber.</p>';
+  if(DEMO){modal(cab+'<div class="av-box">No modo demonstração os avisos aparecem só aqui na tela. Os avisos no celular começam a funcionar assim que o banco de dados da pousada for ligado.</div><div class="acts"><button class="btn agua" id="av-x">Entendi</button></div>');$("#av-x").onclick=fechaModal;return}
+  if(ios&&!app){modal(cab+'<div class="av-box"><b>No iPhone, primeiro coloque a gestão na tela de início:</b><ol><li>Toque em <b>Compartilhar</b> (o quadrado com a seta) no Safari.</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li><li>Abra a gestão pelo novo ícone 🌊 e toque em 🔔 Avisos de novo.</li></ol><span class="tiny muted">A Apple só libera avisos para sites instalados assim (iOS 16.4 ou mais novo).</span></div><div class="acts"><button class="btn agua" id="av-x">Entendi</button></div>');$("#av-x").onclick=fechaModal;return}
+  if(!pode){modal(cab+'<div class="av-box">Este navegador não aceita avisos. No celular, use o Chrome (Android) ou o Safari com a gestão na tela de início (iPhone).</div><div class="acts"><button class="btn agua" id="av-x">Fechar</button></div>');$("#av-x").onclick=fechaModal;return}
+  modal(cab+'<div id="av-c"><div class="empty">Carregando…</div></div>');
+  navigator.serviceWorker.register("/gestao-sw.js").then(function(){return navigator.serviceWorker.ready}).then(function(reg){return reg.pushManager.getSubscription().then(function(sub){
+    return G("push_status",{endpoint:sub?sub.endpoint:""}).then(function(st){desenha(reg,sub,st)})})}).catch(function(e){$("#av-c").innerHTML='<div class="av-box">'+esc(e.message||"Não foi possível abrir os avisos.")+'</div>'});
+  function desenha(reg,sub,st){
+    var tipos=st.tipos||{},ap=sub&&st.aparelho,pr=(ap&&ap.prefs)||{},neg=Notification.permission==="denied";
+    var lista='<div class="av-l">'+Object.keys(tipos).map(function(k){var on=ap?pr[k]!==false:(S.u.papel==="equipe"?["tarefas","manutencao"].indexOf(k)>=0:true);return'<label class="av-t"><span>'+esc(tipos[k])+'</span><input type="checkbox" data-av="'+k+'"'+(on?" checked":"")+'><i></i></label>'}).join("")+'</div>';
+    $("#av-c").innerHTML=(neg?'<div class="av-box" style="background:#FDECEA;color:#8C1D13">Os avisos estão bloqueados para este site. Libere nas configurações do navegador (cadeado ao lado do endereço › Notificações › Permitir) e tente de novo.</div>':"")+
+      (ap?'<div class="av-ok">✓ Avisos ligados neste aparelho</div>':"")+lista+
+      '<div class="acts" style="flex-wrap:wrap">'+(ap?'<button class="btn ghost" id="av-off">Desligar neste aparelho</button><button class="btn sec" id="av-t">Enviar um teste</button><button class="btn agua" id="av-s">Salvar</button>':'<button class="btn sec" id="av-x">Agora não</button><button class="btn agua" id="av-on"'+(neg?" disabled":"")+'>Ligar avisos neste aparelho</button>')+'</div>';
+    var prefs=function(){var o={};$$("[data-av]").forEach(function(c){o[c.dataset.av]=c.checked});return o};
+    if($("#av-x"))$("#av-x").onclick=fechaModal;
+    if($("#av-on"))$("#av-on").onclick=function(){var b=this;b.disabled=true;b.textContent="Ligando…";
+      Notification.requestPermission().then(function(p){if(p!=="granted")throw new Error("Você não permitiu os avisos. Toque de novo e escolha Permitir.");return G("push_chave",{})})
+        .then(function(k){return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(k.chave)})})
+        .then(function(s){return G("push_inscrever",{sub:s.toJSON(),prefs:prefs()}).then(function(){return G("push_teste",{endpoint:s.endpoint})})})
+        .then(function(){toast("Avisos ligados ✓ Chegou um teste?");painelAvisos()})
+        .catch(function(e){b.disabled=false;b.textContent="Ligar avisos neste aparelho";toast(e.message||"Não foi possível ligar os avisos.",true)})};
+    if($("#av-s"))$("#av-s").onclick=function(){tenta(G("push_inscrever",{sub:sub.toJSON(),prefs:prefs()}),"Preferências salvas ✓").then(fechaModal)};
+    if($("#av-t"))$("#av-t").onclick=function(){tenta(G("push_teste",{endpoint:sub.endpoint}),"Teste enviado. Deve chegar em instantes.")};
+    if($("#av-off"))$("#av-off").onclick=function(){var ep=sub.endpoint;sub.unsubscribe().catch(function(){}).then(function(){return G("push_sair",{endpoint:ep})}).then(function(){toast("Avisos desligados neste aparelho");fechaModal()})};
+  }
+}
 /* ---- aviso na tela: chegou reserva nova (pedido do site, Booking ou outra pessoa da equipe) ---- */
 function bip(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var c=S._ac||(S._ac=new C()),t=c.currentTime;[0,.18].forEach(function(d,i){var o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=i?1046:784;g.gain.setValueAtTime(0.0001,t+d);g.gain.exponentialRampToValueAtTime(0.18,t+d+.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d+.35);o.connect(g);g.connect(c.destination);o.start(t+d);o.stop(t+d+.4)})}catch(e){}}
 function avisoNovas(){
@@ -1216,7 +1258,7 @@ VIEWS.hoje=function(){
     var pess=d.hospedados.reduce(function(s,h){return s+h.adultos+h.criancas},0);
     var cafeAm=d.cafe[1]||{adultos:0,criancas:0};var cafeHj=d.cafe[0]||{adultos:0,criancas:0};
     var din=pode("pagamentos");
-    var h=topo(saud()+(S.u.nome?", "+esc(primeiroNome(S.u.nome)):""),'<span class="muted">'+fd(d.data,{weekday:"long",day:"2-digit",month:"long"})+'</span>'+(din?'<button class="btn agua" data-nova="1">'+ic("plus",16)+'Nova reserva</button>':""));
+    var h=topo(saud()+(S.u.nome?", "+esc(primeiroNome(S.u.nome)):""),'<span class="muted">'+fd(d.data,{weekday:"long",day:"2-digit",month:"long"})+'</span><button class="btn sec sm" data-avisos="1" title="Avisos no celular">🔔 Avisos</button>'+(din?'<button class="btn agua" data-nova="1">'+ic("plus",16)+'Nova reserva</button>':""));
     h+='<div class="grid g4">'+
       '<div class="card kpi"><small>Ocupação hoje</small><b>'+nOc+'<span style="font-size:16px;color:var(--txt3)">/'+d.total_quartos+'</span></b><span>'+Math.round(nOc/d.total_quartos*100)+'% dos quartos · '+pess+' pessoas</span></div>'+
       '<div class="card kpi"><small>Café da manhã hoje</small><b>'+(cafeHj.adultos+cafeHj.criancas)+'</b><span>'+cafeHj.adultos+' adultos · '+cafeHj.criancas+' crianças</span></div>'+

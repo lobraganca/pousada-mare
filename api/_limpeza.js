@@ -1,4 +1,5 @@
 import { q, q1, txt } from "./_db.js";
+import { avisar } from "./_push.js";
 
 // Situação de cada suíte para a recepção: marcada pela camareira no link da equipe ou pela própria gestão.
 export const SITUACOES = ["suja", "limpando", "limpa", "manutencao"];
@@ -15,6 +16,7 @@ export async function marcaLimpeza(id, sit, obs, por, usuarioId) {
   // manutenção: abre uma tarefa urgente para a recepção/dono
   if (sit === "manutencao") await q(`insert into tarefas(titulo, descricao, quarto_id, prazo, prioridade, origem, criado_por) values ($1, $2, $3, current_date, 'alta', 'manutencao', $4)`,
     [`Manutenção: ${qt.nome}`.slice(0, 140), `${obs}${por ? ` (avisado por ${txt(por, 40)})` : ""}`, qt.id, usuarioId || null]);
+  if (sit === "manutencao") await avisar("manutencao", { title: `Manutenção: ${qt.nome}`, body: `${obs}${por ? ` · ${txt(por, 40)}` : ""}`, url: "/gestao#tarefas", tag: "manut-" + qt.id }, { exceto: usuarioId || undefined });
   return { ok: true };
 }
 export const listaLimpeza = () => q(`select id, limpeza, limpeza_obs, limpeza_por, limpeza_em from quartos where ativo order by ordem, id`);
