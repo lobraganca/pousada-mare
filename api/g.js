@@ -537,7 +537,19 @@ const ACOES = {
       q(`select * from previsao_cafe($1::date, 14)`, [hoje()]),
       q(`select l.descricao, sum(l.qtd)::numeric qtd, sum(l.total) total from lancamentos l where not l.cancelado and l.criado_em::date between $1::date and $2::date group by 1 order by 3 desc limit 10`, [ini, fim]),
     ]);
-    return { diario, resumo: resumo.r, comparativo: resumo2 ? resumo2.r : null, cafe, top_consumo: top };
+    const [ocup, reservas] = await Promise.all([
+      q(`select o.reserva_id, r.origem, c.nome categoria, qt.nome quarto, o.valor_diaria,
+                (least(upper(o.periodo), $2::date + 1) - greatest(lower(o.periodo), $1::date))::int noites
+           from ocupacoes o join reservas r on r.id = o.reserva_id join quartos qt on qt.id = o.quarto_id join categorias c on c.id = qt.categoria_id
+          where o.ativo and o.tipo = 'reserva' and o.periodo && daterange($1::date, $2::date + 1) and r.status in ('pre','confirmada','hospedada','finalizada')`, [ini, fim]),
+      q(`select r.id, r.codigo, h.nome, h.telefone, h.cidade, r.origem, r.status, r.checkin, r.checkout, r.adultos, r.criancas, r.criado_em, ${FIN},
+                (select string_agg(qt.nome, ', ' order by qt.ordem) from ocupacoes o join quartos qt on qt.id = o.quarto_id where o.reserva_id = r.id and o.ativo) quartos,
+                exists (select 1 from reservas r0 where r0.hospede_id = r.hospede_id and r0.id <> r.id and r0.status = 'finalizada' and r0.checkout <= r.checkin) recorrente
+           from reservas r join hospedes h on h.id = r.hospede_id
+          where r.checkin <= $2::date and r.checkout > $1::date and r.status in ('pre','confirmada','hospedada','finalizada','cancelada','no_show')
+          order by r.checkin`, [ini, fim]),
+    ]);
+    return { diario, resumo: resumo.r, comparativo: resumo2 ? resumo2.r : null, cafe, top_consumo: top, ocup, reservas };
   }],
   // ---------------- Caixa: entradas (pagamentos), saídas (despesas) e o que falta receber ----------------
   caixa: [D, async (b) => {
