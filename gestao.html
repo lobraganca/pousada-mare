@@ -946,6 +946,7 @@ button.md-c{cursor:pointer}button.md-c:hover{border-color:var(--agua,#0A97B4);ba
 .eq-tab input[type=checkbox]{width:20px;height:20px;accent-color:var(--agua,#0A97B4)}.eq-n{width:100%;min-width:90px;font-weight:700;text-align:center;border:1px solid transparent;border-radius:8px;padding:5px;background:transparent}.eq-n:focus,.eq-n:hover{border-color:var(--linha,#CFDADA);background:#fff}
 .eq-c{display:flex;align-items:center;gap:10px;justify-content:space-between}.eq-c select{max-width:180px}
 @media (max-width:600px){.eq-c{flex-direction:column;align-items:stretch}.eq-c select{max-width:none}}
+.rst-c.tem{border-left:4px solid #E8432E;background:#FFF6F4}
 </style>
 </head>
 <body>
@@ -1404,7 +1405,7 @@ function abreReserva(id){
     var docs="";
     r.link_checkin=r.checkin_token&&(r.status==="pre"||r.status==="confirmada")?location.origin+(/\.html$/.test(location.pathname)?"/checkin.html":"/checkin")+"?t="+encodeURIComponent(r.checkin_token):"";
     if(["pre","confirmada","hospedada","finalizada"].indexOf(r.status)>=0)docs+=checkinCard(r);
-    if(r.status!=="cancelada"&&r.status!=="no_show")docs+=fichaCard(r);
+    if(r.status!=="cancelada"&&r.status!=="no_show"){docs+='<div class="card rst-c'+(r.restricoes?" tem":"")+'"><h3>Alimentação <span class="sp"></span>'+(pode("reservas")||pode("mapa")?'<button class="btn sm ghost" id="r-rst">'+(r.restricoes?"Editar":"Anotar")+'</button>':"")+'</h3><p style="margin:0">'+(r.restricoes?"⚠️ "+esc(r.restricoes):'<span class="muted">Nenhuma alergia ou restrição informada.</span>')+'</p><p class="tiny muted" style="margin:6px 0 0">Aparece na lista do café da manhã. O hóspede também responde na ficha.</p></div>';docs+=fichaCard(r)}
     var acsD=hpLista(r.acompanhantes_dados,r.acompanhantes),acs=acsD.map(function(x){return x.nome});
     var docTxt=function(x){var t=[];if(x.doc)t.push((DOC_T[x.doc_tipo]||"Doc.")+" "+x.doc);if(x.nascimento){var id=idadeEm(x.nascimento,r.checkin);t.push(fd(x.nascimento,{day:"2-digit",month:"2-digit",year:"numeric"})+" ("+id+" anos)")}if(x.parentesco)t.push(x.parentesco);return t.join(" · ")};
     var hpc='<div class="hp-card"><h3>Hóspedes <small class="muted tiny" style="font-family:inherit;font-weight:500">'+(1+acs.length)+' de '+(r.adultos+r.criancas)+'</small><span class="sp"></span>'+(pode("reservas")||pode("mapa")?'<button class="btn sm agua" id="r-hsp">'+ic("plus",14)+(acs.length?'Editar':'Incluir hóspedes')+'</button>':'')+'</h3>'+
@@ -1459,6 +1460,7 @@ function abreReserva(id){
     };
     if($("#r-ckp"))$("#r-ckp").onclick=function(){var c=$("#drawer .ck-card");if(c){c.scrollIntoView({behavior:"smooth",block:"start"});c.classList.add("pisca");setTimeout(function(){c.classList.remove("pisca")},1600)}toast("Complete a ficha de hospedagem para liberar o check-in.",true)};
     $$("[data-msg]",$("#drawer")).forEach(function(x){x.onclick=function(){if(!h.telefone){toast("Esta reserva não tem WhatsApp cadastrado.",true);return}msgAbre(x.dataset.msg,r,d,function(){abreReserva(id)})}});
+    if($("#r-rst"))$("#r-rst").onclick=function(){modal('<h3>Alergias e restrições alimentares</h3><p class="tiny muted" style="margin:-6px 0 10px">Diga quais e de quem. Deixe em branco se não houver.</p><textarea id="rs-t" rows="3" maxlength="300" style="width:100%" placeholder="Ex.: Ana é celíaca; Pedro tem alergia a camarão">'+esc(r.restricoes||"")+'</textarea><div class="acts"><button class="btn sec" id="rs-n">Cancelar</button><button class="btn agua" id="rs-s">Salvar</button></div>');$("#rs-n").onclick=fechaModal;$("#rs-s").onclick=function(){tenta(G("restricoes_salvar",{id:id,restricoes:$("#rs-t").value.trim()}),"Salvo ✓").then(function(){fechaModal();abreReserva(id)})}};
     if($("#fc-cp"))$("#fc-cp").onclick=function(){var ok=function(){toast("Link copiado ✓")};if(navigator.clipboard)navigator.clipboard.writeText(r.link_checkin).then(ok,function(){prompt("Copie o link:",r.link_checkin)});else prompt("Copie o link:",r.link_checkin)};
     if($("#fc-ok"))$("#fc-ok").onclick=function(){var v=$("#fc-ok").dataset.v==="1";tenta(G0("ficha_conferir",{id:id,ok:v}),v?"Ficha conferida ✓":"Desfeito").then(function(){abreReserva(id)})};
     if($("#r-ed"))$("#r-ed").onclick=function(){formReserva({id:id,hospede:h,motivo:r.motivo||"",origem:r.origem,status:r.status,grupo_nome:r.grupo_nome,desconto:r.desconto,sinal_previsto:r.sinal_previsto,condicoes_pagamento:r.condicoes_pagamento,obs:r.obs,acompanhantes:r.acompanhantes||"",acompanhantes_dados:r.acompanhantes_dados||[],quartos:d.quartos.map(function(q){return{quarto_id:q.quarto_id,checkin:q.checkin,checkout:q.checkout,adultos:q.adultos,criancas:q.criancas,valor_diaria:q.valor_diaria}})})};

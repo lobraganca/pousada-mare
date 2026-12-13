@@ -180,6 +180,7 @@ export default async function handler(req, res) {
       await q(`update hospedes set documento = $2, email = case when $3 <> '' then $3 else email end, cidade = case when $4 <> '' then $4 else cidade end
                 where id = (select hospede_id from reservas where id = $1)`,
         [r.id, (f.titular.doc_tipo === "cpf" ? "CPF " : f.titular.doc_tipo.toUpperCase() + " ") + f.titular.doc, f.titular.email, [f.titular.cidade, f.titular.uf].filter(Boolean).join(" / ").slice(0, 60)]);
+      await q(`update reservas set restricoes = $2 where id = $1`, [r.id, f.restricoes]);
       if (f.titular.nascimento) await q(`update hospedes set nascimento = $2::date where id = (select hospede_id from reservas where id = $1)`, [r.id, f.titular.nascimento]).catch(() => {});
       return responde(res, 200, { ok: true });
     }
@@ -192,7 +193,7 @@ export default async function handler(req, res) {
       const ini = isData(req.query.ini) ? req.query.ini : hoje(), fim = isData(req.query.fim) ? req.query.fim : null;
       const eq = await q1(`select valor from config where chave = 'limpeza_equipes'`);
       const quartos = await q(`select id, nome from quartos where ativo order by ordem, id`);
-      const itens = await q(`select o.quarto_id, lower(o.periodo) checkin, upper(o.periodo) checkout, o.adultos, o.criancas, o.camas, r.status,
+      const itens = await q(`select o.quarto_id, lower(o.periodo) checkin, upper(o.periodo) checkout, o.adultos, o.criancas, o.camas, r.status, r.restricoes,
             split_part(trim(h.nome), ' ', 1) || coalesce(' ' || nullif(left(split_part(trim(h.nome), ' ', 2), 1), '') || '.', '') hospede
           from ocupacoes o join reservas r on r.id = o.reserva_id join hospedes h on h.id = r.hospede_id
          where o.ativo and o.tipo = 'reserva' and r.status in ('pre','confirmada','hospedada','finalizada')

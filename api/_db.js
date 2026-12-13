@@ -35,6 +35,7 @@ export async function q(text, params = [], uid = null) {
 // Colunas novas criadas sozinhas (uma vez por instância), para não depender de rodar SQL no Neon à mão.
 const COLUNAS = [
   ["ocupacoes", "camas", "text not null default ''"],
+  ["reservas", "restricoes", "text not null default ''"],
   ["reservas", "acompanhantes_dados", "jsonb not null default '[]'"],
   ["hospedes", "nascimento", "date"],
   ["reservas", "motivo", "text not null default ''"],
