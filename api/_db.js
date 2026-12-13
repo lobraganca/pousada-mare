@@ -36,6 +36,10 @@ export async function q(text, params = [], uid = null) {
 const COLUNAS = [
   ["ocupacoes", "camas", "text not null default ''"],
   ["reservas", "restricoes", "text not null default ''"],
+  ["quartos", "limpeza", "text not null default 'limpa'"],
+  ["quartos", "limpeza_obs", "text not null default ''"],
+  ["quartos", "limpeza_por", "text not null default ''"],
+  ["quartos", "limpeza_em", "timestamptz"],
   ["reservas", "acompanhantes_dados", "jsonb not null default '[]'"],
   ["hospedes", "nascimento", "date"],
   ["reservas", "motivo", "text not null default ''"],

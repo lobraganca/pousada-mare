@@ -1,3 +1,4 @@
+import { marcaLimpeza, listaLimpeza } from "./_limpeza.js";
 import { q, q1, garanteColunas, corpo, responde, falha, ipDe, limite, txt, isData, hoje } from "./_db.js";
 import { validaFicha } from "./_ficha.js";
 import { garanteCardapio } from "./_cardapio.js";
@@ -186,6 +187,15 @@ export default async function handler(req, res) {
     }
 
     // Equipe (limpeza e café): só com o código secreto do link. Mostra primeiro nome, suíte, datas e nº de pessoas.
+    // Camareira marca a situação da suíte pelo link da equipe
+    if (req.method === "POST" && a === "equipe_status") {
+      await garanteColunas();
+      const b = corpo(req);
+      const tk = await q1(`select valor from config where chave = 'equipe_token'`);
+      if (!tk || !b.t || String(b.t) !== String(tk.valor)) return responde(res, 403, { erro: "Link inválido ou trocado. Peça o link novo à recepção." });
+      if (!(await limite(`eqst:${ipDe(req)}`, 300, 3600))) return responde(res, 429, { erro: "Muitas alterações. Aguarde alguns minutos." });
+      return responde(res, 200, await marcaLimpeza(b.quarto_id, b.status, b.obs, b.nome));
+    }
     if (req.method === "GET" && a === "equipe") {
       await garanteColunas();
       const tk = await q1(`select valor from config where chave = 'equipe_token'`);
@@ -200,7 +210,7 @@ export default async function handler(req, res) {
            and upper(o.periodo) >= $1::date and lower(o.periodo) <= coalesce($2::date, $1::date + 62)
          order by lower(o.periodo), o.quarto_id`, [ini, fim]);
       res.setHeader("Cache-Control", "no-store");
-      return responde(res, 200, { equipes: eq ? eq.valor : null, quartos, itens });
+      return responde(res, 200, { equipes: eq ? eq.valor : null, quartos, itens, limpeza: await listaLimpeza() });
     }
     if (req.method === "GET" && a === "faq") {
       const [itens, cfg] = await Promise.all([

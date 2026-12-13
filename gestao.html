@@ -947,6 +947,13 @@ button.md-c{cursor:pointer}button.md-c:hover{border-color:var(--agua,#0A97B4);ba
 .eq-c{display:flex;align-items:center;gap:10px;justify-content:space-between}.eq-c select{max-width:180px}
 @media (max-width:600px){.eq-c{flex-direction:column;align-items:stretch}.eq-c select{max-width:none}}
 .rst-c.tem{border-left:4px solid #E8432E;background:#FFF6F4}
+.lz{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;padding:2px 0;font:inherit;font-size:11px;font-weight:700;color:var(--c);cursor:pointer;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.lz i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}.lz:hover{text-decoration:underline}
+.lz-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.mrow:not(.catrow)>.rn{flex-direction:row;align-items:center;justify-content:space-between;gap:6px}
+.mrow:not(.catrow)>.rn b{flex:none;overflow:visible}
+@media (max-width:899px){.mrow:not(.catrow)>.rn{gap:3px;padding-right:6px}.rn .lz span{display:none}.rn .lz i{width:7px;height:7px}}
+.rn .lz{flex:0 1 auto;min-width:10px;font-family:var(--sans,inherit);font-size:10.5px}.rn .lz span{overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -1204,7 +1211,7 @@ VIEWS.hoje=function(){
     h+='<div class="card"><h3>Tarefas de hoje <span class="sp"></span><button class="btn sm ghost" data-tab="tarefas">Ver todas</button></h3>'+(d.tarefas.map(tarefaHtml).join("")||'<div class="empty">Tudo em dia 🌊</div>')+'</div>';
     h+='</div><div class="card" style="margin-top:16px"><h3>Na casa agora <span class="tag">'+d.hospedados.length+' quartos</span></h3><div class="chips">'+(d.hospedados.map(function(x){return'<span class="tag" style="padding:5px 10px">'+esc(x.quarto)+' · '+esc(x.nome.split(" ")[0])+' ('+(x.adultos+x.criancas)+')</span>'}).join("")||'<span class="muted">Ninguém hospedado.</span>')+'</div></div>';
     V.innerHTML=h;ligaTarefas(VIEWS.hoje);
-    if(pode("mapa")){var H0=d.data;G("mapa",{ini:H0,fim:add(H0,13)}).then(function(r){var v=[];for(var i=0;i<14;i++){var dd=add(H0,i),c={};r.itens.forEach(function(o){if(o.tipo==="reserva"&&o.checkin<=dd&&o.checkout>dd)c[o.quarto_id]=1});v.push(Object.keys(c).length)}
+    if(pode("mapa")){var H0=d.data;G("mapa",{ini:H0,fim:add(H0,13)}).then(function(r){guardaLimpeza(r.limpeza);var v=[];for(var i=0;i<14;i++){var dd=add(H0,i),c={};r.itens.forEach(function(o){if(o.tipo==="reserva"&&o.checkin<=dd&&o.checkout>dd)c[o.quarto_id]=1});v.push(Object.keys(c).length)}
       var mx=Math.max(d.total_quartos,1),pts=v.map(function(x,i){return(i*96/13).toFixed(1)+","+(32-x/mx*30).toFixed(1)}).join(" ");
       var k=$(".kpi");if(k)k.insertAdjacentHTML("beforeend",'<svg class="spark" viewBox="0 0 96 34" aria-label="Ocupação dos próximos 14 dias" data-tip="Próximos 14 dias: '+v.join(", ")+' quartos ocupados"><polyline points="'+pts+'" fill="none" stroke="#0A97B4" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="'+(32-v[0]/mx*30).toFixed(1)+'" r="2.5" fill="#0E3941"/></svg>')}).catch(function(){})}
   }).catch(function(e){V.innerHTML=topo("Hoje")+'<div class="card empty">'+esc(e.message)+'</div>'});
@@ -1251,7 +1258,7 @@ window.__mareShift=function(d,c){var w=$("#mw");S._mapKeep=w?Math.max(0,w.scroll
 function carregaMapa(){
   if(S.mapDias===31&&!S.mapLivre)S.mapIni=S.mapIni.slice(0,8)+"01";
   var ini=S.mapIni,n=S.mapDias===31?(S.mapLivre?31:dias(ini,add(ini,32).slice(0,8)+"01")):S.mapDias,fim=add(ini,n-1);
-  G("mapa",{ini:ini,fim:fim}).then(function(r){S.mapItens=r.itens;desenhaMapa(ini,n)}).catch(function(e){$("#mw").innerHTML='<div class="empty">'+esc(e.message)+'</div>'});
+  G("mapa",{ini:ini,fim:fim}).then(function(r){S.mapItens=r.itens;guardaLimpeza(r.limpeza);desenhaMapa(ini,n)}).catch(function(e){$("#mw").innerHTML='<div class="empty">'+esc(e.message)+'</div>'});
 }
 // Computador: o mapa cabe inteiro na tela (todas as suítes, sem rolar), afinando as linhas quando precisa
 function mapaCabe(){var mw=$("#mw");if(!mw)return;mw.classList.remove("compacto");mw.style.removeProperty("--rowh");mw.style.maxHeight="";
@@ -1274,7 +1281,7 @@ function desenhaMapa(ini,n){
   h+='</div>';var catAnt=null;
   qs.forEach(function(q){
     if(q.categoria_id!==catAnt){catAnt=q.categoria_id;h+='<div class="mrow catrow"><div class="rn">'+esc(catDe(q.categoria_id).nome||"")+'</div></div>'}
-    h+='<div class="mrow" data-q="'+q.id+'"><div class="rn"><b>'+esc(q.nome)+'</b><small>até '+q.capacidade+' pessoas</small></div><div class="cells">';
+    h+='<div class="mrow" data-q="'+q.id+'"><div class="rn" title="até '+q.capacidade+' pessoas"><b>'+esc(q.nome)+'</b>'+lzPill(q.id)+'</div><div class="cells">';
     for(var i=0;i<n;i++){var d=add(ini,i),dw=new Date(d+"T12:00:00Z").getUTCDay();h+='<div class="cell'+(dw===0||dw===6?" we":"")+(d===td?" td":"")+(i&&d.slice(8)==="01"?" m1":"")+'" data-d="'+d+'"></div>'}
     itens.filter(function(o){return o.quarto_id===q.id}).forEach(function(o){
       var a0=dias(ini,o.checkin),z=Math.min(dias(ini,o.checkout),n+1);if(z<=0||a0>=n)return;
@@ -1592,9 +1599,20 @@ function msgReserva(r,d){
   if(r.condicoes_pagamento)s+="\n\n"+r.condicoes_pagamento;
   return s+"\n\nCheck-in a partir das "+(c.checkin_hora||"14h")+" · check-out até "+(c.checkout_hora||"12h")+".";
 }
+var LZ={suja:["Para limpar","#E8432E"],limpando:["Em limpeza","#D49A00"],limpa:["Limpa","#1E9E6A"],manutencao:["Manutenção","#6B4FBB"]};
+function guardaLimpeza(l){if(!l)return;S.limpeza={};l.forEach(function(x){S.limpeza[x.id]=x})}
+function lzPill(id){var x=(S.limpeza||{})[id]||{limpeza:"limpa"},s=LZ[x.limpeza]||LZ.limpa;return'<button type="button" class="lz" data-lz="'+id+'" style="--c:'+s[1]+'" title="'+esc(x.limpeza_obs||"Toque para mudar")+'"><i></i>'+(x.limpeza==="limpa"?"":'<span>'+s[0]+'</span>')+'</button>'}
+function mudaLimpeza(id,depois){var x=(S.limpeza||{})[id]||{limpeza:"limpa"};
+  modal('<h3>'+esc(nomeQuarto(id))+'</h3><p class="tiny muted" style="margin:-6px 0 12px">Situação agora: <b>'+(LZ[x.limpeza]||LZ.limpa)[0]+'</b>'+(x.limpeza_por?' · '+esc(x.limpeza_por):"")+(x.limpeza_em?' · '+fdt(x.limpeza_em):"")+(x.limpeza_obs?'<br>“'+esc(x.limpeza_obs)+'”':"")+'</p><div class="wa-l">'+Object.keys(LZ).map(function(k){return'<button class="wa-i" data-nlz="'+k+'"><b><span class="lz-dot" style="background:'+LZ[k][1]+'"></span>'+LZ[k][0]+'</b></button>'}).join("")+'</div><label class="f" id="lz-o" hidden style="margin-top:10px">O que precisa de manutenção?<input id="lz-t" maxlength="200" placeholder="Ex.: ar-condicionado pingando"></label><div class="acts"><button class="btn sec" id="lz-n">Fechar</button><button class="btn agua" id="lz-s" hidden>Salvar</button></div>');
+  $("#lz-n").onclick=fechaModal;
+  var salva=function(k,obs){tenta(G("quarto_limpeza",{id:id,status:k,obs:obs||""}),LZ[k][0]+" ✓").then(function(){S.limpeza=S.limpeza||{};S.limpeza[id]={id:id,limpeza:k,limpeza_obs:obs||"",limpeza_por:(S.u&&S.u.nome)||"",limpeza_em:new Date().toISOString()};fechaModal();(depois||function(){})()})};
+  $$("[data-nlz]").forEach(function(b){b.onclick=function(){var k=b.dataset.nlz;if(k==="manutencao"){$("#lz-o").hidden=false;$("#lz-s").hidden=false;$("#lz-t").focus();$("#lz-s").onclick=function(){salva(k,$("#lz-t").value.trim())};return}salva(k)}});
+}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-lz]");if(!b)return;e.stopPropagation();e.preventDefault();var id=+b.dataset.lz;mudaLimpeza(id,function(){$$('[data-lz="'+id+'"]').forEach(function(x){x.outerHTML=lzPill(id)})})},true);
 function mudaStatus(id,st,depois){
-  if(st==="hospedada"&&!mudaStatus._ok){G("reserva_get",{id:id}).then(function(d){var pd=pendCheckin(d.reserva);if(pd.length){toast("Antes do check-in, complete a ficha de hospedagem.",true);abreReserva(id);return}mudaStatus._ok=1;try{mudaStatus(id,st,depois)}finally{mudaStatus._ok=0}}).catch(function(){});return}
-  var t={confirmada:["Confirmar reserva?","A reserva passa para confirmada.","Confirmar"],hospedada:["Fazer check-in?","O hóspede passa a constar como hospedado.","Check-in"],finalizada:["Fazer check-out?","Confira se o saldo foi pago. Uma tarefa de arrumação será criada para a equipe.","Check-out"]}[st]||["Alterar status?","",""];
+  if(st==="hospedada"&&!mudaStatus._ok){G("reserva_get",{id:id}).then(function(d){var pd=pendCheckin(d.reserva);if(pd.length){toast("Antes do check-in, complete a ficha de hospedagem.",true);abreReserva(id);return}var nl=(d.quartos||[]).filter(function(q){return q.limpeza&&q.limpeza!=="limpa"});mudaStatus._lz=nl.map(function(q){return q.quarto+": "+(LZ[q.limpeza]||LZ.limpa)[0].toLowerCase()+(q.limpeza_obs?" ("+q.limpeza_obs+")":"")}).join("; ");mudaStatus._ok=1;try{mudaStatus(id,st,depois)}finally{mudaStatus._ok=0}}).catch(function(){});return}
+  var lzA=st==="hospedada"&&mudaStatus._lz?"⚠️ Atenção: "+mudaStatus._lz+". Confira com a camareira antes de entregar a chave.":"";mudaStatus._lz="";
+  var t={confirmada:["Confirmar reserva?","A reserva passa para confirmada.","Confirmar"],hospedada:[lzA?"Suíte ainda não está limpa":"Fazer check-in?",lzA||"O hóspede passa a constar como hospedado.",lzA?"Fazer check-in mesmo assim":"Check-in"],finalizada:["Fazer check-out?","Confira se o saldo foi pago. A suíte fica como “para limpar” e a camareira vê no link dela.","Check-out"]}[st]||["Alterar status?","",""];
   confirma(t[0],t[1],t[2]).then(function(s){if(!s)return;tenta(G("reserva_status",{id:id,status:st}),"Feito ✓").then(function(x){var f=x&&x.fnrh;if(f&&f.erro)setTimeout(function(){toast("Feito, mas a FNRH não aceitou a ficha. Veja o motivo na reserva e toque em “Enviar de novo”.",true)},900);else if(f&&f.enviada)setTimeout(function(){toast(st==="finalizada"?"Saída registrada na FNRH ✓":"Ficha enviada à FNRH ✓")},900);if(depois)depois();else VIEWS[S.tab]()})});
 }
 
@@ -2026,7 +2044,7 @@ VIEWS.equipe=function(){
     var link=function(v,p){return base+"&v="+v+(p!=null?"&p="+p:"")};
     var tem={};eq.forEach(function(e){e.quartos.forEach(function(id){tem[id]=1})});var sem=qs.filter(function(q){return!tem[q.id]});
     var h='<div class="eq-links">'+
-      eq.map(function(e,i){return'<div class="card eq-l"><div><small class="muted tiny">Cronograma de limpeza</small><b>'+esc(e.nome)+'</b><span class="tiny muted">'+e.quartos.map(function(id){return esc(nomeQuarto(id))}).join(", ")+'</span></div><div class="msg-bt"><button class="btn sm agua" data-wa="'+esc(link("limpeza",i))+'" data-n="'+esc(e.nome)+'">'+ic("wa",14)+'Enviar</button><button class="btn sm sec" data-cp="'+esc(link("limpeza",i))+'">Copiar link</button><a class="btn sm ghost" target="_blank" rel="noopener" href="'+esc(link("limpeza",i))+'">Abrir</a></div></div>'}).join("")+
+      eq.map(function(e,i){return'<div class="card eq-l"><div><small class="muted tiny">Link da camareira · suítes do dia e cronograma</small><b>'+esc(e.nome)+'</b><span class="tiny muted">'+e.quartos.map(function(id){return esc(nomeQuarto(id))}).join(", ")+'</span></div><div class="msg-bt"><button class="btn sm agua" data-wa="'+esc(link("suites",i))+'" data-n="'+esc(e.nome)+'">'+ic("wa",14)+'Enviar</button><button class="btn sm sec" data-cp="'+esc(link("suites",i))+'">Copiar link</button><a class="btn sm ghost" target="_blank" rel="noopener" href="'+esc(link("suites",i))+'">Abrir</a></div></div>'}).join("")+
       '<div class="card eq-l"><div><small class="muted tiny">Lista do café da manhã</small><b>Cozinha</b><span class="tiny muted">quem dormiu na pousada, por suíte, com total de pessoas</span></div><div class="msg-bt"><button class="btn sm agua" data-wa="'+esc(link("cafe"))+'" data-n="cozinha">'+ic("wa",14)+'Enviar</button><button class="btn sm sec" data-cp="'+esc(link("cafe"))+'">Copiar link</button><a class="btn sm ghost" target="_blank" rel="noopener" href="'+esc(link("cafe"))+'">Abrir</a></div></div></div>'+
       '<p class="tiny muted" style="margin:6px 2px 18px">Os links mostram sempre as reservas cadastradas no sistema, atualizadas na hora. Lá tem o botão de imprimir ou salvar em PDF. Aparece só o primeiro nome do hóspede.</p>';
     if(sem.length)h+='<div class="card" style="border-left:4px solid var(--warn,#E0A100)"><b>Suítes sem responsável pela limpeza:</b> '+sem.map(function(q){return esc(q.nome)}).join(", ")+'. Defina abaixo quem cuida delas.</div>';

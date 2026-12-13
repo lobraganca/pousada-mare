@@ -1,3 +1,4 @@
+import { marcaLimpeza, listaLimpeza } from "./_limpeza.js";
 import { q, q1, garanteColunas, corpo, responde, falha, txt, num, int, data, umDe, hoje, isData } from "./_db.js";
 import { usuarioDe, origemOk, hashSenha, senhaForte } from "./_auth.js";
 import { chaveBusca } from "./public.js";
@@ -28,7 +29,7 @@ const AREA_DE = {
   config_salvar: ["ajustes"], quarto_salvar: ["ajustes"], categoria_salvar: ["ajustes"], video_salvar: ["ajustes"], video_del: ["ajustes"], produto_salvar: ["ajustes"],
   precos_mes: ["ajustes"], precos_salvar: ["ajustes"],
   channex_info: ["ajustes"], channex_listas: ["ajustes"], channex_mapa_salvar: ["ajustes"], channex_enviar: ["ajustes"], channex_puxar: ["ajustes"],
-  equipe_info: ["mapa", "reservas", "tarefas"], equipe_salvar: ["mapa", "reservas"], camas_salvar: ["mapa", "reservas", "tarefas"], restricoes_salvar: ["reservas", "mapa"],
+  equipe_info: ["mapa", "reservas", "tarefas"], equipe_salvar: ["mapa", "reservas"], camas_salvar: ["mapa", "reservas", "tarefas"], restricoes_salvar: ["reservas", "mapa"], quarto_limpeza: ["mapa", "tarefas", "reservas"],
   faq_painel: ["duvidas"], faq_salvar: ["duvidas"], faq_del: ["duvidas"], faq_termo: ["duvidas"],
 };
 export const areasDe = (u) => u.papel === "dono" ? AREAS.slice() : (Array.isArray(u.areas) && u.areas.length ? u.areas.filter((x) => AREAS.includes(x)) : (AREAS_PADRAO[u.papel] || []));
@@ -150,6 +151,7 @@ const ACOES = {
     if (b.novo_link) await q(`delete from config where chave = 'equipe_token'`);
     return { ok: true };
   }],
+  quarto_limpeza: [T, async (b, u) => marcaLimpeza(b.id, b.status, b.obs, u.nome, u.id)],
   restricoes_salvar: [DR, async (b) => {
     await q(`update reservas set restricoes = $2 where id = $1`, [int(b.id, 1), txt(b.restricoes, 300)]);
     return { ok: true };
@@ -168,7 +170,7 @@ const ACOES = {
          from ocupacoes o left join reservas r on r.id = o.reserva_id left join hospedes h on h.id = r.hospede_id
         where o.ativo and o.periodo && daterange($1::date, $2::date + 1)
         order by lower(o.periodo)`, [ini, fim]);
-    return { itens };
+    return { itens, limpeza: await listaLimpeza().catch(() => []) };
   }],
 
   mover: [DR, async (b, u) => {
@@ -195,7 +197,7 @@ const ACOES = {
     const r = await q1(`select r.*, ${FIN}, row_to_json(h) hospede from reservas r join hospedes h on h.id = r.hospede_id where r.id = $1`, [id]);
     if (!r) throw Object.assign(new Error("Reserva não encontrada."), { status: 404 });
     const [quartos, pagamentos, lancamentos, historico, anteriores] = await Promise.all([
-      q(`select o.id, o.quarto_id, qt.nome quarto, lower(o.periodo) checkin, upper(o.periodo) checkout, o.adultos, o.criancas, o.valor_diaria, o.ativo
+      q(`select o.id, o.quarto_id, qt.nome quarto, lower(o.periodo) checkin, upper(o.periodo) checkout, o.adultos, o.criancas, o.valor_diaria, o.ativo, to_jsonb(qt)->>'limpeza' limpeza, to_jsonb(qt)->>'limpeza_obs' limpeza_obs
            from ocupacoes o join quartos qt on qt.id = o.quarto_id where o.reserva_id = $1 and o.ativo order by qt.ordem`, [id]),
       q(`select p.*, us.nome por from pagamentos p left join usuarios us on us.id = p.criado_por where reserva_id = $1 order by data, id`, [id]),
       q(`select l.*, us.nome por, qt.nome quarto from lancamentos l left join usuarios us on us.id = l.criado_por left join quartos qt on qt.id = l.quarto_id where reserva_id = $1 order by criado_em`, [id]),
@@ -287,6 +289,7 @@ const ACOES = {
     const st = umDe(b.status, STATUS);
     if (st === "hospedada") { const at = await q1(`select status from reservas where id = $1`, [int(b.id, 1)]); if (at && at.status !== "hospedada") await exigeFicha(int(b.id, 1)); }
     const r = await q1(`select reserva_status($1, $2, $3, $4) r`, [int(b.id, 1), st, txt(b.motivo, 300), u.id], u.id);
+    if (st === "finalizada") await q(`update quartos set limpeza = 'suja', limpeza_obs = '', limpeza_por = $2, limpeza_em = now() where id in (select quarto_id from ocupacoes where reserva_id = $1 and ativo)`, [int(b.id, 1), u.nome || ""]).catch(() => {});
     if (st === "hospedada" || st === "finalizada") {
       const f = await fnrhSincroniza(int(b.id, 1));
       if (f && r.r && typeof r.r === "object") return Object.assign({}, r.r, { fnrh: f });
