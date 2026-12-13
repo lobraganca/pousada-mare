@@ -194,6 +194,7 @@ const ACOES = {
     const id = int(b.id, 1);
     // Garante o link do check-in online (token aleatório, criado uma vez por reserva)
     await q(`update reservas set checkin_token = $2 where id = $1 and checkin_token is null`, [id, crypto.randomBytes(18).toString("base64url")]);
+    await q(`update reservas set conta_token = $2 where id = $1 and conta_token is null`, [id, crypto.randomBytes(18).toString("base64url")]).catch(() => {});
     const r = await q1(`select r.*, ${FIN}, row_to_json(h) hospede from reservas r join hospedes h on h.id = r.hospede_id where r.id = $1`, [id]);
     if (!r) throw Object.assign(new Error("Reserva não encontrada."), { status: 404 });
     const [quartos, pagamentos, lancamentos, historico, anteriores] = await Promise.all([

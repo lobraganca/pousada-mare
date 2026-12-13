@@ -237,6 +237,7 @@
       var r = byId(db.reservas, b.id); if (!r) erro("Reserva não encontrada.", 404);
       var h = byId(db.hospedes, r.hospede_id);
       if (!r.checkin_token) { r.checkin_token = "demo" + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2); save(); }
+      if (!r.conta_token) { r.conta_token = "conta" + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2); save(); }
       return { reserva: Object.assign({}, r, fin(db, r), { hospede: h }),
         quartos: db.ocupacoes.filter(function (o) { return o.reserva_id === r.id && o.ativo; }).map(function (o) { var qq = quarto(db, o.quarto_id); return Object.assign({}, o, { quarto: qq.nome, limpeza: qq.limpeza || "limpa", limpeza_obs: qq.limpeza_obs || "" }); }),
         pagamentos: db.pagamentos.filter(function (p) { return p.reserva_id === r.id; }),
@@ -529,6 +530,15 @@
       r.ficha = f; r.ficha_em = new Date().toISOString(); r.ficha_conferida_em = null;
       if ((f.acompanhantes || []).length) { r.acompanhantes = f.acompanhantes.map(function (a) { return a.nome; }).join("\n"); r.acompanhantes_dados = f.acompanhantes.map(function (a) { return { nome: a.nome, doc_tipo: a.doc_tipo, doc: a.doc, nascimento: a.nascimento, vinculo: a.vinculo || "", parentesco: a.parentesco || "", sexo: a.sexo || "" }; }); }
       save(); return { ok: true };
+    },
+    conta: function (t) {
+      var db = load(), r = db.reservas.filter(function (x) { return x.conta_token && x.conta_token === t && x.status !== "cancelada"; })[0]; if (!r) erro("link", 404);
+      var h = byId(db.hospedes, r.hospede_id), f = fin(db, r);
+      return { reserva: Object.assign({ id: r.id, codigo: r.codigo, status: r.status, checkin: r.checkin, checkout: r.checkout, adultos: r.adultos, criancas: r.criancas, valor_hospedagem: r.valor_hospedagem, desconto: r.desconto || 0, nome: h.nome, documento: h.documento || "" }, { consumo: f.consumo, pago: f.pago }),
+        quartos: db.ocupacoes.filter(function (o) { return o.reserva_id === r.id && o.ativo; }).map(function (o) { return { nome: quarto(db, o.quarto_id).nome, checkin: o.checkin, checkout: o.checkout, valor_diaria: o.valor_diaria }; }),
+        lancamentos: db.lancamentos.filter(function (l) { return l.reserva_id === r.id && !l.cancelado; }).map(function (l) { return { descricao: l.descricao, qtd: l.qtd, valor_unit: l.valor_unit, total: l.total, criado_em: l.criado_em, quarto: l.quarto_id ? quarto(db, l.quarto_id).nome : "" }; }),
+        pagamentos: db.pagamentos.filter(function (p) { return p.reserva_id === r.id; }).map(function (p) { return { tipo: p.tipo, valor: p.valor, forma: p.forma, data: p.data }; }),
+        config: db.config };
     },
     equipeStatus: function (b) { var db = load(); if (!db.config.equipe_token || b.t !== db.config.equipe_token) erro("Link inválido ou trocado. Peça o link novo à recepção.", 403); var o = limpMarca(db, b.quarto_id, b.status, b.obs, b.nome); save(); return o; },
     equipe: function (b) {

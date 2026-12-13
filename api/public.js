@@ -187,6 +187,26 @@ export default async function handler(req, res) {
     }
 
     // Equipe (limpeza e café): só com o código secreto do link. Mostra primeiro nome, suíte, datas e nº de pessoas.
+    // Conta do hóspede: consumo, pagamentos e saldo (link secreto enviado pela recepção)
+    if (req.method === "GET" && a === "conta") {
+      await garanteColunas();
+      const tk = String(req.query.t || "");
+      if (!/^[A-Za-z0-9_-]{20,60}$/.test(tk)) return responde(res, 404, { erro: "link" });
+      if (!(await limite(`conta:${ipDe(req)}`, 120, 3600))) return responde(res, 429, { erro: "Muitas tentativas. Aguarde alguns minutos." });
+      const r = await q1(`select r.id, r.codigo, r.status, r.checkin, r.checkout, r.adultos, r.criancas, r.valor_hospedagem, r.desconto, h.nome, h.documento,
+            coalesce((select sum(total) from lancamentos l where l.reserva_id = r.id and not l.cancelado), 0) consumo,
+            coalesce((select sum(case when p.tipo = 'reembolso' then -p.valor else p.valor end) from pagamentos p where p.reserva_id = r.id), 0) pago
+          from reservas r join hospedes h on h.id = r.hospede_id where r.conta_token = $1 and r.status not in ('cancelada')`, [tk]);
+      if (!r) return responde(res, 404, { erro: "link" });
+      const [quartos, lanc, pags, cfg] = await Promise.all([
+        q(`select qt.nome, lower(o.periodo) checkin, upper(o.periodo) checkout, o.valor_diaria from ocupacoes o join quartos qt on qt.id = o.quarto_id where o.reserva_id = $1 and o.ativo order by qt.ordem`, [r.id]),
+        q(`select l.descricao, l.qtd, l.valor_unit, l.total, l.criado_em, qt.nome quarto from lancamentos l left join quartos qt on qt.id = l.quarto_id where l.reserva_id = $1 and not l.cancelado order by l.criado_em`, [r.id]),
+        q(`select tipo, valor, forma, data from pagamentos where reserva_id = $1 order by data, id`, [r.id]),
+        q(`select chave, valor from config where chave = any($1)`, [["whatsapp", "pix_chave", "pix_nome", "pix_banco", "empresa_razao", "empresa_cnpj", "empresa_endereco", "empresa_cadastur", "link_avaliacao"]]),
+      ]);
+      res.setHeader("Cache-Control", "no-store");
+      return responde(res, 200, { reserva: r, quartos, lancamentos: lanc, pagamentos: pags, config: Object.fromEntries(cfg.map((x) => [x.chave, x.valor])) });
+    }
     // Camareira marca a situação da suíte pelo link da equipe
     if (req.method === "POST" && a === "equipe_status") {
       await garanteColunas();
