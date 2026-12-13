@@ -1093,6 +1093,16 @@ table.t tr:hover td{background:rgba(10,151,180,.04)}
 .kb-col{border-radius:18px!important;background:linear-gradient(180deg,rgba(226,243,244,.75),rgba(226,243,244,.35))!important;border:1px solid var(--borda)!important}
 .pv-p h4 span{background:var(--grad)!important;box-shadow:0 6px 14px -8px rgba(10,151,180,.8)}
 .pv-res{border-radius:18px!important;box-shadow:0 18px 40px -18px rgba(11,59,69,.6)!important}
+/* sem reflexos: cartões limpos, profundidade só pela sombra */
+main{background:none!important}
+.card.kpi::after,.card.kpi::before{display:none!important}
+.card{background:#fff!important}
+.atc{background:#fff!important}
+.pp{background:#fff!important}
+.top h2{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:var(--mar)!important}
+.btn.agua{box-shadow:0 6px 14px -10px rgba(10,151,180,.7)!important}
+.subt button.on{box-shadow:0 4px 10px -6px rgba(11,59,69,.5)!important}
+#nav .nv.on::before,#nav .nv[aria-current]::before{box-shadow:none!important}
 </style>
 </head>
 <body>
