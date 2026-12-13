@@ -176,7 +176,7 @@ export default async function handler(req, res) {
       const nomes = f.acompanhantes.map((p) => p.nome).join("\n");
       await q(`update reservas set ficha = $2::jsonb, ficha_em = now(), ficha_conferida_em = null,
                       acompanhantes = case when $3 <> '' then $3 else acompanhantes end where id = $1`, [r.id, JSON.stringify(f), nomes]);
-      await q(`update reservas set acompanhantes_dados = $2::jsonb where id = $1`, [r.id, JSON.stringify(f.acompanhantes.map((p) => ({ nome: p.nome, doc_tipo: p.doc_tipo, doc: p.doc, nascimento: p.nascimento, vinculo: p.vinculo || "", parentesco: p.parentesco || "" })))]).catch(() => {});
+      await q(`update reservas set acompanhantes_dados = $2::jsonb where id = $1`, [r.id, JSON.stringify(f.acompanhantes.map((p) => ({ nome: p.nome, doc_tipo: p.doc_tipo, doc: p.doc, nascimento: p.nascimento, vinculo: p.vinculo || "", parentesco: p.parentesco || "", sexo: p.sexo || "", nacionalidade: p.nacionalidade || "" })))]).catch(() => {});
       await q(`update hospedes set documento = $2, email = case when $3 <> '' then $3 else email end, cidade = case when $4 <> '' then $4 else cidade end
                 where id = (select hospede_id from reservas where id = $1)`,
         [r.id, (f.titular.doc_tipo === "cpf" ? "CPF " : f.titular.doc_tipo.toUpperCase() + " ") + f.titular.doc, f.titular.email, [f.titular.cidade, f.titular.uf].filter(Boolean).join(" / ").slice(0, 60)]);
@@ -184,6 +184,23 @@ export default async function handler(req, res) {
       return responde(res, 200, { ok: true });
     }
 
+    // Equipe (limpeza e café): só com o código secreto do link. Mostra primeiro nome, suíte, datas e nº de pessoas.
+    if (req.method === "GET" && a === "equipe") {
+      await garanteColunas();
+      const tk = await q1(`select valor from config where chave = 'equipe_token'`);
+      if (!tk || !req.query.t || String(req.query.t) !== String(tk.valor)) return responde(res, 403, { erro: "Link inválido ou trocado. Peça o link novo à recepção." });
+      const ini = isData(req.query.ini) ? req.query.ini : hoje(), fim = isData(req.query.fim) ? req.query.fim : null;
+      const eq = await q1(`select valor from config where chave = 'limpeza_equipes'`);
+      const quartos = await q(`select id, nome from quartos where ativo order by ordem, id`);
+      const itens = await q(`select o.quarto_id, lower(o.periodo) checkin, upper(o.periodo) checkout, o.adultos, o.criancas, o.camas, r.status,
+            split_part(trim(h.nome), ' ', 1) || coalesce(' ' || nullif(left(split_part(trim(h.nome), ' ', 2), 1), '') || '.', '') hospede
+          from ocupacoes o join reservas r on r.id = o.reserva_id join hospedes h on h.id = r.hospede_id
+         where o.ativo and o.tipo = 'reserva' and r.status in ('pre','confirmada','hospedada','finalizada')
+           and upper(o.periodo) >= $1::date and lower(o.periodo) <= coalesce($2::date, $1::date + 62)
+         order by lower(o.periodo), o.quarto_id`, [ini, fim]);
+      res.setHeader("Cache-Control", "no-store");
+      return responde(res, 200, { equipes: eq ? eq.valor : null, quartos, itens });
+    }
     if (req.method === "GET" && a === "faq") {
       const [itens, cfg] = await Promise.all([
         q(`select id, tema, pergunta, resposta, palavras, traducoes from faq where ativo order by ordem, id`),

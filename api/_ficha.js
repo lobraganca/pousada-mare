@@ -35,6 +35,7 @@ function pessoa(p, quem, ref, titular) {
   if (!Number.isFinite(anos)) throw erro(`${quem}: data de nascimento inválida.`);
   if (titular && anos < 18) throw erro("O titular da reserva precisa ser maior de idade.");
   const out = { nome, doc_tipo, doc, nascimento, nacionalidade: txt(p.nacionalidade, 40) || (doc_tipo === "cpf" ? "Brasileira" : "") };
+  if (["feminino", "masculino", "outro"].includes(p.sexo)) out.sexo = p.sexo;
   if (!titular && anos < 18) {
     out.vinculo = VINCULOS[p.vinculo] ? p.vinculo : "";
     out.parentesco = out.vinculo ? VINCULOS[out.vinculo] : txt(p.parentesco, 40);
@@ -50,7 +51,7 @@ export function validaFicha(f, r) {
   const t = pessoa(f.titular, "Titular", ref, true);
   const email = txt(f.titular && f.titular.email, 120);
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw erro("Titular: o e-mail parece errado.");
-  Object.assign(t, { email, cidade: txt(f.titular && f.titular.cidade, 60), uf: txt(f.titular && f.titular.uf, 30), pais: txt(f.titular && f.titular.pais, 40) });
+  Object.assign(t, { email, cidade: txt(f.titular && f.titular.cidade, 60), uf: txt(f.titular && f.titular.uf, 30), pais: txt(f.titular && f.titular.pais, 40), profissao: txt(f.titular && f.titular.profissao, 60) });
   const max = Math.max(0, (r.adultos || 0) + (r.criancas || 0) - 1);
   const lista = (Array.isArray(f.acompanhantes) ? f.acompanhantes : []).filter((p) => p && String(p.nome || "").trim());
   if (lista.length > Math.max(max, 12)) throw erro("Há mais acompanhantes do que pessoas na reserva.");
@@ -78,6 +79,8 @@ export function validaAcompanhantes(lista) {
     const nascimento = isData(String(p.nascimento || "")) && p.nascimento >= "1900-01-01" && p.nascimento <= hoje() ? p.nascimento : "";
     const vinculo = VINCULOS[p.vinculo] ? p.vinculo : "";
     const out = { nome, doc_tipo, doc, nascimento, vinculo, parentesco: vinculo ? VINCULOS[vinculo] : txt(p.parentesco, 40) };
+    if (["feminino", "masculino", "outro"].includes(p.sexo)) out.sexo = p.sexo;
+    if (p.nacionalidade) out.nacionalidade = txt(p.nacionalidade, 40);
     if (PRECISA_AUT.includes(vinculo)) { out.autorizacao = p.autorizacao === true || p.autorizacao === "1" || p.autorizacao === "true"; out.autorizacao_por = txt(p.autorizacao_por, 120); }
     return out;
   }).filter(Boolean);

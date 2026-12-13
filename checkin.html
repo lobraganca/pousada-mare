@@ -109,6 +109,9 @@ var T={
   feito:"Check-in for this booking has already been done. Enjoy your stay!",inv:"This link isn't valid or the booking has ended.",invS:"Message the front desk on WhatsApp and we'll send you a new link.",erro:"We couldn't send it right now. Please try again in a moment.",
   tipos:{cpf:"CPF (Brazil)",rg:"ID card",passaporte:"Passport",outro:"Other"},Brasil:"",Brasileira:"",privL:"Privacy Policy"}
 }[L];
+/* gênero e profissão: a ficha do governo (FNRH) pede */
+Object.assign(T,{pt:{gen:"Gênero",gens:[["","Prefiro não informar"],["feminino","Feminino"],["masculino","Masculino"],["outro","Outro"]],prof:"Profissão"},es:{gen:"Género",gens:[["","Prefiero no informar"],["feminino","Femenino"],["masculino","Masculino"],["outro","Otro"]],prof:"Profesión"},en:{gen:"Gender",gens:[["","Prefer not to say"],["feminino","Female"],["masculino","Male"],["outro","Other"]],prof:"Occupation"}}[L]);
+function genSel(p){return'<label class="f">'+esc(T.gen)+'<select data-k="sexo">'+T.gens.map(function(o){return'<option value="'+o[0]+'"'+((p.sexo||"")===o[0]?" selected":"")+'>'+esc(o[1])+'</option>'}).join("")+'</select></label>'}
 var $=function(s,e){return(e||document).querySelector(s)},$$=function(s,e){return Array.prototype.slice.call((e||document).querySelectorAll(s))};
 var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
 var dia=function(s){s=String(s||"").slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return"";return new Date(s+"T12:00:00Z").toLocaleDateString(L==="pt"?"pt-BR":L==="es"?"es-ES":"en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"})};
@@ -128,7 +131,7 @@ function docSel(p,i){return'<div class="doc"><select data-k="doc_tipo" aria-labe
 function pessoaHtml(p,i){p=p||{};return'<div class="pessoa" data-p="'+i+'"><h3>'+esc(T.acoN+(i+1))+'<button type="button" data-tira>'+esc(T.tira)+'</button></h3><div class="grid">'+
   '<label class="f full">'+esc(T.nome)+'<input data-k="nome" maxlength="120" autocomplete="off" value="'+esc(p.nome||"")+'"></label>'+
   '<label class="f">'+esc(T.doc)+docSel(p,i)+'</label><label class="f">'+esc(T.nasc)+'<input data-k="nascimento" type="date" max="'+new Date().toISOString().slice(0,10)+'" value="'+esc(p.nascimento||"")+'"></label>'+
-  '<label class="f full">'+esc(T.vin)+'<select data-k="vinculo">'+T.vins.map(function(o){return'<option value="'+o[0]+'"'+((p.vinculo||"")===o[0]?" selected":"")+'>'+esc(o[1])+'</option>'}).join("")+'</select></label><p class="eca"'+(p.vinculo==="parente"||p.vinculo==="sem"?"":" hidden")+'>'+esc(T.eca)+'</p></div></div>'}
+  genSel(p)+'<label class="f">'+esc(T.vin)+'<select data-k="vinculo">'+T.vins.map(function(o){return'<option value="'+o[0]+'"'+((p.vinculo||"")===o[0]?" selected":"")+'>'+esc(o[1])+'</option>'}).join("")+'</select></label><p class="eca"'+(p.vinculo==="parente"||p.vinculo==="sem"?"":" hidden")+'>'+esc(T.eca)+'</p></div></div>'}
 function desenha(){
   var f=D.ficha||{},t=f.titular||{},n=D.adultos+D.criancas,ac=(f.acompanhantes&&f.acompanhantes.length?f.acompanhantes:[]).slice();
   while(ac.length<Math.max(0,n-1))ac.push({});
@@ -139,6 +142,7 @@ function desenha(){
    '<div class="card" id="tit"><h2>'+esc(T.tit)+'</h2><p class="sub">'+esc(T.titS)+'</p><div class="grid">'+
    '<label class="f full">'+esc(T.nome)+'<input data-k="nome" required maxlength="120" autocomplete="name" value="'+esc(t.nome||D.nome||"")+'"></label>'+
    '<label class="f">'+esc(T.doc)+docSel(t,-1)+'</label><label class="f">'+esc(T.nasc)+'<input data-k="nascimento" type="date" required max="'+new Date().toISOString().slice(0,10)+'" autocomplete="bday" value="'+esc(t.nascimento||"")+'"></label>'+
+   genSel(t)+'<label class="f">'+esc(T.prof)+' <em>'+esc(T.opc)+'</em><input data-k="profissao" maxlength="60" autocomplete="organization-title" value="'+esc(t.profissao||"")+'"></label>'+
    '<label class="f">'+esc(T.nac)+'<input data-k="nacionalidade" maxlength="40" value="'+esc(t.nacionalidade||T.Brasileira)+'"></label><label class="f">'+esc(T.email)+' <em>'+esc(T.opc)+'</em><input data-k="email" type="email" maxlength="120" autocomplete="email" value="'+esc(t.email||"")+'"></label>'+
    '<label class="f">'+esc(T.cid)+'<input data-k="cidade" maxlength="60" autocomplete="address-level2" value="'+esc(t.cidade||"")+'"></label><label class="f">'+esc(T.uf)+'<input data-k="uf" maxlength="30" autocomplete="address-level1" value="'+esc(t.uf||"")+'"></label>'+
    '<label class="f full">'+esc(T.pais)+'<input data-k="pais" maxlength="40" autocomplete="country-name" value="'+esc(t.pais||T.Brasil)+'"></label></div></div>'+

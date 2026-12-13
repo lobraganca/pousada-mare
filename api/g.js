@@ -28,6 +28,7 @@ const AREA_DE = {
   config_salvar: ["ajustes"], quarto_salvar: ["ajustes"], categoria_salvar: ["ajustes"], video_salvar: ["ajustes"], video_del: ["ajustes"], produto_salvar: ["ajustes"],
   precos_mes: ["ajustes"], precos_salvar: ["ajustes"],
   channex_info: ["ajustes"], channex_listas: ["ajustes"], channex_mapa_salvar: ["ajustes"], channex_enviar: ["ajustes"], channex_puxar: ["ajustes"],
+  equipe_info: ["mapa", "reservas", "tarefas"], equipe_salvar: ["mapa", "reservas"], camas_salvar: ["mapa", "reservas", "tarefas"],
   faq_painel: ["duvidas"], faq_salvar: ["duvidas"], faq_del: ["duvidas"], faq_termo: ["duvidas"],
 };
 export const areasDe = (u) => u.papel === "dono" ? AREAS.slice() : (Array.isArray(u.areas) && u.areas.length ? u.areas.filter((x) => AREAS.includes(x)) : (AREAS_PADRAO[u.papel] || []));
@@ -131,6 +132,28 @@ const ACOES = {
   }],
 
   // ---------------- Mapa de quartos ----------------
+  // ---- Equipe: links da limpeza e do café (sem login, protegidos por um código secreto) ----
+  equipe_info: [T, async (b) => {
+    let tk = await q1(`select valor from config where chave = 'equipe_token'`);
+    if (!tk) { const novo = Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10); await q(`insert into config(chave, valor) values ('equipe_token', $1::jsonb) on conflict (chave) do nothing`, [JSON.stringify(novo)]); tk = { valor: novo }; }
+    const eq = await q1(`select valor from config where chave = 'limpeza_equipes'`);
+    const [ini, fim] = [b.ini && isData(b.ini) ? b.ini : hoje(), b.fim && isData(b.fim) ? b.fim : null];
+    const itens = await q(`select o.id, o.quarto_id, lower(o.periodo) checkin, upper(o.periodo) checkout, o.adultos, o.criancas, o.camas, r.status, h.nome hospede
+        from ocupacoes o join reservas r on r.id = o.reserva_id join hospedes h on h.id = r.hospede_id
+       where o.ativo and o.tipo = 'reserva' and r.status in ('pre','confirmada','hospedada') and upper(o.periodo) >= $1::date and lower(o.periodo) <= coalesce($2::date, $1::date + 45)
+       order by lower(o.periodo), o.quarto_id`, [ini, fim]);
+    return { token: tk.valor, equipes: eq ? eq.valor : null, itens };
+  }],
+  equipe_salvar: [DR, async (b) => {
+    const eq = (Array.isArray(b.equipes) ? b.equipes : []).slice(0, 6).map((e) => ({ nome: txt(e.nome, 40), quartos: (Array.isArray(e.quartos) ? e.quartos : []).map(Number).filter(Boolean).slice(0, 60) })).filter((e) => e.nome);
+    await q(`insert into config(chave, valor) values ('limpeza_equipes', $1::jsonb) on conflict (chave) do update set valor = excluded.valor, atualizado_em = now()`, [JSON.stringify(eq)]);
+    if (b.novo_link) await q(`delete from config where chave = 'equipe_token'`);
+    return { ok: true };
+  }],
+  camas_salvar: [T, async (b) => {
+    await q(`update ocupacoes set camas = $2 where id = $1 and tipo = 'reserva'`, [+b.id, txt(b.camas, 40)]);
+    return { ok: true };
+  }],
   mapa: [DR, async (b) => {
     const [ini, fim] = intervalo(b, 120);
     const itens = await q(

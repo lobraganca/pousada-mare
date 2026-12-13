@@ -901,6 +901,51 @@ body{background:var(--bg)!important;background-image:none!important}
 .sp-col>div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;text-align:center}
 .sp-col i{display:block;background:#0A97B4;border-radius:3px 3px 0 0}
 .sp-col small{font-size:10px;color:var(--txt3);height:14px;margin-top:3px;white-space:nowrap}
+
+/* ===== mapa: resumo do dia, filtros, livres por dia ===== */
+.mp-dia{margin:4px 0 12px;padding:14px 16px;border-radius:18px;background:#fff;border:1px solid var(--bd,#E3E8E6);box-shadow:0 10px 30px -24px rgba(14,57,65,.5)}
+.md-t{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}.md-t b{font-size:16px}.md-t b::first-letter{text-transform:uppercase}
+.md-k{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.md-c{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:1px;padding:10px 12px;border-radius:14px;background:#F5F8F7;border:1px solid transparent;min-width:0}
+button.md-c{cursor:pointer}button.md-c:hover{border-color:var(--agua,#0A97B4);background:#EEF7F8}
+.md-c small{font-size:11.5px;font-weight:700;color:var(--txt3,#6B7F82);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.md-c b{font-size:24px;line-height:1.1;color:var(--mar,#0B3B45)}.md-c b i{font-style:normal;font-size:14px;color:var(--txt3)}.md-c b.md-v{font-size:18px}
+.md-c span{font-size:11.5px;color:var(--txt3)}
+.md-c.aviso{background:#FFF4E0}.md-c.aviso b{color:#B06A08}.md-c.alerta{background:#FDEBEA}.md-c.alerta b{color:#B3261E}
+.lnk{all:unset;cursor:pointer;color:var(--agua,#0A97B4);font-weight:700;font-size:13px}
+.mp-fil{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.mp-bu{display:flex;align-items:center;gap:6px;padding:0 12px;height:38px;border-radius:999px;background:#fff;border:1px solid var(--bd,#E3E8E6);min-width:220px;flex:0 1 280px;color:var(--txt3)}
+.mp-bu input{border:0;outline:0;background:none;font:inherit;width:100%;height:100%;padding:0;color:var(--txt)}
+.mp-st button{white-space:nowrap}
+.day{cursor:pointer}.day.sel{box-shadow:inset 0 -3px 0 #E3A33B}.day.sel b{color:#B06A08}
+.day .liv{display:block;margin:3px auto 0;font-size:10px;font-weight:800;color:#1F8A5B;line-height:1.3}
+.day .liv.poucos{color:#B06A08}.day .liv.lot{color:#B3261E;font-size:8.5px;letter-spacing:-.02em}
+.day.td .liv{color:#fff}
+.day .occ{display:none}
+#map .bar.apaga{opacity:.18;filter:grayscale(1)}
+#map .bar.acha{box-shadow:0 0 0 2px #E3A33B,0 8px 20px -6px rgba(14,57,65,.45);z-index:4}
+.bar .bn{flex:1 1 auto;min-width:0;white-space:nowrap}
+.bar .bi{flex:none;white-space:nowrap}
+.bar .sd{flex:none;width:7px;height:7px;border-radius:50%;background:#FFB84D;box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
+.bar.chega{box-shadow:inset 4px 0 0 #4BE3B4}.bar.sai{box-shadow:inset -4px 0 0 #FF8A65}
+.md-lista{display:grid;gap:6px;margin:10px 0;max-height:52vh;overflow:auto}
+.md-it{all:unset;cursor:pointer;display:block;padding:10px 12px;border-radius:12px;background:#F5F8F7}.md-it:hover{background:#EEF7F8}.md-it b{display:block}.md-it small{font-size:12.5px;color:var(--txt3)}
+/* aviso de tarefas: pequeno no canto, sem cobrir a tela */
+.tk-av{left:auto!important;right:16px!important;top:auto!important;bottom:16px!important;transform:translateY(30px)!important;width:min(340px,calc(100vw - 24px))!important}
+.tk-av.on{transform:none!important}
+@media (max-width:900px){
+  .md-k{grid-template-columns:repeat(3,minmax(0,1fr))}.md-c b{font-size:20px}.md-c b.md-v{font-size:15px}
+  .mp-bu{flex:1 1 100%;min-width:0}.mp-st{overflow-x:auto;max-width:100%;scrollbar-width:none}.mp-st::-webkit-scrollbar{display:none}
+  .tk-av{right:10px!important;bottom:86px!important}
+}
+.mp-st{flex-wrap:nowrap!important}
+@media (max-width:900px){.md-c small{font-size:10px;letter-spacing:.02em}.md-c{padding:8px 10px}.tk-av ul{display:none}.tk-av{padding:12px!important}.mp-dica{display:none}}
+.eq-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.eq-l{display:flex;flex-direction:column;gap:12px;margin:0}.eq-l>div:first-child{display:flex;flex-direction:column;gap:2px}.eq-l b{font-size:17px}
+.eq-tab{overflow-x:auto}.eq-tab table{border-collapse:collapse;width:100%;min-width:320px}.eq-tab th,.eq-tab td{padding:7px 8px;border-bottom:1px solid var(--linha,#E3EAEA);text-align:center}.eq-tab td:first-child,.eq-tab th:first-child{text-align:left}
+.eq-tab input[type=checkbox]{width:20px;height:20px;accent-color:var(--agua,#0A97B4)}.eq-n{width:100%;min-width:90px;font-weight:700;text-align:center;border:1px solid transparent;border-radius:8px;padding:5px;background:transparent}.eq-n:focus,.eq-n:hover{border-color:var(--linha,#CFDADA);background:#fff}
+.eq-c{display:flex;align-items:center;gap:10px;justify-content:space-between}.eq-c select{max-width:180px}
+@media (max-width:600px){.eq-c{flex-direction:column;align-items:stretch}.eq-c select{max-width:none}}
 </style>
 </head>
 <body>
@@ -1008,10 +1053,10 @@ var G=function(a,b){var c=CONF[a];if(!c||Date.now()-(S._confOk||0)<2500){S._conf
 function tenta(p,okMsg){return p.then(function(r){if(okMsg)toast(okMsg);return r}).catch(function(e){if(!e||!e.cancelado)toast(e&&e.message||"Erro",true);throw e})}
 
 /* =================== Estado =================== */
-var S={u:null,boot:null,tab:"hoje",mapIni:hojeStr().slice(0,8)+"01",mapDias:31};
+var S={u:null,boot:null,tab:"hoje",mapIni:hojeStr().slice(0,8)+"01",mapDias:31,mapDia:hojeStr(),mapBusca:"",mapFiltro:"todas"};
 var P=function(){return S.u?S.u.papel:""};
 var podeDR=function(){return P()==="dono"||P()==="recepcao"};
-var TABS=[["hoje","Hoje","*"],["mapa","Mapa","mapa"],["reservas","Reservas","reservas"],["leads","Pré-reservas","leads"],["contatos","Contatos","contatos"],["site","Visitas do site","relatorios"],["consumo","Bar & consumo","consumo"],["tarefas","Tarefas","tarefas"],["relatorios","Relatórios","relatorios"],["caixa","Caixa","caixa"],["duvidas","Dúvidas do site","duvidas"],["ajustes","Ajustes","ajustes"]];
+var TABS=[["hoje","Hoje","*"],["mapa","Mapa","mapa"],["reservas","Reservas","reservas"],["leads","Pré-reservas","leads"],["contatos","Contatos","contatos"],["site","Visitas do site","relatorios"],["consumo","Bar & consumo","consumo"],["tarefas","Tarefas","tarefas"],["equipe","Limpeza e café","tarefas"],["relatorios","Relatórios","relatorios"],["caixa","Caixa","caixa"],["duvidas","Dúvidas do site","duvidas"],["ajustes","Ajustes","ajustes"]];
 var AREAS=[["mapa","Mapa de quartos","ver o mapa, mover reservas e bloquear quartos"],["reservas","Reservas","criar, editar, check-in e check-out"],["leads","Pré-reservas do site","pedidos que chegam pelo site"],["contatos","Contatos de clientes","nome e WhatsApp de quem pediu reserva, mesa ou casamento pelo site"],["consumo","Bar: lançar pedidos","lançar o que o hóspede pediu"],["pagamentos","Valores e pagamentos","ver contas, receber pagamentos, cancelar lançamentos"],["tarefas","Tarefas","ver e concluir as próprias tarefas"],["tarefas_gerir","Distribuir tarefas","criar tarefas para a equipe e ver as de todos"],["relatorios","Relatórios","faturamento e ocupação"],["caixa","Caixa","entradas, saídas e saldo do dinheiro da pousada"],["ajustes","Ajustes","preços, temporadas, site, quartos e cardápio"],["duvidas","Dúvidas do site","ver o que procuram no site e cadastrar respostas"]];
 var AREAS_PADRAO={recepcao:["mapa","reservas","leads","contatos","consumo","pagamentos","tarefas","tarefas_gerir"],equipe:["consumo","tarefas"]};
 function minhasAreas(){var u=(S.boot&&S.boot.usuario)||S.u||{};if(u.papel==="dono")return AREAS.map(function(a){return a[0]});return u.areas&&u.areas.length?u.areas:(AREAS_PADRAO[u.papel]||[])}
@@ -1019,8 +1064,8 @@ function pode(a){return P()==="dono"||minhasAreas().indexOf(a)>=0}
 function permitido(r){return r==="*"||(r==="tarefas"?pode("tarefas")||pode("tarefas_gerir"):pode(r))}
 
 /* Menu enxuto: 5 grupos; cada grupo tem subabas no topo da tela */
-var GRUPOS=[["hoje","Hoje",["hoje","tarefas"]],["reservas","Reservas",["mapa","reservas","leads","contatos"]],["consumo","Bar",["consumo"]],["dinheiro","Dinheiro",["caixa","relatorios","site"]],["ajustes","Ajustes",["ajustes","duvidas"]]];
-var SUBN={hoje:"Hoje",tarefas:"Tarefas",mapa:"Mapa",reservas:"Lista",leads:"Pedidos do site",contatos:"Contatos",site:"Site",consumo:"Bar",caixa:"Caixa",relatorios:"Relatórios",ajustes:"Ajustes",duvidas:"Dúvidas do site"};
+var GRUPOS=[["hoje","Hoje",["hoje","tarefas","equipe"]],["reservas","Reservas",["mapa","reservas","leads","contatos"]],["consumo","Bar",["consumo"]],["dinheiro","Dinheiro",["caixa","relatorios","site"]],["ajustes","Ajustes",["ajustes","duvidas"]]];
+var SUBN={hoje:"Hoje",tarefas:"Tarefas",equipe:"Limpeza e café",mapa:"Mapa",reservas:"Lista",leads:"Pedidos do site",contatos:"Contatos",site:"Site",consumo:"Bar",caixa:"Caixa",relatorios:"Relatórios",ajustes:"Ajustes",duvidas:"Dúvidas do site"};
 function tabOk(id){var tt=TABS.filter(function(x){return x[0]===id})[0];return !!tt&&permitido(tt[2])}
 function grupoDe(id){return GRUPOS.filter(function(g){return g[2].indexOf(id)>=0})[0]}
 function membros(g){return g[2].filter(tabOk)}
@@ -1134,15 +1179,16 @@ document.addEventListener("click",function(e){if(e.target.closest("[data-ac2=sai
 var VIEWS={};
 
 /* =================== HOJE =================== */
+function primeiroNome(n){var p=String(n||"").trim().split(/\s+/);while(p.length>1&&/^(sr|sra|srta|dr|dra|chef|prof|profa|dona|seu)\.?$/i.test(p[0]))p.shift();return p[0]||""}
 function saud(){var h=new Date(Date.now()-3*3600e3).getUTCHours();return h<12?"Bom dia":h<18?"Boa tarde":"Boa noite"}
 VIEWS.hoje=function(){
-  V.innerHTML=topo(saud()+(S.u.nome?", "+esc(S.u.nome.split(" ")[0]):""),'<span class="muted">'+fd(hojeStr(),{weekday:"long",day:"2-digit",month:"long"})+'</span>')+'<div class="empty">Carregando…</div>';
+  V.innerHTML=topo(saud()+(S.u.nome?", "+esc(primeiroNome(S.u.nome)):""),'<span class="muted">'+fd(hojeStr(),{weekday:"long",day:"2-digit",month:"long"})+'</span>')+'<div class="empty">Carregando…</div>';
   G("hoje").then(function(d){
     var ocup={};d.hospedados.forEach(function(h){ocup[h.quarto_id]=1});var nOc=Object.keys(ocup).length;
     var pess=d.hospedados.reduce(function(s,h){return s+h.adultos+h.criancas},0);
     var cafeAm=d.cafe[1]||{adultos:0,criancas:0};var cafeHj=d.cafe[0]||{adultos:0,criancas:0};
     var din=pode("pagamentos");
-    var h=topo(saud()+(S.u.nome?", "+esc(S.u.nome.split(" ")[0]):""),'<span class="muted">'+fd(d.data,{weekday:"long",day:"2-digit",month:"long"})+'</span>'+(din?'<button class="btn agua" data-nova="1">'+ic("plus",16)+'Nova reserva</button>':""));
+    var h=topo(saud()+(S.u.nome?", "+esc(primeiroNome(S.u.nome)):""),'<span class="muted">'+fd(d.data,{weekday:"long",day:"2-digit",month:"long"})+'</span>'+(din?'<button class="btn agua" data-nova="1">'+ic("plus",16)+'Nova reserva</button>':""));
     h+='<div class="grid g4">'+
       '<div class="card kpi"><small>Ocupação hoje</small><b>'+nOc+'<span style="font-size:16px;color:var(--txt3)">/'+d.total_quartos+'</span></b><span>'+Math.round(nOc/d.total_quartos*100)+'% dos quartos · '+pess+' pessoas</span></div>'+
       '<div class="card kpi"><small>Café da manhã hoje</small><b>'+(cafeHj.adultos+cafeHj.criancas)+'</b><span>'+cafeHj.adultos+' adultos · '+cafeHj.criancas+' crianças</span></div>'+
@@ -1186,13 +1232,18 @@ document.addEventListener("mousemove",function(e){var t=e.target.closest&&e.targ
 VIEWS.mapa=function(){
   V.innerHTML=topo("Mapa de quartos",'<button class="btn agua" data-nova="1">'+ic("plus",16)+'Nova reserva</button>')+
   '<div class="map-ctrl"><button class="btn sec sm" id="mp-p" aria-label="Anterior">'+ic("l",16)+'</button><button class="btn sec sm" id="mp-h">Hoje</button><button class="btn sec sm" id="mp-n" aria-label="Próximo">'+ic("r",16)+'</button><input type="date" id="mp-d" value="'+S.mapIni+'" style="max-width:160px"><div class="seg" id="mp-s"><button data-d="7">1 sem</button><button data-d="14">2 sem</button><button data-d="21">3 sem</button><button data-d="31">1 mês</button><button data-d="62">2 meses</button></div><span class="muted tiny mp-dica" style="flex:1;min-width:200px">Arraste uma reserva para trocar de quarto ou de data · puxe a ponta direita para mudar a saída · toque e arraste em dias vazios para criar.</span></div>'+
-  '<div class="mp-gira"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Vire o celular de lado para ver o mês inteiro.</div><div class="map-wrap" id="mw"><div class="empty">Carregando mapa…</div></div>'+
-  '<div class="legend"><span><i style="background:repeating-linear-gradient(135deg,#E3A33B 0 4px,#EDB458 4px 8px)"></i>Pré-reserva (aguarda pagamento)</span><span><i style="background:#0A97B4"></i>Confirmada</span><span><i style="background:#0B3B45"></i>Hospedada</span><span><i style="background:#D9D1C1"></i>Finalizada</span><span><i style="background:#0A97B4;width:3px;height:14px"></i>Hoje</span><span><i style="background:repeating-linear-gradient(135deg,#8E9A9D 0 4px,#A7B2B4 4px 8px)"></i>Bloqueado</span><span style="margin-left:8px">Origem (ponto colorido):</span>'+Object.keys(ORIG).map(function(o){return'<span><i style="background:var(--o-'+o+');width:8px;height:8px;border-radius:50%"></i>'+ORIG[o]+'</span>'}).join("")+'</div>';
+  '<div class="mp-gira"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Vire o celular de lado para ver o mês inteiro.</div>'+
+  '<div class="mp-dia" id="mp-dia"></div>'+
+  '<div class="mp-fil"><label class="mp-bu">'+ic("busca",16)+'<input id="mp-q" type="search" placeholder="Buscar hóspede no mapa" value="'+esc(S.mapBusca)+'"></label><div class="seg mp-st" id="mp-st">'+[["todas","Todas"],["pre","Pré-reservas"],["confirmada","Confirmadas"],["hospedada","Hospedadas"],["saldo","Com saldo"],["bloqueio","Bloqueios"]].map(function(x){return'<button data-f="'+x[0]+'"'+(S.mapFiltro===x[0]?' class="on"':'')+'>'+x[1]+'</button>'}).join("")+'</div></div>'+
+  '<div class="map-wrap" id="mw"><div class="empty">Carregando mapa…</div></div>'+
+  '<div class="legend"><span><i style="background:repeating-linear-gradient(135deg,#E3A33B 0 4px,#EDB458 4px 8px)"></i>Pré-reserva (aguarda pagamento)</span><span><i style="background:#0A97B4"></i>Confirmada</span><span><i style="background:#0B3B45"></i>Hospedada</span><span><i style="background:#D9D1C1"></i>Finalizada</span><span><i style="background:#0A97B4;width:3px;height:14px"></i>Hoje</span><span><i style="background:#FFB84D;border-radius:50%;width:8px;height:8px"></i>Saldo a receber</span><span><i style="background:#4BE3B4;width:4px;height:14px"></i>Chega no dia escolhido</span><span><i style="background:#FF8A65;width:4px;height:14px"></i>Sai no dia escolhido</span><span><i style="background:repeating-linear-gradient(135deg,#8E9A9D 0 4px,#A7B2B4 4px 8px)"></i>Bloqueado</span><span style="margin-left:8px">Origem (ponto colorido):</span>'+Object.keys(ORIG).map(function(o){return'<span><i style="background:var(--o-'+o+');width:8px;height:8px;border-radius:50%"></i>'+ORIG[o]+'</span>'}).join("")+'</div>';
   $$("#mp-s button").forEach(function(b){b.classList.toggle("on",+b.dataset.d===S.mapDias);b.onclick=function(){S.mapDias=+b.dataset.d;S.mapLivre=false;if(S.mapDias===31){S.mapIni=(S.mapIni<=hojeStr()&&add(S.mapIni,40)>hojeStr()?hojeStr():S.mapIni).slice(0,8)+"01";desenhaMapa._scrolled=false}VIEWS.mapa()}});
   $("#mp-p").onclick=function(){S.mapLivre=false;if(S.mapDias===31){S.mapIni=add(S.mapIni.slice(0,8)+"01",-1).slice(0,8)+"01";desenhaMapa._scrolled=true;S._mapIrFim=1;VIEWS.mapa();return}S.mapIni=add(S.mapIni,-Math.max(7,Math.floor(S.mapDias/2)));VIEWS.mapa()};
   $("#mp-n").onclick=function(){S.mapLivre=false;if(S.mapDias===31){S.mapIni=add(S.mapIni.slice(0,8)+"01",32).slice(0,8)+"01";desenhaMapa._scrolled=true;S._mapIr0=1;VIEWS.mapa();return}S.mapIni=add(S.mapIni,Math.max(7,Math.floor(S.mapDias/2)));VIEWS.mapa()};
   $("#mp-h").onclick=function(){S.mapLivre=false;if(S.mapDias===31){S.mapIni=hojeStr().slice(0,8)+"01";desenhaMapa._scrolled=false}else S.mapIni=add(hojeStr(),-2);VIEWS.mapa()};
-  $("#mp-d").onchange=function(){if(this.value){S.mapIni=this.value;VIEWS.mapa()}};
+  $("#mp-d").onchange=function(){if(this.value){S.mapIni=this.value;S.mapDia=this.value;VIEWS.mapa()}};
+  var tq=0;$("#mp-q").oninput=function(){var v=this.value;clearTimeout(tq);tq=setTimeout(function(){S.mapBusca=v;aplicaFiltroMapa()},120)};
+  $$("#mp-st button").forEach(function(b){b.onclick=function(){S.mapFiltro=b.dataset.f;$$("#mp-st button").forEach(function(x){x.classList.toggle("on",x===b)});aplicaFiltroMapa()}});
   carregaMapa();
 };
 window.__mareShift=function(d,c){var w=$("#mw");S._mapKeep=w?Math.max(0,w.scrollLeft-d*c):0;S.mapLivre=true;desenhaMapa._scrolled=true;S.mapIni=add(S.mapIni,d);VIEWS.mapa()};
@@ -1218,7 +1269,7 @@ function desenhaMapa(ini,n){
   var porDia=[];for(var i=0;i<n;i++){var d=add(ini,i),c={};itens.forEach(function(o){if(o.tipo==="reserva"&&o.checkin<=d&&o.checkout>d)c[o.quarto_id]=1});porDia.push(Object.keys(c).length)}
   var h='<div class="map" id="map" style="width:calc(var(--side) + '+n+' * var(--cell))"><div class="map-head"><div class="corner">'+new Date(ini+"T12:00:00Z").toLocaleDateString("pt-BR",{month:"long",year:"numeric",timeZone:"UTC"})+'</div>';
   for(i=0;i<n;i++){var d2=add(ini,i),dw=new Date(d2+"T12:00:00Z").getUTCDay(),pc=Math.round(porDia[i]/qs.length*100);
-    h+='<div class="day'+(dw===0||dw===6?" we":"")+(d2===td?" td":"")+(i&&d2.slice(8)==="01"?" m1":"")+'" data-tip="'+fd(d2,{weekday:"long",day:"2-digit",month:"2-digit"})+": "+porDia[i]+" de "+qs.length+' quartos ('+pc+'%)">'+fdw(d2).replace(".","").slice(0,3)+'<b>'+d2.slice(8)+'</b><span class="occ"><i style="width:'+pc+'%"></i></span></div>'}
+    var lv=qs.length-porDia[i];h+='<div class="day'+(dw===0||dw===6?" we":"")+(d2===td?" td":"")+(d2===S.mapDia?" sel":"")+(i&&d2.slice(8)==="01"?" m1":"")+'" data-dia="'+d2+'" data-tip="'+fd(d2,{weekday:"long",day:"2-digit",month:"2-digit"})+": "+porDia[i]+" de "+qs.length+' ocupados ('+pc+'%) · '+lv+' livres · toque para ver o dia">'+fdw(d2).replace(".","").slice(0,3)+'<b>'+d2.slice(8)+'</b><span class="liv'+(lv===0?" lot":lv<=2?" poucos":"")+'">'+(lv===0?"lotado":lv)+'</span></div>'}
   h+='</div>';var catAnt=null;
   qs.forEach(function(q){
     if(q.categoria_id!==catAnt){catAnt=q.categoria_id;h+='<div class="mrow catrow"><div class="rn">'+esc(catDe(q.categoria_id).nome||"")+'</div></div>'}
@@ -1228,15 +1279,46 @@ function desenhaMapa(ini,n){
       var a0=dias(ini,o.checkin),z=Math.min(dias(ini,o.checkout),n+1);if(z<=0||a0>=n)return;
       var cont=a0<0,left=cont?0:(a0+.5)*cw,w=cont?(z+.5)*cw-4:(z-a0)*cw-4;
       var cls=o.tipo==="bloqueio"?"bloq":"s-"+o.status,lbl,saldo=o.tipo==="reserva"?o.total_hospedagem+o.consumo-o.pago:0;
-      lbl=o.tipo==="bloqueio"?'🔒 <span class="bn">'+esc(o.motivo||"Bloqueado")+'</span>':(cont?'◂ ':'')+'<span class="bn">'+(o.grupo_nome?"👥 "+esc(o.grupo_nome):esc(o.hospede))+'</span><span class="bi">'+(o.adultos+o.criancas)+'p'+(saldo>0.009&&o.status!=="pre"?' · '+brl(saldo):"")+'</span>';
+      lbl=o.tipo==="bloqueio"?'🔒 <span class="bn">'+esc(o.motivo||"Bloqueado")+'</span>':(cont?'◂ ':'')+'<span class="bn">'+(o.grupo_nome?"👥 "+esc(o.grupo_nome):esc(o.hospede))+'</span>'+(w>150?'<span class="bi">'+(o.adultos+o.criancas)+'p'+(saldo>0.009&&o.status!=="pre"?' · '+brl(saldo):"")+'</span>':"")+(saldo>0.009&&o.status!=="pre"&&o.tipo==="reserva"?'<span class="sd" title="Saldo a receber"></span>':"");
       var tip=o.tipo==="bloqueio"?"Bloqueado: "+(o.motivo||"")+" ("+fd(o.checkin)+" → "+fd(o.checkout)+")":(o.hospede+" · "+STAT[o.status]+" · "+ORIG[o.origem]+" · "+fd(o.checkin)+" → "+fd(o.checkout)+" · "+(o.adultos)+" ad + "+o.criancas+" cr"+(o.n_quartos>1?" · grupo com "+o.n_quartos+" quartos":"")+" · total "+brl(o.total_hospedagem+o.consumo)+", pago "+brl(o.pago));
-      h+='<div class="bar '+cls+(cont?' cont':'')+'" style="left:'+left+'px;width:'+w+'px;'+(o.tipo==="reserva"?"--oc:var(--o-"+o.origem+")":"--oc:transparent")+'" data-o="'+o.id+'" data-tip="'+esc(tip)+'">'+lbl+'<span class="rs"></span></div>'});
+      var fx=o.tipo==="bloqueio"?"bloqueio":o.status;h+='<div class="bar '+cls+(cont?' cont':'')+(o.checkin===S.mapDia?' chega':'')+(o.checkout===S.mapDia?' sai':'')+'" style="left:'+left+'px;width:'+w+'px;'+(o.tipo==="reserva"?"--oc:var(--o-"+o.origem+")":"--oc:transparent")+'" data-o="'+o.id+'" data-f="'+fx+'" data-saldo="'+(saldo>0.009?1:0)+'" data-nome="'+esc(((o.hospede||"")+" "+(o.grupo_nome||"")+" "+(o.motivo||"")).toLowerCase())+'" data-tip="'+esc(tip)+'">'+lbl+'<span class="rs"></span></div>'});
     h+='</div></div>';
   });
   h+='</div>';$("#mw").innerHTML=h;
-  mapaCabe();
+  mapaCabe();painelDia();aplicaFiltroMapa();
+  $$(".map-head .day[data-dia]").forEach(function(d){d.onclick=function(){S.mapDia=d.dataset.dia;desenhaMapa(S._mapArgs[0],S._mapArgs[1])}});
   var mw=$("#mw");if(S._mapKeep!=null){mw.scrollLeft=S._mapKeep;S._mapKeep=null}if(S._mapIr0){S._mapIr0=0;mw.scrollLeft=0}if(S._mapIrFim){S._mapIrFim=0;mw.scrollLeft=mw.scrollWidth}if(!desenhaMapa._scrolled){var offs=mw.scrollWidth-mw.clientWidth<cw*2?0:dias(ini,td);if(offs>3)mw.scrollLeft=(offs-2)*cw;desenhaMapa._scrolled=true}
   ligaMapa(ini,n,cw);
+}
+
+/* ---- mapa: resumo do dia escolhido e filtros ---- */
+function painelDia(){var box=$("#mp-dia");if(!box)return;var d=S.mapDia||hojeStr(),it=S.mapItens||[],qs=S.boot.quartos.filter(function(q){return q.ativo});
+  var res=it.filter(function(o){return o.tipo==="reserva"&&o.status!=="cancelada"});
+  var oc=res.filter(function(o){return o.checkin<=d&&o.checkout>d}),bl=it.filter(function(o){return o.tipo==="bloqueio"&&o.checkin<=d&&o.checkout>d});
+  var ch=res.filter(function(o){return o.checkin===d}),sa=res.filter(function(o){return o.checkout===d}),pre=res.filter(function(o){return o.status==="pre"&&o.checkout>d});
+  var ocq={};oc.forEach(function(o){ocq[o.quarto_id]=1});var livres=qs.length-Object.keys(ocq).length-bl.length;
+  var pes=oc.reduce(function(a,o){return a+o.adultos+o.criancas},0);
+  var rec=res.filter(function(o){return o.status!=="pre"&&o.checkout>=d&&o.checkin<=add(d,7)}).reduce(function(a,o){return a+Math.max(0,o.total_hospedagem+o.consumo-o.pago)},0);
+  var ehHoje=d===hojeStr();
+  box.innerHTML='<div class="md-t"><b>'+(ehHoje?"Hoje, ":"")+fd(d,{weekday:"long",day:"2-digit",month:"long"})+'</b>'+(ehHoje?"":'<button class="lnk" id="md-h">voltar para hoje</button>')+'</div>'+
+    '<div class="md-k">'+
+    '<button class="md-c" data-l="ch"><small>Chegadas</small><b>'+ch.length+'</b></button>'+
+    '<button class="md-c" data-l="sa"><small>Saídas</small><b>'+sa.length+'</b></button>'+
+    '<button class="md-c" data-l="oc"><small>Ocupados</small><b>'+Object.keys(ocq).length+'<i>/'+qs.length+'</i></b><span>'+pes+' pessoas</span></button>'+
+    '<div class="md-c'+(livres<=0?" alerta":"")+'"><small>Livres</small><b>'+Math.max(0,livres)+'</b>'+(bl.length?'<span>'+bl.length+' bloqueado'+(bl.length>1?"s":"")+'</span>':"")+'</div>'+
+    '<button class="md-c'+(pre.length?" aviso":"")+'" data-l="pre"><small>Pré-reservas</small><b>'+pre.length+'</b><span>aguardam pagamento</span></button>'+
+    '<div class="md-c"><small>A receber · 7 dias</small><b class="md-v">'+brl(rec)+'</b></div></div>';
+  var h=$("#md-h");if(h)h.onclick=function(){S.mapDia=hojeStr();S.mapIni=hojeStr().slice(0,8)+"01";desenhaMapa._scrolled=false;VIEWS.mapa()};
+  var LS={ch:["Chegadas",ch],sa:["Saídas",sa],oc:["Hospedados neste dia",oc],pre:["Pré-reservas aguardando pagamento",pre]};
+  $$(".md-c[data-l]",box).forEach(function(b){b.onclick=function(){var l=LS[b.dataset.l];
+    modal('<h3>'+l[0]+'</h3><p class="muted tiny">'+fd(d,{weekday:"long",day:"2-digit",month:"2-digit"})+'</p>'+(l[1].length?'<div class="md-lista">'+l[1].map(function(o){var sd=o.total_hospedagem+o.consumo-o.pago;return'<button class="md-it" data-r="'+o.reserva_id+'"><b>'+esc(o.grupo_nome||o.hospede)+'</b><small>'+esc(nomeQuarto(o.quarto_id))+' · '+fd(o.checkin)+' → '+fd(o.checkout)+' · '+(o.adultos+o.criancas)+' pess.'+(sd>0.009?' · saldo '+brl(sd):"")+'</small></button>'}).join("")+'</div>':'<div class="empty">Nada neste dia.</div>')+'<div class="acts"><button class="btn sec" id="md-x">Fechar</button></div>');
+    $("#md-x").onclick=fechaModal;$$(".md-it").forEach(function(x){x.onclick=function(){fechaModal();abreReserva(+x.dataset.r)}})}});
+}
+function aplicaFiltroMapa(){var q=(S.mapBusca||"").trim().toLowerCase(),f=S.mapFiltro||"todas",n=0;
+  $$("#map .bar").forEach(function(b){var ok=(!q||b.dataset.nome.indexOf(q)>=0)&&(f==="todas"||(f==="saldo"?b.dataset.saldo==="1":b.dataset.f===f));b.classList.toggle("apaga",!ok);b.classList.toggle("acha",ok&&(!!q||f!=="todas"));if(ok)n++});
+  var w=$("#mp-res");if(!w){var fl=$(".mp-fil");if(fl){fl.insertAdjacentHTML("beforeend",'<span class="muted tiny" id="mp-res"></span>');w=$("#mp-res")}}
+  if(w)w.textContent=(q||f!=="todas")?n+" encontrada"+(n===1?"":"s"):"";
+  if(q){var pri=$("#map .bar.acha");if(pri){var mw=$("#mw");var l=parseFloat(pri.style.left);if(l<mw.scrollLeft||l>mw.scrollLeft+mw.clientWidth-80)mw.scrollTo({left:Math.max(0,l-60),behavior:"smooth"})}}
 }
 function ligaMapa(ini,n,cw){
   var map=$("#map");if(!map)return;
@@ -1484,7 +1566,7 @@ function fichaBalcao(r,h,depois){
 }
 function fichaCard(r){
   var f=r.ficha;
-  if(!f){if(!r.link_checkin)return"";return'<div class="card"><h3>Check-in online <span class="tag" style="background:#F1F4F4;color:var(--txt2)">ainda não preenchido</span></h3><p class="muted tiny" style="margin:-4px 0 10px">O hóspede preenche a ficha pelo link (documento, nascimento, acompanhantes, carro e horário de chegada) e os dados aparecem aqui.</p><div class="msg-bt"><button class="btn sm agua" data-msg="checkin">'+ic("wa",14)+'Enviar o link</button><button class="btn sm sec" id="fc-cp">Copiar link</button></div></div>'}
+  if(!f){if(!r.link_checkin)return"";return'<div class="card"><h3>Check-in online <span class="tag" style="background:#F1F4F4;color:var(--txt2)">ainda não preenchido</span></h3><p class="muted tiny" style="margin:-4px 0 10px">O hóspede preenche a ficha de hospedagem pelo link (documento, nascimento, gênero, acompanhantes, motivo da viagem, carro e horário). Os dados aparecem aqui e, no check-in, vão para a FNRH do governo com um clique.</p><div class="msg-bt"><button class="btn sm agua" data-msg="checkin">'+ic("wa",14)+'Enviar o link</button><button class="btn sm sec" id="fc-cp">Copiar link</button></div></div>'}
   var ref=r.checkin;
   return'<div class="card"><h3>Check-in online '+(r.ficha_conferida_em?'<span class="tag st-confirmada">✓ conferido</span>':'<span class="tag st-pre">preenchido · conferir</span>')+'<span class="sp"></span>'+(r.ficha_conferida_em?'<button class="btn sm ghost" id="fc-ok" data-v="0">Desfazer</button>':'<button class="btn sm agua" id="fc-ok" data-v="1">Marcar como conferido</button>')+'</h3>'+
     '<p class="tiny muted" style="margin:-4px 0 6px">Enviado pelo hóspede '+fdt(r.ficha_em)+'. Confira o documento do titular na chegada.</p><div class="list">'+fichaPessoa(f.titular||{},ref,true)+(f.acompanhantes||[]).map(function(p){return fichaPessoa(p,ref,false)}).join("")+'</div>'+
@@ -1930,6 +2012,38 @@ function ligaTarefas(depois,lista){
   $$("[data-tk]").forEach(function(b){b.onclick=function(){tenta(G("tarefa_status",{id:+b.dataset.tk,status:b.dataset.s}),b.dataset.s==="feita"?"Feito! ✓":"Reaberta").then(function(){depois()})}});
   $$("[data-te]").forEach(function(b){b.onclick=function(){formTarefa((lista||[]).filter(function(t){return t.id===+b.dataset.te})[0]||{id:+b.dataset.te},depois)}});
 }
+/* Limpeza e café: links para a equipe (sem login), sempre com as diárias do sistema */
+var CAMAS=["Casal","Solteiro","Casal + solteiro","Casal + 2 solteiros","2 solteiros","3 solteiros","Casal + berço"];
+VIEWS.equipe=function(){
+  V.innerHTML=topo("Limpeza e café")+'<div id="eq"><div class="card empty">Carregando…</div></div>';
+  var ini=hojeStr();
+  G("equipe_info",{ini:add(ini,-1),fim:add(ini,45)}).then(function(r){
+    var qs=S.boot.quartos.filter(function(q){return q.ativo!==false}),num=function(q){var m=String(q.nome).match(/\d+/);return m?+m[0]:null},chale=function(q){return/chal/i.test(q.nome)};
+    var eq=r.equipes&&r.equipes.length?r.equipes:[{nome:"Marília",n:[5,6,7,8,9,11]},{nome:"Jeizy",n:[1,2,3,4,10,12]}].map(function(e){return{nome:e.nome,quartos:qs.filter(function(q){return e.n.indexOf(num(q))>=0||chale(q)}).map(function(q){return q.id})}});
+    var base=location.origin+"/equipe.html?t="+encodeURIComponent(r.token);
+    var link=function(v,p){return base+"&v="+v+(p!=null?"&p="+p:"")};
+    var tem={};eq.forEach(function(e){e.quartos.forEach(function(id){tem[id]=1})});var sem=qs.filter(function(q){return!tem[q.id]});
+    var h='<div class="eq-links">'+
+      eq.map(function(e,i){return'<div class="card eq-l"><div><small class="muted tiny">Cronograma de limpeza</small><b>'+esc(e.nome)+'</b><span class="tiny muted">'+e.quartos.map(function(id){return esc(nomeQuarto(id))}).join(", ")+'</span></div><div class="msg-bt"><button class="btn sm agua" data-wa="'+esc(link("limpeza",i))+'" data-n="'+esc(e.nome)+'">'+ic("wa",14)+'Enviar</button><button class="btn sm sec" data-cp="'+esc(link("limpeza",i))+'">Copiar link</button><a class="btn sm ghost" target="_blank" rel="noopener" href="'+esc(link("limpeza",i))+'">Abrir</a></div></div>'}).join("")+
+      '<div class="card eq-l"><div><small class="muted tiny">Lista do café da manhã</small><b>Cozinha</b><span class="tiny muted">quem dormiu na pousada, por suíte, com total de pessoas</span></div><div class="msg-bt"><button class="btn sm agua" data-wa="'+esc(link("cafe"))+'" data-n="cozinha">'+ic("wa",14)+'Enviar</button><button class="btn sm sec" data-cp="'+esc(link("cafe"))+'">Copiar link</button><a class="btn sm ghost" target="_blank" rel="noopener" href="'+esc(link("cafe"))+'">Abrir</a></div></div></div>'+
+      '<p class="tiny muted" style="margin:6px 2px 18px">Os links mostram sempre as reservas cadastradas no sistema, atualizadas na hora. Lá tem o botão de imprimir ou salvar em PDF. Aparece só o primeiro nome do hóspede.</p>';
+    if(sem.length)h+='<div class="card" style="border-left:4px solid var(--warn,#E0A100)"><b>Suítes sem responsável pela limpeza:</b> '+sem.map(function(q){return esc(q.nome)}).join(", ")+'. Defina abaixo quem cuida delas.</div>';
+    h+='<div class="card"><h3>Quem limpa cada suíte</h3><div class="eq-tab"><table><thead><tr><th>Suíte</th>'+eq.map(function(e,i){return'<th><input class="eq-n" data-i="'+i+'" value="'+esc(e.nome)+'" maxlength="40" aria-label="Nome da camareira"></th>'}).join("")+'</tr></thead><tbody>'+
+      qs.map(function(q){return'<tr><td>'+esc(q.nome)+'</td>'+eq.map(function(e,i){return'<td><input type="checkbox" data-q="'+q.id+'" data-i="'+i+'"'+(e.quartos.indexOf(q.id)>=0?" checked":"")+' aria-label="'+esc(e.nome+" · "+q.nome)+'"></td>'}).join("")+'</tr>'}).join("")+
+      '</tbody></table></div><div class="acts" style="justify-content:space-between;flex-wrap:wrap"><span><button class="btn sm ghost" id="eq-add">+ Pessoa</button> <button class="btn sm ghost" id="eq-tk">Trocar os links</button></span><button class="btn agua" id="eq-s">Salvar divisão</button></div></div>';
+    var its=r.itens.filter(function(o){return o.checkout>ini});
+    h+='<div class="card"><h3>Configuração das camas</h3><p class="tiny muted" style="margin:-4px 0 10px">Aparece no cronograma da limpeza. Próximas chegadas e quem está hospedado.</p>'+(its.length?'<div class="list">'+its.map(function(o){return'<div class="li eq-c"><div><b>'+esc(o.hospede)+'</b><div class="tiny muted">'+esc(nomeQuarto(o.quarto_id))+' · '+fd(o.checkin)+' a '+fd(o.checkout)+' · '+(o.adultos+o.criancas)+' pessoa'+(o.adultos+o.criancas>1?"s":"")+'</div></div><select data-cm="'+o.id+'"><option value="">'+(o.adultos+o.criancas<=2?"Casal (padrão)":"Escolha")+'</option>'+CAMAS.map(function(c){return'<option'+(o.camas===c?" selected":"")+'>'+c+'</option>'}).join("")+'</select></div>'}).join("")+'</div>':'<div class="empty">Nenhuma hospedagem nos próximos dias.</div>')+'</div>';
+    $("#eq").innerHTML=h;
+    var copia=function(u){var ok=function(){toast("Link copiado ✓")};if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){prompt("Copie o link:",u)});else prompt("Copie o link:",u)};
+    $$("[data-cp]").forEach(function(b){b.onclick=function(){copia(b.dataset.cp)}});
+    $$("[data-wa]").forEach(function(b){b.onclick=function(){var n=b.dataset.n,txt=n==="cozinha"?"Bom dia! Esta é a lista do café da manhã da Pousada Maré, sempre atualizada com os hóspedes do dia:\n"+b.dataset.wa:"Oi, "+n+"! Este é o seu cronograma de limpeza da Pousada Maré, sempre atualizado com as reservas:\n"+b.dataset.wa;window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank","noopener")}});
+    $$("[data-cm]").forEach(function(sl){sl.onchange=function(){tenta(G("camas_salvar",{id:+sl.dataset.cm,camas:sl.value}),"Camas salvas ✓")}});
+    var junta=function(){return eq.map(function(e,i){var n=$('.eq-n[data-i="'+i+'"]');return{nome:n?n.value.trim():e.nome,quartos:$$('input[type=checkbox][data-i="'+i+'"]').filter(function(c){return c.checked}).map(function(c){return+c.dataset.q})}})};
+    $("#eq-s").onclick=function(){tenta(G("equipe_salvar",{equipes:junta()}),"Divisão salva ✓").then(VIEWS.equipe)};
+    $("#eq-add").onclick=function(){eq=junta().concat([{nome:"Nova pessoa",quartos:[]}]);r.equipes=eq;G("equipe_salvar",{equipes:eq}).then(VIEWS.equipe)};
+    $("#eq-tk").onclick=function(){confirma("Trocar os links?","Os links antigos param de funcionar. Depois é só mandar os novos para a equipe.","Trocar").then(function(v){if(!v)return;tenta(G("equipe_salvar",{equipes:junta(),novo_link:true}),"Links novos criados ✓").then(VIEWS.equipe)})};
+  }).catch(function(e){$("#eq").innerHTML='<div class="card empty">'+esc(e.message)+'</div>'});
+};
 VIEWS.tarefas=function(){
   S._tq=S._tq||"quadro";S._tcol=S._tcol||"aberta";
   var COLS=[["aberta","Pendentes"],["andamento","Em andamento"],["feita","Concluídas"]];
