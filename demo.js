@@ -190,13 +190,22 @@
     hoje: function (b, u, db) {
       var d = b.data || hoje(), din = areasDe(u).indexOf("pagamentos") >= 0;
       var ativosR = db.reservas;
-      var cheg = ativosR.filter(function (r) { return r.checkin === d && ["pre", "confirmada", "hospedada"].indexOf(r.status) >= 0; }).map(function (r) { return resumoReserva(db, r); });
+      var cheg = ativosR.filter(function (r) { return r.checkin === d && ["pre", "confirmada", "hospedada"].indexOf(r.status) >= 0; }).map(function (r) { var h = byId(db.hospedes, r.hospede_id);
+        return Object.assign(resumoReserva(db, r), { ficha_ok: !!r.ficha, ficha_conf: !!r.ficha_conferida_em, chegada_hora: r.ficha && r.ficha.chegada_hora || null, restricoes: r.restricoes || "", nascimento: h.nascimento || null, alerta_nivel: h.alerta_nivel || "", preferencias: h.preferencias || "",
+          vezes: db.reservas.filter(function (x) { return x.hospede_id === r.hospede_id && x.id !== r.id && x.status === "finalizada"; }).length,
+          limpezas: db.ocupacoes.filter(function (o) { return o.reserva_id === r.id && o.ativo; }).map(function (o) { return quarto(db, o.quarto_id).limpeza || "limpa"; }).join(",") }); });
+      var qa = db.quartos.filter(function (q) { return q.ativo; }), cnt = function (s) { return qa.filter(function (q) { return (q.limpeza || "limpa") === s; }).length; };
+      var atencao = { para_limpar: cnt("suja"), limpando: cnt("limpando"), manutencao: cnt("manutencao"),
+        sem_ficha: db.reservas.filter(function (r) { return ["pre", "confirmada"].indexOf(r.status) >= 0 && r.checkin >= d && r.checkin <= add(d, 1) && !r.ficha; }).length,
+        fichas_conferir: db.reservas.filter(function (r) { return ["pre", "confirmada", "hospedada"].indexOf(r.status) >= 0 && r.ficha && !r.ficha_conferida_em && r.checkin <= add(d, 2); }).length,
+        pre_sem_sinal: db.reservas.filter(function (r) { return r.status === "pre" && r.checkin >= d && String(r.criado_em || "") < new Date(Date.now() - 864e5).toISOString(); }).length,
+        tarefas_atrasadas: db.tarefas.filter(function (t) { return (t.status === "aberta" || t.status === "andamento") && t.prazo < d; }).length };
       var sai = ativosR.filter(function (r) { return r.checkout === d && ["confirmada", "hospedada", "finalizada"].indexOf(r.status) >= 0; }).map(function (r) { return resumoReserva(db, r); });
       var hosp = []; db.ocupacoes.forEach(function (o) { if (o.ativo && o.reserva_id && o.checkin <= d && o.checkout > d) { var r = byId(db.reservas, o.reserva_id); if (["confirmada", "hospedada"].indexOf(r.status) >= 0) hosp.push({ id: r.id, codigo: r.codigo, nome: byId(db.hospedes, r.hospede_id).nome, quarto_id: o.quarto_id, quarto: quarto(db, o.quarto_id).nome, adultos: o.adultos, criancas: o.criancas }); } });
       var tar = A.tarefas({ status: "pendentes" }, u, db).itens.filter(function (t) { return t.prazo <= add(d, 1); });
       var leads = { enviados: db.leads.filter(function (l) { return l.status === "novo" && l.enviado; }).length, abandonados: db.leads.filter(function (l) { return l.status === "novo" && !l.enviado && (l.telefone || "").length >= 10; }).length };
       var rec = 0; db.reservas.forEach(function (r) { if (["confirmada", "hospedada"].indexOf(r.status) >= 0 && r.checkin <= add(d, 7)) { var f = fin(db, r); rec += Math.max(f.total_hospedagem + f.consumo - f.pago, 0); } });
-      return { data: d, chegadas: cheg, saidas: din ? sai : sai.map(function (s) { return { id: s.id, codigo: s.codigo, nome: s.nome, quartos: s.quartos, status: s.status }; }), hospedados: hosp, cafe: A._cafe(db, d, 7), tarefas: tar, leads: din ? leads : {}, a_receber: din ? rec : null, total_quartos: db.quartos.filter(function (q) { return q.ativo; }).length };
+      return { atencao: atencao, data: d, chegadas: cheg, saidas: din ? sai : sai.map(function (s) { return { id: s.id, codigo: s.codigo, nome: s.nome, quartos: s.quartos, status: s.status }; }), hospedados: hosp, cafe: A._cafe(db, d, 7), tarefas: tar, leads: din ? leads : {}, a_receber: din ? rec : null, total_quartos: db.quartos.filter(function (q) { return q.ativo; }).length };
     },
     _cafe: function (db, d0, n) {
       var out = []; for (var i = 0; i < n; i++) { var d = add(d0, i), noite = add(d, -1), ad = 0, cr = 0; db.ocupacoes.forEach(function (o) { if (o.ativo && o.reserva_id && o.checkin <= noite && o.checkout > noite) { var r = byId(db.reservas, o.reserva_id); if (["pre", "confirmada", "hospedada"].indexOf(r.status) >= 0) { ad += o.adultos; cr += o.criancas; } } }); out.push({ dia: d, adultos: ad, criancas: cr }); } return out;

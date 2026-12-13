@@ -114,7 +114,11 @@ const ACOES = {
     const d = isData(b.data) ? b.data : hoje();
     const dinheiro = areasDe(u).includes("pagamentos");
     const [chegadas, saidas, hospedados, cafe, tarefas, leads, receber] = await Promise.all([
-      q(`select r.id, r.codigo, r.status, r.origem, h.nome, h.telefone, r.adultos, r.criancas, r.checkout, to_jsonb(r)->>'motivo' motivo,
+      q(`select r.id, r.codigo, r.status, r.origem, h.nome, h.telefone, r.adultos, r.criancas, r.checkout, to_jsonb(r)->>'motivo' motivo, ${FIN},
+                r.ficha is not null ficha_ok, r.ficha_conferida_em is not null ficha_conf, r.ficha->>'chegada_hora' chegada_hora, to_jsonb(r)->>'restricoes' restricoes,
+                to_jsonb(h)->>'nascimento' nascimento, to_jsonb(h)->>'alerta_nivel' alerta_nivel, to_jsonb(h)->>'preferencias' preferencias,
+                (select count(*) from reservas r0 where r0.hospede_id = r.hospede_id and r0.id <> r.id and r0.status = 'finalizada')::int vezes,
+                (select string_agg(to_jsonb(qt)->>'limpeza', ',') from ocupacoes o join quartos qt on qt.id = o.quarto_id where o.reserva_id = r.id and o.ativo) limpezas,
                 (select string_agg(qt.nome, ', ' order by qt.ordem) from ocupacoes o join quartos qt on qt.id = o.quarto_id where o.reserva_id = r.id and o.ativo) quartos
            from reservas r join hospedes h on h.id = r.hospede_id where r.checkin = $1 and r.status in ('pre','confirmada','hospedada') order by h.nome`, [d]),
       q(`select r.id, r.codigo, r.status, h.nome, ${FIN},
@@ -130,8 +134,17 @@ const ACOES = {
       dinheiro ? q(`select coalesce(sum(greatest(x.total_hospedagem + x.consumo - x.pago, 0)), 0) total from (select ${FIN} from reservas r where r.status in ('confirmada','hospedada') and r.checkin <= $1::date + 7) x`, [d]) : [{}],
     ]);
     const total = await q1(`select count(*)::int n from quartos where ativo`);
-    if (!dinheiro) saidas.forEach((s) => { delete s.total_hospedagem; delete s.consumo; delete s.pago; });
-    return { data: d, chegadas: dinheiro ? chegadas : chegadas.map(({ telefone, ...x }) => x), saidas, hospedados, cafe, tarefas, leads: leads[0], a_receber: receber[0]?.total, total_quartos: total.n };
+    if (!dinheiro) { saidas.forEach((s) => { delete s.total_hospedagem; delete s.consumo; delete s.pago; }); chegadas.forEach((s) => { delete s.total_hospedagem; delete s.consumo; delete s.pago; }); }
+    // O que precisa de atenção hoje (cada item leva para a tela certa)
+    const at = await q1(`select
+        (select count(*) from quartos where ativo and to_jsonb(quartos)->>'limpeza' = 'suja')::int para_limpar,
+        (select count(*) from quartos where ativo and to_jsonb(quartos)->>'limpeza' = 'limpando')::int limpando,
+        (select count(*) from quartos where ativo and to_jsonb(quartos)->>'limpeza' = 'manutencao')::int manutencao,
+        (select count(*) from reservas where status in ('pre','confirmada') and checkin between $1::date and $1::date + 1 and ficha is null)::int sem_ficha,
+        (select count(*) from reservas where status in ('pre','confirmada','hospedada') and ficha is not null and ficha_conferida_em is null and checkin <= $1::date + 2)::int fichas_conferir,
+        (select count(*) from reservas where status = 'pre' and criado_em < now() - interval '24 hours' and checkin >= $1::date)::int pre_sem_sinal,
+        (select count(*) from tarefas where status in ('aberta','andamento') and prazo < $1::date)::int tarefas_atrasadas`, [d]).catch(() => ({}));
+    return { data: d, chegadas: dinheiro ? chegadas : chegadas.map(({ telefone, ...x }) => x), saidas, hospedados, cafe, tarefas, leads: leads[0], a_receber: receber[0]?.total, total_quartos: total.n, atencao: at };
   }],
 
   // ---------------- Mapa de quartos ----------------
