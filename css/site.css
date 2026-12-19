@@ -10743,3 +10743,38 @@ footer a[href="gestao"] {
     display: none;
   }
 }
+
+/* Calendário da reserva: setas fora do título do mês e período escolhido bem destacado */
+#reserva .cal-top {
+  padding-right: 96px;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+}
+#reserva .cal > div:first-child .cal-top {
+  padding-right: 0;
+}
+@media (max-width: 760px) {
+  #reserva .cal > div:first-child .cal-top {
+    padding-right: 96px;
+  }
+}
+#reserva .dia.ini,
+#reserva .dia.fim {
+  background: #0b3b45 !important;
+  color: #fff !important;
+  font-weight: 700;
+  box-shadow: 0 6px 14px -6px rgba(11, 59, 69, 0.7);
+}
+#reserva .dia.meio {
+  background: #4be3b4 !important;
+  color: #063b46 !important;
+  font-weight: 600;
+}
+#reserva .dia.ini.temp::after,
+#reserva .dia.fim.temp::after {
+  background: #4be3b4;
+}
+#reserva .dia.meio.temp::after {
+  background: #0b3b45;
+}
