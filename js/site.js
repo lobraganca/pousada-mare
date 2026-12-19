@@ -3614,19 +3614,20 @@
   };
   var SUB = [
     "Escolha as datas e quantas pessoas vêm.",
-    "Toque na suíte que preferir. A recepção confirma os valores pelo WhatsApp.",
-    "Falta pouco: seu nome e WhatsApp para a recepção confirmar.",
+    "Toque na suíte que preferir.",
+    "Deixe seu nome e WhatsApp para receber o valor da sua estadia.",
   ];
   var AVISO_VAL =
-    '<div class="aviso-val" role="note"><span class="av-i" aria-hidden="true">!</span><div><b>Valores a partir de</b><span>A disponibilidade e os valores variam entre alta e baixa temporada. Confirme os valores pelo WhatsApp.</span></div></div>';
+    '<div class="aviso-val" role="note"><span class="av-i" aria-hidden="true">$</span><div><b>Receba o valor da sua estadia</b><span>Os valores mudam conforme a temporada e a disponibilidade. Deixe seu nome e WhatsApp: a recepção envia o valor exato para as suas datas.</span></div></div>';
   function pe(txt, ok, esq) {
     var t = total();
     $("#r-pe").innerHTML =
       (passo > 1 && passo < 4 ? '<button class="link" id="r-v">Voltar</button>' : "") +
       '<div class="tot">' +
-      (t && passo > 1 && passo < 4
-        ? noites() + (noites() > 1 ? " noites" : " noite") + '<span class="ap">a partir de</span><b>' + brl(t) + "</b>"
-        : esq || "") +
+      (esq ||
+        (passo > 1 && passo < 4 && noites()
+          ? '<small class="pe-n">' + noites() + (noites() > 1 ? " noites" : " noite") + "</small>"
+          : "")) +
       "</div>" +
       (txt ? '<button class="act" id="r-n" ' + (ok ? "" : "disabled") + ">" + txt + "</button>" : "");
     if ($("#r-v"))
@@ -3807,7 +3808,7 @@
       var pr =
         disp.k === dk && disp.v
           ? Promise.resolve(disp.v)
-          : ((b.innerHTML = '<p style="color:var(--muted)">Calculando os valores…</p>'),
+          : ((b.innerHTML = '<p style="color:var(--muted)">Verificando as suítes livres…</p>'),
             pe("", false),
             ((typeof pr0 !== "undefined" && pr0) || disp(R.checkin, R.checkout)).then(function (d) {
               disp.k = dk;
@@ -3823,7 +3824,7 @@
           R.pref = null;
           R.semPref = false;
         }
-        var h = AVISO_VAL;
+        var h = "";
         if (d.min_noites > noites())
           h +=
             '<div class="aviso">Nesse período a estadia mínima é de ' +
@@ -3884,24 +3885,23 @@
           }
           return { q: q, tot: tot };
         };
-        var selCats = Object.keys(R.sel),
-          simples =
-            !R.mix && selCats.length <= 1 && (!selCats.length || (opc(cat(selCats[0])) || {}).q === R.sel[selCats[0]]);
+        var selCats = Object.keys(R.sel);
+        // Escolha sempre simples: um toque numa suíte (a quantidade de suítes é calculada para o grupo).
+        if (selCats.length > 1 || (selCats.length && (opc(cat(selCats[0])) || {}).q !== R.sel[selCats[0]])) {
+          R.sel = {};
+          R.dist = [];
+          selCats = [];
+        }
+        R.mix = false;
+        var simples = true;
         if (simples) {
           var ops = cats
-              .map(function (c) {
-                return { c: c, o: opc(c) };
-              })
-              .sort(function (a, b) {
-                return (a.o ? 0 : 1) - (b.o ? 0 : 1) || ((a.o && a.o.tot) || 1e9) - ((b.o && b.o.tot) || 1e9);
-              }),
-            melhor = ops
-              .filter(function (x) {
-                return x.o && x.o.tot;
-              })
-              .sort(function (a, b) {
-                return a.o.tot - b.o.tot;
-              })[0];
+            .map(function (c) {
+              return { c: c, o: opc(c) };
+            })
+            .sort(function (a, b) {
+              return (a.o ? 0 : 1) - (b.o ? 0 : 1) || ((a.o && a.o.tot) || 1e9) - ((b.o && b.o.tot) || 1e9);
+            });
           if (
             ops.some(function (x) {
               return x.o;
@@ -3912,7 +3912,7 @@
               '<button type="button" class="op op1 sem-pref' +
               (R.semPref ? " sel" : "") +
               '" id="sem-pref"><span class="sp-i" aria-hidden="true">✦</span><div><h4>Não tenho preferência</h4>' +
-              '<div class="meta">A recepção escolhe a melhor suíte disponível para o seu grupo e confirma o valor pelo WhatsApp.</div>' +
+              '<div class="meta">A recepção escolhe a melhor suíte disponível para o seu grupo.</div>' +
               '<div class="lin"><span class="pr"></span><span class="esc-b">' +
               (R.semPref ? "✓ Escolhido" : "Escolher") +
               "</span></div></div></button>";
@@ -3930,7 +3930,6 @@
                   : lv <= 2
                     ? '<span class="ult-t">' + (lv === 1 ? "Só resta 1 suíte" : "Últimas 2 suítes") + "</span>"
                     : "";
-            if (melhor && melhor.c.id === c.id && !d.fechado) tag = '<span class="bom-t">Melhor preço</span>' + tag;
             h +=
               '<button type="button" class="op op1' +
               (on ? " sel" : "") +
@@ -3950,23 +3949,11 @@
               " pessoas por suíte. " +
               esc(c.resumo || "") +
               '</div><div class="lin"><span class="pr">' +
-              (o && o.tot
-                ? '<span class="ap">a partir de</span>' +
-                  brl(o.tot) +
-                  " <small>no total · " +
-                  noites() +
-                  (noites() > 1 ? " noites" : " noite") +
-                  (o.q > 1 ? " · " + o.q + " suítes" : "") +
-                  "</small>"
-                : o
-                  ? "<small>valor sob consulta</small>"
-                  : "") +
+              (o && o.q > 1 ? "<small>" + o.q + " suítes para o grupo</small>" : "") +
               "</span>" +
               (o ? '<span class="esc-b">' + (on ? "✓ Escolhida" : "Escolher") + "</span>" : "") +
               "</div></div></button>";
           });
-          h +=
-            '<p class="mix-l"><button type="button" class="link" id="mix">Prefere combinar suítes diferentes?</button></p>';
         } else
           cats.forEach(function (c) {
             var n = R.sel[c.id] || 0,
@@ -4199,7 +4186,7 @@
         else pe("Continuar", ok);
       }).catch(function () {
         b.innerHTML =
-          '<div class="calmo">Não foi possível calcular os valores agora. Continue e a recepção passa tudo pelo WhatsApp.</div>';
+          '<div class="calmo">Não foi possível ver as suítes livres agora. Continue e a recepção passa tudo pelo WhatsApp.</div>';
         R.sel = {};
         R.dist = [];
         pe("Continuar", true);
@@ -4232,11 +4219,7 @@
               })
               .join(" + ")) +
         "</b>" +
-        (R.semPref && !t
-          ? "<small>A recepção indica a melhor suíte e o valor pelo WhatsApp</small>"
-          : t
-            ? '<small><span class="ap">a partir de</span> ' + brl(t) + "</small>"
-            : "<small>valor sob consulta</small>") +
+        (R.semPref && !itensLead().length ? "<small>A recepção indica a melhor suíte para o grupo</small>" : "") +
         '</div><button type="button" class="link" id="r-alt">Alterar</button></div>' +
         AVISO_VAL;
       h +=
@@ -4288,7 +4271,7 @@
         '><span>Li e concordo com as condições da reserva e com a <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>';
       b.innerHTML = h;
       $("#r-pe").innerHTML =
-        '<button class="link" id="r-v">Voltar</button><div class="tot"></div><button class="act" id="r-env" style="background:#1FAF5C">Enviar pelo WhatsApp</button>';
+        '<button class="link" id="r-v">Voltar</button><div class="tot"></div><button class="act" id="r-env" style="background:#1FAF5C">Receber o valor pelo WhatsApp</button>';
       var okD = function () {
         return (R.nome || "").length >= 2 && String(R.tel || "").replace(/\D/g, "").length >= 10;
       };
@@ -4352,7 +4335,7 @@
       };
       $("#r-env").onclick = function () {
         var msg =
-          "Olá, Pousada Maré! Quero fazer uma pré-reserva:\n\n" +
+          "Olá, Pousada Maré! Gostaria de saber o valor e a disponibilidade para:\n\n" +
           R.nome +
           (R.cidade ? " (" + R.cidade + ")" : "") +
           "\nChegada: " +
@@ -4381,11 +4364,10 @@
           (R.semPref && !(R.dist || []).length
             ? "• Sem preferência de suíte: podem escolher a melhor opção disponível"
             : "") +
-          (t ? "\nValor no site: a partir de " + brl(t) + " (aguardo a confirmação do valor)" : "") +
           (R.obs ? "\nObs.: " + R.obs : "") +
           "\n\nLi e concordo com as condições da reserva e a Política de Privacidade.\nPedido " +
           R.id.slice(-6).toUpperCase() +
-          ". Aguardo a confirmação e os dados para pagamento.";
+          ". Aguardo o valor e a confirmação.";
         if (!R.aceite || !okD()) return;
         sync(4, true);
         R.enviado = true;
@@ -4398,10 +4380,10 @@
     }
     if (passo === 4) {
       b.innerHTML =
-        '<div class="pronto"><svg width="120" height="40" viewBox="0 0 120 40" fill="none" stroke="#0A97B4" stroke-width="1.5" stroke-linecap="round"><path d="M2 20 Q17 6 32 20 T62 20 T92 20 T118 20"/></svg><h4>Até breve.</h4><p style="color:var(--muted);max-width:38ch;margin:0 auto">Seu pedido foi para o WhatsApp da recepção, que confirma a disponibilidade e envia os dados para pagamento. Se o WhatsApp não abriu, <a href="' +
+        '<div class="pronto"><svg width="120" height="40" viewBox="0 0 120 40" fill="none" stroke="#0A97B4" stroke-width="1.5" stroke-linecap="round"><path d="M2 20 Q17 6 32 20 T62 20 T92 20 T118 20"/></svg><h4>Até breve.</h4><p style="color:var(--muted);max-width:38ch;margin:0 auto">Seu pedido foi para o WhatsApp da recepção, que envia o valor da sua estadia e confirma a disponibilidade. Se o WhatsApp não abriu, <a href="' +
         zap(
           cfg("whatsapp", "5573998456129"),
-          "Olá! Fiz uma pré-reserva pelo site (pedido " + R.id.slice(-6).toUpperCase() + ").",
+          "Olá! Pedi o valor da estadia pelo site (pedido " + R.id.slice(-6).toUpperCase() + ").",
         ) +
         '" target="_blank" rel="noopener">toque aqui</a>.</p></div>';
       $("#r-pe").innerHTML = '<div class="tot"></div><button class="act escuro" id="r-fim">Fechar</button>';

@@ -1628,6 +1628,41 @@
     ],
     "✓ Escolhido": ["✓ Elegido", "✓ Selected"],
     "Valores a partir de": ["Precios desde", "Starting rates"],
+    "Toque na suíte que preferir.": ["Toca la suite que prefieras.", "Tap the suite you prefer."],
+    "Deixe seu nome e WhatsApp para receber o valor da sua estadia.": [
+      "Deja tu nombre y WhatsApp para recibir el precio de tu estadía.",
+      "Leave your name and WhatsApp to get the price of your stay.",
+    ],
+    "Receba o valor da sua estadia": ["Recibe el precio de tu estadía", "Get the price of your stay"],
+    "Os valores mudam conforme a temporada e a disponibilidade. Deixe seu nome e WhatsApp: a recepção envia o valor exato para as suas datas.":
+      [
+        "Los precios cambian según la temporada y la disponibilidad. Deja tu nombre y WhatsApp: la recepción te envía el precio exacto para tus fechas.",
+        "Prices change with the season and availability. Leave your name and WhatsApp: reception will send the exact price for your dates.",
+      ],
+    "Verificando as suítes livres…": ["Verificando las suites libres…", "Checking available suites…"],
+    "A recepção escolhe a melhor suíte disponível para o seu grupo.": [
+      "La recepción elige la mejor suite disponible para tu grupo.",
+      "Reception picks the best available suite for your group.",
+    ],
+    "A recepção indica a melhor suíte para o grupo": [
+      "La recepción indica la mejor suite para el grupo",
+      "Reception suggests the best suite for your group",
+    ],
+    "Receber o valor pelo WhatsApp": ["Recibir el precio por WhatsApp", "Get the price on WhatsApp"],
+    "Não foi possível ver as suítes livres agora. Continue e a recepção passa tudo pelo WhatsApp.": [
+      "No fue posible ver las suites libres ahora. Continúa y la recepción te pasa todo por WhatsApp.",
+      "We couldn't check available suites right now. Continue and reception will send everything on WhatsApp.",
+    ],
+    "Escolha as datas e a suíte e receba o valor da sua estadia pelo WhatsApp. A recepção confirma a disponibilidade e manda os dados para pagamento.":
+      [
+        "Elige las fechas y la suite y recibe el precio de tu estadía por WhatsApp. La recepción confirma la disponibilidad y envía los datos de pago.",
+        "Choose your dates and suite and get the price of your stay on WhatsApp. Reception confirms availability and sends the payment details.",
+      ],
+    "Seu pedido foi para o WhatsApp da recepção, que envia o valor da sua estadia e confirma a disponibilidade. Se o WhatsApp não abriu,":
+      [
+        "Tu pedido fue al WhatsApp de la recepción, que te envía el precio de tu estadía y confirma la disponibilidad. Si WhatsApp no se abrió,",
+        "Your request went to reception's WhatsApp, which will send the price of your stay and confirm availability. If WhatsApp didn't open,",
+      ],
     "A disponibilidade e os valores variam entre alta e baixa temporada. Confirme os valores pelo WhatsApp.": [
       "La disponibilidad y los precios varían entre temporada alta y baja. Confirma los precios por WhatsApp.",
       "Availability and rates vary between high and low season. Please confirm the rates on WhatsApp.",
