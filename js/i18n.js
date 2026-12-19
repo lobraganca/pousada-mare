@@ -1568,9 +1568,15 @@
     Enviar: ["Enviar", "Send"],
     "Escolha a suíte": ["Elige la suite", "Choose your suite"],
     "Quase lá": ["Ya casi", "Almost done"],
-    "Toque na suíte que preferir. O valor já é o total da estadia.": [
-      "Toca la suite que prefieras. El precio ya es el total de la estadía.",
-      "Tap the suite you like. The price is already the total for your stay.",
+    "Toque na suíte que preferir. A recepção confirma os valores pelo WhatsApp.": [
+      "Toca la suite que prefieras. La recepción confirma los precios por WhatsApp.",
+      "Tap the suite you like. Reception confirms the rates on WhatsApp.",
+    ],
+    "a partir de": ["desde", "from"],
+    "Valores a partir de": ["Precios desde", "Starting rates"],
+    "A disponibilidade e os valores variam entre alta e baixa temporada. Confirme os valores pelo WhatsApp.": [
+      "La disponibilidad y los precios varían entre temporada alta y baja. Confirma los precios por WhatsApp.",
+      "Availability and rates vary between high and low season. Please confirm the rates on WhatsApp.",
     ],
     "Falta pouco: seu nome e WhatsApp para a recepção confirmar.": [
       "Falta poco: tu nombre y WhatsApp para que la recepción confirme.",

@@ -10551,3 +10551,54 @@ header nav a {
     display: none;
   }
 }
+
+/* reserva: valores "a partir de" em destaque e aviso de temporada */
+.ap {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #fff1d6;
+  color: #8a5a00;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  vertical-align: 2px;
+}
+#r-pe .tot .ap {
+  margin: 0 6px 0 10px;
+}
+.aviso-val {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #fff6e2;
+  border: 1.5px solid #f2cf86;
+  color: #5c4100;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.aviso-val .av-i {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #e0a100;
+  color: #fff;
+  font-weight: 900;
+}
+.aviso-val b {
+  display: block;
+  font-size: 15.5px;
+  color: #4a3400;
+  margin-bottom: 2px;
+}
+.aviso-val span {
+  display: block;
+}

@@ -3613,16 +3613,18 @@
   };
   var SUB = [
     "Escolha as datas e quantas pessoas vêm.",
-    "Toque na suíte que preferir. O valor já é o total da estadia.",
+    "Toque na suíte que preferir. A recepção confirma os valores pelo WhatsApp.",
     "Falta pouco: seu nome e WhatsApp para a recepção confirmar.",
   ];
+var AVISO_VAL =
+    '<div class="aviso-val" role="note"><span class="av-i" aria-hidden="true">!</span><div><b>Valores a partir de</b><span>A disponibilidade e os valores variam entre alta e baixa temporada. Confirme os valores pelo WhatsApp.</span></div></div>';
   function pe(txt, ok, esq) {
     var t = total();
     $("#r-pe").innerHTML =
       (passo > 1 && passo < 4 ? '<button class="link" id="r-v">Voltar</button>' : "") +
       '<div class="tot">' +
       (t && passo > 1 && passo < 4
-        ? noites() + (noites() > 1 ? " noites" : " noite") + "<b>" + brl(t) + "</b>"
+        ? noites() + (noites() > 1 ? " noites" : " noite") + '<span class="ap">a partir de</span><b>' + brl(t) + "</b>"
         : esq || "") +
       "</div>" +
       (txt ? '<button class="act" id="r-n" ' + (ok ? "" : "disabled") + ">" + txt + "</button>" : "");
@@ -3819,7 +3821,7 @@
           if (c) R.sel[c.id] = Math.max(1, Math.ceil((R.adultos + R.criancas) / c.capacidade));
           R.pref = null;
         }
-        var h = "";
+        var h = AVISO_VAL;
         if (d.min_noites > noites())
           h +=
             '<div class="aviso">Nesse período a estadia mínima é de ' +
@@ -3933,7 +3935,8 @@
               esc(c.resumo || "") +
               '</div><div class="lin"><span class="pr">' +
               (o && o.tot
-                ? brl(o.tot) +
+                ? '<span class="ap">a partir de</span>' +
+                  brl(o.tot) +
                   " <small>no total · " +
                   noites() +
                   (noites() > 1 ? " noites" : " noite") +
@@ -3977,7 +3980,8 @@
               esc(c.resumo || "") +
               '</div><div class="lin"><span class="pr">' +
               (p2
-                ? brl(p2) +
+                ? '<span class="ap">a partir de</span>' +
+                  brl(p2) +
                   (pm !== p2 ? " <small>a " + brl(pm) + "</small>" : "") +
                   " <small>por " +
                   noites() +
@@ -4201,15 +4205,12 @@
           .join(" + ") +
         "</b>" +
         (t
-          ? "<small>Total " +
+          ? '<small><span class="ap">a partir de</span> ' +
             brl(t) +
-            " · sinal de " +
-            pct +
-            "% (" +
-            brl(Math.round((t * pct) / 100)) +
-            ") para confirmar</small>"
+            "</small>"
           : "<small>valor sob consulta</small>") +
-        '</div><button type="button" class="link" id="r-alt">Alterar</button></div>';
+        '</div><button type="button" class="link" id="r-alt">Alterar</button></div>' +
+        AVISO_VAL;
       h +=
         '<label class="campo"><span>Nome completo</span><input id="f-n" autocomplete="name" maxlength="80" value="' +
         esc(R.nome || "") +
@@ -4349,7 +4350,7 @@
               return "• " + cat(x.cid).nome + ": " + x.a + " ad" + (x.c ? " + " + x.c + " cr" : "");
             })
             .join("\n") +
-          (t ? "\nValor no site: " + brl(t) : "") +
+          (t ? "\nValor no site: a partir de " + brl(t) + " (aguardo a confirmação do valor)" : "") +
           (R.obs ? "\nObs.: " + R.obs : "") +
           "\n\nLi e concordo com as condições da reserva e a Política de Privacidade.\nPedido " +
           R.id.slice(-6).toUpperCase() +
