@@ -1,0 +1,197 @@
+:root {
+  --linho: #faf8f3;
+  --areia: #f1eadd;
+  --turq: #0a97b4;
+  --verde: #16b48a;
+  --oceano: #0b3b45;
+  --agua: #e2f3f4;
+  --tx: #13292e;
+  --tx2: #4d6166;
+  --muted: #6e7f83;
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Manrope", system-ui, sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--linho);
+  color: var(--tx);
+  font: 16.5px/1.7 var(--sans);
+}
+a {
+  color: var(--turq);
+}
+.top {
+  background: var(--oceano);
+  color: #fff;
+  padding: 26px 20px 64px;
+  position: relative;
+}
+.in {
+  max-width: 780px;
+  margin: 0 auto;
+}
+.top a.volta {
+  color: #fff;
+  opacity: 0.85;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+}
+.top h1 {
+  font: 400 clamp(32px, 6vw, 46px)/1.1 var(--serif);
+  margin: 20px 0 8px;
+}
+.top p {
+  margin: 0;
+  opacity: 0.85;
+}
+.lang {
+  position: absolute;
+  right: 16px;
+  top: 22px;
+  display: flex;
+  gap: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 3px;
+}
+.lang button {
+  border: 0;
+  background: none;
+  color: #fff;
+  font: 700 12.5px var(--sans);
+  padding: 6px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.lang button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--oceano);
+}
+main {
+  max-width: 780px;
+  margin: -36px auto 0;
+  padding: 0 16px 60px;
+  position: relative;
+}
+article {
+  background: #fff;
+  border-radius: 22px;
+  padding: clamp(22px, 4vw, 40px);
+  box-shadow:
+    0 18px 40px -28px rgba(11, 59, 69, 0.45),
+    inset 0 0 0 1px rgba(11, 59, 69, 0.06);
+}
+article[hidden] {
+  display: none;
+}
+h2 {
+  font: 400 25px/1.25 var(--serif);
+  color: var(--oceano);
+  margin: 34px 0 10px;
+}
+h2:first-of-type {
+  margin-top: 0;
+}
+h3 {
+  font: 700 16px var(--sans);
+  color: var(--oceano);
+  margin: 20px 0 4px;
+}
+p,
+li {
+  color: var(--tx2);
+}
+ul {
+  padding-left: 20px;
+}
+li {
+  margin: 4px 0;
+}
+.resumo {
+  background: var(--agua);
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin: 0 0 10px;
+}
+.resumo p {
+  margin: 0;
+  color: var(--oceano);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  margin: 10px 0;
+}
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--areia);
+}
+th {
+  color: var(--oceano);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+td {
+  color: var(--tx2);
+}
+.scroll {
+  overflow-x: auto;
+}
+.data {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 30px;
+}
+footer {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 0 16px 40px;
+}
+@media (max-width: 600px) {
+  table,
+  thead,
+  tbody,
+  tr,
+  th,
+  td {
+    display: block;
+  }
+  thead {
+    display: none;
+  }
+  tr {
+    border-bottom: 1px solid var(--areia);
+    padding: 8px 0;
+  }
+  td {
+    border: 0;
+    padding: 3px 0;
+  }
+  td:first-child {
+    font-weight: 700;
+    color: var(--oceano);
+  }
+  td:nth-child(2)::before {
+    content: "Dados: ";
+  }
+  td:nth-child(3)::before {
+    content: "Para quê: ";
+  }
+  td:nth-child(4)::before {
+    content: "Base legal: ";
+  }
+  td::before {
+    font-weight: 700;
+    color: var(--oceano);
+  }
+}

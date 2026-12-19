@@ -118,7 +118,7 @@
       ]
     },
     {
-      "source": "/demo.js",
+      "source": "/js/demo.js",
       "headers": [
         {
           "key": "X-Robots-Tag",

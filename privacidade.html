@@ -9,39 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--linho:#FAF8F3;--areia:#F1EADD;--turq:#0A97B4;--verde:#16B48A;--oceano:#0B3B45;--agua:#E2F3F4;--tx:#13292E;--tx2:#4D6166;--muted:#6E7F83;--serif:"Fraunces",Georgia,serif;--sans:"Manrope",system-ui,sans-serif}
-*{box-sizing:border-box}
-body{margin:0;background:var(--linho);color:var(--tx);font:16.5px/1.7 var(--sans)}
-a{color:var(--turq)}
-.top{background:var(--oceano);color:#fff;padding:26px 20px 64px;position:relative}
-.in{max-width:780px;margin:0 auto}
-.top a.volta{color:#fff;opacity:.85;font-weight:600;font-size:14px;text-decoration:none}
-.top h1{font:400 clamp(32px,6vw,46px)/1.1 var(--serif);margin:20px 0 8px}
-.top p{margin:0;opacity:.85}
-.lang{position:absolute;right:16px;top:22px;display:flex;gap:2px;background:rgba(255,255,255,.12);border-radius:999px;padding:3px}
-.lang button{border:0;background:none;color:#fff;font:700 12.5px var(--sans);padding:6px 9px;border-radius:999px;cursor:pointer}
-.lang button[aria-pressed=true]{background:#fff;color:var(--oceano)}
-main{max-width:780px;margin:-36px auto 0;padding:0 16px 60px;position:relative}
-article{background:#fff;border-radius:22px;padding:clamp(22px,4vw,40px);box-shadow:0 18px 40px -28px rgba(11,59,69,.45),inset 0 0 0 1px rgba(11,59,69,.06)}
-article[hidden]{display:none}
-h2{font:400 25px/1.25 var(--serif);color:var(--oceano);margin:34px 0 10px}
-h2:first-of-type{margin-top:0}
-h3{font:700 16px var(--sans);color:var(--oceano);margin:20px 0 4px}
-p,li{color:var(--tx2)}
-ul{padding-left:20px}
-li{margin:4px 0}
-.resumo{background:var(--agua);border-radius:16px;padding:16px 20px;margin:0 0 10px}
-.resumo p{margin:0;color:var(--oceano)}
-table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0}
-th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--areia)}
-th{color:var(--oceano);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
-td{color:var(--tx2)}
-.scroll{overflow-x:auto}
-.data{font-size:14px;color:var(--muted);margin-top:30px}
-footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 40px}
-@media (max-width:600px){table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{border-bottom:1px solid var(--areia);padding:8px 0}td{border:0;padding:3px 0}td:first-child{font-weight:700;color:var(--oceano)}td:nth-child(2)::before{content:"Dados: "}td:nth-child(3)::before{content:"Para quê: "}td:nth-child(4)::before{content:"Base legal: "}td::before{font-weight:700;color:var(--oceano)}}
-</style>
+<link rel="stylesheet" href="/css/privacidade.css">
 </head>
 <body>
 <header class="top"><div class="in">
@@ -166,16 +134,6 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 40px}
 </article>
 </main>
 <footer>Pousada Maré · Cumuruxatiba, BA</footer>
-<script>
-fetch("/api/public?a=site").then(function(r){return r.ok?r.json():null}).then(function(d){var c=(d&&d.config)||{},v=function(k){var x=c[k];return typeof x==="string"?x:""};var t=[v("empresa_razao"),v("empresa_cnpj")?"CNPJ "+v("empresa_cnpj"):""].filter(Boolean).join(", ");if(t)document.querySelectorAll("[data-emp]").forEach(function(e){e.textContent=", "+t})}).catch(function(){});
-</script>
-<script>
-(function(){var LS=["pt","es","en"],L=(function(){try{var q=new URLSearchParams(location.search).get("lang");if(LS.indexOf(q)>=0)return q;var s=localStorage.mareLang;if(LS.indexOf(s)>=0)return s}catch(e){}var n=String(navigator.language||"pt").toLowerCase();return n.indexOf("pt")===0?"pt":n.indexOf("es")===0?"es":"en"})();
-var T={pt:["Política de Privacidade","Como cuidamos dos seus dados, de acordo com a LGPD."],es:["Política de Privacidad","Cómo cuidamos tus datos, según la ley brasileña (LGPD)."],en:["Privacy Policy","How we look after your data under Brazil's LGPD."]};
-function vai(l){L=l;document.documentElement.lang=l==="pt"?"pt-BR":l;document.querySelectorAll("article").forEach(function(a){a.hidden=a.dataset.l!==l});document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});document.getElementById("h1").textContent=T[l][0];document.getElementById("hp").textContent=T[l][1];document.title=T[l][0]+" · Pousada Maré"}
-document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){try{localStorage.mareLang=b.dataset.l}catch(e){}vai(b.dataset.l)}});
-if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1)document.getElementById("volta").onclick=function(e){e.preventDefault();history.back()};
-vai(L)})();
-</script>
+<script src="/js/privacidade.js"></script>
 </body>
 </html>

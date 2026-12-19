@@ -29,8 +29,18 @@ const HORAS = 12;
 
 export async function criaSessao(res, uid, req) {
   const token = crypto.randomBytes(32).toString("base64url");
-  await q(`insert into sessoes(token_hash, usuario_id, expira_em, ip, ua) values ($1, $2, now() + make_interval(hours => $3), $4, $5)`,
-    [hash(token), uid, HORAS, String(req.headers["x-forwarded-for"] || "").split(",")[0].slice(0, 60), String(req.headers["user-agent"] || "").slice(0, 200)]);
+  await q(
+    `insert into sessoes(token_hash, usuario_id, expira_em, ip, ua) values ($1, $2, now() + make_interval(hours => $3), $4, $5)`,
+    [
+      hash(token),
+      uid,
+      HORAS,
+      String(req.headers["x-forwarded-for"] || "")
+        .split(",")[0]
+        .slice(0, 60),
+      String(req.headers["user-agent"] || "").slice(0, 200),
+    ],
+  );
   res.setHeader("Set-Cookie", `${COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${HORAS * 3600}`);
 }
 export function apagaCookie(res) {
@@ -50,7 +60,11 @@ export function origemOk(req) {
   if (req.headers["x-mare"] !== "1") return false;
   const o = req.headers.origin;
   if (!o) return true; // alguns navegadores não mandam Origin em same-origin
-  try { return new URL(o).host === req.headers.host; } catch { return false; }
+  try {
+    return new URL(o).host === req.headers.host;
+  } catch {
+    return false;
+  }
 }
 
 // Retorna o usuário logado (ou null). Renova a sessão a cada uso.
@@ -61,6 +75,8 @@ export async function usuarioDe(req) {
     `update sessoes s set expira_em = now() + make_interval(hours => $2)
        from usuarios u
       where s.token_hash = $1 and s.expira_em > now() and u.id = s.usuario_id and u.ativo
-     returning u.id, u.nome, u.login, u.papel, u.areas`, [hash(t), HORAS]);
+     returning u.id, u.nome, u.login, u.papel, u.areas`,
+    [hash(t), HORAS],
+  );
   return u;
 }

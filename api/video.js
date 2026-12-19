@@ -9,7 +9,9 @@ const MAX = 200 * 1024 * 1024; // 200 MB
 
 function blobToken() {
   if (process.env.BLOB_READ_WRITE_TOKEN) return process.env.BLOB_READ_WRITE_TOKEN;
-  const k = Object.keys(process.env).find((n) => /READ_WRITE_TOKEN$/.test(n) && /^vercel_blob_rw_/.test(String(process.env[n])));
+  const k = Object.keys(process.env).find(
+    (n) => /READ_WRITE_TOKEN$/.test(n) && /^vercel_blob_rw_/.test(String(process.env[n])),
+  );
   return k ? process.env[k] : "";
 }
 
@@ -23,22 +25,31 @@ export default async function handler(req, res) {
   if (!ehCallback) {
     if (!origemOk(req) && body.type !== "blob.generate-client-token") return responde(res, 403, { erro: "origem" });
     const u = await usuarioDe(req);
-    if (!u || !["dono", "recepcao"].includes(u.papel)) return responde(res, 401, { erro: "Entre na Gestão para enviar vídeos." });
+    if (!u || !["dono", "recepcao"].includes(u.papel))
+      return responde(res, 401, { erro: "Entre na Gestão para enviar vídeos." });
   }
   if (body.acao === "apagar") {
     const url = String(body.url || "");
-    if (!/^https:\/\/[\w.-]+\.public\.blob\.vercel-storage\.com\/(videos|capas)\//.test(url)) return responde(res, 400, { erro: "url" });
-    try { await del(url, { token }); } catch {}
+    if (!/^https:\/\/[\w.-]+\.public\.blob\.vercel-storage\.com\/(videos|capas)\//.test(url))
+      return responde(res, 400, { erro: "url" });
+    try {
+      await del(url, { token });
+    } catch {}
     return responde(res, 200, { ok: true });
   }
   try {
     const out = await handleUpload({
-      body, request: req, token,
+      body,
+      request: req,
+      token,
       onBeforeGenerateToken: async (pathname) => {
         if (!/^(videos|capas)\/[\w.-]+$/.test(pathname)) throw new Error("Caminho inválido.");
         return {
-          allowedContentTypes: pathname.startsWith("capas/") ? ["image/jpeg", "image/png", "image/webp"] : ["video/mp4", "video/quicktime", "video/webm", "video/x-m4v"],
-          maximumSizeInBytes: MAX, addRandomSuffix: true,
+          allowedContentTypes: pathname.startsWith("capas/")
+            ? ["image/jpeg", "image/png", "image/webp"]
+            : ["video/mp4", "video/quicktime", "video/webm", "video/x-m4v"],
+          maximumSizeInBytes: MAX,
+          addRandomSuffix: true,
         };
       },
       onUploadCompleted: async () => {},
