@@ -2385,6 +2385,46 @@ header nav a{white-space:nowrap}
 @media (min-width:861px) and (max-width:1180px){header nav{gap:2px!important}header nav a{padding:8px 9px!important;font-size:13.5px!important}header .lang,header .idiomas{transform:scale(.92)}header .marca img{width:96px!important;height:auto}}
 @media (min-width:861px) and (max-width:960px){header nav a[href="#mare"],header nav a[href="#celebre"]{display:none}}
 .esp{margin-top:8px}.esp-f{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.esp-f input{flex:1 1 160px;min-width:0;padding:11px 14px;border-radius:12px;border:1.5px solid rgba(11,59,69,.18);font:inherit;background:#fff}.esp-f .btn{flex:0 0 auto}
+
+/* Casamento em destaque: mosaico de fotos + texto; pet e baleias menores embaixo */
+.cas{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0;border-radius:28px;overflow:hidden;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);box-shadow:0 30px 60px -40px rgba(11,59,69,.6);margin-bottom:18px}
+.cas-mos{position:relative;display:grid;grid-template-columns:1.35fr 1fr .9fr;grid-template-rows:1fr 1fr;gap:6px;height:clamp(460px,42vw,600px);padding:6px}
+.cas-f{position:relative;border:0;padding:0;margin:0;overflow:hidden;border-radius:20px;cursor:zoom-in;background:#E6EEEC}
+.cas-f img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.cas-f:hover img{transform:scale(1.05)}
+.cas-f:focus-visible{outline:3px solid #0A97B4;outline-offset:2px}
+.cas-f.f1{grid-column:1/3;grid-row:1}
+.cas-f.f2{grid-column:3;grid-row:1/3}
+.cas-f.f3{grid-column:1;grid-row:2}
+.cas-f.f4{grid-column:2;grid-row:2}
+.cas-n{position:absolute;left:18px;bottom:18px;font-size:12.5px;font-weight:700;color:#fff;background:rgba(11,59,69,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:6px 12px;border-radius:999px;pointer-events:none}
+.cas-t{position:relative;padding:clamp(28px,3vw,44px) clamp(24px,2.6vw,40px);display:flex;flex-direction:column;justify-content:center}
+.cas-i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(10,151,180,.12);color:#0A6F86;margin-bottom:14px}.cas-i svg{width:22px;height:22px}
+.cas-e{margin:0;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0A6F86}
+.cas-t h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.6vw,40px);line-height:1.08;margin:8px 0 12px;color:var(--oceano,#0B3B45)}
+.cas-t>p{margin:0;color:var(--tx2);font-size:15.5px;line-height:1.6}
+.cas-l{list-style:none;margin:16px 0 22px;padding:0;display:grid;gap:8px}
+.cas-l li{position:relative;padding-left:26px;font-size:14.5px;color:var(--tx)}
+.cas-l li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;background:#E3F6EE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%231E9E6A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.cas-b{align-self:flex-start;min-height:50px;padding:0 26px;font-size:15.5px}
+.cas .selo{right:-26px;top:-26px}
+.celeb.duo{grid-template-columns:repeat(2,1fr)!important}
+@media (min-width:861px){.celeb.duo .ce .ph{aspect-ratio:16/8!important}.celeb.duo .ce{flex-direction:row!important}.celeb.duo .ce .ph{flex:0 0 46%;aspect-ratio:auto!important;min-height:230px}.celeb.duo .ce .ce-v{justify-content:center}.celeb.duo .ce .ce-q{left:12px;top:12px;position:absolute}.celeb.duo .ce .ce-v .ce-i{top:14px!important;right:14px!important}.celeb.duo .ce .ce-v h3{padding-right:46px}.celeb.duo .ce .ce-v{padding:22px 22px 20px!important}}
+@media (max-width:1100px) and (min-width:861px){.cas{grid-template-columns:1fr}.cas-mos{height:440px}.cas-t{padding:28px 32px 32px}}
+@media (max-width:860px){
+  .cas{grid-template-columns:1fr;border-radius:24px;margin-bottom:14px}
+  .cas-mos{display:flex;height:auto;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:8px;padding:8px}
+  .cas-mos::-webkit-scrollbar{display:none}
+  .cas-f{flex:0 0 82%;height:min(100vw,420px);scroll-snap-align:center;border-radius:18px}
+  .cas-f.f2{flex-basis:62%}.cas-f.f3{flex-basis:62%}
+  .cas-n{left:16px;bottom:16px}
+  .cas-t{padding:22px 20px 24px}
+  .cas-t h3{font-size:28px}
+  .cas-b{width:100%;justify-content:center}
+  .celeb.duo{display:flex!important}
+  .celeb.duo .ce{flex:0 0 78%!important}
+  .cas .selo{display:none}
+}
 </style>
 <script>setTimeout(function(){document.documentElement.classList.add("carregou")},3000);/* aba reaberta da memória do celular: carrega a versão atual */addEventListener("pageshow",function(e){if(e.persisted)location.reload()});var _sai=0;document.addEventListener("visibilitychange",function(){if(document.hidden)_sai=Date.now();else if(_sai&&Date.now()-_sai>30*60e3&&!document.querySelector(".on#reserva,.on#mesa"))location.reload()})</script>
 </head>
@@ -2541,8 +2581,29 @@ header nav a{white-space:nowrap}
 <section class="sec c-areia" id="celebre"><span class="agua-t" aria-hidden="true" data-sem-trad>Celebrar</span>
   <div class="wrap">
     <div class="topo-sec"><div><p class="etiqueta">Celebrações</p><h2>Casamento, pet e baleias</h2></div></div>
-    <div class="celeb">
-      <article class="ce ce-a"><div class="ph"><img alt="Noivos se beijando na areia da pousada, com o arco de folhagens e as luzes da festa sob as amendoeiras" data-src="/img/nova/casamento-praia.jpg" style="object-position:50% 45%"></div><div class="ce-v"><span class="ce-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></span><h3>Casamentos pé na areia</h3><p>Cerimônia no jardim de frente para o mar, hospedagem para os convidados e o Restaurante Maré na mesa.</p><a class="btn" id="zap-cas" target="_blank" rel="noopener" href="https://wa.me/5573998456129">Planejar meu casamento</a></div></article>
+    <article class="cas" id="casamento">
+      <div class="cas-mos">
+        <button type="button" class="cas-f f1" data-k="0" aria-label="Ver foto maior"><img alt="Cerimônia na areia com o arco de flores e folhagens de frente para o mar" data-src="/img/nova/casamento-cerimonia.jpg" style="object-position:50% 55%"></button>
+        <button type="button" class="cas-f f2" data-k="1" aria-label="Ver foto maior"><img alt="Noivos se beijando na areia da pousada, com o arco de folhagens e as luzes da festa sob as amendoeiras" data-src="/img/nova/casamento-praia.jpg" style="object-position:50% 45%"></button>
+        <button type="button" class="cas-f f3" data-k="2" aria-label="Ver foto maior"><img alt="Mesa de doces em madeira sob a amendoeira, com flores secas, luminárias de palha e o mar ao fundo" data-src="/img/nova/casamento-mesa-p.jpg" style="object-position:50% 60%"></button>
+        <button type="button" class="cas-f f4" data-k="3" aria-label="Ver foto maior"><img alt="Convidados de branco sob as amendoeiras, de mãos estendidas para abençoar os noivos" data-src="/img/nova/casamento-convidados-p.jpg" style="object-position:50% 40%"></button>
+        <span class="cas-n" aria-hidden="true">4 fotos · toque para ampliar</span>
+      </div>
+      <div class="cas-t">
+        <span class="cas-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></span>
+        <p class="cas-e">Casamentos na Maré</p>
+        <h3>Casamento pé na areia, sob as amendoeiras</h3>
+        <p>O altar fica na areia, de frente para o mar, e a festa acontece à sombra das amendoeiras com luzinhas ao entardecer. Toda a pousada pode ser reservada para os seus convidados.</p>
+        <ul class="cas-l">
+          <li>Cerimônia na praia ou no jardim</li>
+          <li>Hospedagem para família e convidados</li>
+          <li>Recepção com o Restaurante Maré e o Chef Isidro</li>
+          <li>Indicação de decoração, foto e música da região</li>
+        </ul>
+        <a class="btn cas-b" id="zap-cas" target="_blank" rel="noopener" href="https://wa.me/5573998456129">Planejar meu casamento</a>
+      </div>
+    </article>
+    <div class="celeb duo">
       <article class="ce ce-b"><div class="ph pet-dupla"><img alt="Cachorro golden na varanda da suíte, de frente para o mar" data-src="/img/nova/pet-golden.jpg"><img alt="Duas cachorrinhas na varanda telada com vista para a piscina" data-src="/img/nova/pet-shihtzu.jpg"></div><div class="ce-v"><span class="ce-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="9" r="1.8"/><circle cx="17" cy="9" r="1.8"/><circle cx="10" cy="5.5" r="1.8"/><circle cx="14" cy="5.5" r="1.8"/><path d="M12 12c-3 0-5.5 3.2-5.5 5.2 0 1.6 1.4 2.3 3 1.8 1-.3 1.7-.5 2.5-.5s1.5.2 2.5.5c1.6.5 3-.2 3-1.8C17.5 15.2 15 12 12 12z"/></svg></span><h3>Seu pet é bem-vindo</h3><p>Avise na reserva e conte o porte. A equipe prepara tudo.</p><button class="btn" data-reservar>Reservar com meu pet</button></div></article>
       <article class="ce ce-c"><span class="quando ce-q" id="baleia-q">Temporada: de julho a outubro</span><div class="ph"><img alt="Duas baleias-jubarte nadando ao lado do barco no mar verde de Cumuruxatiba" data-src="/img/nova/baleias-jubarte.jpg" style="object-position:30% 50%"></div><div class="ce-v"><span class="ce-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13c3 0 5-3 9-3s6 2 7 4"/><path d="M19 14c1-2 2.5-3 3-5-1.5.5-2.5 1.5-3 2.5-.5-1-1.5-2-3-2.5.5 2 2 3 3 5z"/><path d="M3 13c0 3 3 5 7 5s7-2 9-4"/></svg></span><h3>Baleias-jubarte</h3><p>Saltos no mar em frente a Cumuruxatiba. A recepção indica passeios de barco.</p><button class="btn" data-reservar>Reservar na temporada</button></div></article>
     </div>
@@ -2876,6 +2937,10 @@ $("#t-gal").innerHTML='<div class="gal-row"><div class="gal-in">'+gA.concat(gA).
 var LBL=GAL.map(function(g){return NV(g)}),lbI=0;
 function lbMostra(k){lbI=(k+LBL.length)%LBL.length;var im=$("#lb-i");im.classList.add("troca");setTimeout(function(){im.src=LBL[lbI];im.onload=function(){im.classList.remove("troca")};if(im.complete)im.classList.remove("troca")},150);$("#lb-c").textContent=(lbI+1)+" / "+LBL.length}
 $("#t-gal").addEventListener("click",function(e){var p=e.target.closest(".foto-g");if(!p)return;$("#t-gal").classList.add("parada");var k=LBL.indexOf(p.dataset.full);lbMostra(k<0?0:k);$("#lb").classList.add("on");document.body.style.overflow="hidden"});
+/* fotos do casamento: abrem no visualizador de fotos */
+var CAS=["/img/nova/casamento-cerimonia.jpg","/img/nova/casamento-praia.jpg","/img/nova/casamento-mesa.jpg","/img/nova/casamento-convidados.jpg"],LBG=LBL;
+$("#t-gal").addEventListener("click",function(){LBL=LBG},true);
+$(".cas-mos").addEventListener("click",function(e){var b=e.target.closest(".cas-f");if(!b)return;LBL=CAS;lbMostra(+b.dataset.k);$("#lb").classList.add("on");document.body.style.overflow="hidden"});
 $("#lb").onclick=function(e){if(e.target.closest("#lb-a")){lbMostra(lbI-1);return}if(e.target.closest("#lb-p")){lbMostra(lbI+1);return}if(e.target.id!=="lb-i"){$("#lb").classList.remove("on");document.body.style.overflow="";setTimeout(function(){$("#t-gal").classList.remove("parada")},600)}};
 new MutationObserver(function(){if(!$("#lb").classList.contains("on")){$("#t-gal").classList.remove("parada");if(!$("#reserva").classList.contains("on")&&!$("#mesa").classList.contains("on"))document.body.style.overflow=""}}).observe($("#lb"),{attributes:true,attributeFilter:["class"]});
 document.addEventListener("keydown",function(e){if(!$("#lb").classList.contains("on"))return;if(e.key==="ArrowLeft")lbMostra(lbI-1);if(e.key==="ArrowRight")lbMostra(lbI+1)});
@@ -3190,7 +3255,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")fechaMesa()}
 
 /* selo da Maré: a logo oficial no centro e o nome girando em volta, espalhado pelo site */
 (function(){var n=0,selo=function(cls){n++;var id="sl"+n;return'<div class="selo '+cls+'" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="'+id+'" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs><circle cx="100" cy="100" r="96" class="sl-f"/><circle cx="100" cy="100" r="62" class="sl-c"/><g class="sl-gira"><text class="sl-t"><textPath href="#'+id+'" startOffset="0">POUSADA MARÉ · CUMURUXATIBA · BAHIA · PÉ NA AREIA ·</textPath></text></g></svg><img src="/img/logo-mare.svg" alt=""></div>'};
-  [["#suites .topo-sec","sl-suites"],[".rest-fotos","sl-rest"],[".pis-foto","sl-pis"],[".mare-box","sl-mare"],[".celeb .ce-a","sl-cel"],[".mp-mapa","sl-mapa"]].forEach(function(x){var el=$(x[0]);if(el&&!el.querySelector(".selo")){el.style.position=el.style.position||"relative";el.insertAdjacentHTML("beforeend",selo(x[1]))}});
+  [["#suites .topo-sec","sl-suites"],[".rest-fotos","sl-rest"],[".pis-foto","sl-pis"],[".mare-box","sl-mare"],[".cas-mos","sl-cel"],[".mp-mapa","sl-mapa"]].forEach(function(x){var el=$(x[0]);if(el&&!el.querySelector(".selo")){el.style.position=el.style.position||"relative";el.insertAdjacentHTML("beforeend",selo(x[1]))}});
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}})},{threshold:.4});$$(".selo").forEach(function(x){io.observe(x)});
 })();
 
