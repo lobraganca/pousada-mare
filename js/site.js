@@ -3548,6 +3548,55 @@
     if (env) return go();
     lt = setTimeout(go, 1200);
   }
+  // Mensagem do WhatsApp no mesmo formato do site da Pousada Ingá: uma informação por linha, sem valores.
+  function mensagemZap() {
+    var DS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"],
+      data = function (s) {
+        var p = s.split("-"),
+          d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+        return p[2] + "/" + p[1] + "/" + p[0] + " (" + DS[d.getUTCDay()] + ")";
+      },
+      n = noites(),
+      L = ["Olá, Pousada Maré! Gostaria de consultar disponibilidade e valores.", ""];
+    if (window.mareLang === "en") L.splice(1, 0, "(Hóspede fala inglês · Guest speaks English)");
+    else if (window.mareLang === "es") L.splice(1, 0, "(Hóspede fala espanhol · Huésped habla español)");
+    L.push("Nome: " + R.nome);
+    if (R.cidade) L.push("De: " + R.cidade);
+    if (R.tel) L.push("WhatsApp: " + R.tel);
+    L.push("Check-in: " + data(R.checkin));
+    L.push("Check-out: " + data(R.checkout) + (n ? " · " + n + (n > 1 ? " diárias" : " diária") : ""));
+    L.push(
+      "Hóspedes: " +
+        R.adultos +
+        (R.adultos > 1 ? " adultos" : " adulto") +
+        (R.criancas ? " + " + R.criancas + (R.criancas > 1 ? " crianças" : " criança") : ""),
+    );
+    var it = itensLead();
+    if (it.length)
+      L.push(
+        (it.reduce(function (s, x) {
+          return s + x.quartos;
+        }, 0) > 1
+          ? "Suítes: "
+          : "Suíte: ") +
+          it
+            .map(function (x) {
+              return (x.quartos > 1 ? x.quartos + "× " : "") + x.categoria;
+            })
+            .join(" + "),
+      );
+    else L.push("Suíte: sem preferência");
+    L.push("Pet: " + (R.pet ? "sim" : "não"));
+    var oc = OCASIOES.filter(function (o) {
+      return o[0] === R.motivo;
+    })[0];
+    if (oc) L.push("Motivo: " + oc[1]);
+    if (R.obs) {
+      L.push("");
+      L.push("Obs.: " + R.obs);
+    }
+    return L.join("\n");
+  }
   function resumoTopo() {}
   var OCASIOES = [
     ["descanso", "Descanso", ""],
@@ -4328,40 +4377,7 @@
         desenha();
       };
       $("#r-env").onclick = function () {
-        var msg =
-          "Olá, Pousada Maré! Gostaria de saber o valor e a disponibilidade para:\n\n" +
-          R.nome +
-          (R.cidade ? " (" + R.cidade + ")" : "") +
-          "\nChegada: " +
-          fd(R.checkin, { weekday: "short", day: "2-digit", month: "2-digit" }) +
-          "\nSaída: " +
-          fd(R.checkout, { weekday: "short", day: "2-digit", month: "2-digit" }) +
-          " (" +
-          noites() +
-          " noites)\nHóspedes: " +
-          R.adultos +
-          " adulto(s)" +
-          (R.criancas ? " e " + R.criancas + " criança(s)" : "") +
-          (R.pet ? "\nVou levar pet" : "") +
-          (R.motivo
-            ? "\nOcasião: " +
-              (OCASIOES.filter(function (o) {
-                return o[0] === R.motivo;
-              })[0] || ["", "", ""])[1]
-            : "") +
-          "\n" +
-          (R.dist || [])
-            .map(function (x) {
-              return "• " + cat(x.cid).nome + ": " + x.a + " ad" + (x.c ? " + " + x.c + " cr" : "");
-            })
-            .join("\n") +
-          (R.semPref && !(R.dist || []).length
-            ? "• Sem preferência de suíte: podem escolher a melhor opção disponível"
-            : "") +
-          (R.obs ? "\nObs.: " + R.obs : "") +
-          "\n\nPedido " +
-          R.id.slice(-6).toUpperCase() +
-          ". Aguardo o valor e a confirmação.";
+        var msg = mensagemZap();
         if (!okD()) return;
         sync(4, true);
         R.enviado = true;
