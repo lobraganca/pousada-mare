@@ -10602,3 +10602,31 @@ header nav a {
 .aviso-val span {
   display: block;
 }
+
+/* reserva: opção "não tenho preferência" */
+.op.sem-pref {
+  align-items: center;
+}
+.op.sem-pref .sp-i {
+  flex: none;
+  width: 110px;
+  align-self: stretch;
+  min-height: 84px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  color: #0a97b4;
+  background: linear-gradient(135deg, #e2f3f4, #f6fbfb);
+}
+.sp-pe {
+  font-weight: 700;
+  color: var(--oceano, #0b3b45);
+}
+@media (max-width: 600px) {
+  .op.sem-pref .sp-i {
+    width: 64px;
+    min-height: 64px;
+    font-size: 24px;
+  }
+}

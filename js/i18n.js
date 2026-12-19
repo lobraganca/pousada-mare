@@ -1573,6 +1573,17 @@
       "Tap the suite you like. Reception confirms the rates on WhatsApp.",
     ],
     "a partir de": ["desde", "from"],
+    "Não tenho preferência": ["No tengo preferencia", "No preference"],
+    "A recepção escolhe a melhor suíte disponível para o seu grupo e confirma o valor pelo WhatsApp.": [
+      "La recepción elige la mejor suite disponible para tu grupo y confirma el precio por WhatsApp.",
+      "Reception picks the best available suite for your group and confirms the rate on WhatsApp.",
+    ],
+    "Sem preferência de suíte": ["Sin preferencia de suite", "No suite preference"],
+    "A recepção indica a melhor suíte e o valor pelo WhatsApp": [
+      "La recepción indica la mejor suite y el precio por WhatsApp",
+      "Reception will suggest the best suite and rate on WhatsApp",
+    ],
+    "✓ Escolhido": ["✓ Elegido", "✓ Selected"],
     "Valores a partir de": ["Precios desde", "Starting rates"],
     "A disponibilidade e os valores variam entre alta e baixa temporada. Confirme os valores pelo WhatsApp.": [
       "La disponibilidad y los precios varían entre temporada alta y baja. Confirma los precios por WhatsApp.",

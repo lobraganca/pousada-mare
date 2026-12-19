@@ -3538,6 +3538,7 @@
               "] "
             : "") +
           (R.pet ? "Vai levar pet. " : "") +
+          (R.semPref && !itensLead().length ? "Sem preferência de suíte: a recepção escolhe. " : "") +
           (R.obs || ""),
         etapa: et || passo,
         enviado: !!env,
@@ -3616,7 +3617,7 @@
     "Toque na suíte que preferir. A recepção confirma os valores pelo WhatsApp.",
     "Falta pouco: seu nome e WhatsApp para a recepção confirmar.",
   ];
-var AVISO_VAL =
+  var AVISO_VAL =
     '<div class="aviso-val" role="note"><span class="av-i" aria-hidden="true">!</span><div><b>Valores a partir de</b><span>A disponibilidade e os valores variam entre alta e baixa temporada. Confirme os valores pelo WhatsApp.</span></div></div>';
   function pe(txt, ok, esq) {
     var t = total();
@@ -3820,6 +3821,7 @@ var AVISO_VAL =
           var c = cat(R.pref);
           if (c) R.sel[c.id] = Math.max(1, Math.ceil((R.adultos + R.criancas) / c.capacidade));
           R.pref = null;
+          R.semPref = false;
         }
         var h = AVISO_VAL;
         if (d.min_noites > noites())
@@ -3900,6 +3902,20 @@ var AVISO_VAL =
               .sort(function (a, b) {
                 return a.o.tot - b.o.tot;
               })[0];
+          if (
+            ops.some(function (x) {
+              return x.o;
+            }) ||
+            d.fechado
+          )
+            h +=
+              '<button type="button" class="op op1 sem-pref' +
+              (R.semPref ? " sel" : "") +
+              '" id="sem-pref"><span class="sp-i" aria-hidden="true">✦</span><div><h4>Não tenho preferência</h4>' +
+              '<div class="meta">A recepção escolhe a melhor suíte disponível para o seu grupo e confirma o valor pelo WhatsApp.</div>' +
+              '<div class="lin"><span class="pr"></span><span class="esc-b">' +
+              (R.semPref ? "✓ Escolhido" : "Escolher") +
+              "</span></div></div></button>";
           ops.forEach(function (x) {
             var c = x.c,
               o = x.o,
@@ -4006,11 +4022,20 @@ var AVISO_VAL =
             R.sel = {};
             R.sel[c.id] = o.q;
             R.dist = [];
+            R.semPref = false;
             desenha();
           };
         });
+        if ($("#sem-pref"))
+          $("#sem-pref").onclick = function () {
+            R.semPref = !R.semPref;
+            R.sel = {};
+            R.dist = [];
+            desenha();
+          };
         if ($("#mix"))
           $("#mix").onclick = function () {
+            R.semPref = false;
             R.mix = true;
             desenha();
           };
@@ -4170,7 +4195,8 @@ var AVISO_VAL =
           b.insertAdjacentHTML("beforeend", '<div class="aviso">Cada suíte precisa de pelo menos um adulto.</div>');
         guarda();
         sync(2);
-        pe("Continuar", ok);
+        if (R.semPref && !sel) pe("Continuar", true, '<span class="sp-pe">Sem preferência de suíte</span>');
+        else pe("Continuar", ok);
       }).catch(function () {
         b.innerHTML =
           '<div class="calmo">Não foi possível calcular os valores agora. Continue e a recepção passa tudo pelo WhatsApp.</div>';
@@ -4198,17 +4224,19 @@ var AVISO_VAL =
         (R.pet ? ", com pet" : "") +
         "</small></div>" +
         "<div><b>" +
-        itensLead()
-          .map(function (x) {
-            return (x.quartos > 1 ? x.quartos + "× " : "") + esc(x.categoria);
-          })
-          .join(" + ") +
+        (R.semPref && !itensLead().length
+          ? "Sem preferência de suíte"
+          : itensLead()
+              .map(function (x) {
+                return (x.quartos > 1 ? x.quartos + "× " : "") + esc(x.categoria);
+              })
+              .join(" + ")) +
         "</b>" +
-        (t
-          ? '<small><span class="ap">a partir de</span> ' +
-            brl(t) +
-            "</small>"
-          : "<small>valor sob consulta</small>") +
+        (R.semPref && !t
+          ? "<small>A recepção indica a melhor suíte e o valor pelo WhatsApp</small>"
+          : t
+            ? '<small><span class="ap">a partir de</span> ' + brl(t) + "</small>"
+            : "<small>valor sob consulta</small>") +
         '</div><button type="button" class="link" id="r-alt">Alterar</button></div>' +
         AVISO_VAL;
       h +=
@@ -4350,6 +4378,9 @@ var AVISO_VAL =
               return "• " + cat(x.cid).nome + ": " + x.a + " ad" + (x.c ? " + " + x.c + " cr" : "");
             })
             .join("\n") +
+          (R.semPref && !(R.dist || []).length
+            ? "• Sem preferência de suíte: podem escolher a melhor opção disponível"
+            : "") +
           (t ? "\nValor no site: a partir de " + brl(t) + " (aguardo a confirmação do valor)" : "") +
           (R.obs ? "\nObs.: " + R.obs : "") +
           "\n\nLi e concordo com as condições da reserva e a Política de Privacidade.\nPedido " +
