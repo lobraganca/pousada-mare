@@ -13,6 +13,7 @@ equipe.html           link da equipe: suítes do dia, cronograma de limpeza, caf
 privacidade.html      política de privacidade (pt/es/en)
 gestao-sw.js          service worker da gestão (avisos no celular); fica na raiz por causa do escopo
 gestao.webmanifest    instalação da gestão na tela de início
+robots.txt, sitemap.xml  o que o Google pode ler e a lista de páginas do site
 
 css/                  um arquivo de estilo por página (site, gestao, checkin, conta, equipe, privacidade)
 js/                   um arquivo de script por página + compartilhados:

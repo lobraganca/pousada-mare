@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /gestao
+Disallow: /api/
+Disallow: /checkin
+Disallow: /conta
+Disallow: /equipe
+Disallow: /js/demo.js
+
+Sitemap: https://pousadamarecumuru.com.br/sitemap.xml
