@@ -10744,19 +10744,52 @@ footer a[href="gestao"] {
   }
 }
 
-/* Calendário da reserva: setas fora do título do mês e período escolhido bem destacado */
+/* Calendário da reserva: cabeçalho do mês com as setas dentro do cartão (‹ mês ›) e período escolhido bem destacado */
 #reserva .cal-top {
-  padding-right: 96px;
-  min-height: 34px;
-  display: flex;
+  display: flex !important;
   align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 !important;
+  margin: 0 0 6px !important;
+  min-height: 36px;
 }
-#reserva .cal > div:first-child .cal-top {
-  padding-right: 0;
+#reserva .cal-top b {
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-@media (max-width: 760px) {
-  #reserva .cal > div:first-child .cal-top {
-    padding-right: 96px;
+#reserva .cal-b {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(11, 59, 69, 0.18);
+  background: rgba(255, 255, 255, 0.7);
+  color: #0b3b45;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s;
+}
+#reserva .cal-b:hover:not(:disabled) {
+  background: #fff;
+}
+#reserva .cal-b:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+/* com dois meses: ‹ no primeiro, › no segundo; com um mês (celular): os dois no mesmo */
+#reserva .cal > div:first-child .cal-d,
+#reserva .cal > div + div .cal-e {
+  visibility: hidden;
+}
+@media (max-width: 640px) {
+  #reserva .cal > div:first-child .cal-d {
+    visibility: visible;
   }
 }
 #reserva .dia.ini,

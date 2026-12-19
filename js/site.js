@@ -3654,6 +3654,12 @@
       base = mesCal || (R.checkin || h).slice(0, 7) + "-01";
     if (base < m0) base = m0;
     mesCal = base;
+    var NAV_E =
+        '<button type="button" class="cal-b cal-e" ' +
+        (base <= m0 ? "disabled" : "") +
+        ' aria-label="Mês anterior"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 3 5 9l6 6"/></svg></button>',
+      NAV_D =
+        '<button type="button" class="cal-b cal-d" aria-label="Próximo mês"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m7 3 6 6-6 6"/></svg></button>';
     var mes = function (m) {
       var d0 = new Date(m + "T12:00:00Z"),
         ano = d0.getUTCFullYear(),
@@ -3684,17 +3690,19 @@
           "</button>";
       }
       return (
-        '<div><div class="cal-top"><b>' +
+        '<div><div class="cal-top">' +
+        NAV_E +
+        "<b>" +
         d0.toLocaleDateString("pt-BR", { month: "long", year: "numeric", timeZone: "UTC" }) +
-        '</b></div><div class="sem"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div><div class="dias">' +
+        "</b>" +
+        NAV_D +
+        '</div><div class="sem"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div><div class="dias">' +
         s +
         "</div></div>"
       );
     };
     return (
-      '<div class="cal-nav" style="display:flex;justify-content:flex-end;gap:6px;margin-bottom:-40px;padding:8px 8px 0 0;position:relative;z-index:1"><button type="button" class="fecha" style="width:36px;height:36px" id="cal-e" ' +
-      (base <= m0 ? "disabled" : "") +
-      ' aria-label="Mês anterior"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 3 5 9l6 6"/></svg></button><button type="button" class="fecha" style="width:36px;height:36px" id="cal-d" aria-label="Próximo mês"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m7 3 6 6-6 6"/></svg></button></div><div class="cal">' +
+      '<div class="cal">' +
       mes(base) +
       mes(add(base, 32).slice(0, 7) + "-01") +
       '</div><div class="leg"><span><i></i>feriado ou temporada, com valores especiais</span>' +
@@ -3757,12 +3765,12 @@
           desenha();
           return;
         }
-        if (e.target.closest("#cal-e")) {
+        if (e.target.closest(".cal-e")) {
           mesCal = add(mesCal, -1).slice(0, 7) + "-01";
           desenha();
           return;
         }
-        if (e.target.closest("#cal-d")) {
+        if (e.target.closest(".cal-d")) {
           mesCal = add(mesCal, 32).slice(0, 7) + "-01";
           desenha();
           return;
@@ -4265,10 +4273,6 @@
           ? '<span class="eca-n">Menores de 18 anos que não estiverem com pai, mãe ou responsável legal precisam de autorização escrita deles, com firma reconhecida em cartório (ECA, art. 82). Traga o original no check-in.</span>'
           : "") +
         "</details>";
-      h +=
-        '<label class="aceite-r"><input type="checkbox" id="r-ac"' +
-        (R.aceite ? " checked" : "") +
-        '><span>Li e concordo com as condições da reserva e com a <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>';
       b.innerHTML = h;
       $("#r-pe").innerHTML =
         '<button class="link" id="r-v">Voltar</button><div class="tot"></div><button class="act" id="r-env" style="background:#1FAF5C">Receber o valor pelo WhatsApp</button>';
@@ -4277,13 +4281,8 @@
       };
       var dica = function () {
         var x = $("#r-pe .tot");
-        $("#r-env").disabled = !(okD() && R.aceite);
-        if (x)
-          x.innerHTML = !okD()
-            ? '<small class="ac-dica">Preencha nome e WhatsApp</small>'
-            : R.aceite
-              ? ""
-              : '<small class="ac-dica">Marque “Li e concordo” para enviar</small>';
+        $("#r-env").disabled = !okD();
+        if (x) x.innerHTML = !okD() ? '<small class="ac-dica">Preencha nome e WhatsApp</small>' : "";
       };
       var chk = function () {
         R.nome = $("#f-n").value.trim();
@@ -4319,11 +4318,6 @@
           sync(3);
         };
       });
-      $("#r-ac").onchange = function () {
-        R.aceite = this.checked ? new Date().toISOString() : "";
-        guarda();
-        dica();
-      };
       dica();
       if (!R.nome)
         setTimeout(function () {
@@ -4365,10 +4359,10 @@
             ? "• Sem preferência de suíte: podem escolher a melhor opção disponível"
             : "") +
           (R.obs ? "\nObs.: " + R.obs : "") +
-          "\n\nLi e concordo com as condições da reserva e a Política de Privacidade.\nPedido " +
+          "\n\nPedido " +
           R.id.slice(-6).toUpperCase() +
           ". Aguardo o valor e a confirmação.";
-        if (!R.aceite || !okD()) return;
+        if (!okD()) return;
         sync(4, true);
         R.enviado = true;
         guarda();
