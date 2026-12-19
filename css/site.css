@@ -10630,3 +10630,116 @@ header nav a {
     font-size: 24px;
   }
 }
+
+/* reserva no computador: janela centralizada, e não presa no canto */
+@media (min-width: 900px) {
+  .reserva {
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    width: min(680px, calc(100vw - 48px));
+    height: min(860px, calc(100vh - 48px));
+    opacity: 0;
+    transform: translate(-50%, -46%) scale(0.97);
+    transition:
+      transform 0.45s var(--ease),
+      opacity 0.3s ease,
+      visibility 0s 0.45s;
+  }
+  .reserva.on {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+    transition:
+      transform 0.45s var(--ease),
+      opacity 0.3s ease;
+  }
+}
+
+/* Varredura de responsividade (dez/2026) */
+/* textos longos nas etiquetas do restaurante quebram em vez de cortar com "…" */
+.st-c figcaption small {
+  white-space: normal;
+  overflow: visible;
+  line-height: 1.3;
+}
+/* e-mail do rodapé cabe inteiro em qualquer largura */
+footer .f-contact b {
+  display: block !important;
+  white-space: normal !important;
+  text-overflow: clip !important;
+  overflow: visible !important;
+  -webkit-line-clamp: unset !important;
+  max-height: none !important;
+  height: auto !important;
+}
+footer .f-contact b.f-mail {
+  font-size: 13px !important;
+}
+/* nomes das redes não encostam na borda do quadradinho */
+.f-plat {
+  padding-inline: 2px !important;
+}
+.f-plat b {
+  font-size: 11.5px !important;
+  white-space: normal;
+}
+/* assinatura do rodapé não fica por baixo do botão flutuante do WhatsApp */
+@media (min-width: 761px) {
+  footer .credit .wrap {
+    padding-right: 84px;
+  }
+}
+/* links pequenos ganham área de toque sem mudar o desenho */
+.mb-pe a,
+.av-pe a,
+footer a[href="/privacidade"],
+footer a[href="gestao"] {
+  display: inline-block;
+  padding-block: 10px;
+  margin-block: -10px;
+}
+@media (pointer: coarse) {
+  .sv-fa {
+    width: 38px !important;
+    height: 38px !important;
+  }
+  .mb-dias span {
+    min-height: 40px;
+  }
+}
+/* piscina: o título não fica cortado pela moldura no celular */
+@media (max-width: 760px) {
+  .px-txt {
+    padding-bottom: 44px;
+  }
+  .rx .btns .btn {
+    white-space: normal;
+    text-align: center;
+  }
+}
+/* telas bem estreitas (320–360px): cabeçalho e barra de reserva cabem sem cortar */
+@media (max-width: 370px) {
+  #topo .in {
+    gap: 8px !important;
+    padding-left: 14px !important;
+  }
+  #topo .marca img {
+    width: 92px !important;
+    height: auto;
+  }
+  header .lang button {
+    padding: 6px 7px !important;
+    font-size: 11px !important;
+  }
+  .barra .cp-uni b {
+    font-size: 13px !important;
+  }
+  .barra .btn {
+    padding: 0 12px !important;
+    font-size: 14px !important;
+  }
+  .barra .btn svg {
+    display: none;
+  }
+}

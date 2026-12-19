@@ -1573,6 +1573,49 @@
       "Tap the suite you like. Reception confirms the rates on WhatsApp.",
     ],
     "a partir de": ["desde", "from"],
+    /* casamento em destaque, avaliações e caminho */
+    "A paella da família do Chef Isidro": ["La paella de la familia del Chef Isidro", "Chef Isidro's family paella"],
+    "4 fotos · toque para ampliar": ["4 fotos · toca para ampliar", "4 photos · tap to enlarge"],
+    "Casamentos na Maré": ["Bodas en Maré", "Weddings at Maré"],
+    "Casamento pé na areia, sob as amendoeiras": [
+      "Boda con los pies en la arena, bajo los almendros",
+      "Barefoot beach wedding under the almond trees",
+    ],
+    "O altar fica na areia, de frente para o mar, e a festa acontece à sombra das amendoeiras com luzinhas ao entardecer. Toda a pousada pode ser reservada para os seus convidados.":
+      [
+        "El altar queda en la arena, frente al mar, y la fiesta sucede a la sombra de los almendros con lucecitas al atardecer. Toda la posada puede reservarse para tus invitados.",
+        "The altar stands on the sand facing the sea, and the party happens in the shade of the almond trees with string lights at sunset. The whole inn can be booked for your guests.",
+      ],
+    "Cerimônia na praia ou no jardim": [
+      "Ceremonia en la playa o en el jardín",
+      "Ceremony on the beach or in the garden",
+    ],
+    "Hospedagem para família e convidados": [
+      "Hospedaje para la familia y los invitados",
+      "Rooms for family and guests",
+    ],
+    "Indicação de decoração, foto e música da região": [
+      "Recomendaciones de decoración, fotografía y música de la región",
+      "Local decor, photography and music recommendations",
+    ],
+    "Google · Férias em casal · jul. 2026": [
+      "Google · Vacaciones en pareja · jul. 2026",
+      "Google · Couple's trip · Jul 2026",
+    ],
+    "Google · Férias em família · abr. 2026": [
+      "Google · Vacaciones en familia · abr. 2026",
+      "Google · Family trip · Apr 2026",
+    ],
+    "Férias em casal · mai. 2026": ["Vacaciones en pareja · may. 2026", "Couple's trip · May 2026"],
+    "Última cidade grande: abasteça e faça compras.": [
+      "Última ciudad grande: carga combustible y haz compras.",
+      "Last big town: fill up and do your shopping.",
+    ],
+    "Baixe o mapa antes de sair.": ["Descarga el mapa antes de salir.", "Download the map before you leave."],
+    "Sinal de 50% para confirmar a reserva via PIX. Saldo no check-in.": [
+      "Seña del 50% por PIX para confirmar la reserva. Saldo en el check-in.",
+      "50% deposit via PIX to confirm the booking. Balance at check-in.",
+    ],
     "Não tenho preferência": ["No tengo preferencia", "No preference"],
     "A recepção escolhe a melhor suíte disponível para o seu grupo e confirma o valor pelo WhatsApp.": [
       "La recepción elige la mejor suite disponible para tu grupo y confirma el precio por WhatsApp.",
@@ -2169,10 +2212,19 @@
     try {
       var y = sessionStorage.mareY;
       if (y) {
-        sessionStorage.removeItem("mareY");
-        setTimeout(function () {
+        /* volta para o mesmo ponto depois de trocar o idioma (a página recarrega) */
+        var volta = function () {
           scrollTo(0, +y);
-        }, 60);
+        };
+        setTimeout(volta, 60);
+        addEventListener("load", function () {
+          setTimeout(function () {
+            volta();
+            try {
+              sessionStorage.removeItem("mareY");
+            } catch (x) {}
+          }, 120);
+        });
       }
     } catch (x) {}
   }

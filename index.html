@@ -8,7 +8,8 @@
 (function(){try{history.scrollRestoration="manual"}catch(e){}
 var n=performance.getEntriesByType?performance.getEntriesByType("navigation")[0]:null,rel=n?n.type==="reload":(performance.navigation&&performance.navigation.type===1);
 if(rel&&location.hash){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
-if(rel||!location.hash){var topo=function(){window.scrollTo(0,0)};topo();document.addEventListener("DOMContentLoaded",topo);addEventListener("load",function(){setTimeout(topo,0)})}})();
+var trocaIdioma=false;try{trocaIdioma=!!sessionStorage.mareY}catch(e){}
+if((rel||!location.hash)&&!trocaIdioma){var topo=function(){window.scrollTo(0,0)};topo();document.addEventListener("DOMContentLoaded",topo);addEventListener("load",function(){setTimeout(topo,0)})}})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pousada Maré · Cumuruxatiba, Bahia</title>
@@ -322,7 +323,7 @@ if(rel||!location.hash){var topo=function(){window.scrollTo(0,0)};topo();documen
       </div>
       <div class="f-contact">
         <span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></span>
-        <div><small>E-mail</small><b>pousadamarecumuru@gmail.com</b></div>
+        <div><small>E-mail</small><b class="f-mail">pousadamarecumuru@<wbr>gmail.com</b></div>
         <div class="f-act"><a href="mailto:pousadamarecumuru@gmail.com">Escrever</a><button type="button" class="copy" data-copy="pousadamarecumuru@gmail.com">Copiar</button></div>
       </div>
     </div>
