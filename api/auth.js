@@ -34,33 +34,50 @@ export default async function handler(req, res) {
       let u = await q1(`select id, nome, login, papel, senha_hash from usuarios where login = $1 and ativo`, [login]);
       let ok = !!u && confereSenha(senha, u.senha_hash);
 
-      // Primeiro acesso: ainda não há nenhum usuário → cria o dono a partir das variáveis da Vercel.
-      // Recuperação: com ADMIN_RESET=sim na Vercel, o login e a senha das variáveis voltam a valer
-      // (cria ou reativa o dono com essa senha). Depois de entrar, apague ADMIN_RESET.
+      // Primeiro acesso (nenhum usuário ainda): cria o dono a partir de ADMIN_USER / ADMIN_PASS da Vercel.
+      // Recuperação: com ADMIN_RESET=sim na Vercel, essas variáveis voltam a valer para o dono. Depois, apague ADMIN_RESET.
       if (!ok) {
         const AU = String(process.env.ADMIN_USER || "")
             .trim()
             .toLowerCase(),
-          AP = String(process.env.ADMIN_PASS || "");
-        if (AU && AP.length >= 8 && igual(login, AU) && igual(senha, AP)) {
+          AP = String(process.env.ADMIN_PASS || "").trim(),
+          sn = senha.trim();
+        const n = await q1(`select count(*)::int n from usuarios`);
+        const reset = String(process.env.ADMIN_RESET || "").toLowerCase() === "sim";
+        if (n.n === 0 || reset) {
+          // Configuração inicial: mensagens claras para quem está criando o acesso do dono.
+          if (!AU || !AP)
+            return responde(res, 400, {
+              erro: "Faltam as variáveis ADMIN_USER e ADMIN_PASS na Vercel (Production). Cadastre e faça Redeploy.",
+            });
           if (!/^[a-z0-9._-]{3,40}$/.test(AU))
             return responde(res, 400, {
               erro: "O ADMIN_USER da Vercel precisa ser uma palavra só, sem espaço, acento ou @ (ex.: isidro). Ajuste na Vercel e faça Redeploy.",
             });
-          const n = await q1(`select count(*)::int n from usuarios`);
-          if (n.n === 0)
-            u = await q1(
-              `insert into usuarios(nome, login, senha_hash, papel) values ('Dono', $1, $2, 'dono') returning id, nome, login, papel`,
-              [AU, hashSenha(AP)],
-            );
-          else if (String(process.env.ADMIN_RESET || "").toLowerCase() === "sim")
-            u = await q1(
+          if (AP.length < 8)
+            return responde(res, 400, {
+              erro: "O ADMIN_PASS da Vercel precisa ter pelo menos 8 caracteres. Ajuste na Vercel e faça Redeploy.",
+            });
+          if (igual(login, AU) && igual(sn, AP)) {
+            const novo = await q1(
               `insert into usuarios(nome, login, senha_hash, papel) values ('Dono', $1, $2, 'dono')
                on conflict (login) do update set senha_hash = excluded.senha_hash, papel = 'dono', ativo = true
                returning id, nome, login, papel`,
               [AU, hashSenha(AP)],
             );
-          if (u && u.id) ok = true;
+            if (novo) {
+              u = novo;
+              ok = true;
+            }
+          } else if (n.n === 0) {
+            await limite(chave, 8, 900);
+            await new Promise((r) => setTimeout(r, 400));
+            return responde(res, 401, {
+              erro: !igual(login, AU)
+                ? "Primeiro acesso: o usuário digitado não é o ADMIN_USER cadastrado na Vercel."
+                : "Primeiro acesso: o usuário está certo, mas a senha não é a do ADMIN_PASS da Vercel.",
+            });
+          }
         }
       }
       if (!ok) {
