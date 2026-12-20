@@ -818,9 +818,7 @@
           (k === 0 ? ' class="on" aria-selected="true"' : ' aria-selected="false"') +
           "><b>" +
           esc(mT(g.n).replace(/^(Suíte|Suite) /, "")) +
-          "</b><small>" +
-          brl(g.v) +
-          "</small></button>"
+          "</b></button>"
         );
       }).join("") +
       "</div>" +
