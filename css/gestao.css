@@ -9309,3 +9309,328 @@ textarea,
     transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
     visibility 0s 0.28s;
 }
+
+/* janelas sempre no meio da tela (não abrem mais no canto) */
+@media (min-width: 901px) {
+  .drawer {
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: min(860px, calc(100vw - 48px));
+    height: auto;
+    max-height: calc(100vh - 48px);
+    border-radius: 20px !important;
+    transform: translate(-50%, -47%) scale(0.98) !important;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.2s !important;
+    box-shadow: 0 40px 100px -30px rgba(8, 44, 53, 0.55) !important;
+  }
+  .drawer.on {
+    transform: translate(-50%, -50%) !important;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .drawer .db {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+  }
+  .drawer.largo {
+    width: min(1240px, calc(100vw - 48px));
+    height: calc(100vh - 48px);
+  }
+}
+/* Ajustar equipe: janela central */
+.eq-aj-p {
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: min(820px, calc(100vw - 32px)) !important;
+  max-height: calc(100vh - 48px);
+  border-radius: 20px !important;
+  overflow: hidden;
+  transform: translate(-50%, -47%) scale(0.98) !important;
+  opacity: 0;
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.2s,
+    visibility 0s 0.3s !important;
+}
+.eq-aj.on .eq-aj-p {
+  transform: translate(-50%, -50%) !important;
+  opacity: 1;
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.2s !important;
+}
+.eq-aj-p > header {
+  border-radius: 0 !important;
+}
+
+/* ===== planta da pousada (governança) ===== */
+.pl-eq {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  align-items: center;
+}
+.pl-p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 8px 8px;
+  background: #fff;
+  border: 1px solid var(--linha-l);
+  border-radius: 999px !important;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.pl-p:hover {
+  border-color: #c7d3d1;
+}
+.pl-p.on {
+  border-color: var(--ouro);
+  box-shadow: 0 0 0 3px rgba(184, 147, 90, 0.15);
+}
+.pl-p .gv-av {
+  width: 38px !important;
+  height: 38px !important;
+}
+.pl-p .gv-av > span {
+  width: 32px;
+  height: 32px;
+  font-size: 13px;
+}
+.pl-p b {
+  display: block;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--pet);
+  line-height: 1.1;
+}
+.pl-p small {
+  font-size: 12px;
+  color: var(--txt3);
+}
+.pl-tds {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  color: #0a7f98;
+  cursor: pointer;
+}
+/* a planta: papel com quadriculado fino, como desenho de arquiteto */
+.pl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 16px;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid var(--linha-l);
+  background:
+    linear-gradient(rgba(11, 59, 69, 0.045) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, rgba(11, 59, 69, 0.045) 1px, transparent 1px) 0 0 / 22px 22px,
+    #fbfcfc;
+}
+.pl-b {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pl-b.lg {
+  grid-column: span 2;
+}
+.pl-b h4 {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--txt2);
+  letter-spacing: 0.01em;
+}
+/* paredes: as salas dividem a mesma parede, como numa planta */
+.pl-r0 {
+  display: flex;
+  border: 2px solid var(--pet);
+  border-radius: 6px !important;
+  background: #fff;
+  overflow: hidden;
+  min-height: 118px;
+}
+.pl-q {
+  position: relative;
+  flex: 2 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 12px 12px 10px;
+  border: 0;
+  border-left: 1.5px solid var(--pet);
+  border-radius: 0 !important;
+  background: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    opacity 0.2s;
+}
+.pl-q:first-child {
+  border-left: 0;
+}
+.pl-q.an {
+  flex: 1 1 0;
+  border-left-style: dashed;
+  background-image: repeating-linear-gradient(135deg, rgba(11, 59, 69, 0.04) 0 6px, transparent 6px 12px);
+}
+.pl-q.an + .pl-q {
+  border-left-style: dashed;
+}
+/* a "porta": uma abertura na parede de cima */
+.pl-q::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 14px;
+  width: 22px;
+  height: 2px;
+  background: #fff;
+}
+.pl-q:hover {
+  background-color: #f6f9f8;
+}
+.pl-q.dim {
+  opacity: 0.28;
+}
+.pl-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  gap: 6px;
+}
+.pl-top b {
+  font-family: "Fraunces", Georgia, serif !important;
+  font-weight: 500 !important;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--pet);
+  letter-spacing: -0.02em;
+}
+.pl-q.an .pl-top b {
+  font-size: 15px;
+  font-weight: 600 !important;
+  color: var(--txt2);
+}
+.pl-m {
+  font-style: normal;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50% !important;
+  display: grid;
+  place-content: center;
+  background: var(--pet);
+  color: var(--ouro2);
+  font-size: 9.5px;
+  font-weight: 800;
+}
+.pl-s {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--txt2);
+}
+.pl-s i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50% !important;
+  background: #1e9e6a;
+}
+.pl-suja .pl-s i {
+  background: #d6452f;
+}
+.pl-limpando .pl-s i {
+  background: #c99200;
+}
+.pl-manutencao .pl-s i {
+  background: #6b4fbb;
+}
+/* o piso da sala ganha a cor da situação */
+.pl-q.pl-suja {
+  background-color: #fdf0ee;
+}
+.pl-q.pl-limpando {
+  background-color: #fdf6e3;
+}
+.pl-q.pl-manutencao {
+  background-color: #f2eefb;
+}
+.pl-q.pl-suja .pl-s {
+  color: #a8321f;
+}
+.pl-q.pl-limpando .pl-s {
+  color: #8a6400;
+}
+.pl-q.pl-manutencao .pl-s {
+  color: #5b3fa8;
+}
+.pl-o {
+  font-size: 11.5px;
+  color: var(--txt3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.pl-o.urg {
+  color: #b3261e;
+  font-weight: 800;
+}
+.pl-q.alerta {
+  box-shadow: inset 0 0 0 2px #d6452f;
+}
+.pl-r {
+  margin-top: auto;
+  font-size: 11px;
+  color: #7a5c1e;
+  border-left: 2px solid var(--ouro);
+  padding-left: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.pl-b.ch .pl-r0 {
+  border-radius: 40px 40px 6px 6px !important;
+  max-width: 220px;
+}
+@media (max-width: 700px) {
+  .pl {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+  .pl-b.lg {
+    grid-column: auto;
+  }
+  .pl-b.lg .pl-r0 {
+    flex-wrap: wrap;
+  }
+}

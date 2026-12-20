@@ -8609,71 +8609,125 @@
           "</button>"
         );
       };
+      // ===== planta da pousada: as suítes desenhadas lado a lado, com os anexos entre elas =====
+      S._gvP = S._gvP || "";
+      var nomesR = nomes.filter(Boolean);
       h +=
-        '<div class="gv-raias">' +
+        '<div class="pl-eq">' +
         nomes
           .map(function (k) {
             var todos = raias[k],
-              vis = todos.filter(function (q) {
-                return S._stF === "todas" || q.limpeza === S._stF;
-              }),
-              fazer = vis
-                .filter(function (q) {
-                  return q.limpeza !== "limpa";
-                })
-                .sort(function (a, b) {
-                  return urg(a) - urg(b) || a.ordem - b.ordem;
-                }),
-              prontas = vis
-                .filter(function (q) {
-                  return q.limpeza === "limpa";
-                })
-                .sort(function (a, b) {
-                  return a.ordem - b.ordem;
-                }),
               ok = todos.filter(function (q) {
                 return q.limpeza === "limpa";
               }).length,
               p = todos.length ? Math.round((ok / todos.length) * 100) : 0,
               falta = todos.length - ok;
             return (
-              '<section class="gv-raia' +
+              '<button class="pl-p' +
+              (S._gvP === k ? " on" : "") +
               (k ? "" : " sem") +
-              '"><header><span class="gv-av" style="--p:' +
+              '" data-gvp="' +
+              esc(k) +
+              '"><span class="gv-av" style="--p:' +
               p +
               '"><span>' +
               (k ? esc(ini(k).toUpperCase()) : "?") +
-              "</span></span><div><b>" +
+              "</span></span><span><b>" +
               (k ? esc(k) : "Sem responsável") +
               "</b><small>" +
-              (falta ? "faltam <strong>" + falta + "</strong> de " + todos.length : "todas prontas") +
-              '</small></div><span class="gv-pc">' +
-              p +
-              "<em>%</em></span></header>" +
-              (fazer.length
-                ? '<p class="gk-t">A fazer</p><div class="gq-g">' +
-                  fazer
-                    .map(function (q) {
-                      return chave(q);
-                    })
-                    .join("") +
-                  "</div>"
-                : S._stF === "todas" || S._stF === "limpa"
-                  ? '<p class="gk-ok">Nenhuma suíte esperando por ' + (k ? esc(String(k).split(" ")[0]) : "ninguém") + ".</p>"
-                  : "") +
-              (prontas.length
-                ? '<p class="gk-t">Prontas · ' +
-                  prontas.length +
-                  '</p><div class="gk-g gk-pr">' +
-                  prontas
-                    .map(function (q) {
-                      return chave(q, 1);
-                    })
-                    .join("") +
-                  "</div>"
-                : "") +
-              (!vis.length ? '<p class="gv-vz">Nada neste filtro.</p>' : "") +
-              "</section>"
+              (falta ? "faltam " + falta + " de " + todos.length : "todas prontas") +
+              "</small></span></button>"
+            );
+          })
+          .join("") +
+        (S._gvP !== "" ? '<button class="pl-tds" data-gvp="">Ver todas</button>' : "") +
+        "</div>";
+      void nomesR;
+      var num = function (q) {
+        var m = String(q.nome).match(/\d+/);
+        return m ? +m[0] : null;
+      };
+      var conj = function (q) {
+        var m = String(q.nome).match(/conjugad\w*\s*(\d+)\s*\/\s*(\d+)/i);
+        return m ? [+m[1], +m[2]] : null;
+      };
+      var usados = {},
+        blocos = [];
+      var byNum = function (n) {
+        return qs.filter(function (q) {
+          return !conj(q) && !/chal/i.test(q.nome) && num(q) === n;
+        })[0];
+      };
+      qs.filter(function (q) {
+        return /chal/i.test(q.nome);
+      }).forEach(function (q) {
+        usados[q.id] = 1;
+        blocos.push({ t: "Chalé", qs: [q], chale: true });
+      });
+      qs.filter(conj).forEach(function (c) {
+        var pr = conj(c),
+          x = byNum(pr[0]),
+          y = byNum(pr[1]),
+          lst = [x, c, y].filter(Boolean);
+        lst.forEach(function (q) {
+          usados[q.id] = 1;
+        });
+        blocos.push({ t: "Suítes " + pr[0] + " e " + pr[1], qs: lst });
+      });
+      var resto = qs.filter(function (q) {
+        return !usados[q.id];
+      });
+      if (resto.length)
+        blocos.push({
+          t: resto.length > 1 ? "Suítes " + qCurto(resto[0].nome) + " a " + qCurto(resto[resto.length - 1].nome) : resto[0].nome,
+          qs: resto,
+        });
+      var sala = function (q) {
+        var c = curta(q),
+          an = !!conj(q),
+          alerta = q.chega && q.limpeza !== "limpa",
+          dim = (S._gvP !== "" && (q.responsavel || "") !== S._gvP) || (S._stF !== "todas" && q.limpeza !== S._stF);
+        var dica =
+          q.nome +
+          " · " +
+          q.categoria +
+          (q.agora ? " · " + q.agora.hospede + " até " + fd(q.agora.checkout) : "") +
+          (q.limpeza_em ? " · " + (q.limpeza_por ? q.limpeza_por + " " : "") + hhmm(q.limpeza_em) : "");
+        return (
+          '<button class="pl-q pl-' +
+          q.limpeza +
+          (an ? " an" : "") +
+          (alerta ? " alerta" : "") +
+          (dim ? " dim" : "") +
+          '" data-sq="' +
+          q.id +
+          '" data-tip="' +
+          esc(dica) +
+          '"><span class="pl-top"><b>' +
+          esc(an ? "Anexo" : qCurto(q.nome)) +
+          "</b>" +
+          (q.responsavel ? '<i class="pl-m" title="' + esc(q.responsavel) + '">' + esc(ini(q.responsavel).toUpperCase()) + "</i>" : "") +
+          '</span><span class="pl-s"><i></i>' +
+          (LZ[q.limpeza] || LZ.limpa)[0] +
+          "</span>" +
+          (an ? "" : '<span class="pl-o' + (alerta ? " urg" : "") + '">' + esc(c[1]) + "</span>") +
+          (q.limpeza_obs ? '<span class="pl-r">' + esc(q.limpeza_obs) + "</span>" : "") +
+          "</button>"
+        );
+      };
+      h +=
+        '<div class="pl">' +
+        blocos
+          .map(function (b) {
+            return (
+              '<section class="pl-b' +
+              (b.chale ? " ch" : "") +
+              (b.qs.length > 3 ? " lg" : "") +
+              '"><h4>' +
+              esc(b.t) +
+              '</h4><div class="pl-r0">' +
+              b.qs.map(sala).join("") +
+              "</div></section>"
             );
           })
           .join("") +
@@ -8683,6 +8737,12 @@
       $$("[data-sf]", box).forEach(function (b) {
         b.onclick = function () {
           S._stF = S._stF === b.dataset.sf ? "todas" : b.dataset.sf;
+          pinta(r);
+        };
+      });
+      $$("[data-gvp]", box).forEach(function (b) {
+        b.onclick = function () {
+          S._gvP = S._gvP === b.dataset.gvp ? "" : b.dataset.gvp;
           pinta(r);
         };
       });
