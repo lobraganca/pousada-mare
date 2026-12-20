@@ -47,10 +47,7 @@
     "Vídeo da quadra de areia": ["Video de la cancha de arena", "Video of the sand court"],
     "Chegando à Maré": ["Llegando a Maré", "Arriving at Maré"],
     "Bem-vindo": ["Bienvenido", "Welcome"],
-    "Vídeo chegando à pousada pelo jardim": [
-      "Video llegando a la posada por el jardín",
-      "Video arriving at the inn through the garden",
-    ],
+    "Vídeo chegando à pousada pelo jardim": ["Video llegando a la posada por el jardín", "Video arriving at the inn through the garden"],
     "Assistir ao vídeo": ["Ver el video", "Watch the video"],
     "Bancos no jardim à sombra das amendoeiras": [
       "Bancos en el jardín a la sombra de los almendros",
@@ -103,18 +100,14 @@
     Panorâmica: ["Panorámica", "Panoramic"],
     "Varanda Reservada": ["Terraza Reservada", "Private Porch"],
     "Vista Mar": ["Vista al Mar", "Sea View"],
-    'Tarifas de baixa temporada. Toque no nome da suíte para ver as fotos e em "Reservar" para ver o valor das suas datas.':
-      [
-        'Tarifas de temporada baja. Toca el nombre de la suite para ver las fotos y "Reservar" para ver el valor de tus fechas.',
-        'Low-season rates. Tap a suite name to see its photos and "Book" to see the price for your dates.',
-      ],
+    'Tarifas de baixa temporada. Toque no nome da suíte para ver as fotos e em "Reservar" para ver o valor das suas datas.': [
+      'Tarifas de temporada baja. Toca el nombre de la suite para ver las fotos y "Reservar" para ver el valor de tus fechas.',
+      'Low-season rates. Tap a suite name to see its photos and "Book" to see the price for your dates.',
+    ],
     "Smart TV": ["Smart TV", "Smart TV"],
     "Todas as suítes e o Chalé têm:": ["Todas las suites y el Chalé tienen:", "All suites and the Chalet have:"],
     "Banheiro do Chalé com box": ["Baño del Chalé con mampara", "Chalet bathroom with shower"],
-    "Pia do banheiro com espelho de madeira": [
-      "Lavabo del baño con espejo de madera",
-      "Bathroom sink with wooden mirror",
-    ],
+    "Pia do banheiro com espelho de madeira": ["Lavabo del baño con espejo de madera", "Bathroom sink with wooden mirror"],
     "Sofá-cama da sala com remos na parede": [
       "Sofá cama de la sala con remos en la pared",
       "Living room sofa bed with paddles on the wall",
@@ -214,10 +207,7 @@
     "Espaço para massagem": ["Espacio para masajes", "Massage space"],
     "Bem-estar": ["Bienestar", "Wellness"],
     "A cascata da piscina": ["La cascada de la piscina", "The pool waterfall"],
-    "Piscina · sauna · massagem · salão de jogos": [
-      "Piscina · sauna · masajes · sala de juegos",
-      "Pool · sauna · massage · games room",
-    ],
+    "Piscina · sauna · massagem · salão de jogos": ["Piscina · sauna · masajes · sala de juegos", "Pool · sauna · massage · games room"],
     "Reservar o Chalé": ["Reservar el Chalé", "Book the Chalet"],
     "diária, até 5 pessoas": ["por noche, hasta 5 personas", "per night, up to 5 people"],
     "Privacidade e conforto a poucos passos da praia, sem escadas. A sala integrada à cozinha e a suíte têm vista para o mar. Espaço para até 5 pessoas, ideal para famílias.":
@@ -233,10 +223,7 @@
     "Tarifa da suíte inteira": ["Tarifa de la suite entera", "Rate for the whole suite"],
     "Tarifa para 3 pessoas": ["Tarifa para 3 personas", "Rate for 3 people"],
     "Tarifa para 2 pessoas": ["Tarifa para 2 personas", "Rate for 2 people"],
-    "Para famílias · térreo ou piso superior": [
-      "Para familias · planta baja o piso superior",
-      "For families · ground or upper floor",
-    ],
+    "Para famílias · térreo ou piso superior": ["Para familias · planta baja o piso superior", "For families · ground or upper floor"],
     "Térreo ou piso superior · 3 camas de solteiro": [
       "Planta baja o piso superior · 3 camas individuales",
       "Ground or upper floor · 3 single beds",
@@ -257,10 +244,7 @@
     "Com gás": ["Con gas", "Sparkling"],
     "Sem gás": ["Sin gas", "Still"],
     "Jarra de 500 ml. Consulte as opções": ["Jarra de 500 ml. Consulte las opciones", "500 ml jug. Ask about options"],
-    "Vídeo dos pratos do Restaurante Maré": [
-      "Video de los platos del Restaurante Maré",
-      "Video of Maré Restaurant dishes",
-    ],
+    "Vídeo dos pratos do Restaurante Maré": ["Video de los platos del Restaurante Maré", "Video of Maré Restaurant dishes"],
     "Aberto também a quem não está hospedado": ["Abierto también a quien no está alojado", "Open to non-guests too"],
     "O salão": ["El salón", "The dining room"],
     "O salão do restaurante visto da varanda à noite": [
@@ -290,10 +274,7 @@
       "Moqueca in a clay pot with rice and pirão",
     ],
     "Recepção e Restaurante": ["Recepción y Restaurante", "Front desk and Restaurant"],
-    "Pedidos pelo WhatsApp da recepção": [
-      "Pedidos por el WhatsApp de la recepción",
-      "Orders via the front desk WhatsApp",
-    ],
+    "Pedidos pelo WhatsApp da recepção": ["Pedidos por el WhatsApp de la recepción", "Orders via the front desk WhatsApp"],
     "Ilustração de um dia de maré em frente à pousada": [
       "Ilustración de un día de marea frente a la posada",
       "Illustration of a day of tides in front of the inn",
@@ -309,10 +290,7 @@
     voo: ["vuelo", "flight"],
     "Carregando o mapa…": ["Cargando el mapa…", "Loading map…"],
     "Traçar rota": ["Trazar ruta", "Get directions"],
-    "Sem carro? Táxi ou transfer em Prado": [
-      "¿Sin auto? Taxi o traslado en Prado",
-      "No car? Taxi or transfer from Prado",
-    ],
+    "Sem carro? Táxi ou transfer em Prado": ["¿Sin auto? Taxi o traslado en Prado", "No car? Taxi or transfer from Prado"],
     "Vindo do norte, saia em Itamaraju; do sul, em Teixeira de Freitas. De ônibus, desça em Prado.": [
       "Desde el norte, sal en Itamaraju; desde el sur, en Teixeira de Freitas. En bus, baja en Prado.",
       "From the north, exit at Itamaraju; from the south, at Teixeira de Freitas. By bus, get off in Prado.",
@@ -322,10 +300,7 @@
     restaurante: ["restaurante", "restaurant"],
     suíte: ["suite", "suite"],
     praia: ["playa", "beach"],
-    "Toque nos pontos da planta da pousada": [
-      "Toca los puntos del plano de la posada",
-      "Tap the spots on the inn's map",
-    ],
+    "Toque nos pontos da planta da pousada": ["Toca los puntos del plano de la posada", "Tap the spots on the inn's map"],
     "Cerca de 30 km de Prado, pé na areia.": [
       "A unos 30 km de Prado, con los pies en la arena.",
       "About 30 km from Prado, right on the sand.",
@@ -340,32 +315,20 @@
       "There are lines from Itamaraju, Teixeira de Freitas and other BR-101 towns.",
     ],
     "Ônibus até Prado": ["Bus hasta Prado", "Bus to Prado"],
-    "A 2,5 km da vila, pé na areia.": [
-      "A 2,5 km del pueblo, con los pies en la arena.",
-      "2.5 km from the village, right on the sand.",
-    ],
+    "A 2,5 km da vila, pé na areia.": ["A 2,5 km del pueblo, con los pies en la arena.", "2.5 km from the village, right on the sand."],
     "Cerca de 30 km. Dirija com calma, principalmente com chuva.": [
       "Unos 30 km. Maneja con calma, sobre todo con lluvia.",
       "About 30 km. Drive carefully, especially in rain.",
     ],
     "Estrada de terra até Cumuruxatiba": ["Camino de tierra hasta Cumuruxatiba", "Dirt road to Cumuruxatiba"],
-    "Estrada asfaltada até o centro de Prado.": [
-      "Ruta asfaltada hasta el centro de Prado.",
-      "Paved road to downtown Prado.",
-    ],
+    "Estrada asfaltada até o centro de Prado.": ["Ruta asfaltada hasta el centro de Prado.", "Paved road to downtown Prado."],
     "Siga para Prado": ["Sigue hacia Prado", "Head to Prado"],
     "Vindo do norte, saia em Itamaraju; do sul, em Teixeira de Freitas.": [
       "Desde el norte, sal en Itamaraju; desde el sur, en Teixeira de Freitas.",
       "From the north, exit at Itamaraju; from the south, at Teixeira de Freitas.",
     ],
-    "Pegue a BR-101 até Itamaraju ou Teixeira": [
-      "Toma la BR-101 hasta Itamaraju o Teixeira",
-      "Take the BR-101 to Itamaraju or Teixeira",
-    ],
-    "Os últimos 30 km são de estrada de terra.": [
-      "Los últimos 30 km son de camino de tierra.",
-      "The last 30 km are a dirt road.",
-    ],
+    "Pegue a BR-101 até Itamaraju ou Teixeira": ["Toma la BR-101 hasta Itamaraju o Teixeira", "Take the BR-101 to Itamaraju or Teixeira"],
+    "Os últimos 30 km são de estrada de terra.": ["Los últimos 30 km son de camino de tierra.", "The last 30 km are a dirt road."],
     "Siga até a Maré": ["Sigue hasta Maré", "Continue to Maré"],
     "Passe por Prado": ["Pasa por Prado", "Go through Prado"],
     "Porto Seguro: cerca de 230 km (4 h). Teixeira: cerca de 110 km (2 h).": [
@@ -410,10 +373,7 @@
       "La bajamar baja más y aparecen piscinas naturales frente a la posada. Día de caminar por la arena.",
       "Low tide drops further and natural pools appear in front of the inn. A day to walk on the sand.",
     ],
-    "Escolha os pratos e peça pelo WhatsApp": [
-      "Elige los platos y pide por WhatsApp",
-      "Pick dishes and order on WhatsApp",
-    ],
+    "Escolha os pratos e peça pelo WhatsApp": ["Elige los platos y pide por WhatsApp", "Pick dishes and order on WhatsApp"],
     "Cardápio do restaurante": ["Menú del restaurante", "Restaurant menu"],
     pessoa: ["persona", "person"],
     pessoas: ["personas", "people"],
@@ -463,10 +423,7 @@
       "The last stretch, about 30 km, is a dirt road. Drive carefully.",
     ],
     "Portaria das 7h às 19h": ["Recepción de 7h a 19h", "Front gate 7 am to 7 pm"],
-    "Chegando mais tarde, avise pelo WhatsApp.": [
-      "Si llegas más tarde, avisa por WhatsApp.",
-      "Arriving later? Let us know on WhatsApp.",
-    ],
+    "Chegando mais tarde, avise pelo WhatsApp.": ["Si llegas más tarde, avisa por WhatsApp.", "Arriving later? Let us know on WhatsApp."],
     "Sinal de celular": ["Señal de celular", "Phone signal"],
     "Na praia, só a Vivo pega. Baixe o mapa antes de sair.": [
       "En la playa solo funciona Vivo. Descarga el mapa antes de salir.",
@@ -481,18 +438,12 @@
       "Last big town: fill up and shop",
     ],
     "cerca de 30 km de terra": ["unos 30 km de tierra", "about 30 km of dirt road"],
-    "Mercadinhos, restaurantes e a praia": [
-      "Almacenes, restaurantes y la playa",
-      "Little shops, restaurants and the beach",
-    ],
+    "Mercadinhos, restaurantes e a praia": ["Almacenes, restaurantes y la playa", "Little shops, restaurants and the beach"],
     "Pousada Maré": ["Pousada Maré", "Pousada Maré"],
     "Pé na areia. Bem-vindo!": ["Con los pies en la arena. ¡Bienvenido!", "Right on the sand. Welcome!"],
     "cerca de": ["unas", "about"],
     perto: ["cerca", "close"],
-    "Saindo agora, você chega por volta das": [
-      "Si sales ahora, llegas alrededor de las",
-      "Leaving now, you'll arrive around",
-    ],
+    "Saindo agora, você chega por volta das": ["Si sales ahora, llegas alrededor de las", "Leaving now, you'll arrive around"],
     "Depois das 19h, avise a portaria pelo WhatsApp.": [
       "Después de las 19h, avisa a la recepción por WhatsApp.",
       "After 7 pm, let the front gate know on WhatsApp.",
@@ -507,27 +458,12 @@
       "Desliza o pasa el mouse y toca para ir directo a lo que buscas.",
       "Swipe or hover, then tap to jump to what you need.",
     ],
-    "Para casal, família e com acessibilidade": [
-      "Para parejas, familias y con accesibilidad",
-      "For couples, families and accessible",
-    ],
-    "Cardápio completo e pedido pelo WhatsApp": [
-      "Menú completo y pedido por WhatsApp",
-      "Full menu and ordering on WhatsApp",
-    ],
-    "Piscina grande no meio do jardim": [
-      "Piscina grande en medio del jardín",
-      "A big pool in the middle of the garden",
-    ],
-    "Calendário da maré e piscinas naturais": [
-      "Calendario de mareas y piscinas naturales",
-      "Tide calendar and natural pools",
-    ],
+    "Para casal, família e com acessibilidade": ["Para parejas, familias y con accesibilidad", "For couples, families and accessible"],
+    "Cardápio completo e pedido pelo WhatsApp": ["Menú completo y pedido por WhatsApp", "Full menu and ordering on WhatsApp"],
+    "Piscina grande no meio do jardim": ["Piscina grande en medio del jardín", "A big pool in the middle of the garden"],
+    "Calendário da maré e piscinas naturais": ["Calendario de mareas y piscinas naturales", "Tide calendar and natural pools"],
     Celebrações: ["Celebraciones", "Celebrations"],
-    "Casamentos, pets e temporada das baleias": [
-      "Bodas, mascotas y temporada de ballenas",
-      "Weddings, pets and whale season",
-    ],
+    "Casamentos, pets e temporada das baleias": ["Bodas, mascotas y temporada de ballenas", "Weddings, pets and whale season"],
     "Rotas, clima, regras e dúvidas": ["Rutas, clima, reglas y dudas", "Routes, weather, rules and FAQ"],
     "Suíte adaptada e acessibilidade": ["Suite adaptada y accesibilidad", "Adapted suite and accessibility"],
     "Restaurante e cardápio": ["Restaurante y menú", "Restaurant and menu"],
@@ -577,10 +513,7 @@
       "Descorche para visitantes (solo vinos): R$ 25,00. No se permite traer otras bebidas.",
       "Corkage for visitors (wine only): R$ 25.00. Other drinks may not be brought in.",
     ],
-    "Alguns itens dependem de consulta prévia.": [
-      "Algunos ítems dependen de consulta previa.",
-      "Some items depend on availability.",
-    ],
+    "Alguns itens dependem de consulta prévia.": ["Algunos ítems dependen de consulta previa.", "Some items depend on availability."],
     "Revisar e enviar": ["Revisar y enviar", "Review and send"],
     itens: ["ítems", "items"],
     item: ["ítem", "item"],
@@ -598,10 +531,7 @@
     "Reservo a mesa e deixo o pedido": ["Reservo la mesa y dejo el pedido", "I book a table and leave my order"],
     "Na minha suíte": ["En mi suite", "In my suite"],
     "Sou hóspede: serviço de quarto": ["Soy huésped: servicio a la habitación", "I'm a guest: room service"],
-    "Taxa de serviço de 5% em vez de 10%.": [
-      "Tasa de servicio del 5% en lugar del 10%.",
-      "5% service charge instead of 10%.",
-    ],
+    "Taxa de serviço de 5% em vez de 10%.": ["Tasa de servicio del 5% en lugar del 10%.", "5% service charge instead of 10%."],
     "Número ou nome da suíte": ["Número o nombre de la suite", "Suite number or name"],
     "Para quando": ["Para cuándo", "When"],
     "O quanto antes": ["Lo antes posible", "As soon as possible"],
@@ -612,10 +542,7 @@
       "El servicio a la habitación tiene una tasa del 10% y se carga a la cuenta de la suite.",
       "Room service has a 10% charge and goes on your suite bill.",
     ],
-    "Diga a suíte e quando quer receber.": [
-      "Indica la suite y cuándo quieres recibirlo.",
-      "Tell us your suite and when you want it.",
-    ],
+    "Diga a suíte e quando quer receber.": ["Indica la suite y cuándo quieres recibirlo.", "Tell us your suite and when you want it."],
     "Confira os pratos. Para trocar ou incluir, use o cardápio da página.": [
       "Revisa los platos. Para cambiar o añadir, usa el menú de la página.",
       "Check your dishes. To change or add, use the menu on the page.",
@@ -626,10 +553,7 @@
       "Aún no elegiste platos. Puedes elegir ahora en el menú o decidir allí.",
       "You haven't chosen any dishes yet. Pick them now from the menu or decide there.",
     ],
-    "Escolha os pratos no cardápio da página.": [
-      "Elige los platos en el menú de la página.",
-      "Choose dishes from the menu on the page.",
-    ],
+    "Escolha os pratos no cardápio da página.": ["Elige los platos en el menú de la página.", "Choose dishes from the menu on the page."],
     "Decidir na hora": ["Decidir allí", "Decide there"],
     "Observações (alergias, ponto da carne, aniversário)": [
       "Observaciones (alergias, punto de la carne, cumpleaños)",
@@ -662,10 +586,7 @@
     Noite: ["Noche", "Evening"],
     Risotos: ["Risottos", "Risottos"],
     "Pratos individuais": ["Platos individuales", "Single plates"],
-    "Frutos do mar, peixes e carnes (2 pessoas)": [
-      "Mariscos, pescados y carnes (2 personas)",
-      "Seafood, fish and meat (serves 2)",
-    ],
+    "Frutos do mar, peixes e carnes (2 pessoas)": ["Mariscos, pescados y carnes (2 personas)", "Seafood, fish and meat (serves 2)"],
     Massas: ["Pastas", "Pasta"],
     "Caldos e acompanhamentos": ["Caldos y acompañamientos", "Soups and sides"],
     "Sucos e bebidas": ["Jugos y bebidas", "Juices and drinks"],
@@ -675,10 +596,7 @@
     "Batata cozida": ["Papa cocida", "Boiled potato"],
     "Aipim frito": ["Yuca frita", "Fried cassava"],
     "Aipim cozido": ["Yuca cocida", "Boiled cassava"],
-    "Carne de sol com aipim ou batata frita": [
-      "Carne de sol con yuca o papas fritas",
-      "Sun-dried beef with cassava or fries",
-    ],
+    "Carne de sol com aipim ou batata frita": ["Carne de sol con yuca o papas fritas", "Sun-dried beef with cassava or fries"],
     "400 g de cada.": ["400 g de cada uno.", "400 g of each."],
     "Com aipim frito": ["Con yuca frita", "With fried cassava"],
     "Com batata frita": ["Con papas fritas", "With fries"],
@@ -729,10 +647,7 @@
     "Molho madeira": ["Salsa madeira", "Madeira sauce"],
     "Molho gorgonzola": ["Salsa gorgonzola", "Gorgonzola sauce"],
     "Com salada simples": ["Con ensalada simple", "With side salad"],
-    "Moqueca de peixe com camarão pequeno": [
-      "Moqueca de pescado con camarón pequeño",
-      "Fish moqueca with small shrimp",
-    ],
+    "Moqueca de peixe com camarão pequeno": ["Moqueca de pescado con camarón pequeño", "Fish moqueca with small shrimp"],
     "Moqueca de peixe com camarão grande": ["Moqueca de pescado con camarón grande", "Fish moqueca with large shrimp"],
     "Moqueca de camarão grande": ["Moqueca de camarón grande", "Large shrimp moqueca"],
     "Moqueca vegetariana": ["Moqueca vegetariana", "Vegetarian moqueca"],
@@ -740,14 +655,8 @@
       "Plátano macho y puerro, con arroz y pirão",
       "Plantain and leek, with rice and pirão",
     ],
-    "Filé de peixe com batatas e alcaparras": [
-      "Filete de pescado con papas y alcaparras",
-      "Fish fillet with potatoes and capers",
-    ],
-    "Filé de peixe à parmegiana mediterrânea": [
-      "Filete de pescado a la parmesana mediterránea",
-      "Mediterranean fish parmigiana",
-    ],
+    "Filé de peixe com batatas e alcaparras": ["Filete de pescado con papas y alcaparras", "Fish fillet with potatoes and capers"],
+    "Filé de peixe à parmegiana mediterrânea": ["Filete de pescado a la parmesana mediterránea", "Mediterranean fish parmigiana"],
     "Camarão na moranga, camarão pequeno": ["Camarón en calabaza, camarón pequeño", "Shrimp in pumpkin, small shrimp"],
     "Camarão na moranga, camarão grande": ["Camarón en calabaza, camarón grande", "Shrimp in pumpkin, large shrimp"],
     "Bobó de camarão pequeno": ["Bobó de camarón pequeño", "Small shrimp bobó"],
@@ -775,16 +684,10 @@
     Guarnição: ["Guarnición", "Side dish"],
     "Arroz, feijão e salada": ["Arroz, frijoles y ensalada", "Rice, beans and salad"],
     "Omelete de 3 ovos": ["Omelette de 3 huevos", "3-egg omelette"],
-    "Queijo, presunto, tomate, cebola e ervas": [
-      "Queso, jamón, tomate, cebolla y hierbas",
-      "Cheese, ham, tomato, onion and herbs",
-    ],
+    "Queijo, presunto, tomate, cebola e ervas": ["Queso, jamón, tomate, cebolla y hierbas", "Cheese, ham, tomato, onion and herbs"],
     "Suco de frutas": ["Jugo de frutas", "Fruit juice"],
     "Jarra de 500 ml": ["Jarra de 500 ml", "500 ml jug"],
-    "Limonada suíça com leite condensado": [
-      "Limonada suiza con leche condensada",
-      "Swiss lemonade with condensed milk",
-    ],
+    "Limonada suíça com leite condensado": ["Limonada suiza con leche condensada", "Swiss lemonade with condensed milk"],
     "400 ml": ["400 ml", "400 ml"],
     Refrigerante: ["Refresco", "Soda"],
     Água: ["Agua", "Water"],
@@ -964,10 +867,7 @@
     portaria: ["portería", "front gate"],
     "só ela pega": ["solo ella tiene señal", "only one with signal"],
     tomadas: ["enchufes", "outlets"],
-    "No trecho final. Dirija com calma.": [
-      "En el tramo final. Maneja con calma.",
-      "On the final stretch. Drive slowly.",
-    ],
+    "No trecho final. Dirija com calma.": ["En el tramo final. Maneja con calma.", "On the final stretch. Drive slowly."],
     Chegada: ["Llegada", "Arrival"],
     Energia: ["Energía", "Power"],
     "Sem escadas e com vista para o mar. Até 5 pessoas.": [
@@ -986,10 +886,7 @@
     Perguntas: ["Preguntas", "Frequently asked"],
     frequentes: ["frecuentes", "questions"],
     "Ficou alguma dúvida?": ["¿Te quedó alguna duda?", "Still have a question?"],
-    "Fale com a recepção no WhatsApp ›": [
-      "Habla con la recepción por WhatsApp ›",
-      "Message the front desk on WhatsApp ›",
-    ],
+    "Fale com a recepção no WhatsApp ›": ["Habla con la recepción por WhatsApp ›", "Message the front desk on WhatsApp ›"],
     Avaliações: ["Opiniones", "Reviews"],
     "Praia do Píer": ["Playa del Muelle", "Pier Beach"],
     "Mar calmo e barcos de pesca": ["Mar tranquilo y barcos de pesca", "Calm sea and fishing boats"],
@@ -1180,10 +1077,7 @@
     "Agora em Cumuru: maré calma": ["Ahora en Cumuru: marea tranquila", "Now in Cumuru: calm tide"],
     "Agora em Cumuru: maré viva": ["Ahora en Cumuru: marea viva", "Now in Cumuru: spring tide"],
     "Agora em Cumuru": ["Ahora en Cumuru", "Now in Cumuru"],
-    "Pé na areia em Cumuruxatiba, Bahia": [
-      "Frente al mar en Cumuruxatiba, Bahía",
-      "Right on the beach in Cumuruxatiba, Bahia",
-    ],
+    "Pé na areia em Cumuruxatiba, Bahia": ["Frente al mar en Cumuruxatiba, Bahía", "Right on the beach in Cumuruxatiba, Bahia"],
     "Conforto e exclusividade à beira-mar em Cumuruxatiba, Bahia": [
       "Confort y exclusividad frente al mar en Cumuruxatiba, Bahía",
       "Comfort and exclusivity by the sea in Cumuruxatiba, Bahia",
@@ -1236,10 +1130,7 @@
     "Sem varanda": ["Sin balcón", "No balcony"],
     "Cama casal + bicama": ["Cama doble + cama nido", "Double bed + trundle bed"],
     "Suíte Dupla · Vista para o mar": ["Suite Doble · Vista al mar", "Double Suite · Sea view"],
-    "Suíte de Varanda Reservada · Acessível": [
-      "Suite con Balcón Privado · Accesible",
-      "Private Balcony Suite · Accessible",
-    ],
+    "Suíte de Varanda Reservada · Acessível": ["Suite con Balcón Privado · Accesible", "Private Balcony Suite · Accessible"],
     "Suíte Econômica · Sem varanda": ["Suite Económica · Sin balcón", "Standard Suite · No balcony"],
     "Varanda com rede de frente para o mar": ["Balcón con hamaca frente al mar", "Balcony with hammock facing the sea"],
     "Piso térreo, adaptada para PcD, até 5 pessoas": [
@@ -1275,10 +1166,7 @@
     "pedidos 15h às 19h": ["pedidos de 15 a 19 h", "orders 3 to 7 pm"],
     "Ver o cardápio": ["Ver el menú", "See the menu"],
     "Reservar mesa": ["Reservar mesa", "Book a table"],
-    "Mesa do Restaurante Maré de frente para o mar": [
-      "Mesa del Restaurante Maré frente al mar",
-      "Table at Maré Restaurant facing the sea",
-    ],
+    "Mesa do Restaurante Maré de frente para o mar": ["Mesa del Restaurante Maré frente al mar", "Table at Maré Restaurant facing the sea"],
     /* experiências */
     "O que só a Maré tem": ["Lo que solo Maré tiene", "Only at Maré"],
     "Para nadar sem pressa, entre jardins e amendoeiras.": [
@@ -1342,10 +1230,7 @@
     "Tudo para planejar": ["Todo para planificar", "Everything to plan your trip"],
     Clima: ["Clima", "Weather"],
     "Regras e pets": ["Normas y mascotas", "Rules and pets"],
-    "Aeroporto de Porto Seguro, cerca de 4 h": [
-      "Aeropuerto de Porto Seguro, unas 4 h",
-      "Porto Seguro airport, about 4 h",
-    ],
+    "Aeroporto de Porto Seguro, cerca de 4 h": ["Aeropuerto de Porto Seguro, unas 4 h", "Porto Seguro airport, about 4 h"],
     "Aeroporto de Teixeira de Freitas, cerca de 2 h": [
       "Aeropuerto de Teixeira de Freitas, unas 2 h",
       "Teixeira de Freitas airport, about 2 h",
@@ -1390,11 +1275,10 @@
         "Seña del 50% para confirmar la reserva por PIX (transferencia brasileña). El resto se paga en el check-in. Cancelación con 30 días o más: se devuelve la seña; después, la seña queda como crédito para cambiar la fecha dentro de 6 meses.",
         "50% deposit to confirm the booking via PIX (Brazilian bank transfer). Balance due at check-in. Cancel 30 or more days ahead and the deposit is refunded; after that it becomes credit to rebook within 6 months.",
       ],
-    "Cancelamento com até 30 dias: devolução do sinal; depois disso o sinal vira crédito para remarcação em até 6 meses.":
-      [
-        "Cancelación con 30 días o más: se devuelve la seña; después, la seña queda como crédito para cambiar la fecha dentro de 6 meses.",
-        "Cancel 30 or more days ahead and the deposit is refunded; after that it becomes credit to rebook within 6 months.",
-      ],
+    "Cancelamento com até 30 dias: devolução do sinal; depois disso o sinal vira crédito para remarcação em até 6 meses.": [
+      "Cancelación con 30 días o más: se devuelve la seña; después, la seña queda como crédito para cambiar la fecha dentro de 6 meses.",
+      "Cancel 30 or more days ahead and the deposit is refunded; after that it becomes credit to rebook within 6 months.",
+    ],
     "Pets são bem-vindos com aviso prévio. Pedimos que fiquem sempre acompanhados, fora das camas e da área da piscina e do restaurante. Consulte a recepção.":
       [
         "Las mascotas son bienvenidas con aviso previo. Pedimos que estén siempre acompañadas y fuera de las camas, la piscina y el restaurante. Consulta con la recepción.",
@@ -1428,11 +1312,10 @@
     "Nascer do sol na praia": ["Amanecer en la playa", "Sunrise on the beach"],
     "Fechar vídeo": ["Cerrar video", "Close video"],
     "Monte sua reserva em 1 minuto": ["Arma tu reserva en 1 minuto", "Plan your stay in 1 minute"],
-    "Escolha as datas e as suítes, veja o valor e envie o pedido pelo WhatsApp. A recepção confirma e manda os dados para pagamento.":
-      [
-        "Elige las fechas y las suites, mira el precio y envía el pedido por WhatsApp. La recepción confirma y te manda los datos para el pago.",
-        "Choose your dates and suites, see the price and send your request on WhatsApp. The front desk confirms and sends payment details.",
-      ],
+    "Escolha as datas e as suítes, veja o valor e envie o pedido pelo WhatsApp. A recepção confirma e manda os dados para pagamento.": [
+      "Elige las fechas y las suites, mira el precio y envía el pedido por WhatsApp. La recepción confirma y te manda los datos para el pago.",
+      "Choose your dates and suites, see the price and send your request on WhatsApp. The front desk confirms and sends payment details.",
+    ],
     "Falar no WhatsApp": ["Hablar por WhatsApp", "Chat on WhatsApp"],
     /* rodapé */
     "Fale com a pousada": ["Habla con la posada", "Contact the inn"],
@@ -1445,14 +1328,8 @@
     "Onde estamos": ["Dónde estamos", "Where we are"],
     "Área da pousada": ["Área de la posada", "Staff area"],
     "Site criado por": ["Sitio creado por", "Website by"],
-    "Pousada Maré · Cumuruxatiba, BA ·": [
-      "Pousada Maré · Cumuruxatiba, Bahía ·",
-      "Pousada Maré · Cumuruxatiba, Bahia, Brazil ·",
-    ],
-    "Pousada Maré · Cumuruxatiba, Bahia": [
-      "Pousada Maré · Cumuruxatiba, Bahía",
-      "Pousada Maré · Cumuruxatiba, Bahia, Brazil",
-    ],
+    "Pousada Maré · Cumuruxatiba, BA ·": ["Pousada Maré · Cumuruxatiba, Bahía ·", "Pousada Maré · Cumuruxatiba, Bahia, Brazil ·"],
+    "Pousada Maré · Cumuruxatiba, Bahia": ["Pousada Maré · Cumuruxatiba, Bahía", "Pousada Maré · Cumuruxatiba, Bahia, Brazil"],
     "Conversar no WhatsApp": ["Escribir por WhatsApp", "Chat on WhatsApp"],
     Fechar: ["Cerrar", "Close"],
     "WhatsApp de Lorena Bragança": ["WhatsApp de Lorena Bragança", "Lorena Bragança on WhatsApp"],
@@ -1489,10 +1366,7 @@
     "Escolher as datas": ["Elegir las fechas", "Choose dates"],
     "Mês anterior": ["Mes anterior", "Previous month"],
     "Próximo mês": ["Mes siguiente", "Next month"],
-    "feriado ou temporada, com valores especiais": [
-      "feriado o temporada, con precios especiales",
-      "holiday or peak season, special rates",
-    ],
+    "feriado ou temporada, com valores especiais": ["feriado o temporada, con precios especiales", "holiday or peak season, special rates"],
     Adultos: ["Adultos", "Adults"],
     "a partir de 13 anos": ["desde 13 años", "13 and over"],
     Crianças: ["Niños", "Children"],
@@ -1513,17 +1387,13 @@
     "Calculando os valores…": ["Calculando los precios…", "Working out prices…"],
     "Revisar o pedido": ["Revisar el pedido", "Review request"],
     "Quem fica em cada suíte": ["Quién se queda en cada suite", "Who stays in each suite"],
-    "Cada suíte precisa de pelo menos um adulto.": [
-      "Cada suite necesita al menos un adulto.",
-      "Each suite needs at least one adult.",
-    ],
+    "Cada suíte precisa de pelo menos um adulto.": ["Cada suite necesita al menos un adulto.", "Each suite needs at least one adult."],
     "valor sob consulta": ["precio a consultar", "price on request"],
     "Ajustar a saída": ["Ajustar la salida", "Change check-out"],
-    "Essas datas ainda não estão abertas no site, mas você pode enviar o pedido: a recepção verifica e responde pelo WhatsApp.":
-      [
-        "Estas fechas aún no están abiertas en el sitio, pero puedes enviar el pedido: la recepción lo revisa y responde por WhatsApp.",
-        "These dates aren't open on the website yet, but you can still send your request: the front desk will check and reply on WhatsApp.",
-      ],
+    "Essas datas ainda não estão abertas no site, mas você pode enviar o pedido: a recepção verifica e responde pelo WhatsApp.": [
+      "Estas fechas aún no están abiertas en el sitio, pero puedes enviar el pedido: la recepción lo revisa y responde por WhatsApp.",
+      "These dates aren't open on the website yet, but you can still send your request: the front desk will check and reply on WhatsApp.",
+    ],
     "Não foi possível calcular os valores agora. Continue e a recepção passa tudo pelo WhatsApp.": [
       "No pudimos calcular los precios ahora. Continúa y la recepción te pasa todo por WhatsApp.",
       "We couldn't work out prices right now. Carry on and the front desk will send everything on WhatsApp.",
@@ -1533,10 +1403,7 @@
     Nome: ["Nombre", "Name"],
     "Enviar pelo WhatsApp": ["Enviar por WhatsApp", "Send on WhatsApp"],
     "Pedido enviado": ["Pedido enviado", "Request sent"],
-    "A recepção responde pelo WhatsApp.": [
-      "La recepción responde por WhatsApp.",
-      "The front desk will reply on WhatsApp.",
-    ],
+    "A recepção responde pelo WhatsApp.": ["La recepción responde por WhatsApp.", "The front desk will reply on WhatsApp."],
     "Até breve.": ["Hasta pronto.", "See you soon."],
     "toque aqui": ["toca aquí", "tap here"],
     "Seu pedido foi para o WhatsApp da recepção, que confirma a disponibilidade e envia os dados para pagamento. Se o WhatsApp não abriu,":
@@ -1547,11 +1414,10 @@
     "Montar reserva ": ["Reservar ", "Book your stay "],
     "Marque “Li e concordo” para enviar": ["Marca “Leí y acepto” para enviar", "Tick “I agree” to send"],
     "Condições da reserva": ["Condiciones de la reserva", "Booking terms"],
-    "Pedimos um sinal para garantir a reserva; o saldo é pago no check-in. Consulte a política de cancelamento com a recepção.":
-      [
-        "Pedimos una seña para garantizar la reserva; el resto se paga en el check-in. Consulta la política de cancelación con la recepción.",
-        "We ask for a deposit to secure the booking; the balance is paid at check-in. Ask the front desk about the cancellation policy.",
-      ],
+    "Pedimos um sinal para garantir a reserva; o saldo é pago no check-in. Consulte a política de cancelamento com a recepção.": [
+      "Pedimos una seña para garantizar la reserva; el resto se paga en el check-in. Consulta la política de cancelación con la recepción.",
+      "We ask for a deposit to secure the booking; the balance is paid at check-in. Ask the front desk about the cancellation policy.",
+    ],
     "Menores de 18 anos que não estiverem com pai, mãe ou responsável legal precisam de autorização escrita deles, com firma reconhecida em cartório (ECA, art. 82). Traga o original no check-in.":
       [
         "Los menores de 18 años que no viajen con su padre, madre o tutor legal necesitan una autorización escrita de ellos, con firma certificada ante notario (ley brasileña, ECA art. 82). Trae el original al check-in.",
@@ -1586,26 +1452,14 @@
         "El altar queda en la arena, frente al mar, y la fiesta sucede a la sombra de los almendros con lucecitas al atardecer. Toda la posada puede reservarse para tus invitados.",
         "The altar stands on the sand facing the sea, and the party happens in the shade of the almond trees with string lights at sunset. The whole inn can be booked for your guests.",
       ],
-    "Cerimônia na praia ou no jardim": [
-      "Ceremonia en la playa o en el jardín",
-      "Ceremony on the beach or in the garden",
-    ],
-    "Hospedagem para família e convidados": [
-      "Hospedaje para la familia y los invitados",
-      "Rooms for family and guests",
-    ],
+    "Cerimônia na praia ou no jardim": ["Ceremonia en la playa o en el jardín", "Ceremony on the beach or in the garden"],
+    "Hospedagem para família e convidados": ["Hospedaje para la familia y los invitados", "Rooms for family and guests"],
     "Indicação de decoração, foto e música da região": [
       "Recomendaciones de decoración, fotografía y música de la región",
       "Local decor, photography and music recommendations",
     ],
-    "Google · Férias em casal · jul. 2026": [
-      "Google · Vacaciones en pareja · jul. 2026",
-      "Google · Couple's trip · Jul 2026",
-    ],
-    "Google · Férias em família · abr. 2026": [
-      "Google · Vacaciones en familia · abr. 2026",
-      "Google · Family trip · Apr 2026",
-    ],
+    "Google · Férias em casal · jul. 2026": ["Google · Vacaciones en pareja · jul. 2026", "Google · Couple's trip · Jul 2026"],
+    "Google · Férias em família · abr. 2026": ["Google · Vacaciones en familia · abr. 2026", "Google · Family trip · Apr 2026"],
     "Férias em casal · mai. 2026": ["Vacaciones en pareja · may. 2026", "Couple's trip · May 2026"],
     "Última cidade grande: abasteça e faça compras.": [
       "Última ciudad grande: carga combustible y haz compras.",
@@ -1658,11 +1512,10 @@
         "Elige las fechas y la suite y recibe el precio de tu estadía por WhatsApp. La recepción confirma la disponibilidad y envía los datos de pago.",
         "Choose your dates and suite and get the price of your stay on WhatsApp. Reception confirms availability and sends the payment details.",
       ],
-    "Seu pedido foi para o WhatsApp da recepção, que envia o valor da sua estadia e confirma a disponibilidade. Se o WhatsApp não abriu,":
-      [
-        "Tu pedido fue al WhatsApp de la recepción, que te envía el precio de tu estadía y confirma la disponibilidad. Si WhatsApp no se abrió,",
-        "Your request went to reception's WhatsApp, which will send the price of your stay and confirm availability. If WhatsApp didn't open,",
-      ],
+    "Seu pedido foi para o WhatsApp da recepção, que envia o valor da sua estadia e confirma a disponibilidade. Se o WhatsApp não abriu,": [
+      "Tu pedido fue al WhatsApp de la recepción, que te envía el precio de tu estadía y confirma la disponibilidad. Si WhatsApp no se abrió,",
+      "Your request went to reception's WhatsApp, which will send the price of your stay and confirm availability. If WhatsApp didn't open,",
+    ],
     "A disponibilidade e os valores variam entre alta e baixa temporada. Confirme os valores pelo WhatsApp.": [
       "La disponibilidad y los precios varían entre temporada alta y baja. Confirma los precios por WhatsApp.",
       "Availability and rates vary between high and low season. Please confirm the rates on WhatsApp.",
@@ -1678,10 +1531,7 @@
         "Chef Isidro's kitchen blends Bahian moqueca, Spanish paella and Minas Gerais home cooking, with fresh local fish and seafood.",
       ],
     "Aberto a quem não está hospedado": ["Abierto también a quien no se hospeda", "Open to non-guests too"],
-    "Na mesa, na suíte ou na areia": [
-      "En la mesa, en la suite o en la arena",
-      "At the table, in your suite or on the sand",
-    ],
+    "Na mesa, na suíte ou na areia": ["En la mesa, en la suite o en la arena", "At the table, in your suite or on the sand"],
     opções: ["opciones", "options"],
     opção: ["opción", "option"],
     "Três cozinhas,": ["Tres cocinas,", "Three cuisines,"],
@@ -1717,19 +1567,15 @@
     ],
     "Do mar": ["Del mar", "From the sea"],
     "para a mesa": ["a la mesa", "to the table"],
-    "Espanha, Minas e Bahia na cozinha do Chef Isidro, com peixe e frutos do mar da região. Aberto também a quem não está hospedado.":
-      [
-        "España, Minas y Bahía en la cocina del Chef Isidro, con pescado y mariscos de la región. Abierto también a quien no se hospeda.",
-        "Spain, Minas Gerais and Bahia in Chef Isidro's kitchen, with local fish and seafood. Also open to non-guests.",
-      ],
+    "Espanha, Minas e Bahia na cozinha do Chef Isidro, com peixe e frutos do mar da região. Aberto também a quem não está hospedado.": [
+      "España, Minas y Bahía en la cocina del Chef Isidro, con pescado y mariscos de la región. Abierto también a quien no se hospeda.",
+      "Spain, Minas Gerais and Bahia in Chef Isidro's kitchen, with local fish and seafood. Also open to non-guests.",
+    ],
     "Almoço · 12h às 15h": ["Almuerzo · 12h a 15h", "Lunch · noon to 3pm"],
     "Jantar · pedidos das 15h às 19h": ["Cena · pedidos de 15h a 19h", "Dinner · orders 3pm to 7pm"],
     "À tarde": ["Por la tarde", "Afternoon"],
     "Mesa no jardim, de frente para o mar": ["Mesa en el jardín, frente al mar", "A garden table facing the sea"],
-    "Petiscos na areia, sob a amendoeira": [
-      "Picoteo en la arena, bajo el almendro",
-      "Snacks on the sand, under the almond tree",
-    ],
+    "Petiscos na areia, sob a amendoeira": ["Picoteo en la arena, bajo el almendro", "Snacks on the sand, under the almond tree"],
     "Serviço de quarto": ["Servicio a la habitación", "Room service"],
     "O pedido chega na sua suíte": ["El pedido llega a tu suite", "Your order comes to your suite"],
     "Café da manhã": ["Desayuno", "Breakfast"],
@@ -1776,10 +1622,7 @@
     Pessoas: ["Personas", "People"],
     "até 12 anos": ["hasta 12 años", "up to 12"],
     "Escolha a refeição e o horário.": ["Elige la comida y la hora.", "Choose the meal and time."],
-    "Diga a suíte, a refeição e o horário.": [
-      "Indica la suite, la comida y la hora.",
-      "Tell us the suite, meal and time.",
-    ],
+    "Diga a suíte, a refeição e o horário.": ["Indica la suite, la comida y la hora.", "Tell us the suite, meal and time."],
     "Para provar": ["Para probar", "Worth trying"],
     "pedidos das 15h às 19h": ["pedidos de 15h a 19h", "orders 3pm to 7pm"],
     "Qual a ocasião?": ["¿Cuál es la ocasión?", "What's the occasion?"],
@@ -1800,18 +1643,22 @@
       "No hay suites libres suficientes para el grupo",
       "Not enough free suites of this type for your group",
     ],
-    "Prefere combinar suítes diferentes?": [
-      "¿Prefieres combinar suites diferentes?",
-      "Prefer to mix different suites?",
-    ],
+    "Prefere combinar suítes diferentes?": ["¿Prefieres combinar suites diferentes?", "Prefer to mix different suites?"],
     "Voltar para a escolha simples": ["Volver a la elección simple", "Back to the simple choice"],
     Alterar: ["Cambiar", "Change"],
-    "Cidade e pedidos especiais (opcional)": [
-      "Ciudad y pedidos especiales (opcional)",
-      "City and special requests (optional)",
-    ],
+    "Cidade e pedidos especiais (opcional)": ["Ciudad y pedidos especiales (opcional)", "City and special requests (optional)"],
     "Preencha seu nome": ["Completa tu nombre", "Fill in your name"],
     "Preencha nome e WhatsApp": ["Completa nombre y WhatsApp", "Fill in name and WhatsApp"],
+    "Preencha nome, WhatsApp e de onde você é": [
+      "Completa nombre, WhatsApp y de dónde eres",
+      "Fill in name, WhatsApp and where you are from",
+    ],
+    "De onde você é?": ["¿De dónde eres?", "Where are you from?"],
+    "Pedidos especiais (opcional)": ["Pedidos especiales (opcional)", "Special requests (optional)"],
+    "Cidade e estado. Ex.: Belo Horizonte, MG": [
+      "Ciudad y estado/país. Ej.: Buenos Aires, Argentina",
+      "City and state/country. E.g. Lisbon, Portugal",
+    ],
     /* cardápio */
     "Cardápio do Restaurante Maré": ["Menú del Restaurante Maré", "Maré Restaurant menu"],
     "Fechar cardápio": ["Cerrar menú", "Close menu"],
@@ -1845,10 +1692,7 @@
       "With pirão, rice and palm-oil farofa, serves 2",
     ],
     "Arroz de polvo": ["Arroz con pulpo", "Octopus rice"],
-    "Polvo macio, arroz cremoso e azeite": [
-      "Pulpo tierno, arroz cremoso y aceite de oliva",
-      "Tender octopus, creamy rice and olive oil",
-    ],
+    "Polvo macio, arroz cremoso e azeite": ["Pulpo tierno, arroz cremoso y aceite de oliva", "Tender octopus, creamy rice and olive oil"],
     "Risoto de camarão": ["Risotto de camarones", "Shrimp risotto"],
     "Camarões frescos da costa": ["Camarones frescos de la costa", "Fresh local shrimp"],
     "Isca de peixe": ["Bocaditos de pescado", "Fried fish bites"],
@@ -1903,9 +1747,7 @@
     [
       /^Até (\d+) pessoas? por suíte\. (.*)$/,
       function (m) {
-        return (
-          (I ? "Up to " : "Hasta ") + pl(m[1], PES, PESS) + (I ? " per suite. " : " por suite. ") + (tr(m[2]) || m[2])
-        );
+        return (I ? "Up to " : "Hasta ") + pl(m[1], PES, PESS) + (I ? " per suite. " : " por suite. ") + (tr(m[2]) || m[2]);
       },
     ],
     [
@@ -1932,9 +1774,7 @@
         return (
           "Total " +
           m[1] +
-          (I
-            ? " · " + m[2] + "% deposit (" + m[3] + ") to confirm"
-            : " · seña del " + m[2] + "% (" + m[3] + ") para confirmar")
+          (I ? " · " + m[2] + "% deposit (" + m[3] + ") to confirm" : " · seña del " + m[2] + "% (" + m[3] + ") para confirmar")
         );
       },
     ],
@@ -1971,10 +1811,7 @@
     [
       /^Hoje, (.+)$/,
       function (m) {
-        return (
-          (I ? "Today, " : "Hoy, ") +
-          (tr(m[1]) || tr(m[1].charAt(0).toUpperCase() + m[1].slice(1)) || m[1]).toLowerCase()
-        );
+        return (I ? "Today, " : "Hoy, ") + (tr(m[1]) || tr(m[1].charAt(0).toUpperCase() + m[1].slice(1)) || m[1]).toLowerCase();
       },
     ],
     [
@@ -2016,16 +1853,8 @@
       /^Para confirmar, a recepção pede um sinal de (\d+)% \((R\$\s[^)]+)\) e envia os dados para pagamento pelo WhatsApp\.$/,
       function (m) {
         return I
-          ? "To confirm, the front desk asks for a " +
-              m[1] +
-              "% deposit (" +
-              m[2] +
-              ") and sends payment details on WhatsApp."
-          : "Para confirmar, la recepción pide una seña del " +
-              m[1] +
-              "% (" +
-              m[2] +
-              ") y envía los datos para el pago por WhatsApp.";
+          ? "To confirm, the front desk asks for a " + m[1] + "% deposit (" + m[2] + ") and sends payment details on WhatsApp."
+          : "Para confirmar, la recepción pide una seña del " + m[1] + "% (" + m[2] + ") y envía los datos para el pago por WhatsApp.";
       },
     ],
     [
@@ -2087,10 +1916,7 @@
   };
   /* mensagem de WhatsApp: a recepção lê em português, então avisamos o idioma */
   var OLA = {
-    "Olá! Vim pelo site da Pousada Maré.": [
-      "¡Hola! Vengo del sitio web de Pousada Maré.",
-      "Hi! I found you on the Pousada Maré website.",
-    ],
+    "Olá! Vim pelo site da Pousada Maré.": ["¡Hola! Vengo del sitio web de Pousada Maré.", "Hi! I found you on the Pousada Maré website."],
     "Olá! Vim pelo site e gostaria de saber como fazer meu casamento na Pousada Maré.": [
       "¡Hola! Vengo del sitio y me gustaría saber cómo hacer mi boda en Pousada Maré.",
       "Hi! I came from the website and would like to know about having my wedding at Pousada Maré.",
@@ -2120,8 +1946,7 @@
     escrevendo = false;
   function txt(n) {
     var p = n.parentNode;
-    if (!p || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(p.nodeName) || (p.closest && p.closest("[data-sem-trad]")))
-      return;
+    if (!p || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(p.nodeName) || (p.closest && p.closest("[data-sem-trad]"))) return;
     var cur = n.nodeValue,
       st = W.get(n),
       pt = st && cur === st.out ? st.pt : cur;

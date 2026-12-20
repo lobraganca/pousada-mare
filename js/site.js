@@ -4216,11 +4216,12 @@
         '"></label><label class="campo"><span>WhatsApp</span><input id="f-t" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" value="' +
         esc(R.tel || "") +
         '" placeholder="(31) 99999-9999"></label>' +
-        '<details class="mais-d"' +
-        (R.cidade || R.obs ? " open" : "") +
-        '><summary>Cidade e pedidos especiais (opcional)</summary><label class="campo"><span>Cidade</span><input id="f-c" autocomplete="address-level2" maxlength="60" value="' +
+        '<label class="campo"><span>De onde você é?</span><input id="f-c" autocomplete="address-level2" maxlength="60" placeholder="Cidade e estado. Ex.: Belo Horizonte, MG" value="' +
         esc(R.cidade || "") +
-        '"></label><label class="campo"><span>Algum pedido especial?</span><textarea id="f-o" rows="2" maxlength="400" placeholder="Aniversário, chegada depois das 19h, berço, acessibilidade">' +
+        '"></label>' +
+        '<details class="mais-d"' +
+        (R.obs ? " open" : "") +
+        '><summary>Pedidos especiais (opcional)</summary><label class="campo"><span>Algum pedido especial?</span><textarea id="f-o" rows="2" maxlength="400" placeholder="Aniversário, chegada depois das 19h, berço, acessibilidade">' +
         esc(R.obs || "") +
         "</textarea></label></details>";
       h +=
@@ -4250,12 +4251,12 @@
       $("#r-pe").innerHTML =
         '<button class="link" id="r-v">Voltar</button><div class="tot"></div><button class="act" id="r-env" style="background:#1FAF5C">Receber o valor pelo WhatsApp</button>';
       var okD = function () {
-        return (R.nome || "").length >= 2 && String(R.tel || "").replace(/\D/g, "").length >= 10;
+        return (R.nome || "").length >= 2 && String(R.tel || "").replace(/\D/g, "").length >= 10 && (R.cidade || "").length >= 3;
       };
       var dica = function () {
         var x = $("#r-pe .tot");
         $("#r-env").disabled = !okD();
-        if (x) x.innerHTML = !okD() ? '<small class="ac-dica">Preencha nome e WhatsApp</small>' : "";
+        if (x) x.innerHTML = !okD() ? '<small class="ac-dica">Preencha nome, WhatsApp e de onde você é</small>' : "";
       };
       var chk = function () {
         R.nome = $("#f-n").value.trim();
