@@ -6571,3 +6571,57 @@ body.mw-arrasta #mw .map-head {
 .mw-s.e {
   left: calc(var(--side, 160px) + 6px) !important;
 }
+
+/* Números do topo em faixa baixa: rótulo em cima, número e detalhe na mesma linha */
+#view .kpis .card.kpi {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px !important;
+  row-gap: 0 !important;
+  padding: 8px 12px !important;
+  position: relative;
+}
+#view .kpis .kpi .kh {
+  flex-basis: 100%;
+  margin: 0 0 2px !important;
+}
+#view .kpis .kpi .ki {
+  width: 20px !important;
+  height: 20px !important;
+  font-size: 12px !important;
+}
+#view .kpis .kpi .kb {
+  display: contents !important;
+}
+#view .kpis .kpi b {
+  font-size: 22px !important;
+  line-height: 1.1;
+}
+#view .kpis .kpi b.sm {
+  font-size: 19px !important;
+}
+#view .kpis .kpi > span {
+  margin: 0 !important;
+  font-size: 12px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
+}
+#view .kpis .ring {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px !important;
+  height: 38px !important;
+}
+#view .kpis .kpi .spark {
+  top: 10px;
+  bottom: auto !important;
+  right: 10px !important;
+  width: 70px !important;
+}
