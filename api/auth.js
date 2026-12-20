@@ -69,7 +69,7 @@ export default async function handler(req, res) {
               u = novo;
               ok = true;
             }
-          } else if (n.n === 0) {
+          } else {
             await limite(chave, 8, 900);
             await new Promise((r) => setTimeout(r, 400));
             return responde(res, 401, {
