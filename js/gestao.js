@@ -4634,7 +4634,7 @@
       esc(String(h.nascimento || "").slice(0, 10)) +
       '"></label></div><div id="hist" class="tiny muted"></div></div>' +
       '<div class="fr-dep"><p class="fr-sub">Acompanhantes e dependentes <span class="muted" style="font-weight:500;text-transform:none;letter-spacing:0">· documento e nascimento agilizam o check-in</span></p><div id="hps"></div></div></div>' +
-      '<div class="card fr-q"><h3><i class="fr-n">2</i>Quartos e datas<span class="sp"></span><button type="button" class="btn sm sec" id="addq">+ Quarto</button></h3><div id="qs" class="grid" style="gap:8px"></div><p class="tiny muted" style="margin:8px 0 0">Deixe a diária em branco para usar a tabela de preços (com temporada). Para grupos, adicione um quarto por linha.</p></div></div>' +
+      '<div class="card fr-q"><h3><i class="fr-n">2</i>Quartos e datas<span class="sp"></span><button type="button" class="btn sm sec" id="addq">+ Quarto</button></h3><div id="qs" class="grid" style="gap:8px"></div><p class="tiny muted" style="margin:8px 0 0">Deixe a diária em branco para usar a tabela de preços (com temporada). Para grupos, adicione um quarto por linha.</p><div class="fr-livres" id="fr-lv"></div></div></div>' +
       '<div class="fr-c2"><div class="card fr-r"><h3><i class="fr-n">3</i>Reserva</h3><div class="row"><label class="f">Origem<select name="origem">' +
       Object.keys(ORIG)
         .map(function (o) {
@@ -4978,6 +4978,7 @@
         return hpEditor($('[data-hpe="' + i + '"]'), x.hosp || [], Math.min(3, Math.max(0, pes - (i === 0 ? 1 : 0))));
       });
       calcula();
+      if (typeof livres === "function" && $("#fr-lv")) setTimeout(livres, 0);
     }
     function calcula() {
       var proms = lista.map(function (x, i) {
@@ -5020,8 +5021,97 @@
           "</span>";
       });
     }
+    // Suítes livres nas datas da linha em edição: um toque escolhe
+    var alvoLv = function () {
+      for (var i = 0; i < lista.length; i++) if (!lista[i].quarto_id) return i;
+      return lista.length - 1;
+    };
+    function livres() {
+      var box = $("#fr-lv");
+      if (!box) return;
+      var i = alvoLv(),
+        x = lista[i];
+      if (!x || !x.checkin || !x.checkout || x.checkout <= x.checkin) {
+        box.innerHTML = "";
+        return;
+      }
+      var tk = (livres._t = (livres._t || 0) + 1);
+      G("disponiveis", { checkin: x.checkin, checkout: x.checkout, reserva_id: p.id || null })
+        .then(function (r) {
+          if (tk !== livres._t) return;
+          var usados = lista
+              .map(function (y, j) {
+                return j === i ? null : +y.quarto_id;
+              })
+              .filter(Boolean),
+            its = (r.itens || []).filter(function (q) {
+              return usados.indexOf(q.id) < 0;
+            }),
+            pes = (+x.adultos || 0) + (+x.criancas || 0),
+            grupos = {};
+          its.forEach(function (q) {
+            (grupos[q.categoria] = grupos[q.categoria] || []).push(q);
+          });
+          box.innerHTML =
+            '<div class="fl-h"><b>Suítes livres</b><span>' +
+            fd(x.checkin) +
+            " → " +
+            fd(x.checkout) +
+            (lista.length > 1 ? " · quarto " + (i + 1) : "") +
+            " · toque para escolher</span></div>" +
+            (its.length
+              ? Object.keys(grupos)
+                  .map(function (c) {
+                    return (
+                      '<div class="fl-g"><small>' +
+                      esc(c) +
+                      '</small><div class="fl-l">' +
+                      grupos[c]
+                        .map(function (q) {
+                          var cabe = !pes || pes <= q.capacidade;
+                          return (
+                            '<button type="button" class="fl-q' +
+                            (+x.quarto_id === q.id ? " on" : "") +
+                            (cabe ? "" : " apertado") +
+                            '" data-lv="' +
+                            q.id +
+                            '" data-i="' +
+                            i +
+                            '"' +
+                            (cabe ? "" : ' title="Cabem até ' + q.capacidade + ' pessoas"') +
+                            "><b>" +
+                            esc(q.nome) +
+                            "</b><span>até " +
+                            q.capacidade +
+                            "</span></button>"
+                          );
+                        })
+                        .join("") +
+                      "</div></div>"
+                    );
+                  })
+                  .join("")
+              : '<p class="fl-v">Nenhuma suíte livre nessas datas. Mude as datas ou veja a lista de espera.</p>');
+        })
+        .catch(function () {
+          box.innerHTML = "";
+        });
+    }
+    $("#fr-lv").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-lv]");
+      if (!b) return;
+      var i = +b.dataset.i,
+        sel = $('[data-i="' + i + '"] [data-k="quarto_id"]');
+      if (!sel) return;
+      sel.value = b.dataset.lv;
+      sel.dispatchEvent(new Event("input", { bubbles: true }));
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+    });
     desenha();
+    livres();
     $("#qs").addEventListener("input", function (e) {
+      clearTimeout(livres._d);
+      livres._d = setTimeout(livres, 300);
       var k = e.target.dataset.k;
       if (!k) return;
       var i = +e.target.closest(".qrow").dataset.i;

@@ -7000,3 +7000,103 @@ body.mw-arrasta #mw .map-head {
     min-height: 90px !important;
   }
 }
+
+/* Nova reserva: suítes livres para escolher com um toque */
+.fr-livres:empty {
+  display: none;
+}
+.fr-livres {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--linha);
+}
+.fl-h {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.fl-h b {
+  font-size: 15px;
+  color: var(--mar);
+}
+.fl-h span {
+  font-size: 12.5px;
+  color: var(--txt3);
+}
+.fl-g {
+  margin-bottom: 10px;
+}
+.fl-g small {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--txt3);
+  margin-bottom: 5px;
+}
+.fl-l {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fl-q {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  border: 1px solid var(--linha);
+  background: #fff;
+  padding: 7px 12px;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    box-shadow 0.15s;
+}
+.fl-q b {
+  font-size: 13.5px;
+  color: var(--mar);
+}
+.fl-q span {
+  font-size: 11.5px;
+  color: var(--txt3);
+}
+.fl-q:hover {
+  border-color: #0a97b4;
+  box-shadow: 0 4px 12px -8px rgba(10, 151, 180, 0.6);
+}
+.fl-q.on {
+  background: #0b3b45;
+  border-color: #0b3b45;
+}
+.fl-q.on b,
+.fl-q.on span {
+  color: #fff;
+}
+.fl-q.apertado {
+  opacity: 0.55;
+}
+.fl-v {
+  color: #a5610a;
+  font-size: 13.5px;
+}
+/* janela do tamanho do conteúdo (sem sobra), até o limite da tela */
+@media (min-width: 901px) {
+  .drawer.largo:has(.fr-nav) {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: calc(100vh - 32px) !important;
+  }
+  .drawer.largo .db:has(.fr-nav) {
+    height: auto;
+    min-height: 600px;
+    max-height: calc(100vh - 32px);
+  }
+  .drawer.largo #fr {
+    height: auto;
+    max-height: calc(100vh - 32px);
+  }
+}
