@@ -5834,3 +5834,8 @@ main {
 #nav .nv[aria-current]::before {
   box-shadow: none !important;
 }
+
+/* Login: nomes de usuário da demonstração legíveis no cartão branco */
+#lg-msg b {
+  color: #0b3b45;
+}
