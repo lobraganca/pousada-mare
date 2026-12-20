@@ -369,28 +369,26 @@
         on = g[2].indexOf(S.tab) >= 0,
         n = ms.reduce(function (s, m) {
           return s + bdgDe(m);
-        }, 0);
-      h +=
-        '<button class="nv' +
-        (on ? " on" : "") +
-        '" title="' +
-        g[1] +
-        '" data-tab="' +
-        alvo +
-        '">' +
-        ic(g[0] === "dinheiro" ? "caixa" : g[0], 20) +
-        "<span>" +
-        g[1] +
-        "</span>" +
-        (n ? '<span class="bdg">' + n + "</span>" : "") +
-        (lateral && ms.length > 1
-          ? '<svg class="nv-ch" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
-          : "") +
-        "</button>";
-      // Submenus logo abaixo do menu, na barra lateral (só do grupo aberto)
-      if (lateral && on && ms.length > 1)
+        }, 0),
+        icone = ic(g[0] === "dinheiro" ? "caixa" : g[0], 20);
+      // barra lateral: cada seção mostra sempre todos os itens (sem abrir/fechar); um clique leva direto à tela
+      if (lateral && ms.length > 1) {
         h +=
-          '<div class="nv-sub">' +
+          '<div class="nv-g' +
+          (on ? " on" : "") +
+          '"><button class="nv nv-h' +
+          (on ? " on" : "") +
+          '" title="' +
+          g[1] +
+          '" data-tab="' +
+          alvo +
+          '">' +
+          icone +
+          "<span>" +
+          g[1] +
+          "</span>" +
+          (n ? '<span class="bdg">' + n + "</span>" : "") +
+          '</button><div class="nv-sub">' +
           ms
             .map(function (m) {
               var k = bdgDe(m);
@@ -409,7 +407,26 @@
               );
             })
             .join("") +
-          "</div>";
+          "</div></div>";
+        return;
+      }
+      h +=
+        '<button class="nv' +
+        (lateral ? " nv-1" : "") +
+        (on ? " on" : "") +
+        '" title="' +
+        g[1] +
+        '" data-tab="' +
+        alvo +
+        '"' +
+        (on && lateral ? ' aria-current="page"' : "") +
+        ">" +
+        icone +
+        "<span>" +
+        g[1] +
+        "</span>" +
+        (n ? '<span class="bdg">' + n + "</span>" : "") +
+        "</button>";
     });
     return h;
   }
@@ -8613,84 +8630,11 @@
           "</button>"
         );
       };
-      // ===== planta da pousada: as suítes desenhadas lado a lado, com os anexos entre elas =====
-      S._gvP = S._gvP || "";
-      var nomesR = nomes.filter(Boolean);
-      h +=
-        '<div class="pl-eq">' +
-        nomes
-          .map(function (k) {
-            var todos = raias[k],
-              ok = todos.filter(function (q) {
-                return q.limpeza === "limpa";
-              }).length,
-              p = todos.length ? Math.round((ok / todos.length) * 100) : 0,
-              falta = todos.length - ok;
-            return (
-              '<button class="pl-p' +
-              (S._gvP === k ? " on" : "") +
-              (k ? "" : " sem") +
-              '" data-gvp="' +
-              esc(k) +
-              '"><span class="gv-av" style="--p:' +
-              p +
-              '"><span>' +
-              (k ? esc(ini(k).toUpperCase()) : "?") +
-              "</span></span><span><b>" +
-              (k ? esc(k) : "Sem responsável") +
-              "</b><small>" +
-              (falta ? "faltam " + falta + " de " + todos.length : "todas prontas") +
-              "</small></span></button>"
-            );
-          })
-          .join("") +
-        (S._gvP !== "" ? '<button class="pl-tds" data-gvp="">Ver todas</button>' : "") +
-        "</div>";
-      void nomesR;
-      var num = function (q) {
-        var m = String(q.nome).match(/\d+/);
-        return m ? +m[0] : null;
-      };
-      var conj = function (q) {
-        var m = String(q.nome).match(/conjugad\w*\s*(\d+)\s*\/\s*(\d+)/i);
-        return m ? [+m[1], +m[2]] : null;
-      };
-      var usados = {},
-        blocos = [];
-      var byNum = function (n) {
-        return qs.filter(function (q) {
-          return !conj(q) && !/chal/i.test(q.nome) && num(q) === n;
-        })[0];
-      };
-      qs.filter(function (q) {
-        return /chal/i.test(q.nome);
-      }).forEach(function (q) {
-        usados[q.id] = 1;
-        blocos.push({ t: "Chalé", qs: [q], chale: true });
-      });
-      qs.filter(conj).forEach(function (c) {
-        var pr = conj(c),
-          x = byNum(pr[0]),
-          y = byNum(pr[1]),
-          lst = [x, c, y].filter(Boolean);
-        lst.forEach(function (q) {
-          usados[q.id] = 1;
-        });
-        blocos.push({ t: "Suítes " + pr[0] + " e " + pr[1], qs: lst });
-      });
-      var resto = qs.filter(function (q) {
-        return !usados[q.id];
-      });
-      if (resto.length)
-        blocos.push({
-          t: resto.length > 1 ? "Suítes " + qCurto(resto[0].nome) + " a " + qCurto(resto[resto.length - 1].nome) : resto[0].nome,
-          qs: resto,
-        });
-      var sala = function (q) {
+      // ===== as camareiras lado a lado: cada coluna com as suítes dela =====
+      var cel = function (q) {
         var c = curta(q),
-          an = !!conj(q),
           alerta = q.chega && q.limpeza !== "limpa",
-          dim = (S._gvP !== "" && (q.responsavel || "") !== S._gvP) || (S._stF !== "todas" && q.limpeza !== S._stF);
+          dim = S._stF !== "todas" && q.limpeza !== S._stF;
         var dica =
           q.nome +
           " · " +
@@ -8698,39 +8642,56 @@
           (q.agora ? " · " + q.agora.hospede + " até " + fd(q.agora.checkout) : "") +
           (q.limpeza_em ? " · " + (q.limpeza_por ? q.limpeza_por + " " : "") + hhmm(q.limpeza_em) : "");
         return (
-          '<button class="pl-q pl-' +
+          '<button class="cx cx-' +
           q.limpeza +
-          (an ? " an" : "") +
           (alerta ? " alerta" : "") +
           (dim ? " dim" : "") +
           '" data-sq="' +
           q.id +
           '" data-tip="' +
           esc(dica) +
-          '"><span class="pl-top"><b>' +
-          esc(an ? "Anexo" : qCurto(q.nome)) +
-          "</b>" +
-          (q.responsavel ? '<i class="pl-m" title="' + esc(q.responsavel) + '">' + esc(ini(q.responsavel).toUpperCase()) + "</i>" : "") +
-          '</span><span class="pl-s"><i></i>' +
+          '"><b class="cx-n">' +
+          esc(qCurto(q.nome)) +
+          '</b><span class="cx-s"><i></i>' +
           (LZ[q.limpeza] || LZ.limpa)[0] +
+          '</span><span class="cx-o' +
+          (alerta ? " urg" : "") +
+          '">' +
+          esc(c[1]) +
           "</span>" +
-          (an ? "" : '<span class="pl-o' + (alerta ? " urg" : "") + '">' + esc(c[1]) + "</span>") +
-          (q.limpeza_obs ? '<span class="pl-r">' + esc(q.limpeza_obs) + "</span>" : "") +
+          (q.limpeza_obs ? '<span class="cx-r">' + esc(q.limpeza_obs) + "</span>" : "") +
           "</button>"
         );
       };
       h +=
-        '<div class="pl">' +
-        blocos
-          .map(function (b) {
+        '<div class="cx-cols">' +
+        nomes
+          .map(function (k) {
+            var todos = raias[k].slice().sort(function (a, b) {
+                var fa = a.limpeza === "limpa",
+                  fb = b.limpeza === "limpa";
+                return fa - fb || urg(a) - urg(b) || a.ordem - b.ordem;
+              }),
+              ok = todos.filter(function (q) {
+                return q.limpeza === "limpa";
+              }).length,
+              p = todos.length ? Math.round((ok / todos.length) * 100) : 0,
+              falta = todos.length - ok;
             return (
-              '<section class="pl-b' +
-              (b.chale ? " ch" : "") +
-              (b.qs.length > 3 ? " lg" : "") +
-              '"><h4>' +
-              esc(b.t) +
-              '</h4><div class="pl-r0">' +
-              b.qs.map(sala).join("") +
+              '<section class="cx-col' +
+              (k ? "" : " sem") +
+              '"><header><span class="gv-av" style="--p:' +
+              p +
+              '"><span>' +
+              (k ? esc(ini(k).toUpperCase()) : "?") +
+              "</span></span><div><b>" +
+              (k ? esc(k) : "Sem responsável") +
+              "</b><small>" +
+              (falta ? "faltam <strong>" + falta + "</strong> de " + todos.length : "todas prontas") +
+              '</small></div><span class="gv-pc">' +
+              p +
+              '<em>%</em></span></header><div class="cx-g">' +
+              todos.map(cel).join("") +
               "</div></section>"
             );
           })
@@ -11659,7 +11620,7 @@ try {
   };
   var aplica = function () {
     var p = pref(),
-      min = p ? p === "min" : innerWidth < 1280;
+      min = p === "min";
     b.classList.toggle("nav-min", min);
     tg.setAttribute("aria-label", min ? "Abrir menu" : "Recolher menu");
     tg.title = (min ? "Abrir menu" : "Recolher menu") + " ( [ )";
@@ -11682,7 +11643,7 @@ try {
   // Recolhida: abre por cima ao passar o mouse (com uma pequena espera, para não abrir sem querer)
   var tm;
   nav.addEventListener("mouseenter", function () {
-    if (!b.classList.contains("nav-min")) return;
+    return; // recolhida não abre mais sozinha ao passar o mouse (confundia os cliques)
     clearTimeout(tm);
     tm = setTimeout(function () {
       nav.classList.add("peek");
