@@ -628,3 +628,7 @@ select {
   font-weight: 600;
   color: #6b8285;
 }
+/* link de camareira: sem abas (só as suítes dela) */
+body.pessoal .abas {
+  display: none !important;
+}

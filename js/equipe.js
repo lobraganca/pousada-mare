@@ -559,8 +559,9 @@
   }
   function url() {
     var q = new URLSearchParams({ t: TK, v: V });
+    // "p" só fica no endereço se veio no link (link antigo de uma camareira); assim o link geral não vira pessoal
     if (V !== "cafe") {
-      q.set("p", S.pes);
+      if (P.has("p")) q.set("p", P.get("p"));
       q.set("m", S.mes);
     } else q.set("d", S.dia);
     try {
@@ -591,11 +592,30 @@
       .then(function (d) {
         S.dados = d;
         // link pessoal da camareira: só as suítes dela (sem café e sem a lista de toda a equipe)
-        if (d.pessoal) {
+        // link de uma camareira (pessoal, ou o link antigo com o nome dela): só as suítes dela
+        if (d.pessoal || P.has("p")) {
           document.body.classList.add("pessoal");
-          var bc = document.querySelector('#abas [data-v="cafe"]');
-          if (bc) bc.remove();
-          if (V === "cafe" || V === "limpeza") V = "suites";
+          var ab = document.getElementById("abas");
+          if (ab) ab.remove();
+          if (V !== "suites") V = "suites";
+          if (!d.pessoal) {
+            var eqs = equipes(d),
+              ki = Math.min(+P.get("p") || 0, eqs.length - 1),
+              meu = eqs[ki] || { quartos: [] };
+            d.equipes = [meu];
+            d.pessoal = true;
+            d.quartos = d.quartos.filter(function (x) {
+              return meu.quartos.indexOf(x.id) >= 0;
+            });
+            d.itens = d.itens.filter(function (x) {
+              return meu.quartos.indexOf(x.quarto_id) >= 0;
+            });
+            if (d.limpeza)
+              d.limpeza = d.limpeza.filter(function (x) {
+                return meu.quartos.indexOf(x.id) >= 0;
+              });
+            S.pes = "0";
+          }
         }
         (V === "limpeza" ? limpeza : V === "suites" ? suites : V === "escala" ? escala : cafe)();
       })
