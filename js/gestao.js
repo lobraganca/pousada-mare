@@ -6889,7 +6889,6 @@
                     .join("") +
                   "</div>"
                 : "") +
-              (l.valor_estimado ? '<div style="margin-top:8px">Valor no site: <b>' + brl(l.valor_estimado) + "</b></div>" : "") +
               (l.obs ? '<div class="tiny muted" style="margin-top:6px">“' + esc(l.obs) + "”</div>" : "") +
               '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">' +
               (l.telefone
