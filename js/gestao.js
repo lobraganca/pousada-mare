@@ -1660,6 +1660,7 @@
               };
             }),
             170,
+            { valores: true },
           ) +
           '<p class="tiny muted" style="margin:8px 0 0">Conta quem dormiu na pousada na noite anterior.</p></div>';
         h +=
@@ -1776,6 +1777,11 @@
       s =
         '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(opts.aria || "gráfico") + '"><g class="grid">';
     var passos = 4;
+    // números inteiros sem repetir na escala (ex.: 0,1,2,3 em vez de 0,1,2,2,3)
+    if (!opts.pct && max < 4) {
+      max = Math.ceil(max);
+      passos = max;
+    } else if (!opts.pct && max % 4) max = Math.ceil(max / 4) * 4;
     for (var i = 0; i <= passos; i++) {
       var y = pt + (H - pt - pb) * (1 - i / passos);
       s +=
@@ -1831,6 +1837,20 @@
         esc(d.t || d.l + ": " + d.v) +
         '"/>';
       if (i % cada === 0) s += '<text x="' + (x + w / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(d.l) + "</text>";
+      // número em cima de cada barra
+      if (opts.valores && d.v > 0) {
+        var dentro = h >= 22;
+        s +=
+          '<text class="cv' +
+          (dentro ? " in" : "") +
+          '" x="' +
+          (x + w / 2) +
+          '" y="' +
+          (dentro ? y + 16 : y - 5) +
+          '" text-anchor="middle">' +
+          (opts.pct ? Math.round(d.v) + "%" : d.v) +
+          "</text>";
+      }
     });
     return s + "</svg>";
   }
@@ -9876,6 +9896,7 @@
                 };
               }),
               170,
+              { valores: true },
             ) +
             "</div></div>";
           if (b)

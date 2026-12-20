@@ -7882,3 +7882,12 @@ body.mw-arrasta #mw .map-head {
 .ld-a .btn.ghost {
   padding: 3px 6px;
 }
+/* número em cima das barras */
+.chart text.cv {
+  font-size: 12px;
+  font-weight: 800;
+  fill: var(--txt);
+}
+.chart text.cv.in {
+  fill: #fff;
+}
