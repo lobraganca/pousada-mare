@@ -8763,9 +8763,43 @@
   }
   VIEWS.equipe = function () {
     V.innerHTML =
-      topo("Limpeza e café", '<span class="st-at" id="st-at"></span>') +
-      '<div class="eq-lk" id="eq-lk"></div><div id="st-box"></div><div id="eq"></div>';
+      topo(
+        "Limpeza e café",
+        '<span class="st-at" id="st-at"></span><span class="eq-acs"><button class="btn sec" id="eq-lkb" aria-expanded="false">' +
+          ic("wa", 15) +
+          'Links da equipe</button><div class="eq-lk-pop" id="eq-lk" hidden></div></span><button class="btn sec" id="eq-ajb">' +
+          ic("ajustes", 15) +
+          "Ajustar equipe</button>",
+      ) +
+      '<div id="st-box"></div>' +
+      '<div class="eq-aj' +
+      (S._eqAj ? " on" : "") +
+      '" id="eq-aj"><div class="eq-aj-p" role="dialog" aria-label="Ajustar equipe"><header><div><h3>Ajustar equipe</h3><p>Transferências, quem limpa cada suíte e camas das próximas chegadas.</p></div><button class="btn sec sm" id="eq-ajx">Fechar</button></header><div id="eq"><div class="empty">Carregando…</div></div></div></div>';
     mapaSuites($("#st-box"));
+    var abreAj = function (v) {
+      S._eqAj = v;
+      $("#eq-aj").classList.toggle("on", v);
+    };
+    $("#eq-ajb").onclick = function () {
+      abreAj(true);
+    };
+    $("#eq-ajx").onclick = function () {
+      abreAj(false);
+    };
+    $("#eq-aj").onclick = function (ev) {
+      if (ev.target === this) abreAj(false);
+    };
+    $("#eq-lkb").onclick = function (ev) {
+      ev.stopPropagation();
+      var p = $("#eq-lk");
+      p.hidden = !p.hidden;
+      this.setAttribute("aria-expanded", String(!p.hidden));
+    };
+    document.addEventListener("click", function fx(ev) {
+      var p = $("#eq-lk");
+      if (!p) return document.removeEventListener("click", fx);
+      if (!p.hidden && !ev.target.closest(".eq-acs")) p.hidden = true;
+    });
     var ini = hojeStr();
     G("equipe_info", { ini: add(ini, -1), fim: add(ini, 45) })
       .then(function (r) {
@@ -8846,7 +8880,7 @@
           );
         };
         $("#eq-lk").innerHTML =
-          '<span class="eq-kt" title="Cada camareira vê só as suítes dela, já com as transferências do dia. A cozinha vê quem toma café.">Links</span>' +
+          '<p class="eq-kt">Cada camareira vê só as suítes dela, já com as transferências do dia. A cozinha vê quem toma café.</p>' +
           eq
             .map(function (e, i) {
               return lk(e.nome, e.quartos.length + " suítes", link("suites", i), e.nome);
@@ -8854,6 +8888,14 @@
             .join("") +
           lk("Cozinha", "café", link("cafe"), "cozinha");
         var h = "";
+        if (sem.length)
+          $("#st-box").insertAdjacentHTML(
+            "beforebegin",
+            '<div class="eq-sem">' +
+              sem.length +
+              (sem.length > 1 ? " suítes estão" : " suíte está") +
+              ' sem camareira. <button class="btn sm sec" onclick="document.getElementById(\'eq-ajb\').click()">Definir</button></div>',
+          );
         if (sem.length)
           h +=
             '<div class="card" style="border-left:4px solid var(--warn,#E0A100)"><b>Suítes sem responsável pela limpeza:</b> ' +
