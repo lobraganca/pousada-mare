@@ -8185,3 +8185,272 @@ body.mw-arrasta #mw .map-head {
     margin-top: 1px;
   }
 }
+
+/* =====================================================================
+   MARÉ · camada de acabamento (luxo discreto)
+   Fraunces nos títulos e números, Manrope no texto, petróleo + latão.
+   ===================================================================== */
+:root {
+  --ouro: #b8935a;
+  --ouro2: #d9bf8f;
+  --pet: #0b3b45;
+  --pet2: #0e5562;
+  --bg: #f1f5f4;
+  --linha-l: #e2e9e7;
+}
+body {
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+#app {
+  background: linear-gradient(90deg, #082c35 236px, var(--bg) 236px);
+}
+/* título da página: serifado, com filete de latão */
+.top h2 {
+  font-family: "Fraunces", Georgia, serif !important;
+  font-weight: 500 !important;
+  font-size: 30px !important;
+  letter-spacing: -0.015em;
+  color: var(--pet) !important;
+  font-variation-settings: "opsz" 72;
+}
+.top h2::after {
+  width: 36px !important;
+  height: 2px !important;
+  margin-top: 10px !important;
+  background: var(--ouro) !important;
+}
+.top {
+  border-bottom: 0 !important;
+  margin-bottom: 18px !important;
+}
+.top .muted {
+  font-size: 14px;
+  letter-spacing: 0.01em;
+}
+/* cartões: brancos, filete fino, sombra quase imperceptível */
+.card {
+  border: 1px solid var(--linha-l) !important;
+  box-shadow: 0 1px 1px rgba(11, 59, 69, 0.03) !important;
+  background: #fff;
+}
+.card h3 {
+  font-family: "Fraunces", Georgia, serif !important;
+  font-weight: 500 !important;
+  font-size: 19px !important;
+  letter-spacing: -0.01em !important;
+  color: var(--pet) !important;
+  font-variation-settings: "opsz" 36;
+}
+.card h3::before {
+  display: none !important;
+}
+.card h3 .tag {
+  font-family: "Manrope", system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: #f1f5f4;
+  color: var(--pet2);
+  padding: 2px 8px;
+}
+/* números de destaque em serifa */
+.hj-band b,
+.card.kpi b,
+.md-c b,
+.rv-d b,
+.ck-card .ck-top + * b.big,
+.cm-anel b {
+  font-family: "Fraunces", Georgia, serif !important;
+  font-weight: 500 !important;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.01em;
+}
+.hj-band b {
+  font-size: 30px;
+}
+.card.kpi b {
+  font-size: 28px !important;
+}
+.card.kpi small,
+.hj-band small {
+  letter-spacing: 0.02em;
+}
+/* faixa do dia: petróleo com filete de latão */
+.hj-band {
+  background: linear-gradient(115deg, #0a3540 0%, #0b3b45 45%, #0e5562 100%) !important;
+  border-bottom: 2px solid var(--ouro);
+  box-shadow: none !important;
+}
+.hj-band small {
+  color: var(--ouro2) !important;
+  font-weight: 600 !important;
+}
+.hj-oc .ring .rf {
+  stroke: var(--ouro2) !important;
+}
+/* botões: sólidos, sem brilho */
+.btn {
+  box-shadow: none !important;
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    border-color 0.18s !important;
+}
+.btn:hover {
+  transform: none !important;
+}
+.btn.agua {
+  background: var(--pet) !important;
+  border-color: var(--pet) !important;
+  color: #fff !important;
+}
+.btn.agua:hover {
+  background: var(--pet2) !important;
+}
+.btn.sec {
+  background: #fff !important;
+  border: 1px solid #d5dfdd !important;
+  color: var(--pet) !important;
+}
+.btn.sec:hover {
+  border-color: var(--pet) !important;
+}
+.btn.ghost {
+  color: #0a7f98;
+}
+/* abas: sublinhado de latão no lugar das caixinhas */
+.seg,
+.subt,
+.rb-qk {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--linha-l) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  padding: 0 !important;
+  gap: 4px !important;
+  border-radius: 0 !important;
+}
+.seg button,
+.subt button,
+.rb-qk button {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  margin-bottom: -1px !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: var(--txt2) !important;
+  font-weight: 600 !important;
+  padding: 10px 12px !important;
+}
+.seg button:hover,
+.subt button:hover,
+.rb-qk button:hover {
+  color: var(--pet) !important;
+}
+.seg button.on,
+.subt button.on,
+.rb-qk button.on {
+  background: transparent !important;
+  color: var(--pet) !important;
+  border-bottom-color: var(--ouro) !important;
+  font-weight: 800 !important;
+}
+/* campos */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  border-color: #d5dfdd;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus,
+textarea:focus {
+  border-color: var(--pet2) !important;
+  box-shadow: 0 0 0 3px rgba(14, 85, 98, 0.12) !important;
+  outline: none;
+}
+/* barra lateral: ativo com filete de latão */
+#nav .nv.on,
+#nav .nv[aria-current] {
+  background: rgba(255, 255, 255, 0.07) !important;
+  box-shadow: none !important;
+}
+#nav .nv.on::before,
+#nav .nv[aria-current]::before {
+  background: var(--ouro2) !important;
+  width: 3px !important;
+}
+#nav .nvs.on,
+#nav .nv-sub .on {
+  color: #fff !important;
+}
+#nav::after {
+  opacity: 0.35;
+}
+/* etiquetas */
+.tag {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+/* tabelas */
+table.t th {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--txt3);
+  letter-spacing: 0.02em;
+  background: #f7f9f9;
+}
+table.t td {
+  border-color: var(--linha-l);
+}
+table.t tbody tr:hover td {
+  background: #f7faf9;
+}
+/* gaveta e janelas */
+#drawer {
+  box-shadow: -24px 0 60px -30px rgba(8, 44, 53, 0.45) !important;
+}
+#drawer h2,
+.modal h3,
+#modal h3 {
+  font-family: "Fraunces", Georgia, serif !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em;
+  color: var(--pet);
+}
+/* rolagem fina */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c9d5d3 transparent;
+}
+.card h3 span:not(.tag),
+.card h3 small,
+.card h3 em,
+.card h3 button,
+.card h3 a,
+.hj-band b em {
+  font-family: "Manrope", system-ui, sans-serif !important;
+}
+.card h3 span.muted,
+.card h3 > small {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--txt3);
+}
+.rv-h {
+  font-family: "Fraunces", Georgia, serif !important;
+  font-weight: 500 !important;
+  font-size: 20px !important;
+  color: var(--pet) !important;
+  letter-spacing: -0.01em;
+}
+.rv-h span {
+  font-family: "Manrope", system-ui, sans-serif !important;
+}
