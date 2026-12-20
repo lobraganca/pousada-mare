@@ -1448,43 +1448,46 @@
           '"/><text x="32" y="37" text-anchor="middle">' +
           pc +
           "%</text></svg>";
+        // faixa do dia: os números que importam, numa linha só
+        var num = function (rot, v, sub, cls, tab) {
+          return (
+            '<button class="hj-n' +
+            (cls ? " " + cls : "") +
+            '"' +
+            (tab ? ' data-tab="' + tab + '"' : "") +
+            "><small>" +
+            rot +
+            "</small><b>" +
+            v +
+            "</b>" +
+            (sub ? "<span>" + sub + "</span>" : "") +
+            "</button>"
+          );
+        };
         h +=
-          '<div class="grid g4 kpis">' +
-          '<div class="card kpi k1"><div class="kh"><span class="ki">🛏</span><small>Ocupação</small><span class="kd">' +
-          pess +
-          ' pessoas na casa</span></div><div class="kb"><b>' +
-          nOc +
-          "<em>/" +
-          d.total_quartos +
-          "</em></b>" +
+          '<section class="hj-band"><div class="hj-oc">' +
           ring +
-          "</div></div>" +
-          '<div class="card kpi k2"><div class="kh"><span class="ki">☕</span><small>Café hoje</small><span class="kd">' +
-          cafeHj.adultos +
-          " adultos · " +
-          cafeHj.criancas +
-          ' crianças</span></div><div class="kb"><b>' +
-          (cafeHj.adultos + cafeHj.criancas) +
-          "</b></div></div>" +
-          '<div class="card kpi k3"><div class="kh"><span class="ki">🌅</span><small>Café amanhã</small><span class="kd">' +
-          cafeAm.adultos +
-          " adultos · " +
-          cafeAm.criancas +
-          ' crianças</span></div><div class="kb"><b>' +
-          (cafeAm.adultos + cafeAm.criancas) +
-          "</b></div></div>" +
+          "<div><small>Ocupação hoje</small><b>" +
+          nOc +
+          "<em> de " +
+          d.total_quartos +
+          " quartos</em></b><span>" +
+          pess +
+          (pess === 1 ? " pessoa" : " pessoas") +
+          " na casa</span></div></div>" +
+          num("Chegadas", d.chegadas.length, d.chegadas.length ? "hoje" : "nenhuma hoje", "", "") +
+          num("Saídas", d.saidas.length, d.saidas.length ? "hoje" : "nenhuma hoje", "", "") +
+          num("Café hoje", cafeHj.adultos + cafeHj.criancas, "amanhã: " + (cafeAm.adultos + cafeAm.criancas), "", "") +
           (din
-            ? '<div class="card kpi k4"><div class="kh"><span class="ki">💳</span><small>A receber · 7 dias</small></div><div class="kb"><b class="sm">' +
-              brl(d.a_receber) +
-              '</b><span class="kd2">' +
-              (d.leads.enviados || 0) +
-              ((d.leads.enviados || 0) === 1 ? " pedido novo do site" : " pedidos novos do site") +
-              (d.leads.abandonados ? " · " + d.leads.abandonados + " não enviaram" : "") +
-              "</span></div></div>"
-            : '<div class="card kpi k4"><div class="kh"><span class="ki">✅</span><small>Tarefas para hoje</small><span class="kd">abertas</span></div><div class="kb"><b>' +
-              d.tarefas.length +
-              "</b></div></div>") +
-          "</div>";
+            ? num(
+                "A receber · 7 dias",
+                brl(d.a_receber),
+                (d.leads.enviados || 0) + ((d.leads.enviados || 0) === 1 ? " pedido novo do site" : " pedidos novos do site"),
+                "din",
+                "leads",
+              )
+            : num("Tarefas hoje", d.tarefas.length, "abertas", "", "tarefas")) +
+          "</section>";
         var at = d.atencao || {},
           al = [];
         var pa = function (n, ic2, t1, t2, tab, cls) {
@@ -1513,11 +1516,9 @@
           pa(at.pre_sem_sinal, "💬", "pré-reserva sem sinal há +24h", "pré-reservas sem sinal há +24h", "reservas", "a");
         }
         if (pode("leads")) pa(S.nEsp || 0, "⏳", "vaga para a lista de espera", "vagas para a lista de espera", "espera", "g");
-        h +=
+        var atencaoH =
           '<div class="card atc"><h3>Precisa de atenção</h3>' +
-          (al.length
-            ? '<div class="ats">' + al.join("") + "</div>"
-            : '<p class="ok-all">🌊 Tudo em ordem por aqui. Nenhuma pendência agora.</p>') +
+          (al.length ? '<div class="ats">' + al.join("") + "</div>" : '<p class="ok-all">🌊 Tudo em ordem. Nenhuma pendência agora.</p>') +
           "</div>";
         var ini2 = function (n) {
           var p = String(n || "")
@@ -1621,34 +1622,30 @@
             "</div></div>"
           );
         };
-        h += '<div class="grid g2" style="margin-top:16px">';
-        h +=
-          '<div class="card"><h3>Chegadas <span class="tag">' +
+        var mov =
+          '<div class="card hj-mov"><div class="hj-col"><h3>Chegadas <span class="tag">' +
           d.chegadas.length +
           '</span></h3><div class="pl">' +
           (d.chegadas
             .map(function (r) {
               return pessoa(r, "ch");
             })
-            .join("") || '<div class="empty"><span class="ei">🏝</span>Nenhuma chegada hoje.</div>') +
-          "</div></div>";
-        h +=
-          '<div class="card"><h3>Saídas <span class="tag">' +
+            .join("") || '<p class="hj-vz">Nenhuma chegada hoje.</p>') +
+          '</div></div><div class="hj-col"><h3>Saídas <span class="tag">' +
           d.saidas.length +
           '</span></h3><div class="pl">' +
           (d.saidas
             .map(function (r) {
               return pessoa(r, "sa");
             })
-            .join("") || '<div class="empty"><span class="ei">🌤</span>Nenhuma saída hoje.</div>') +
-          "</div></div>";
-        h += '</div><div class="grid g2" style="margin-top:16px">';
-        h +=
-          '<div class="card"><h3>Previsão do café · 7 dias</h3>' +
+            .join("") || '<p class="hj-vz">Nenhuma saída hoje.</p>') +
+          "</div></div></div>";
+        var cafe =
+          '<div class="card"><h3>Café da manhã · 7 dias</h3>' +
           chartBarras(
             d.cafe.map(function (c) {
               return {
-                l: fdw(c.dia),
+                l: ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"][new Date(c.dia + "T12:00:00").getDay()] + " " + c.dia.slice(8, 10),
                 v: c.adultos + c.criancas,
                 t:
                   fd(c.dia, { weekday: "long", day: "2-digit", month: "2-digit" }) +
@@ -1659,75 +1656,73 @@
                   " crianças",
               };
             }),
-            170,
-            { valores: true },
+            150,
+            { valores: true, w: 420 },
           ) +
-          '<p class="tiny muted" style="margin:8px 0 0">Conta quem dormiu na pousada na noite anterior.</p></div>';
-        h +=
+          '<p class="tiny muted" style="margin:6px 0 0">Quem dormiu na pousada na noite anterior.</p></div>';
+        var taref =
           '<div class="card"><h3>Tarefas de hoje <span class="sp"></span><button class="btn sm ghost" data-tab="tarefas">Ver todas</button></h3>' +
-          (d.tarefas.map(tarefaHtml).join("") || '<div class="empty"><span class="ei">🌊</span>Tudo em dia.</div>') +
+          (d.tarefas.map(tarefaHtml).join("") || '<p class="hj-vz">Tudo em dia. 🌊</p>') +
           "</div>";
+        var suites =
+          '<div class="card hj-st"><h3>Suítes agora <span class="sp"></span><button class="btn sm ghost" data-tab="mapa">Abrir mapa</button></h3>' +
+          '<div class="hj-sg" id="hj-sg"><p class="hj-vz">Carregando…</p></div>' +
+          '<div class="hj-lg"><span><i class="oc"></i>Hospedado</span><span><i class="ch"></i>Chega hoje</span><span><i class="sa"></i>Sai hoje</span><span><i class="vg"></i>Livre</span><span><i class="bl"></i>Bloqueado</span><span><i class="dot"></i>Precisa de limpeza</span></div></div>';
         h +=
-          '</div><div class="card" style="margin-top:16px"><h3>Na casa agora <span class="tag">' +
-          d.hospedados.length +
-          " quartos</span></h3>" +
-          (d.hospedados.length
-            ? '<div class="casa">' +
-              d.hospedados
-                .map(function (x) {
-                  return (
-                    '<button class="cs" data-res="' +
-                    x.id +
-                    '"><span class="cq">' +
-                    esc(qCurto(x.quarto)) +
-                    '</span><span class="cn"><b>' +
-                    esc(String(x.nome).split(" ")[0]) +
-                    "</b><small>" +
-                    (x.adultos + x.criancas) +
-                    " pess.</small></span></button>"
-                  );
-                })
-                .join("") +
-              "</div>"
-            : '<p class="muted">Ninguém hospedado.</p>') +
-          "</div>";
+          '<div class="hj-main"><div class="hj-esq">' +
+          suites +
+          mov +
+          '</div><div class="hj-dir">' +
+          atencaoH +
+          taref +
+          cafe +
+          "</div></div>";
         V.innerHTML = h;
         ligaTarefas(VIEWS.hoje);
-        if (pode("mapa")) {
-          var H0 = d.data;
-          G("mapa", { ini: H0, fim: add(H0, 13) })
-            .then(function (r) {
-              guardaLimpeza(r.limpeza);
-              var v = [];
-              for (var i = 0; i < 14; i++) {
-                var dd = add(H0, i),
-                  c = {};
-                r.itens.forEach(function (o) {
-                  if (o.tipo === "reserva" && o.checkin <= dd && o.checkout > dd) c[o.quarto_id] = 1;
-                });
-                v.push(Object.keys(c).length);
-              }
-              var mx = Math.max(d.total_quartos, 1),
-                pts = v
-                  .map(function (x, i) {
-                    return ((i * 96) / 13).toFixed(1) + "," + (32 - (x / mx) * 30).toFixed(1);
-                  })
-                  .join(" ");
-              var k = $(".kpi.k3 .kb") || $(".kpi.k3");
-              if (k)
-                k.insertAdjacentHTML(
-                  "beforeend",
-                  '<svg class="spark" viewBox="0 0 96 34" aria-label="Ocupação dos próximos 14 dias" data-tip="Próximos 14 dias: ' +
-                    v.join(", ") +
-                    ' quartos ocupados"><polyline points="' +
-                    pts +
-                    '" fill="none" stroke="#0A97B4" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="' +
-                    (32 - (v[0] / mx) * 30).toFixed(1) +
-                    '" r="2.5" fill="#0E3941"/></svg>',
+        // suítes agora: cada quarto com quem está, quem chega/sai e se precisa de limpeza
+        G0("suites_painel", {})
+          .then(function (r) {
+            var el = $("#hj-sg");
+            if (!el) return;
+            el.innerHTML = r.quartos
+              .map(function (q) {
+                var o = q.agora,
+                  cls = q.bloq
+                    ? "bl"
+                    : o
+                      ? q.sai && q.sai.reserva_id === o.reserva_id
+                        ? "sa"
+                        : "oc"
+                      : q.chega
+                        ? "ch"
+                        : q.sai
+                          ? "sa"
+                          : "vg",
+                  quem = q.bloq ? "Bloqueado" : o ? o.hospede : q.chega ? q.chega.hospede : q.sai ? "Saiu " + q.sai.hospede : "Livre",
+                  res = (o && o.reserva_id) || (q.chega && q.chega.reserva_id) || (q.sai && q.sai.reserva_id) || "",
+                  sujo = q.limpeza !== "limpa";
+                return (
+                  '<button class="hj-q ' +
+                  cls +
+                  '"' +
+                  (res ? ' data-res="' + res + '"' : ' data-tab="mapa"') +
+                  ' title="' +
+                  esc(q.nome + " · " + q.categoria + (sujo ? " · " + (LZ[q.limpeza] || [""])[0] : "")) +
+                  '"><b>' +
+                  esc(qCurto(q.nome)) +
+                  "</b><span>" +
+                  esc(String(quem).split(" ")[0]) +
+                  "</span>" +
+                  (sujo ? '<i class="lz lz-' + q.limpeza + '"></i>' : "") +
+                  "</button>"
                 );
-            })
-            .catch(function () {});
-        }
+              })
+              .join("");
+          })
+          .catch(function () {
+            var el = $("#hj-sg");
+            if (el) el.closest(".card").remove();
+          });
       })
       .catch(function (e) {
         V.innerHTML = topo("Hoje") + '<div class="card empty">' + esc(e.message) + "</div>";
