@@ -7415,3 +7415,149 @@ body.mw-arrasta #mw .map-head {
   border-color: #0b3b45;
   color: #fff;
 }
+.st-rc {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #5a4a00;
+  background: #fff6d6;
+  border-left: 3px solid #e0a100;
+  padding: 5px 8px;
+}
+.st-dica {
+  font-size: 12.5px;
+  color: var(--txt3);
+  margin: 10px 0 4px;
+}
+.st-rec {
+  margin-top: 6px;
+}
+.st-rec small {
+  font-weight: 500;
+  color: var(--txt3);
+}
+.st-rec textarea {
+  width: 100%;
+  resize: vertical;
+}
+/* links da equipe: discretos, numa linha só */
+.eq-lk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: -4px 0 12px;
+  font-size: 13px;
+  color: var(--txt2);
+}
+.eq-kt {
+  font-weight: 700;
+  color: var(--txt3);
+  cursor: help;
+}
+.eq-k {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.eq-k b {
+  color: var(--txt);
+  font-weight: 700;
+}
+.eq-k small {
+  color: var(--txt3);
+}
+.eq-kb {
+  display: inline-flex;
+  align-items: center;
+  border: 0;
+  background: none;
+  padding: 2px 3px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0a7f98;
+  cursor: pointer;
+  text-decoration: none;
+}
+.eq-kb:hover {
+  text-decoration: underline;
+}
+.eq-k + .eq-k::before {
+  content: "";
+  width: 1px;
+  height: 14px;
+  background: var(--linha);
+  margin-right: 8px;
+}
+/* mapa das suítes compacto: tudo numa tela */
+#st-box .st-fl {
+  margin-bottom: 10px;
+  gap: 5px;
+}
+#st-box .st-f {
+  padding: 5px 10px;
+  font-size: 12.5px;
+}
+#st-box .st-grid {
+  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+  gap: 8px;
+}
+#st-box .st-t {
+  padding: 8px 10px 7px;
+  gap: 2px;
+  border-left-width: 4px;
+}
+#st-box .st-h b {
+  font-size: 14.5px;
+}
+#st-box .st-o {
+  font-size: 10.5px;
+  padding: 1px 6px;
+}
+#st-box .st-s {
+  font-size: 12.5px;
+  gap: 6px;
+}
+#st-box .st-s i {
+  width: 8px;
+  height: 8px;
+}
+#st-box .st-l {
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#st-box .st-rc,
+#st-box .st-al {
+  font-size: 11.5px;
+  line-height: 1.3;
+  padding: 3px 6px;
+}
+#st-box .st-al {
+  padding: 0;
+}
+#st-box .st-p {
+  margin-top: 2px;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 11px;
+  color: var(--txt3);
+}
+#st-box .st-p span {
+  white-space: nowrap;
+}
+#st-box + #eq {
+  margin-top: 16px;
+}
+#st-box .st-grid {
+  align-items: start;
+}
+#st-box .st-p {
+  overflow: hidden;
+}
+#st-box .st-p span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

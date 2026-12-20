@@ -224,10 +224,7 @@
     /* café da manhã do dia = quem dormiu na noite anterior */
     var its = d.itens
       .filter(function (o) {
-        return (
-          (o.checkin < dia && o.checkout >= dia && o.status !== "pre") ||
-          (o.checkin < dia && o.checkout >= dia && o.status === "pre")
-        );
+        return (o.checkin < dia && o.checkout >= dia && o.status !== "pre") || (o.checkin < dia && o.checkout >= dia && o.status === "pre");
       })
       .sort(function (a, b) {
         return a.quarto_id - b.quarto_id;
@@ -332,148 +329,405 @@
         });
       });
   }
+  /* ============ SUÍTES: tela da camareira (feita para o celular) ============ */
+  var ymdLocal = function (iso) {
+    var d = new Date(iso);
+    return isNaN(d) ? "" : new Date(d.getTime() - 3 * 3600e3).toISOString().slice(0, 10);
+  };
+  var hm = function (iso) {
+    var d = new Date(iso);
+    return isNaN(d) ? "" : d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  };
+  var numQ = function (id) {
+    var n = nomeQ(id),
+      m = n.match(/\d+/);
+    return m ? m[0] : n.slice(0, 3);
+  };
+  var pess = function (o) {
+    var n = (+o.adultos || 0) + (+o.criancas || 0);
+    return n + (n === 1 ? " pessoa" : " pessoas");
+  };
+  function avisa(t, erro) {
+    var el = document.getElementById("cm-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "cm-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = t;
+    el.className = "on" + (erro ? " err" : "");
+    clearTimeout(avisa._t);
+    avisa._t = setTimeout(function () {
+      el.className = "";
+    }, 2600);
+  }
+  function folha(html, liga) {
+    var f = document.createElement("div");
+    f.className = "cm-sheet";
+    f.innerHTML = '<div class="cm-sh"><span class="cm-grab"></span>' + html + "</div>";
+    document.body.appendChild(f);
+    requestAnimationFrame(function () {
+      f.classList.add("on");
+    });
+    var fecha = function () {
+      f.classList.remove("on");
+      setTimeout(function () {
+        f.remove();
+      }, 220);
+    };
+    f.onclick = function (ev) {
+      if (ev.target === f) fecha();
+    };
+    liga(f, fecha);
+  }
   function suites() {
     var d = S.dados,
       eq = equipes(d),
       k = Math.min(+S.pes || 0, eq.length - 1),
-      e = eq[k],
+      e = eq[k] || { nome: "", quartos: [] },
       hj = hoje(),
       L = {};
     (d.limpeza || []).forEach(function (x) {
       L[x.id] = x;
     });
-    var info = function (id) {
+    var veio = {};
+    (d.transf || []).forEach(function (t) {
+      if (t.para === e.nome && t.ini <= hj && t.fim >= hj) veio[t.quarto_id] = 1;
+    });
+    // o que precisa ser feito em cada suíte hoje
+    var lista = e.quartos.map(function (id) {
       var sai = null,
         chega = null,
-        ocup = null;
+        fica = null;
       d.itens.forEach(function (o) {
-        if (o.quarto_id !== id || (o.status === "finalizada" && o.checkout !== hj)) return;
+        if (o.quarto_id !== id) return;
         if (o.checkout === hj) sai = o;
-        if (o.checkin === hj) chega = o;
-        if (o.checkin < hj && o.checkout > hj) ocup = o;
+        else if (o.checkin === hj && o.status !== "finalizada") chega = o;
+        else if (o.checkin < hj && o.checkout > hj && o.status !== "finalizada") fica = o;
       });
-      return { sai: sai, chega: chega, ocup: ocup };
-    };
-    var lista = e.quartos
-      .map(function (id) {
-        var i = info(id),
-          l = L[id] || { limpeza: "limpa" };
-        var pr = i.sai ? 0 : i.chega ? 1 : l.limpeza !== "limpa" ? 2 : i.ocup ? 3 : 4;
-        return { id: id, i: i, l: l, pr: pr };
-      })
-      .sort(function (a, b) {
-        return a.pr - b.pr || a.id - b.id;
-      });
-    var cont = {};
-    lista.forEach(function (x) {
-      cont[x.l.limpeza] = (cont[x.l.limpeza] || 0) + 1;
+      var l = L[id] || { limpeza: "limpa" },
+        st = l.limpeza || "limpa",
+        hojeFeita = l.limpeza_em && ymdLocal(l.limpeza_em) === hj;
+      var t;
+      if (sai && chega)
+        t = {
+          tipo: "Saída e entrada",
+          ic: "⇄",
+          txt: "Limpeza completa. " + chega.hospede + " chega hoje com " + pess(chega) + (chega.camas ? " · " + chega.camas : ""),
+          pr: 0,
+        };
+      else if (chega)
+        t = {
+          tipo: "Entrada hoje",
+          ic: "↘",
+          txt: "Deixar pronta para " + chega.hospede + " · " + pess(chega) + (chega.camas ? " · " + chega.camas : ""),
+          pr: 1,
+        };
+      else if (sai) t = { tipo: "Saída", ic: "↗", txt: "Limpeza completa, com troca de roupa de cama e toalhas", pr: 2 };
+      else if (fica)
+        t = {
+          tipo: "Arrumação",
+          ic: "✦",
+          txt: fica.hospede + " continua até " + dCurto(fica.checkout) + " · arrumar e repor toalhas",
+          pr: 4,
+        };
+      else t = { tipo: "Suíte vaga", ic: "○", txt: "Sem hóspede hoje", pr: 3 };
+      var pronta = st === "limpa" && (!fica || hojeFeita || sai);
+      if (st === "limpa" && sai && !hojeFeita) pronta = false;
+      var rec = st !== "manutencao" && st !== "limpa" && l.limpeza_obs ? l.limpeza_obs : "";
+      return { id: id, rec: rec, l: l, st: st, t: t, pronta: pronta, hojeFeita: hojeFeita, chega: chega, veio: !!veio[id], fica: fica };
     });
-    var h =
-      '<div class="ctrl"><div class="chips">' +
-      eq
-        .map(function (x, i) {
-          return '<button data-p="' + i + '"' + (i === k ? ' class="on"' : "") + ">" + esc(x.nome) + "</button>";
+    var fazer = lista
+        .filter(function (x) {
+          return !x.pronta && x.st !== "manutencao";
         })
-        .join("") +
-      '</div><span class="atual">' +
-      Object.keys(SIT)
-        .filter(function (s) {
-          return cont[s];
-        })
-        .map(function (s) {
-          return cont[s] + " " + SIT[s][0].toLowerCase();
-        })
-        .join(" · ") +
-      '</span></div><div class="sts">';
+        .sort(function (a, b) {
+          return (b.st === "limpando") - (a.st === "limpando") || a.t.pr - b.t.pr || a.id - b.id;
+        }),
+      prob = lista.filter(function (x) {
+        return x.st === "manutencao";
+      }),
+      prontas = lista.filter(function (x) {
+        return x.pronta && x.st !== "manutencao";
+      });
+    var tot = lista.length,
+      ok = prontas.length,
+      pct = tot ? Math.round((ok / tot) * 100) : 0;
+    var hr = new Date().getHours(),
+      oi = hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite",
+      nome = String(e.nome || "").split(/\s+/)[0];
+
+    var h = "";
+    if (!d.pessoal && eq.length > 1)
+      h +=
+        '<div class="cm-quem">' +
+        eq
+          .map(function (x, i) {
+            return '<button data-p="' + i + '"' + (i === k ? ' class="on"' : "") + ">" + esc(x.nome) + "</button>";
+          })
+          .join("") +
+        "</div>";
     h +=
-      lista
-        .map(function (x) {
-          var i = x.i,
-            s = SIT[x.l.limpeza] || SIT.limpa,
-            tag = [];
-          if (i.sai) tag.push('<span class="tg sai">Sai hoje · ' + esc(i.sai.hospede) + "</span>");
-          if (i.chega)
-            tag.push(
-              '<span class="tg chega">Chega hoje · ' +
-                esc(i.chega.hospede) +
-                " · " +
-                (i.chega.adultos + i.chega.criancas) +
-                " pess." +
-                (i.chega.camas ? " · " + esc(i.chega.camas) : "") +
-                "</span>",
+      '<section class="cm-hero"><div class="cm-oi"><small>' +
+      esc(
+        (function (t) {
+          return t.charAt(0).toUpperCase() + t.slice(1);
+        })(dLongo(hj, { weekday: "long", day: "numeric", month: "long" })),
+      ) +
+      "</small><h1>" +
+      oi +
+      (nome ? ", " + esc(nome) : "") +
+      "</h1><p>" +
+      (!tot
+        ? "Nenhuma suíte com você hoje."
+        : fazer.length
+          ? "Você tem <b>" + fazer.length + (fazer.length === 1 ? " suíte" : " suítes") + "</b> para arrumar hoje."
+          : "Tudo pronto. Bom trabalho! ✨") +
+      '</p></div><div class="cm-anel" style="--p:' +
+      pct +
+      '"><b>' +
+      ok +
+      "<small>/" +
+      tot +
+      "</small></b><span>prontas</span></div></section>";
+
+    var fazendo = fazer[0];
+    if (fazendo) {
+      var x = fazendo,
+        em = x.st === "limpando";
+      h +=
+        '<p class="cm-sec">' +
+        (em ? "Você está limpando" : "Comece por esta") +
+        '</p><article class="cm-agora' +
+        (em ? " em" : "") +
+        (x.t.pr <= 1 ? " urg" : "") +
+        '"><div class="cm-ag-top"><div class="cm-num"><small>Suíte</small>' +
+        esc(numQ(x.id)) +
+        '</div><div class="cm-ag-info"><span class="cm-tipo">' +
+        x.t.ic +
+        " " +
+        x.t.tipo +
+        "</span>" +
+        (x.t.pr <= 1 ? '<span class="cm-urg">Prioridade · hóspede chega hoje</span>' : "") +
+        (x.veio ? '<span class="cm-veio">Passada para você hoje</span>' : "") +
+        "<p>" +
+        esc(x.t.txt) +
+        "</p>" +
+        (x.rec
+          ? '<div class="cm-rec"><b>📝 Recado' +
+            (x.l.limpeza_por && x.l.limpeza_por !== e.nome ? " de " + esc(String(x.l.limpeza_por).split(/\s+/)[0]) : "") +
+            "</b>" +
+            esc(x.rec) +
+            "</div>"
+          : "") +
+        (em && x.l.limpeza_em ? '<small class="cm-desde">Começou às ' + hm(x.l.limpeza_em) + "</small>" : "") +
+        "</div></div>" +
+        (em
+          ? '<button class="cm-go fim" data-s="limpa" data-q="' + x.id + '">✓ Terminei, está limpa</button>'
+          : '<button class="cm-go" data-s="limpando" data-q="' + x.id + '">Começar a limpeza</button>') +
+        '<button class="cm-prob" data-mn="' +
+        x.id +
+        '">Encontrou algum problema? Avise a manutenção</button></article>';
+    }
+    var resto = fazer.slice(1);
+    if (resto.length)
+      h +=
+        '<p class="cm-sec">Depois <b>' +
+        resto.length +
+        '</b></p><div class="cm-lista">' +
+        resto
+          .map(function (x) {
+            var em = x.st === "limpando";
+            return (
+              '<div class="cm-row' +
+              (x.t.pr <= 1 ? " urg" : "") +
+              (em ? " em" : "") +
+              '" data-mais="' +
+              x.id +
+              '"><div class="cm-n">' +
+              esc(numQ(x.id)) +
+              '</div><div class="cm-ri"><b>' +
+              x.t.tipo +
+              (x.t.pr === 0 ? ' <i class="cm-pt">chega hoje</i>' : "") +
+              (x.veio ? ' <i class="cm-pv">passada p/ você</i>' : "") +
+              "</b><small>" +
+              esc(x.t.txt) +
+              "</small>" +
+              (x.rec ? '<em class="cm-rr">📝 ' + esc(x.rec) + "</em>" : "") +
+              "</div>" +
+              (em
+                ? '<button class="cm-mini fim" data-s="limpa" data-q="' + x.id + '">Terminei</button>'
+                : '<button class="cm-mini" data-s="limpando" data-q="' + x.id + '">Começar</button>') +
+              "</div>"
             );
-          if (i.ocup && !i.sai)
-            tag.push(
-              '<span class="tg">Ocupada · ' + esc(i.ocup.hospede) + " até " + dCurto(i.ocup.checkout) + "</span>",
+          })
+          .join("") +
+        "</div>";
+    if (prob.length)
+      h +=
+        '<p class="cm-sec">Com problema <b>' +
+        prob.length +
+        '</b></p><div class="cm-lista">' +
+        prob
+          .map(function (x) {
+            return (
+              '<div class="cm-row mn" data-mais="' +
+              x.id +
+              '"><div class="cm-n">' +
+              esc(numQ(x.id)) +
+              '</div><div class="cm-ri"><b>Manutenção avisada</b><small>' +
+              esc(x.l.limpeza_obs || "") +
+              "</small></div></div>"
             );
-          if (!i.sai && !i.chega && !i.ocup) tag.push('<span class="tg">Vaga hoje</span>');
-          return (
-            '<div class="st" style="--c:' +
-            s[1] +
-            '"><div class="st-h"><b>' +
-            esc(nomeQ(x.id)) +
-            '</b><span class="pl">' +
-            s[0] +
-            "</span></div>" +
-            tag.join("") +
-            (x.l.limpeza_obs ? '<p class="ob">' + esc(x.l.limpeza_obs) + "</p>" : "") +
-            (x.l.limpeza_em
-              ? '<small class="qd">' +
-                esc(x.l.limpeza_por || "") +
-                " · " +
-                new Date(x.l.limpeza_em).toLocaleString("pt-BR", {
-                  day: "2-digit",
-                  month: "2-digit",
-                  hour: "2-digit",
-                  minute: "2-digit",
-                }) +
-                "</small>"
-              : "") +
-            '<div class="bt"><button data-s="limpando" data-q="' +
-            x.id +
-            '"' +
-            (x.l.limpeza === "limpando" ? ' class="on"' : "") +
-            '>Em limpeza</button><button data-s="limpa" data-q="' +
-            x.id +
-            '"' +
-            (x.l.limpeza === "limpa" ? ' class="on"' : "") +
-            '>Limpa</button><button data-s="manutencao" data-q="' +
-            x.id +
-            '"' +
-            (x.l.limpeza === "manutencao" ? ' class="on"' : "") +
-            ">Manutenção</button></div></div>"
-          );
-        })
-        .join("") + "</div>";
-    h +=
-      '<p class="dica">Toque em “Em limpeza” ao começar e em “Limpa” ao terminar. A recepção vê na hora. Em “Manutenção”, escreva o problema: vira uma tarefa urgente.</p>';
-    $("#app").innerHTML = h;
-    document.querySelectorAll(".chips button").forEach(function (b) {
+          })
+          .join("") +
+        "</div>";
+    if (prontas.length)
+      h +=
+        '<p class="cm-sec">Prontas <b>' +
+        prontas.length +
+        '</b></p><div class="cm-lista ok">' +
+        prontas
+          .map(function (x) {
+            return (
+              '<div class="cm-row ok" data-mais="' +
+              x.id +
+              '"><div class="cm-n">' +
+              esc(numQ(x.id)) +
+              '</div><div class="cm-ri"><b>' +
+              (x.chega ? "Pronta para " + esc(x.chega.hospede) : x.fica ? "Arrumada" : "Limpa") +
+              "</b><small>" +
+              (x.hojeFeita ? "Hoje às " + hm(x.l.limpeza_em) + (x.l.limpeza_por ? " · " + esc(x.l.limpeza_por) : "") : x.t.tipo) +
+              '</small></div><span class="cm-ck">✓</span></div>'
+            );
+          })
+          .join("") +
+        "</div>";
+    if (!tot) h += '<div class="msg">Quando a recepção passar suítes para você, elas aparecem aqui.</div>';
+    h += '<p class="cm-pe">A recepção vê na hora o que você marcar. Toque numa suíte para mais opções.</p>';
+    $("#app").innerHTML = '<div class="cm">' + h + "</div>";
+
+    document.querySelectorAll(".cm-quem button").forEach(function (b) {
       b.onclick = function () {
         S.pes = b.dataset.p;
         url();
         suites();
       };
     });
-    document.querySelectorAll("[data-s]").forEach(function (b) {
-      b.onclick = function () {
-        var st = b.dataset.s,
-          obs = "";
-        if (st === "manutencao") {
-          obs = prompt("O que precisa de manutenção em " + nomeQ(+b.dataset.q) + "?");
-          if (obs === null) return;
-          if (obs.trim().length < 3) {
-            alert("Escreva o problema, por favor.");
-            return;
-          }
-        }
-        b.disabled = true;
-        envStatus({ t: TK, quarto_id: +b.dataset.q, status: st, obs: obs, nome: e.nome })
-          .then(recarrega)
-          .catch(function (x) {
-            b.disabled = false;
-            alert(x.message);
+    var marca = function (id, st, obs, btn) {
+      if (btn) btn.disabled = true;
+      // ao começar, mantém o recado da recepção na suíte
+      if (st === "limpando" && !obs && L[id] && L[id].limpeza !== "manutencao") obs = L[id].limpeza_obs || "";
+      return envStatus({ t: TK, quarto_id: +id, status: st, obs: obs || "", nome: e.nome })
+        .then(function () {
+          if (navigator.vibrate) navigator.vibrate(30);
+          avisa(
+            numQ(+id) +
+              " · " +
+              (st === "limpa"
+                ? "marcada como limpa ✓"
+                : st === "limpando"
+                  ? "limpeza começou"
+                  : st === "manutencao"
+                    ? "manutenção avisada"
+                    : "voltou para limpar"),
+          );
+          return recarrega();
+        })
+        .catch(function (x) {
+          if (btn) btn.disabled = false;
+          avisa(x.message, 1);
+        });
+    };
+    document.querySelectorAll(".cm [data-s]").forEach(function (b) {
+      b.onclick = function (ev) {
+        ev.stopPropagation();
+        marca(b.dataset.q, b.dataset.s, "", b);
+      };
+    });
+    var problema = function (id) {
+      folha(
+        "<h3>Problema na suíte " +
+          esc(numQ(id)) +
+          '</h3><p class="cm-sub">A recepção recebe na hora como tarefa urgente.</p><div class="cm-tags">' +
+          ["Lâmpada queimada", "Chuveiro", "Ar-condicionado", "Vazamento", "Fechadura", "TV / controle", "Frigobar", "Cortina"]
+            .map(function (t) {
+              return "<button>" + t + "</button>";
+            })
+            .join("") +
+          '</div><textarea id="cm-ob" rows="3" maxlength="200" placeholder="Conte o que aconteceu"></textarea><button class="cm-go mn" id="cm-env">Avisar a manutenção</button><button class="cm-cancel">Cancelar</button>',
+        function (f, fecha) {
+          var ta = f.querySelector("#cm-ob");
+          f.querySelectorAll(".cm-tags button").forEach(function (b) {
+            b.onclick = function () {
+              b.classList.toggle("on");
+              var on = [].map.call(f.querySelectorAll(".cm-tags .on"), function (x) {
+                return x.textContent;
+              });
+              var livre = ta.value.split(" · ").filter(function (p) {
+                return p && !/^(Lâmpada queimada|Chuveiro|Ar-condicionado|Vazamento|Fechadura|TV \/ controle|Frigobar|Cortina)$/.test(p);
+              });
+              ta.value = on.concat(livre).join(" · ");
+            };
           });
+          f.querySelector(".cm-cancel").onclick = fecha;
+          f.querySelector("#cm-env").onclick = function () {
+            if (ta.value.trim().length < 3) {
+              ta.focus();
+              avisa("Escolha ou escreva o problema.", 1);
+              return;
+            }
+            fecha();
+            marca(id, "manutencao", ta.value.trim());
+          };
+        },
+      );
+    };
+    document.querySelectorAll(".cm [data-mn]").forEach(function (b) {
+      b.onclick = function () {
+        problema(+b.dataset.mn);
+      };
+    });
+    document.querySelectorAll(".cm [data-mais]").forEach(function (r) {
+      r.onclick = function () {
+        var id = +r.dataset.mais,
+          x = lista.filter(function (y) {
+            return y.id === id;
+          })[0];
+        if (!x) return;
+        var op = [];
+        if (x.st !== "limpando") op.push(["limpando", "Começar a limpeza", ""]);
+        if (x.st !== "limpa" || !x.pronta) op.push(["limpa", "Marcar como limpa", "fim"]);
+        if (x.st !== "suja" && (x.pronta || x.st === "manutencao" || x.st === "limpando"))
+          op.push(["suja", "Voltar para “para limpar”", "sec"]);
+        folha(
+          "<h3>Suíte " +
+            esc(numQ(id)) +
+            '</h3><p class="cm-sub">' +
+            x.t.tipo +
+            " · " +
+            esc(x.t.txt) +
+            "</p>" +
+            op
+              .map(function (o) {
+                return '<button class="cm-go ' + o[2] + '" data-op="' + o[0] + '">' + o[1] + "</button>";
+              })
+              .join("") +
+            '<button class="cm-go mn" data-op="mn">Avisar um problema</button><button class="cm-cancel">Fechar</button>',
+          function (f, fecha) {
+            f.querySelector(".cm-cancel").onclick = fecha;
+            f.querySelectorAll("[data-op]").forEach(function (b) {
+              b.onclick = function () {
+                fecha();
+                if (b.dataset.op === "mn")
+                  setTimeout(function () {
+                    problema(id);
+                  }, 230);
+                else marca(id, b.dataset.op, "");
+              };
+            });
+          },
+        );
       };
     });
   }
@@ -532,14 +786,7 @@
                   (d === hj ? ' class="hj"' : "") +
                   ">" +
                   (t
-                    ? '<span style="background:' +
-                      t[1] +
-                      '" title="' +
-                      esc(x.obs || "") +
-                      '">' +
-                      t[0] +
-                      (x.obs ? " *" : "") +
-                      "</span>"
+                    ? '<span style="background:' + t[1] + '" title="' + esc(x.obs || "") + '">' + t[0] + (x.obs ? " *" : "") + "</span>"
                     : "") +
                   "</td>"
                 );
@@ -574,12 +821,7 @@
       b.classList.toggle("on", b.dataset.v === V);
     });
     document.body.className = "v-" + V;
-    var ini =
-        V === "limpeza"
-          ? add(S.mes + "-01", -40)
-          : V === "suites" || V === "escala"
-            ? add(hoje(), -40)
-            : add(S.dia, -40),
+    var ini = V === "limpeza" ? add(S.mes + "-01", -40) : V === "suites" || V === "escala" ? add(hoje(), -40) : add(S.dia, -40),
       fim =
         V === "limpeza"
           ? add(add(S.mes + "-01", 32).slice(0, 8) + "01", -1)
@@ -633,8 +875,14 @@
     $("#app").innerHTML = '<div class="msg">Abra pelo link enviado pela recepção.</div>';
   } else {
     recarrega();
-    setInterval(function () {
-      if (!document.hidden) recarrega();
-    }, 5 * 60e3);
+    setInterval(
+      function () {
+        if (!document.hidden && !document.querySelector(".cm-sheet")) recarrega();
+      },
+      (V === "suites" ? 1 : 5) * 60e3,
+    );
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && V === "suites" && !document.querySelector(".cm-sheet")) recarrega();
+    });
   }
 })();

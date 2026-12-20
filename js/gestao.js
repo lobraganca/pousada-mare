@@ -256,7 +256,6 @@
   };
   var TABS = [
     ["hoje", "Hoje", "*"],
-    ["suites", "Suítes", "tarefas"],
     ["mapa", "Mapa", "mapa"],
     ["reservas", "Reservas", "reservas"],
     ["leads", "Pré-reservas", "leads"],
@@ -307,14 +306,13 @@
 
   /* Menu enxuto: 5 grupos; cada grupo tem subabas no topo da tela */
   var GRUPOS = [
-    ["hoje", "Hoje", ["hoje", "suites", "tarefas", "equipe", "escala"]],
+    ["hoje", "Hoje", ["hoje", "tarefas", "equipe", "escala"]],
     ["reservas", "Reservas", ["mapa", "reservas", "leads", "espera", "contatos"]],
     ["consumo", "Bar", ["consumo"]],
     ["dinheiro", "Dinheiro", ["caixa", "relatorios", "site"]],
     ["ajustes", "Ajustes", ["ajustes", "duvidas"]],
   ];
   var SUBN = {
-    suites: "Suítes",
     escala: "Escala",
     espera: "Lista de espera",
     hoje: "Hoje",
@@ -4073,7 +4071,9 @@
             );
           })
           .join("") +
-        '</div><label class="f" id="lz-o" hidden style="margin-top:10px">O que precisa de manutenção?<input id="lz-t" maxlength="200" placeholder="Ex.: ar-condicionado pingando"></label><div class="acts"><button class="btn sec" id="lz-n">Fechar</button><button class="btn agua" id="lz-s" hidden>Salvar</button></div>',
+        '</div><label class="f" style="margin-top:10px">Recado para a camareira <small class="muted">aparece no link dela</small><textarea id="lz-t" rows="2" maxlength="200" placeholder="Ex.: trocar a capa do sofá">' +
+        esc(x.limpeza !== "limpa" ? x.limpeza_obs || "" : "") +
+        '</textarea></label><div class="acts"><button class="btn sec" id="lz-n">Fechar</button></div>',
     );
     $("#lz-n").onclick = fechaModal;
     var salva = function (k, obs) {
@@ -4092,17 +4092,14 @@
     };
     $$("[data-nlz]").forEach(function (b) {
       b.onclick = function () {
-        var k = b.dataset.nlz;
-        if (k === "manutencao") {
-          $("#lz-o").hidden = false;
-          $("#lz-s").hidden = false;
+        var k = b.dataset.nlz,
+          ob = $("#lz-t").value.trim();
+        if (k === "manutencao" && ob.length < 3) {
+          toast("Conte no recado o que precisa de manutenção.", true);
           $("#lz-t").focus();
-          $("#lz-s").onclick = function () {
-            salva(k, $("#lz-t").value.trim());
-          };
           return;
         }
-        salva(k);
+        salva(k, k === "limpa" ? "" : ob);
       };
     });
   }
@@ -8238,11 +8235,10 @@
   /* Limpeza e café: links para a equipe (sem login), sempre com as diárias do sistema */
   var CAMAS = ["Casal", "Solteiro", "Casal + solteiro", "Casal + 2 solteiros", "2 solteiros", "3 solteiros", "Casal + berço"];
   /* =================== SUÍTES (governança ao vivo) =================== */
-  VIEWS.suites = function () {
+  // mapa das suítes (fica na tela Limpeza e café); box = onde desenhar
+  function mapaSuites(box) {
     S._stF = S._stF || "todas";
-    V.innerHTML =
-      topo("Suítes", '<span class="st-at" id="st-at"></span>') +
-      '<div class="st-fl" id="st-fl"></div><div id="st-g"><div class="card empty">Carregando…</div></div>';
+    box.innerHTML = '<div class="st-fl" id="st-fl"></div><div id="st-g"><div class="card empty">Carregando…</div></div>';
     var hhmm = function (iso) {
       if (!iso) return "";
       var d = new Date(iso);
@@ -8264,7 +8260,7 @@
       ["vaga", "Vagas"],
     ];
     function pinta(r) {
-      if (S.tab !== "suites" || !$("#st-g")) return;
+      if (!document.body.contains(box)) return;
       var qs = r.quartos,
         conta = function (k) {
           return qs.filter(function (q) {
@@ -8309,7 +8305,7 @@
           lin1 = "<b>" + esc(oc.hospede) + "</b> · " + (oc.adultos + oc.criancas) + " pess. · até " + fd(oc.checkout);
         } else {
           tag = '<span class="st-o vg">Vaga</span>';
-          lin1 = q.sai ? "Saiu hoje · " + esc(q.sai.hospede) : "Livre hoje";
+          lin1 = q.sai ? "Saiu hoje · " + esc(q.sai.hospede) : q.chega ? "" : "Livre hoje";
         }
         var lin2 = "";
         if (q.chega)
@@ -8323,20 +8319,23 @@
           (alerta ? " alerta" : "") +
           '" data-sq="' +
           q.id +
+          '" title="' +
+          esc(q.categoria) +
           '"><div class="st-h"><b>' +
           esc(q.nome) +
           "</b>" +
           tag +
           '</div><div class="st-s"><i></i>' +
           (LZ[q.limpeza] || LZ.limpa)[0] +
-          (q.limpeza_obs ? " <small>· " + esc(q.limpeza_obs) + "</small>" : "") +
-          '</div><div class="st-l">' +
-          lin1 +
           "</div>" +
+          (q.limpeza_obs ? '<div class="st-rc">📝 ' + esc(q.limpeza_obs) + "</div>" : "") +
+          (lin1 ? '<div class="st-l">' + lin1 + "</div>" : "") +
           (lin2 ? '<div class="st-l">' + lin2 + "</div>" : "") +
-          (alerta ? '<div class="st-al">⚠ Hóspede chega hoje e a suíte não está limpa</div>' : "") +
+          (alerta ? '<div class="st-al">⚠ Chega hoje e ainda não está limpa</div>' : "") +
           '<div class="st-p">' +
-          (q.responsavel ? "🧹 " + esc(q.responsavel) : '<span class="muted">Sem responsável</span>') +
+          ((q.responsavel = q.responsavel || (S._eqResp || {})[q.id] || "")
+            ? "🧹 " + esc(q.responsavel)
+            : '<span class="muted">Sem responsável</span>') +
           (q.limpeza_em ? "<span>" + (q.limpeza_por ? esc(q.limpeza_por) + " · " : "") + desde(q.limpeza_em) + "</span>" : "") +
           "</div></button>"
         );
@@ -8345,18 +8344,9 @@
         return passa(q, S._stF);
       });
       $("#st-g").innerHTML = vis.length
-        ? cats
-            .map(function (c) {
-              var dela = vis.filter(function (q) {
-                return q.categoria === c;
-              });
-              return dela.length
-                ? '<div class="st-cat"><h4>' + esc(c) + '</h4><div class="st-grid">' + dela.map(tile).join("") + "</div></div>"
-                : "";
-            })
-            .join("")
+        ? '<div class="st-grid">' + vis.map(tile).join("") + "</div>"
         : '<div class="card empty">Nenhuma suíte nesse filtro.</div>';
-      $("#st-at").textContent = "Atualiza sozinho · " + hhmm(new Date().toISOString());
+      if ($("#st-at")) $("#st-at").textContent = "Mapa atualiza sozinho · " + hhmm(new Date().toISOString());
       $$("[data-sf]").forEach(function (b) {
         b.onclick = function () {
           S._stF = b.dataset.sf;
@@ -8389,9 +8379,9 @@
             })
             .join("") +
           "</div>" +
-          '<label class="f" id="st-mo" hidden style="margin-top:10px">O que precisa de manutenção?<input id="st-mi" maxlength="200" value="' +
-          esc(q.limpeza === "manutencao" ? q.limpeza_obs || "" : "") +
-          '"></label>' +
+          '<p class="st-dica">Escreva o recado (se tiver) e toque na situação para salvar.</p><label class="f st-rec">Recado para a camareira <small>aparece no link dela · some quando a suíte fica limpa</small><textarea id="st-mi" rows="2" maxlength="200" placeholder="Ex.: hóspede derramou vinho no tapete, trocar a capa do sofá">' +
+          esc(q.limpeza !== "limpa" ? q.limpeza_obs || "" : "") +
+          "</textarea></label>" +
           '<div class="acts" style="margin-top:14px">' +
           (res && res.reserva_id ? '<button class="btn sec" id="st-rs">Abrir reserva de ' + esc(res.hospede) + "</button>" : "") +
           '<span class="sp"></span><button class="btn ghost" id="st-x">Fechar</button></div>',
@@ -8404,20 +8394,14 @@
       };
       $$("#modal [data-lzk]").forEach(function (b) {
         b.onclick = function () {
-          var k = b.dataset.lzk;
-          if (k === "manutencao") {
-            var mo = $("#st-mo");
-            if (mo.hidden) {
-              mo.hidden = false;
-              $("#st-mi").focus();
-              return;
-            }
-            if ($("#st-mi").value.trim().length < 3) {
-              toast("Conte o que precisa de manutenção.", true);
-              return;
-            }
-            salva(k, $("#st-mi").value.trim());
-          } else salva(k);
+          var k = b.dataset.lzk,
+            ob = $("#st-mi").value.trim();
+          if (k === "manutencao" && ob.length < 3) {
+            toast("Conte no recado o que precisa de manutenção.", true);
+            $("#st-mi").focus();
+            return;
+          }
+          salva(k, k === "limpa" ? "" : ob);
         };
       });
       $("#st-x").onclick = fechaModal;
@@ -8434,16 +8418,20 @@
           if ($("#st-g")) $("#st-g").innerHTML = '<div class="card empty">' + esc(e.message) + "</div>";
         });
     }
+    mapaSuites._carrega = carrega;
     carrega();
     // atualiza sozinho enquanto a tela estiver aberta (as camareiras marcam pelo link delas)
-    clearInterval(VIEWS.suites._t);
-    VIEWS.suites._t = setInterval(function () {
-      if (S.tab !== "suites") return clearInterval(VIEWS.suites._t);
+    clearInterval(mapaSuites._t);
+    mapaSuites._t = setInterval(function () {
+      if (!document.body.contains(box)) return clearInterval(mapaSuites._t);
       if (!document.hidden && !$("#modal").classList.contains("on")) carrega();
     }, 20000);
-  };
+  }
   VIEWS.equipe = function () {
-    V.innerHTML = topo("Limpeza e café") + '<div id="eq"><div class="card empty">Carregando…</div></div>';
+    V.innerHTML =
+      topo("Limpeza e café", '<span class="st-at" id="st-at"></span>') +
+      '<div class="eq-lk" id="eq-lk"></div><div id="st-box"></div><div id="eq"></div>';
+    mapaSuites($("#st-box"));
     var ini = hojeStr();
     G("equipe_info", { ini: add(ini, -1), fim: add(ini, 45) })
       .then(function (r) {
@@ -8482,6 +8470,19 @@
           return base + "&v=" + v + (p != null ? "&p=" + p : "");
         };
         var tr = r.transf || [];
+        // quem limpa cada suíte hoje (para o mapa)
+        var hjr = hojeStr(),
+          rp = {};
+        eq.forEach(function (e) {
+          e.quartos.forEach(function (id) {
+            rp[id] = e.nome;
+          });
+        });
+        tr.forEach(function (t) {
+          if (t.ini <= hjr && t.fim >= hjr) rp[t.quarto_id] = t.para;
+        });
+        S._eqResp = rp;
+        if (mapaSuites._carrega) mapaSuites._carrega();
         var tem = {};
         eq.forEach(function (e) {
           e.quartos.forEach(function (id) {
@@ -8491,43 +8492,34 @@
         var sem = qs.filter(function (q) {
           return !tem[q.id];
         });
-        var h =
-          '<div class="eq-links">' +
+        var lk = function (rot, sub, u, n) {
+          return (
+            '<span class="eq-k"><b>' +
+            esc(rot) +
+            "</b>" +
+            (sub ? "<small>" + sub + "</small>" : "") +
+            '<button class="eq-kb" title="Enviar pelo WhatsApp" data-wa="' +
+            esc(u) +
+            '" data-n="' +
+            esc(n) +
+            '">' +
+            ic("wa", 13) +
+            '</button><button class="eq-kb" title="Copiar link" data-cp="' +
+            esc(u) +
+            '">Copiar</button><a class="eq-kb" title="Abrir" target="_blank" rel="noopener" href="' +
+            esc(u) +
+            '">Abrir</a></span>'
+          );
+        };
+        $("#eq-lk").innerHTML =
+          '<span class="eq-kt" title="Cada camareira vê só as suítes dela, já com as transferências do dia. A cozinha vê quem toma café.">Links</span>' +
           eq
             .map(function (e, i) {
-              return (
-                '<div class="card eq-l"><div><small class="muted tiny">Link pessoal · só as suítes dela</small><b>' +
-                esc(e.nome) +
-                '</b><span class="tiny muted">' +
-                e.quartos
-                  .map(function (id) {
-                    return esc(nomeQuarto(id));
-                  })
-                  .join(", ") +
-                '</span></div><div class="msg-bt"><button class="btn sm agua" data-wa="' +
-                esc(link("suites", i)) +
-                '" data-n="' +
-                esc(e.nome) +
-                '">' +
-                ic("wa", 14) +
-                'Enviar</button><button class="btn sm sec" data-cp="' +
-                esc(link("suites", i)) +
-                '">Copiar link</button><a class="btn sm ghost" target="_blank" rel="noopener" href="' +
-                esc(link("suites", i)) +
-                '">Abrir</a></div></div>'
-              );
+              return lk(e.nome, e.quartos.length + " suítes", link("suites", i), e.nome);
             })
             .join("") +
-          '<div class="card eq-l"><div><small class="muted tiny">Lista do café da manhã</small><b>Cozinha</b><span class="tiny muted">hóspedes que dormiram na pousada e tomam café, com restrições</span></div><div class="msg-bt"><button class="btn sm agua" data-wa="' +
-          esc(link("cafe")) +
-          '" data-n="cozinha">' +
-          ic("wa", 14) +
-          'Enviar</button><button class="btn sm sec" data-cp="' +
-          esc(link("cafe")) +
-          '">Copiar link</button><a class="btn sm ghost" target="_blank" rel="noopener" href="' +
-          esc(link("cafe")) +
-          '">Abrir</a></div></div></div>' +
-          '<p class="tiny muted" style="margin:6px 2px 18px">Cada camareira recebe o próprio link e vê só as suítes dela, já com as transferências do dia. Tudo atualiza sozinho com as reservas. Aparece só o primeiro nome do hóspede.</p>';
+          lk("Cozinha", "café", link("cafe"), "cozinha");
+        var h = "";
         if (sem.length)
           h +=
             '<div class="card" style="border-left:4px solid var(--warn,#E0A100)"><b>Suítes sem responsável pela limpeza:</b> ' +
