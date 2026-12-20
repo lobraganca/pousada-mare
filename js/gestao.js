@@ -1553,6 +1553,31 @@
           if (r.restricoes)
             b.push('<span class="bd bd-r" title="' + esc(r.restricoes) + '">🍽 Restrição alimentar</span>');
           if (r.motivo) b.push('<span class="bd">' + esc(motivoTxt(r.motivo)) + "</span>");
+          var cu = cuidadosDe(
+            {
+              motivo: r.motivo,
+              criancas: r.criancas,
+              checkin: hojeStr(),
+              checkout: r.checkout,
+              restricoes: r.restricoes,
+            },
+            { nascimento: r.nascimento, preferencias: r.preferencias },
+            Array.apply(null, Array(r.vezes || 0)).map(function () {
+              return { status: "finalizada" };
+            }),
+          );
+          if (cu.mimos.length)
+            b.push(
+              '<span class="bd bd-p" title="' +
+                esc(
+                  cu.mimos
+                    .map(function (x) {
+                      return x[1] + ": " + x[2];
+                    })
+                    .join(" | "),
+                ) +
+                '">🎁 Preparar cuidado</span>',
+            );
           return b.join("");
         };
         var chips = function (r, tipo) {
@@ -2825,6 +2850,13 @@
             ? '<div class="tiny muted" style="margin-top:6px">Motivo: ' + esc(r.motivo_status) + "</div>"
             : "") +
           "</div>";
+        S._cuidR = {
+          id: r.id,
+          codigo: r.codigo,
+          nome: h.nome,
+          checkin: r.checkin,
+          quarto_id: (d.quartos[0] || {}).quarto_id || null,
+        };
         b += perfilCard(r, h, d.anteriores || []);
         var docs = "";
         r.link_checkin =
@@ -4225,6 +4257,105 @@
     true,
   );
   /* Perfil do hóspede: histórico, aniversário, preferências e alertas */
+  // Hóspede que volta: alergias, ocasião e sugestões de mimo para a equipe preparar
+  function cuidadosDe(r, h, ant) {
+    ant = ant || [];
+    var vezes = ant.filter(function (x) {
+        return x.status === "finalizada" || x.status === "hospedada";
+      }).length,
+      alergia =
+        r.restricoes ||
+        (r.ficha && r.ficha.restricoes) ||
+        (
+          ant.filter(function (x) {
+            return x.restricoes;
+          })[0] || {}
+        ).restricoes ||
+        "",
+      alergiaAntiga = !r.restricoes && !(r.ficha && r.ficha.restricoes) && !!alergia,
+      an = aniversario(h.nascimento, r.checkin, r.checkout),
+      m = [];
+    if (an && an.durante)
+      m.push([
+        "🎂",
+        "Aniversário de " + an.idade + " anos em " + an.dia,
+        "Bolo ou vela no café da manhã do dia e um cartão da equipe.",
+      ]);
+    if (r.motivo === "lua_de_mel") m.push(["💍", "Lua de mel", "Pétalas na cama e espumante gelado na chegada."]);
+    if (r.motivo === "casal") m.push(["❤️", "Viagem a dois", "Flores e um bilhete de boas-vindas na suíte."]);
+    if (r.motivo === "aniversario" && !(an && an.durante))
+      m.push([
+        "🎉",
+        "Viagem de aniversário",
+        "Pergunte na chegada de quem é o aniversário e prepare uma surpresa no café.",
+      ]);
+    if (r.motivo === "evento") m.push(["🥂", "Casamento ou evento", "Água e frutas na suíte no dia do evento."]);
+    if (+r.criancas > 0 || r.motivo === "familia")
+      m.push(["🧸", "Família com crianças", "Kit de boas-vindas para as crianças na suíte."]);
+    if (vezes >= 3)
+      m.push(["⭐", "Hóspede fiel (" + (vezes + 1) + "ª vez)", "Drinque de cortesia no bar na primeira noite."]);
+    else if (vezes >= 1)
+      m.push([
+        "↺",
+        "Voltou à Maré",
+        "Bilhete de “bem-vindo de volta”; se houver suíte melhor livre, ofereça o upgrade.",
+      ]);
+    if (h.preferencias) m.push(["💙", "Preferências", "Deixe pronto: " + h.preferencias]);
+    return { vezes: vezes, alergia: alergia, alergiaAntiga: alergiaAntiga, mimos: m, an: an };
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-mimo]");
+    if (!b || !S._cuid || !S._cuidR) return;
+    var x = S._cuid.mimos[+b.dataset.mimo],
+      R = S._cuidR;
+    if (!x) return;
+    b.disabled = true;
+    tenta(
+      G("tarefa_salvar", {
+        titulo: "Cuidado: " + x[1] + " · " + String(R.nome || "").split(" ")[0],
+        descricao: x[2] + " (reserva " + R.codigo + ")",
+        quarto_id: R.quarto_id,
+        prazo: R.checkin < hojeStr() ? hojeStr() : R.checkin,
+        prioridade: "normal",
+      }),
+      "Tarefa criada ✓",
+    )
+      .then(function () {
+        b.textContent = "✓ Tarefa criada";
+      })
+      .catch(function () {
+        b.disabled = false;
+      });
+  });
+  function cuidadosHtml(c, comBotao) {
+    var h = "";
+    if (c.alergia)
+      h +=
+        '<div class="cd-al">🍽 <b>Alergia / restrição:</b> ' +
+        esc(c.alergia) +
+        (c.alergiaAntiga ? " <small>(informada numa estadia anterior)</small>" : "") +
+        " — avise a cozinha.</div>";
+    if (c.mimos.length)
+      h +=
+        '<div class="cd-m"><small>Sugestão de cuidado</small>' +
+        c.mimos
+          .map(function (x, i) {
+            return (
+              '<div class="cd-i"><span class="cd-e">' +
+              x[0] +
+              "</span><div><b>" +
+              esc(x[1]) +
+              "</b><span>" +
+              esc(x[2]) +
+              "</span></div>" +
+              (comBotao ? '<button type="button" class="btn sm sec" data-mimo="' + i + '">Criar tarefa</button>' : "") +
+              "</div>"
+            );
+          })
+          .join("") +
+        "</div>";
+    return h;
+  }
   function aniversario(nasc, ini, fim) {
     if (!nasc) return null;
     nasc = String(nasc).slice(0, 10);
@@ -4311,6 +4442,9 @@
       (h.preferencias
         ? '<p class="pf-p">💙 ' + esc(h.preferencias) + "</p>"
         : '<p class="tiny muted" style="margin:8px 0 0">Anote preferências (suíte, travesseiro, bebida, datas especiais) para a próxima visita.</p>') +
+      (["pre", "confirmada", "hospedada"].indexOf(r.status) >= 0
+        ? cuidadosHtml((S._cuid = cuidadosDe(r, h, ants)), pode("tarefas_gerir"))
+        : "") +
       "</div>"
     );
   }
@@ -4400,6 +4534,13 @@
               );
             })
             .join("; ");
+          var rr = d.reserva,
+            hh = rr.hospede || {},
+            cc = cuidadosDe(rr, hh, d.anteriores || []);
+          mudaStatus._bv =
+            cc.alergia || cc.mimos.length
+              ? '<div class="cd-ck"><small>Antes de entregar a chave</small>' + cuidadosHtml(cc, false) + "</div>"
+              : "";
           mudaStatus._ok = 1;
           try {
             mudaStatus(id, st, depois);
@@ -4415,11 +4556,13 @@
         ? "⚠️ Atenção: " + mudaStatus._lz + ". Confira com a camareira antes de entregar a chave."
         : "";
     mudaStatus._lz = "";
+    var bv = st === "hospedada" ? mudaStatus._bv || "" : "";
+    mudaStatus._bv = "";
     var t = {
       confirmada: ["Confirmar reserva?", "A reserva passa para confirmada.", "Confirmar"],
       hospedada: [
         lzA ? "Suíte ainda não está limpa" : "Fazer check-in?",
-        lzA || "O hóspede passa a constar como hospedado.",
+        (lzA || "O hóspede passa a constar como hospedado.") + bv,
         lzA ? "Fazer check-in mesmo assim" : "Check-in",
       ],
       finalizada: [

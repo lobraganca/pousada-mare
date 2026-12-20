@@ -665,7 +665,7 @@ const ACOES = {
           [id],
         ),
         q(
-          `select r2.id, r2.codigo, r2.checkin, r2.checkout, r2.status, r2.valor_hospedagem, (select string_agg(distinct c.nome, ', ') from ocupacoes o join quartos qt on qt.id = o.quarto_id join categorias c on c.id = qt.categoria_id where o.reserva_id = r2.id) cats from reservas r2 where r2.hospede_id = $1 and r2.id <> $2 order by r2.checkin desc limit 10`,
+          `select r2.id, r2.codigo, r2.checkin, r2.checkout, r2.status, r2.valor_hospedagem, to_jsonb(r2)->>'motivo' motivo, coalesce(nullif(to_jsonb(r2)->>'restricoes', ''), r2.ficha->>'restricoes') restricoes, (select string_agg(distinct c.nome, ', ') from ocupacoes o join quartos qt on qt.id = o.quarto_id join categorias c on c.id = qt.categoria_id where o.reserva_id = r2.id) cats from reservas r2 where r2.hospede_id = $1 and r2.id <> $2 order by r2.checkin desc limit 10`,
           [r.hospede_id, id],
         ),
       ]);
