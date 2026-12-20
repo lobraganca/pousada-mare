@@ -51,13 +51,7 @@
   };
   function ph(p, alt, extra) {
     return (
-      '<div class="ph' +
-      (extra ? " " + extra : "") +
-      '"><img loading="lazy" alt="' +
-      esc(alt || "") +
-      '" src="' +
-      esc(foto(p)) +
-      '"></div>'
+      '<div class="ph' + (extra ? " " + extra : "") + '"><img loading="lazy" alt="' + esc(alt || "") + '" src="' + esc(foto(p)) + '"></div>'
     );
   }
   document.addEventListener(
@@ -205,11 +199,7 @@
     if (MODO === "offline") return;
     var body = JSON.stringify(b);
     try {
-      if (
-        navigator.sendBeacon &&
-        navigator.sendBeacon("/api/public?a=contato", new Blob([body], { type: "application/json" }))
-      )
-        return;
+      if (navigator.sendBeacon && navigator.sendBeacon("/api/public?a=contato", new Blob([body], { type: "application/json" }))) return;
     } catch (e) {}
     fetch("/api/public?a=contato", {
       method: "POST",
@@ -514,8 +504,7 @@
     if (!el) return;
     var p = function (a, y) {
       var s = "M0 " + y;
-      for (var x = 0; x < 2880; x += 720)
-        s += " Q" + (x + 180) + " " + (y - a) + " " + (x + 360) + " " + y + " T" + (x + 720) + " " + y;
+      for (var x = 0; x < 2880; x += 720) s += " Q" + (x + 180) + " " + (y - a) + " " + (x + 360) + " " + y + " T" + (x + 720) + " " + y;
       return s + " V100 H0Z";
     };
     el.className = "onda";
@@ -686,6 +675,7 @@
       v: 650,
       base: 2,
       f: ["pn-quarto", "pn-varanda", "pn-bicama", "pn-pia"],
+      slug: "panoramica",
     },
     {
       n: "Suíte Vista Piscina",
@@ -694,6 +684,7 @@
       v: 620,
       base: 2,
       f: ["vp-quarto", "vp-vista", "vp-banheiro"],
+      slug: "vista-piscina",
     },
     {
       n: "Suíte Tripla",
@@ -702,6 +693,7 @@
       v: 800,
       base: 3,
       f: ["g-suite-tripla"],
+      slug: "tripla",
     },
     {
       n: "Suíte Econômica",
@@ -720,7 +712,6 @@
       v: 980,
       base: 0,
       f: ["g-conjugada-1", "g-conjugada-2", "cj-pia", "cj-banheiro"],
-      slug: "quadrupla-conjugada",
     },
   ];
   function renderSuites() {
@@ -788,13 +779,7 @@
           })
           .join("") +
         '</ul><div class="sv-pe"><div class="preco"><small>' +
-        mT(
-          g.base === 0
-            ? "Tarifa da suíte inteira a partir de"
-            : dois
-              ? "Tarifa para 2 pessoas a partir de"
-              : "diária a partir de",
-        ) +
+        mT(g.base === 0 ? "Tarifa da suíte inteira a partir de" : dois ? "Tarifa para 2 pessoas a partir de" : "diária a partir de") +
         "</small><b>" +
         brl(g.v) +
         "</b>" +
@@ -959,15 +944,7 @@
       [NV("cafe-salao"), "Café e chá da tarde", "Buffet à beira-mar e chá cortesia da casa."],
     ]
       .map(function (x) {
-        return (
-          '<article class="cartao-e">' +
-          ph(x[0], x[1]) +
-          '<div class="t"><h3>' +
-          x[1] +
-          "</h3><p>" +
-          x[2] +
-          "</p></div></article>"
-        );
+        return '<article class="cartao-e">' + ph(x[0], x[1]) + '<div class="t"><h3>' + x[1] + "</h3><p>" + x[2] + "</p></div></article>";
       })
       .join("");
     desliza("t-exp");
@@ -1101,8 +1078,7 @@
   new MutationObserver(function () {
     if (!$("#lb").classList.contains("on")) {
       $("#t-gal").classList.remove("parada");
-      if (!$("#reserva").classList.contains("on") && !$("#mesa").classList.contains("on"))
-        document.body.style.overflow = "";
+      if (!$("#reserva").classList.contains("on") && !$("#mesa").classList.contains("on")) document.body.style.overflow = "";
     }
   }).observe($("#lb"), { attributes: true, attributeFilter: ["class"] });
   document.addEventListener("keydown", function (e) {
@@ -1353,11 +1329,7 @@
         vistos[ev] = 1;
         var body = JSON.stringify({ e: ev, v: vid, r: ref, tz: tz });
         try {
-          if (
-            navigator.sendBeacon &&
-            navigator.sendBeacon("/api/public?a=hit", new Blob([body], { type: "text/plain" }))
-          )
-            return;
+          if (navigator.sendBeacon && navigator.sendBeacon("/api/public?a=hit", new Blob([body], { type: "text/plain" }))) return;
         } catch (e) {}
         try {
           fetch("/api/public?a=hit", { method: "POST", body: body, keepalive: true });
@@ -1416,9 +1388,7 @@
   /* as reservas do restaurante são sempre para o dia de hoje */
   function mHoje() {
     var d = new Date();
-    return (
-      d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0")
-    );
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
   function mPassou(h) {
     var m = String(h).match(/(\d+)h(\d*)/);
@@ -1490,17 +1460,10 @@
   function mDataTxt() {
     if (!MS.data) return "";
     var d = new Date(MS.data + "T12:00:00");
-    return (
-      ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"][d.getDay()] + ", " + MS.data.split("-").reverse().join("/")
-    );
+    return ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"][d.getDay()] + ", " + MS.data.split("-").reverse().join("/");
   }
   function mPes() {
-    return (
-      MS.ad +
-      " " +
-      (MS.ad > 1 ? "adultos" : "adulto") +
-      (MS.cr ? " e " + MS.cr + " " + (MS.cr > 1 ? "crianças" : "criança") : "")
-    );
+    return MS.ad + " " + (MS.ad > 1 ? "adultos" : "adulto") + (MS.cr ? " e " + MS.cr + " " + (MS.cr > 1 ? "crianças" : "criança") : "");
   }
   function mPasso(n, m, max, k, rot) {
     return (
@@ -1986,15 +1949,11 @@
             "</b><small>" +
             mT("Taxa de serviço de 5% em vez de 10%.") +
             "</small></span></label>"
-          : '<p class="calmo">' +
-            mT("O serviço de quarto tem taxa de 10% sobre o consumo e é lançado na conta da suíte.") +
-            "</p>");
+          : '<p class="calmo">' + mT("O serviço de quarto tem taxa de 10% sobre o consumo e é lançado na conta da suíte.") + "</p>");
       ok = mComoOk();
       pe.innerHTML =
         '<div class="tot"><span>' +
-        (ok
-          ? ""
-          : mT(MS.modo === "mesa" ? "Escolha a refeição e o horário." : "Diga a suíte, a refeição e o horário.")) +
+        (ok ? "" : mT(MS.modo === "mesa" ? "Escolha a refeição e o horário." : "Diga a suíte, a refeição e o horário.")) +
         '</span></div><button class="act" id="m-ok"' +
         (ok ? "" : " disabled") +
         ">" +
@@ -2080,9 +2039,7 @@
         "\n*Pessoas:* " +
         mPes() +
         "\n*Mesa:* " +
-        ({ salao: "no salão", varanda: "na varanda (deck de madeira)", praia: "na praia, de frente para o mar" }[
-          MS.local
-        ] || "no salão") +
+        ({ salao: "no salão", varanda: "na varanda (deck de madeira)", praia: "na praia, de frente para o mar" }[MS.local] || "no salão") +
         "\n*Hóspede da pousada:* " +
         (MS.hosp ? "sim" : "não");
     else
@@ -2553,11 +2510,7 @@
     }
     if (ct)
       ct.textContent = mT(
-        k0 > 0.75
-          ? "Hoje: maré viva, com piscinas naturais na baixa"
-          : k0 < 0.35
-            ? "Hoje: maré morta, mar mais calmo"
-            : "Hoje: maré média",
+        k0 > 0.75 ? "Hoje: maré viva, com piscinas naturais na baixa" : k0 < 0.35 ? "Hoje: maré morta, mar mais calmo" : "Hoje: maré média",
       );
   })();
 
@@ -2699,11 +2652,7 @@
     var PASSOS = {
       aviao: [
         ["av", "Voe para Porto Seguro ou Teixeira de Freitas", "Porto Seguro tem mais voos; Teixeira fica mais perto."],
-        [
-          "car",
-          "Alugue um carro ou peça transfer",
-          "Porto Seguro: cerca de 230 km (4 h). Teixeira: cerca de 110 km (2 h).",
-        ],
+        ["car", "Alugue um carro ou peça transfer", "Porto Seguro: cerca de 230 km (4 h). Teixeira: cerca de 110 km (2 h)."],
         ["cid", "Passe por Prado", "Última cidade grande: abasteça e faça compras."],
         ["ond", "Siga até a Maré", "Os últimos 30 km são de estrada de terra."],
       ],
@@ -2858,8 +2807,7 @@
       var id = h.slice(1);
       if (R) {
         if (id !== "pedir" && id !== "restaurante") a.setAttribute("href", "/" + h);
-      } else if (id === "pedir" || id === "restaurante")
-        a.setAttribute("href", "/restaurante" + (id === "pedir" ? "#pedir" : ""));
+      } else if (id === "pedir" || id === "restaurante") a.setAttribute("href", "/restaurante" + (id === "pedir" ? "#pedir" : ""));
     });
     var m = $("header .marca");
     if (m && R) m.setAttribute("href", "/");
@@ -3170,8 +3118,7 @@
         }
       }
       var fundo = " L700 230";
-      for (var x3 = 700; x3 >= corte; x3 -= 5)
-        fundo += " L" + x3 + " " + Math.min(230, praia(x3) + (x3 - corte) * 0.5).toFixed(1);
+      for (var x3 = 700; x3 >= corte; x3 -= 5) fundo += " L" + x3 + " " + Math.min(230, praia(x3) + (x3 - corte) * 0.5).toFixed(1);
       var d = "M" + corte + " " + praia(corte).toFixed(1);
       for (var x = corte + 10; x <= 700; x += 10) {
         var yy = y + (Math.sin(x / 55 + tt) * 3 + Math.sin(x / 23 - tt * 1.4) * 1.5) * Math.min(1, (x - corte) / 40);
@@ -3192,14 +3139,7 @@
       c1.setAttribute("stop-color", dia ? mix([22, 70, 92], [127, 200, 218], k) : "#0B2A33");
       c2.setAttribute("stop-color", dia ? mix([240, 190, 150], [217, 240, 238], k) : "#1D4B57");
       var hh = Math.floor(hora) + "h",
-        lab =
-          nivel > 0.5
-            ? "maré alta"
-            : nivel < -0.35
-              ? "maré baixa, piscinas naturais"
-              : nivel > 0
-                ? "maré enchendo"
-                : "maré vazando";
+        lab = nivel > 0.5 ? "maré alta" : nivel < -0.35 ? "maré baixa, piscinas naturais" : nivel > 0 ? "maré enchendo" : "maré vazando";
       if (hh + lab !== last) {
         last = hh + lab;
         hr.textContent = hh;
@@ -3230,11 +3170,7 @@
   /* pacotes: botão abre o WhatsApp da recepção com a mensagem pronta */
   (function () {
     var a = $("#zap-pac");
-    if (a)
-      a.href = zap(
-        cfg("whatsapp", "5573998456129"),
-        mT("Olá! Gostaria de saber as condições dos pacotes da Pousada Maré."),
-      );
+    if (a) a.href = zap(cfg("whatsapp", "5573998456129"), mT("Olá! Gostaria de saber as condições dos pacotes da Pousada Maré."));
   })();
 
   /* Chalé: miniaturas trocam a foto grande */
@@ -3640,8 +3576,7 @@
     $("#vm-b").innerHTML = "";
     $("#lb").classList.remove("on");
     $("#t-gal").classList.remove("parada");
-    if (!$("#reserva").classList.contains("on") && !$("#mesa").classList.contains("on"))
-      document.body.style.overflow = "";
+    if (!$("#reserva").classList.contains("on") && !$("#mesa").classList.contains("on")) document.body.style.overflow = "";
     $("#menu-tela").classList.remove("on");
   });
   var stp = function (id, v, mn, mx) {
@@ -4050,9 +3985,7 @@
               (lv > 0 ? stp("c" + c.id, n, 0, lv) : "") +
               "</div></div></div>";
           });
-        if (!simples)
-          h +=
-            '<p class="mix-l"><button type="button" class="link" id="mix-x">Voltar para a escolha simples</button></p>';
+        if (!simples) h += '<p class="mix-l"><button type="button" class="link" id="mix-x">Voltar para a escolha simples</button></p>';
         b.innerHTML = h;
         distribui();
         if (mesmo) b.scrollTop = sy;
@@ -4294,13 +4227,7 @@
         '<div class="oca"><span>Qual a ocasião? <small>(opcional)</small></span><div class="oca-l">' +
         OCASIOES.map(function (o) {
           return (
-            '<button type="button" class="oca-b' +
-            (R.motivo === o[0] ? " on" : "") +
-            '" data-oca="' +
-            o[0] +
-            '">' +
-            o[1] +
-            "</button>"
+            '<button type="button" class="oca-b' + (R.motivo === o[0] ? " on" : "") + '" data-oca="' + o[0] + '">' + o[1] + "</button>"
           );
         }).join("") +
         "</div></div>";
@@ -4308,8 +4235,7 @@
       h +=
         '<details class="cond-r"><summary><b>Condições da reserva</b></summary><span>' +
         esc(
-          cd ||
-            "Pedimos um sinal para garantir a reserva; o saldo é pago no check-in. Consulte a política de cancelamento com a recepção.",
+          cd || "Pedimos um sinal para garantir a reserva; o saldo é pago no check-in. Consulte a política de cancelamento com a recepção.",
         ) +
         "</span> <span>Check-in a partir das " +
         esc(cfg("checkin_hora", "14h")) +
@@ -4389,10 +4315,7 @@
     if (passo === 4) {
       b.innerHTML =
         '<div class="pronto"><svg width="120" height="40" viewBox="0 0 120 40" fill="none" stroke="#0A97B4" stroke-width="1.5" stroke-linecap="round"><path d="M2 20 Q17 6 32 20 T62 20 T92 20 T118 20"/></svg><h4>Até breve.</h4><p style="color:var(--muted);max-width:38ch;margin:0 auto">Seu pedido foi para o WhatsApp da recepção, que envia o valor da sua estadia e confirma a disponibilidade. Se o WhatsApp não abriu, <a href="' +
-        zap(
-          cfg("whatsapp", "5573998456129"),
-          "Olá! Pedi o valor da estadia pelo site (pedido " + R.id.slice(-6).toUpperCase() + ").",
-        ) +
+        zap(cfg("whatsapp", "5573998456129"), "Olá! Pedi o valor da estadia pelo site (pedido " + R.id.slice(-6).toUpperCase() + ").") +
         '" target="_blank" rel="noopener">toque aqui</a>.</p></div>';
       $("#r-pe").innerHTML = '<div class="tot"></div><button class="act escuro" id="r-fim">Fechar</button>';
       $("#r-fim").onclick = function () {
@@ -4496,10 +4419,7 @@
       $$("[data-reservar]").forEach(function (b) {
         b.removeAttribute("data-reservar");
         b.addEventListener("click", function () {
-          location.href = zap(
-            cfg("whatsapp", "5573998456129"),
-            "Olá! Gostaria de consultar valores e datas na Pousada Maré.",
-          );
+          location.href = zap(cfg("whatsapp", "5573998456129"), "Olá! Gostaria de consultar valores e datas na Pousada Maré.");
         });
       });
     }
@@ -4513,8 +4433,7 @@
   if (ab && !ab.querySelector(".mar-css")) {
     var p = function (a, y) {
       var s = "M0 " + y;
-      for (var x = 0; x < 2880; x += 720)
-        s += " Q" + (x + 180) + " " + (y - a) + " " + (x + 360) + " " + y + " T" + (x + 720) + " " + y;
+      for (var x = 0; x < 2880; x += 720) s += " Q" + (x + 180) + " " + (y - a) + " " + (x + 360) + " " + y + " T" + (x + 720) + " " + y;
       return s + " V100 H0Z";
     };
     ab.insertAdjacentHTML(
@@ -4632,9 +4551,7 @@
 
 (function () {
   var L = function (c) {
-    return (
-      '<img class="' + c + '" src="/img/logo-mare.svg" alt="Pousada Maré" width="663" height="259" decoding="async">'
-    );
+    return '<img class="' + c + '" src="/img/logo-mare.svg" alt="Pousada Maré" width="663" height="259" decoding="async">';
   };
   var put = function (sel, how, c) {
     var el = document.querySelector(sel);
@@ -4643,8 +4560,7 @@
   var run = function () {
     (function () {
       var t = document.querySelector(".abertura .txt");
-      if (t && !t.querySelector(".lg-hero"))
-        t.insertAdjacentHTML("afterbegin", '<div class="lg-hero-w">' + L("lg-hero") + "</div>");
+      if (t && !t.querySelector(".lg-hero")) t.insertAdjacentHTML("afterbegin", '<div class="lg-hero-w">' + L("lg-hero") + "</div>");
     })();
     put(".reserva .r-top>div", "afterbegin", "lg-res");
     put(".cd-capa .wrap", "afterbegin", "lg-cd");

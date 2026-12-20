@@ -340,7 +340,10 @@
   };
   var numQ = function (id) {
     var n = nomeQ(id),
+      c = n.match(/conjugad\w*\s*(\d+\s*\/\s*\d+)/i),
       m = n.match(/\d+/);
+    if (c) return "C " + c[1].replace(/\s/g, "");
+    if (/chal/i.test(n)) return "Chalé";
     return m ? m[0] : n.slice(0, 3);
   };
   var pess = function (o) {
@@ -501,7 +504,11 @@
         '</p><article class="cm-agora' +
         (em ? " em" : "") +
         (x.t.pr <= 1 ? " urg" : "") +
-        '"><div class="cm-ag-top"><div class="cm-num"><small>Suíte</small>' +
+        '"><div class="cm-ag-top"><div class="cm-num' +
+        (numQ(x.id).length > 2 ? " lg" : "") +
+        '"><small>' +
+        (/chal/i.test(nomeQ(x.id)) ? "" : /^(q\.|quarto)/i.test(nomeQ(x.id)) ? "Quarto" : "Suíte") +
+        "</small>" +
         esc(numQ(x.id)) +
         '</div><div class="cm-ag-info"><span class="cm-tipo">' +
         x.t.ic +
@@ -544,7 +551,9 @@
               (em ? " em" : "") +
               '" data-mais="' +
               x.id +
-              '"><div class="cm-n">' +
+              '"><div class="cm-n' +
+              (numQ(x.id).length > 2 ? " lg" : "") +
+              '">' +
               esc(numQ(x.id)) +
               '</div><div class="cm-ri"><b>' +
               x.t.tipo +
@@ -573,7 +582,9 @@
             return (
               '<div class="cm-row mn" data-mais="' +
               x.id +
-              '"><div class="cm-n">' +
+              '"><div class="cm-n' +
+              (numQ(x.id).length > 2 ? " lg" : "") +
+              '">' +
               esc(numQ(x.id)) +
               '</div><div class="cm-ri"><b>Manutenção avisada</b><small>' +
               esc(x.l.limpeza_obs || "") +
@@ -592,7 +603,9 @@
             return (
               '<div class="cm-row ok" data-mais="' +
               x.id +
-              '"><div class="cm-n">' +
+              '"><div class="cm-n' +
+              (numQ(x.id).length > 2 ? " lg" : "") +
+              '">' +
               esc(numQ(x.id)) +
               '</div><div class="cm-ri"><b>' +
               (x.chega ? "Pronta para " + esc(x.chega.hospede) : x.fica ? "Arrumada" : "Limpa") +
@@ -622,7 +635,7 @@
         .then(function () {
           if (navigator.vibrate) navigator.vibrate(30);
           avisa(
-            numQ(+id) +
+            nomeQ(+id) +
               " · " +
               (st === "limpa"
                 ? "marcada como limpa ✓"
@@ -647,8 +660,8 @@
     });
     var problema = function (id) {
       folha(
-        "<h3>Problema na suíte " +
-          esc(numQ(id)) +
+        "<h3>Problema: " +
+          esc(nomeQ(id)) +
           '</h3><p class="cm-sub">A recepção recebe na hora como tarefa urgente.</p><div class="cm-tags">' +
           ["Lâmpada queimada", "Chuveiro", "Ar-condicionado", "Vazamento", "Fechadura", "TV / controle", "Frigobar", "Cortina"]
             .map(function (t) {
@@ -701,8 +714,8 @@
         if (x.st !== "suja" && (x.pronta || x.st === "manutencao" || x.st === "limpando"))
           op.push(["suja", "Voltar para “para limpar”", "sec"]);
         folha(
-          "<h3>Suíte " +
-            esc(numQ(id)) +
+          "<h3>" +
+            esc(nomeQ(id)) +
             '</h3><p class="cm-sub">' +
             x.t.tipo +
             " · " +

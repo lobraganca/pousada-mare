@@ -1142,3 +1142,10 @@ body.v-suites .topo img {
 .cm-sh textarea {
   font-family: inherit;
 }
+.cm-num.lg {
+  font-size: 24px;
+  letter-spacing: 0;
+}
+.cm-n.lg {
+  font-size: 13px;
+}

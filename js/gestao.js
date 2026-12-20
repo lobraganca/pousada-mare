@@ -2092,20 +2092,24 @@
         "</span></div>";
     }
     h += "</div>";
-    var catAnt = null;
+    // quartos na ordem da pousada (igual ao sistema antigo), com o tipo embaixo do nome
     qs.forEach(function (q) {
-      if (q.categoria_id !== catAnt) {
-        catAnt = q.categoria_id;
-        h += '<div class="mrow catrow"><div class="rn">' + esc(catDe(q.categoria_id).nome || "") + "</div></div>";
-      }
+      var tp = String(catDe(q.categoria_id).nome || "")
+        .replace(/^Suíte /, "")
+        .replace(/ · .*$/, "")
+        .replace(/^Quarto conjugado \(anexo\)$/, "Anexo");
       h +=
         '<div class="mrow" data-q="' +
         q.id +
-        '"><div class="rn" title="até ' +
+        '"><div class="rn" title="' +
+        esc(catDe(q.categoria_id).nome || "") +
+        " · até " +
         q.capacidade +
         ' pessoas"><b>' +
         esc(q.nome) +
-        "</b>" +
+        '<small class="rn-c">' +
+        esc(tp) +
+        "</small></b>" +
         lzPill(q.id) +
         '</div><div class="cells">';
       for (var i = 0; i < n; i++) {

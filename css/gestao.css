@@ -7704,3 +7704,13 @@ body.mw-arrasta #mw .map-head {
   padding-top: 10px;
   border-top: 1px solid var(--linha);
 }
+.mrow .rn b .rn-c {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--txt3);
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

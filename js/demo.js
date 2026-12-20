@@ -6,7 +6,7 @@
    ===================================================================== */
 (function () {
   "use strict";
-  var KEY = "mare_demo_v4";
+  var KEY = "mare_demo_v5";
   var hoje = function () {
     var d = new Date(Date.now() - 3 * 3600e3);
     return d.toISOString().slice(0, 10);
@@ -31,99 +31,123 @@
 
   function seed() {
     var H = hoje();
+    var F2 = function (a) {
+      return a.map(function (u) {
+        return CDN + "fotos_acomodacao/" + u;
+      });
+    };
     var cats = [
-      {
-        id: 1,
-        slug: "dupla-vista-mar",
-        nome: "Suíte Dupla · Vista para o mar",
-        resumo: "Varanda com rede de frente para o mar",
-        descricao:
-          "Suíte com ar-condicionado split, frigobar, varanda com rede e vista privilegiada para o mar. Banheiro privativo e enxoval cuidadoso.",
-        capacidade: 2,
+      [
+        "dupla-vista-mar",
+        "Suíte Vista Mar",
+        "Varanda com rede de frente para o mar",
+        3,
+        true,
+        ["Vista para o mar", "Varanda com rede", "Ar-condicionado", "Frigobar"],
+        F2(["lg_1769085283-imagem-do-whatsapp-de-2025-08-28-a-s-12-37-48-938825a7.jpg"]),
+      ],
+      [
+        "varanda-acessivel",
+        "Suíte Varanda Reservada",
+        "Varanda reservada, até 4 pessoas",
+        4,
+        true,
+        ["Varanda reservada", "Ar-condicionado", "Frigobar", "Opção acessível"],
+        F2(["lg_1680780803-20220708-131137.jpg"]),
+      ],
+      [
+        "panoramica",
+        "Suíte Panorâmica",
+        "Varanda telada e ampla, até 4 pessoas",
+        4,
+        true,
+        ["Varanda telada", "Piso superior", "Ar-condicionado"],
+        [],
+      ],
+      [
+        "vista-piscina",
+        "Suíte Vista Piscina",
+        "Vista para a piscina, até 3 pessoas",
+        3,
+        true,
+        ["Vista para a piscina", "Ar-condicionado", "Frigobar"],
+        [],
+      ],
+      ["tripla", "Suíte Tripla", "3 camas de solteiro, vista piscina", 3, true, ["3 camas de solteiro", "Vista para a piscina"], []],
+      [
+        "economica",
+        "Suíte Econômica · Sem varanda",
+        "Sem varanda, até 4 pessoas",
+        4,
+        true,
+        ["Sem varanda", "Ar-condicionado", "Frigobar"],
+        F2(["lg_1693659411-imagem-do-whatsapp-de-2023-08-25-a-s-10-08-46.jpg"]),
+      ],
+      [
+        "quadrupla-conjugada",
+        "Quarto conjugado (anexo)",
+        "Anexo que se junta à suíte do lado",
+        2,
+        false,
+        ["Anexo", "Conjuga com a suíte"],
+        [],
+      ],
+      ["chale", "Chalé Maré", "Chalé da pousada", 4, false, [], []],
+    ].map(function (c, i) {
+      return {
+        id: i + 1,
+        slug: c[0],
+        nome: c[1],
+        resumo: c[2],
+        descricao: c[2] + ".",
+        capacidade: c[3],
         area_m2: null,
-        caracteristicas: ["Vista para o mar", "Varanda com rede", "Ar-condicionado", "Frigobar", "Aceita crianças"],
-        fotos: [
-          CDN + "fotos_acomodacao/lg_1769085283-imagem-do-whatsapp-de-2025-08-28-a-s-12-37-48-938825a7.jpg",
-          CDN + "fotos_acomodacao/lg_1549626291-sm-1542657189-quarto-casal-pousada-mare-em-cumuruxatiba4.png",
-        ],
-        no_site: true,
-        ordem: 1,
-      },
-      {
-        id: 2,
-        slug: "quadrupla-conjugada",
-        nome: "Suíte Quádrupla Conjugada",
-        resumo: "Quartos reversíveis para famílias, até 5 pessoas",
-        descricao:
-          "Quartos conjugados e reversíveis — privacidade para a família toda. Varanda com rede e vista para o mar, ar-condicionado split, frigobar e amenities.",
-        capacidade: 5,
-        area_m2: null,
-        caracteristicas: ["Quartos conjugados", "Varanda com rede", "Vista para o mar", "Frigobar", "Amenities"],
-        fotos: [
-          CDN + "fotos_acomodacao/lg_1764618315-imagem-do-whatsapp-de-2025-08-28-a-s-12-37-50-69db9ec3.jpg",
-          CDN + "fotos_acomodacao/lg_1542727784-quarto-pousada-mare-em-cumuruxatiba-vista-para-o-mar3.png",
-        ],
-        no_site: true,
-        ordem: 2,
-      },
-      {
-        id: 3,
-        slug: "varanda-acessivel",
-        nome: "Suíte de Varanda Reservada · Acessível",
-        resumo: "Piso térreo, adaptada para PcD, até 5 pessoas",
-        descricao:
-          "Planejada com acessibilidade: piso térreo, banheiro adaptado com barras de apoio, pia rebaixada, box amplo. Varanda reservada, ar-condicionado e frigobar.",
-        capacidade: 5,
-        area_m2: null,
-        caracteristicas: ["Acessível (PcD)", "Piso térreo", "Varanda reservada", "Ar-condicionado", "Frigobar"],
-        fotos: [CDN + "fotos_acomodacao/lg_1680780803-20220708-131137.jpg", CDN + "fotos_acomodacao/lg_1680781143-20220708-131307.jpg"],
-        no_site: true,
-        ordem: 3,
-      },
-      {
-        id: 4,
-        slug: "economica",
-        nome: "Suíte Econômica · Sem varanda",
-        resumo: "24 m², cama de casal + bicama, até 4 pessoas",
-        descricao: "Suíte arejada com duas janelas, cama de casal e bicama, ar-condicionado split e frigobar. Ótimo custo-benefício.",
-        capacidade: 4,
-        area_m2: 24,
-        caracteristicas: ["24 m²", "Cama casal + bicama", "Ar-condicionado", "Frigobar", "Aceita crianças"],
-        fotos: [
-          CDN + "fotos_acomodacao/lg_1693659411-imagem-do-whatsapp-de-2023-08-25-a-s-10-08-46.jpg",
-          CDN + "fotos_acomodacao/lg_1769085475-imagem-do-whatsapp-de-2025-08-28-a-s-12-14-22-8c49310f.jpg",
-        ],
-        no_site: true,
-        ordem: 4,
-      },
-    ];
+        caracteristicas: c[5],
+        fotos: c[6],
+        no_site: c[4],
+        ordem: i + 1,
+      };
+    });
     var tar = [
       [1, 2, 680],
-      [2, 2, 680],
-      [2, 3, 870],
-      [2, 4, 1060],
-      [2, 5, 1250],
-      [3, 2, 590],
-      [3, 3, 710],
-      [3, 4, 830],
-      [3, 5, 950],
-      [4, 2, 550],
-      [4, 3, 670],
-      [4, 4, 790],
+      [1, 3, 800],
+      [2, 2, 590],
+      [2, 3, 710],
+      [2, 4, 830],
+      [3, 2, 650],
+      [3, 3, 770],
+      [3, 4, 890],
+      [4, 2, 620],
+      [4, 3, 740],
+      [5, 2, 800],
+      [5, 3, 800],
+      [6, 2, 550],
+      [6, 3, 670],
+      [6, 4, 790],
     ].map(function (t) {
       return { categoria_id: t[0], pessoas: t[1], valor: t[2] };
     });
-    var quartos = [];
-    var mapa = [1, 1, 1, 1, 2, 2, 2, 2, 3, 4, 4, 4, 4];
-    mapa.forEach(function (c, i) {
-      quartos.push({
-        id: i + 1,
-        nome: "Suíte " + String(i + 1).padStart(2, "0") + (c === 3 ? " · Acessível" : ""),
-        categoria_id: c,
-        ordem: i + 1,
-        ativo: true,
-        obs: "",
-      });
+    // iguais ao sistema antigo da pousada
+    var quartos = [
+      ["Chalé Maré", 8],
+      ["Suíte 1 (c/ acessibilidade)", 2],
+      ["Q. Conjugado 1/2", 7],
+      ["Suíte 2", 1],
+      ["Suíte 3", 5],
+      ["Q. Conjugado 3/4", 7],
+      ["Suíte 4", 1],
+      ["Suíte 5", 2],
+      ["Q. Conjugado 5/6", 7],
+      ["Suíte 6", 1],
+      ["Suíte 7", 4],
+      ["Q. Conjugado 7/8", 7],
+      ["Suíte 8", 1],
+      ["Suíte 9", 3],
+      ["Suíte 10", 4],
+      ["Quarto 11 (econômico)", 6],
+      ["Quarto 12 (econômico)", 6],
+    ].map(function (x, i) {
+      return { id: i + 1, nome: x[0], categoria_id: x[1], ordem: i + 1, ativo: true, obs: "" };
     });
     var prod = [
       [
@@ -291,20 +315,20 @@
       videos: 0,
       usuarios: 3,
       produtos: prod.length,
-      quartos: 13,
+      quartos: 17,
       auditoria: 0,
     };
     var u = { id: 1, nome: "Sr. Isidro (dono)", papel: "dono" };
     var ex = [
-      ["Elis Ângela", "31991234567", "booking", "hospedada", [[5, -2, 3, 2, 2]], "", 1],
-      ["Paulo Henrique", "11987654321", "whatsapp", "hospedada", [[1, -1, 2, 2, 0]], "", 0.5],
+      ["Elis Ângela", "31991234567", "booking", "hospedada", [[14, -2, 3, 2, 2]], "", 1],
+      ["Paulo Henrique", "11987654321", "whatsapp", "hospedada", [[4, -1, 2, 2, 0]], "", 0.5],
       [
         "Família Ribeiro",
         "73999887766",
         "site",
         "confirmada",
         [
-          [6, 0, 5, 2, 2],
+          [8, 0, 5, 2, 2],
           [7, 0, 5, 3, 0],
         ],
         "Ribeiro",
@@ -312,7 +336,7 @@
       ],
       ["Marina Costa", "21988776655", "whatsapp", "confirmada", [[2, 0, 4, 2, 0]], "", 0.5],
       ["Rafael Nunes", "27998765432", "booking", "confirmada", [[10, 1, 4, 2, 1]], "", 1],
-      ["Juliana Prado", "31987651234", "site", "pre", [[3, 3, 7, 2, 0]], "", 0],
+      ["Juliana Prado", "31987651234", "site", "pre", [[5, 3, 7, 2, 0]], "", 0],
       [
         "Grupo Yoga Sul",
         "48991112233",
@@ -320,18 +344,18 @@
         "confirmada",
         [
           [11, 5, 9, 2, 0],
-          [12, 5, 9, 2, 0],
           [13, 5, 9, 2, 0],
+          [14, 5, 9, 2, 0],
         ],
         "Yoga Sul",
         0.5,
       ],
-      ["Carlos Eduardo", "61999001122", "telefone", "confirmada", [[9, -3, 1, 2, 1]], "", 0.5],
-      ["Ana Beatriz", "31977665544", "whatsapp", "finalizada", [[4, -6, -2, 2, 0]], "", 1],
-      ["Lucas Martins", "71988223344", "booking", "finalizada", [[8, -10, -5, 4, 0]], "", 1],
+      ["Carlos Eduardo", "61999001122", "telefone", "confirmada", [[15, -3, 1, 2, 1]], "", 0.5],
+      ["Ana Beatriz", "31977665544", "whatsapp", "finalizada", [[16, -6, -2, 2, 0]], "", 1],
+      ["Lucas Martins", "71988223344", "booking", "finalizada", [[17, -10, -5, 4, 0]], "", 1],
       ["Fernanda Alves", "31966554433", "site", "finalizada", [[2, -14, -9, 2, 0]], "", 1],
       ["Thiago Rocha", "11955443322", "whatsapp", "confirmada", [[8, 8, 12, 3, 1]], "", 0.5],
-      ["Bruna Lopes", "73944332211", "site", "confirmada", [[1, 10, 14, 2, 0]], "", 0.5],
+      ["Bruna Lopes", "73944332211", "site", "confirmada", [[4, 10, 14, 2, 0]], "", 0.5],
     ];
     ex.forEach(function (e) {
       var r = A.reserva_salvar.call(
@@ -367,7 +391,7 @@
     db.lancamentos.push({
       id: ++db.seq.lancamentos,
       reserva_id: 1,
-      quarto_id: 5,
+      quarto_id: 4,
       produto_id: 14,
       tipo: "bar",
       descricao: "Caipirinha",
@@ -381,7 +405,7 @@
     db.lancamentos.push({
       id: ++db.seq.lancamentos,
       reserva_id: 1,
-      quarto_id: 5,
+      quarto_id: 4,
       produto_id: 1,
       tipo: "restaurante",
       descricao: "Paella de frutos do mar",
@@ -392,7 +416,7 @@
       criado_em: new Date().toISOString(),
       por: "Jaci",
     });
-    A.bloqueio_criar.call(db, { quarto_id: 3, checkin: add(H, 0), checkout: add(H, 2), motivo: "Manutenção do ar-condicionado" }, u, db);
+    A.bloqueio_criar.call(db, { quarto_id: 6, checkin: add(H, 0), checkout: add(H, 2), motivo: "Manutenção do ar-condicionado" }, u, db);
     db.leads.push({
       id: "demoLead01",
       nome: "Patrícia Gomes",
@@ -432,8 +456,8 @@
       atualizado_em: new Date(Date.now() - 3 * 3600e3).toISOString(),
     });
     [
-      ["Arrumar Suíte 04 (saída)", 4, 3, "alta"],
-      ["Repor amenities da Suíte 06", 6, 3, "normal"],
+      ["Arrumar Suíte 2 (saída)", 4, 3, "alta"],
+      ["Repor amenities da Suíte 5", 8, 3, "normal"],
       ["Conferir cloro da piscina", null, 3, "normal"],
       ["Lavar redes das varandas", null, null, "baixa"],
     ].forEach(function (t) {

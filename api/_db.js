@@ -1,3 +1,4 @@
+import { QUARTOS_V2 } from "./_quartos.js";
 import crypto from "node:crypto";
 
 // Conexão com o Postgres (Neon). A Vercel cria a variável DATABASE_URL
@@ -8,8 +9,7 @@ async function sql() {
   const url = String(process.env.DATABASE_URL || process.env.POSTGRES_URL || "")
     .trim()
     .replace(/^["']|["']$/g, "");
-  if (!url)
-    throw Object.assign(new Error("Banco de dados não configurado (falta DATABASE_URL na Vercel)."), { status: 503 });
+  if (!url) throw Object.assign(new Error("Banco de dados não configurado (falta DATABASE_URL na Vercel)."), { status: 503 });
   const { neon, types } = await import("@neondatabase/serverless");
   // Colunas "date" voltam como texto AAAA-MM-DD (sem virar data com hora e fuso, que quebrava as telas)
   // Valores em dinheiro (numeric) e contagens (bigint) voltam como número, não como texto
@@ -19,8 +19,7 @@ async function sql() {
     return Number.isFinite(n) ? n : v;
   };
   TIPOS = {
-    getTypeParser: (oid, fmt) =>
-      oid === 1082 ? (v) => v : oid === 1700 || oid === 20 ? numero : types.getTypeParser(oid, fmt),
+    getTypeParser: (oid, fmt) => (oid === 1082 ? (v) => v : oid === 1700 || oid === 20 ? numero : types.getTypeParser(oid, fmt)),
   };
   _sql = neon(url);
   return _sql;
@@ -157,19 +156,19 @@ export function garanteColunas() {
         ).map((x) => x.t),
       );
       for (const [nome, sqls] of Object.entries(TABELAS))
-        if (!tabs.has(nome))
-          for (const s of sqls) await q(s).catch((e) => console.error("tabela " + nome + ":", e.message));
+        if (!tabs.has(nome)) for (const s of sqls) await q(s).catch((e) => console.error("tabela " + nome + ":", e.message));
       const tem = await q(
         `select table_name || '.' || column_name c from information_schema.columns where table_schema = current_schema() and (table_name, column_name) in (${COLUNAS.map((_, i) => `($${2 * i + 1}, $${2 * i + 2})`).join(", ")})`,
         COLUNAS.flatMap((x) => [x[0], x[1]]),
       );
       const ja = new Set(tem.map((x) => x.c));
-      for (const [t, c, tipo] of COLUNAS)
-        if (!ja.has(t + "." + c)) await q(`alter table ${t} add column if not exists ${c} ${tipo}`);
+      for (const [t, c, tipo] of COLUNAS) if (!ja.has(t + "." + c)) await q(`alter table ${t} add column if not exists ${c} ${tipo}`);
       // Dados da empresa (aparecem no rodapé do site, na Política de Privacidade e no recibo). Só preenche se estiver vazio.
       await q(
         `insert into config(chave, valor) values ('empresa_cnpj', to_jsonb('32.198.303/0001-57'::text)), ('empresa_razao', to_jsonb('POUSADA MARE LTDA'::text)) on conflict (chave) do nothing`,
       ).catch(() => {});
+      // Quartos com os nomes e tipos do sistema antigo (roda uma vez só)
+      await q(QUARTOS_V2).catch((e) => console.error("quartos_v2:", e.message));
       // Trava contra reserva em duplicidade: o próprio banco recusa duas ocupações do mesmo quarto em datas que se cruzam.
       // Se por algum motivo a trava não existir (banco criado à mão), cria agora.
       const trava = await q(`select 1 from pg_constraint where conname = 'sem_overbooking'`);
@@ -195,8 +194,7 @@ function traduz(e) {
       status: 409,
       amigavel: true,
     });
-  if (e && e.code === "23505")
-    return Object.assign(new Error("Já existe um registro com esse nome."), { status: 409, amigavel: true });
+  if (e && e.code === "23505") return Object.assign(new Error("Já existe um registro com esse nome."), { status: 409, amigavel: true });
   if (e && (e.code === "23514" || e.code === "22P02" || e.code === "22007" || e.code === "22008"))
     return Object.assign(new Error("Algum dado está em formato inválido. Confira e tente de novo."), {
       status: 400,
