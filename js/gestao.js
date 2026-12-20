@@ -8574,7 +8574,6 @@
         if (q.sai) return ["sa", "Saiu hoje"];
         return ["vg", "Livre"];
       };
-      var ICO = { suja: "🧺", limpando: "🫧", limpa: "✓", manutencao: "🛠" };
       var chave = function (q, peq) {
         var c = curta(q),
           alerta = q.chega && q.limpeza !== "limpa";
@@ -8586,7 +8585,7 @@
           (q.limpeza_obs ? " · recado: " + q.limpeza_obs : "") +
           (q.limpeza_em ? " · " + (q.limpeza_por ? q.limpeza_por + " " : "") + hhmm(q.limpeza_em) : "");
         return (
-          '<button class="gk gk-' +
+          '<button class="gq gq-' +
           q.limpeza +
           (peq ? " peq" : "") +
           (alerta ? " alerta" : "") +
@@ -8594,22 +8593,19 @@
           q.id +
           '" data-tip="' +
           esc(dica) +
-          '"><span class="gk-f"></span><span class="gk-i">' +
-          ICO[q.limpeza] +
-          '</span><b class="gk-n">' +
+          '"><span class="gq-s"><i></i>' +
+          (peq ? "" : (LZ[q.limpeza] || LZ.limpa)[0]) +
+          '</span><b class="gq-n">' +
           esc(qCurto(q.nome)) +
           "</b>" +
           (peq
             ? ""
-            : '<span class="gk-s">' +
-              (LZ[q.limpeza] || LZ.limpa)[0] +
-              '</span><span class="gk-o gk-' +
-              c[0] +
+            : '<span class="gq-o' +
+              (alerta ? " urg" : "") +
               '">' +
               esc(c[1]) +
               "</span>" +
-              (q.limpeza_obs ? '<span class="gk-r">📝 recado</span>' : "") +
-              (alerta ? '<span class="gk-a">prioridade</span>' : "")) +
+              (q.limpeza_obs ? '<span class="gq-r">' + esc(q.limpeza_obs) + "</span>" : "")) +
           "</button>"
         );
       };
@@ -8650,12 +8646,12 @@
               "</span></span><div><b>" +
               (k ? esc(k) : "Sem responsável") +
               "</b><small>" +
-              (falta ? "faltam <strong>" + falta + "</strong> de " + todos.length : "tudo pronto ✨") +
+              (falta ? "faltam <strong>" + falta + "</strong> de " + todos.length : "todas prontas") +
               '</small></div><span class="gv-pc">' +
               p +
               "<em>%</em></span></header>" +
               (fazer.length
-                ? '<p class="gk-t">A fazer</p><div class="gk-g">' +
+                ? '<p class="gk-t">A fazer</p><div class="gq-g">' +
                   fazer
                     .map(function (q) {
                       return chave(q);
