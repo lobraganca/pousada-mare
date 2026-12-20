@@ -4596,7 +4596,7 @@
         ["fr-q", "2", "Quartos e datas"],
         ["fr-r", "3", "Reserva"],
         ["fr-p", "4", "Pagamento"],
-        ["fr-o", "5", "Observações"],
+        ["fr-o", "5", "Revisar e criar"],
       ]
         .map(function (x, i) {
           return (
@@ -4675,7 +4675,25 @@
         p.condicoes_pagamento != null ? p.condicoes_pagamento : typeof cfg.condicoes === "string" ? cfg.condicoes : "",
       ) +
       '</textarea></label><div class="sum" id="tot" style="margin-top:12px"></div></div>' +
-      '<div class="card fr-o"><label class="f">Observações internas<textarea name="obs" maxlength="1000" rows="2">' +
+      '<div class="card fr-o"><h3><i class="fr-n">5</i>Revisar e ' +
+      (ed ? "salvar" : "criar") +
+      '</h3><div class="fr-rev" id="fr-rev"></div>' +
+      '<label class="f fr-obs">Observações internas (só a equipe vê)<div class="fr-chips">' +
+      [
+        "Aniversário",
+        "Lua de mel",
+        "Chega depois das 19h",
+        "Precisa de berço",
+        "Cama de casal",
+        "Camas separadas",
+        "Alergia / restrição",
+        "Hóspede que voltou",
+      ]
+        .map(function (c) {
+          return '<button type="button" data-obs="' + c + '">+ ' + c + "</button>";
+        })
+        .join("") +
+      '</div><textarea name="obs" maxlength="1000" rows="4" placeholder="Pedidos especiais, combinados com o hóspede, avisos para a recepção…">' +
       esc(p.obs || "") +
       "</textarea></label></div></div></form>";
     abre(
@@ -4693,7 +4711,76 @@
         ORD = bts.map(function (b) {
           return b.dataset.frv;
         });
+      var revisa = function () {
+        var f = $("#fr"),
+          box = $("#fr-rev");
+        if (!f || !box) return;
+        var sel = function (n) {
+          var e = f.elements[n];
+          return e && e.options ? (e.options[e.selectedIndex] || {}).text || "" : (e && e.value) || "";
+        };
+        var qsv = $$("#qs .qrow", f)
+          .map(function (r) {
+            var g = function (k) {
+              var e = r.querySelector("[data-k=" + k + "]");
+              return e ? (e.options ? (e.value ? e.options[e.selectedIndex].text : "") : e.value) : "";
+            };
+            var ci = g("checkin"),
+              co = g("checkout");
+            return (
+              "<li><b>" +
+              esc(g("quarto_id") || "Quarto não escolhido") +
+              "</b><span>" +
+              (ci ? fd(ci) : "?") +
+              " → " +
+              (co ? fd(co) : "?") +
+              " · " +
+              (+g("adultos") || 0) +
+              " ad" +
+              (+g("criancas") ? " + " + g("criancas") + " cr" : "") +
+              "</span></li>"
+            );
+          })
+          .join("");
+        var nome = (f.nome.value || "").trim(),
+          falta = [];
+        if (!nome) falta.push(["fr-h", "nome do hóspede"]);
+        if (
+          !$$("#qs select[data-k=quarto_id]", f).some(function (x) {
+            return x.value;
+          })
+        )
+          falta.push(["fr-q", "quarto"]);
+        box.innerHTML =
+          '<div class="fr-rv"><small>Hóspede</small><b>' +
+          esc(nome || "—") +
+          "</b><span>" +
+          esc([f.telefone.value, f.cidade.value].filter(Boolean).join(" · ") || "sem contato") +
+          '</span><button type="button" class="lnk" data-frp="fr-h">Alterar</button></div>' +
+          '<div class="fr-rv"><small>Quartos e datas</small><ul>' +
+          qsv +
+          '</ul><button type="button" class="lnk" data-frp="fr-q">Alterar</button></div>' +
+          '<div class="fr-rv"><small>Reserva</small><b>' +
+          esc(sel("status")) +
+          "</b><span>Origem: " +
+          esc(sel("origem")) +
+          (f.grupo_nome.value ? " · Grupo " + esc(f.grupo_nome.value) : "") +
+          '</span><button type="button" class="lnk" data-frp="fr-r">Alterar</button></div>' +
+          '<div class="fr-rv fr-rv-t"><small>Total</small><div class="fr-rv-sum">' +
+          ($("#tot") ? $("#tot").innerHTML : "") +
+          '</div><button type="button" class="lnk" data-frp="fr-p">Alterar</button></div>' +
+          (falta.length
+            ? '<div class="fr-falta">Falta: ' +
+              falta
+                .map(function (x) {
+                  return '<button type="button" class="lnk" data-frp="' + x[0] + '">' + x[1] + "</button>";
+                })
+                .join(", ") +
+              "</div>"
+            : "");
+      };
       var mostra = function (k) {
+        if (k === "fr-o") revisa();
         ORD.forEach(function (x, i) {
           var sec = $("." + x, db);
           if (sec) sec.classList.toggle("fr-on", x === k);
@@ -4730,6 +4817,15 @@
       db.addEventListener("click", function (e) {
         var b = e.target.closest("[data-frp]");
         if (b) mostra(b.dataset.frp);
+        var c = e.target.closest("[data-obs]");
+        if (c) {
+          var t = $("#fr").obs,
+            v = t.value.trim();
+          if (v.indexOf(c.dataset.obs) < 0) t.value = (v ? v + "\n" : "") + c.dataset.obs + ": ";
+          c.classList.add("on");
+          t.focus();
+          t.setSelectionRange(t.value.length, t.value.length);
+        }
       });
       // ✓ no menu quando a parte já tem o essencial
       var marca = function () {
