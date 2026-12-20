@@ -7,6 +7,7 @@ import { chaveBusca } from "./public.js";
 import { validaAcompanhantes, validaFichaBalcao, pendenciasCheckin } from "./_ficha.js";
 import { fnrhConfig, enviaCheckin, enviaCheckout } from "./_fnrh.js";
 import crypto from "node:crypto";
+import { enviaConfirmacao, emailOn } from "./_email.js";
 import { garanteCardapio } from "./_cardapio.js";
 import { channexOn, listas as cxListas, enviaARI, puxaReservas } from "./_channex.js";
 
@@ -44,6 +45,7 @@ const AREA_DE = {
   bloqueio_remover: ["mapa"],
   reserva_salvar: ["reservas", "mapa"],
   reserva_status: ["reservas", "mapa"],
+  email_confirmacao: ["reservas", "mapa"],
   msg_marcar: ["reservas", "mapa"],
   ficha_conferir: ["reservas", "mapa"],
   ficha_balcao: ["reservas", "mapa"],
@@ -254,6 +256,7 @@ const ACOES = {
         usuarios,
         config: Object.fromEntries(cfg.map((r) => [r.chave, r.valor])),
         fnrh: { ativo: fnrhConfig().ativo, ambiente: fnrhConfig().ambiente },
+        email: emailOn(),
       };
     },
   ],
@@ -864,9 +867,15 @@ const ACOES = {
             { exceto: u.id },
           );
       }
+      // reserva salva como confirmada: manda a confirmação por e-mail (uma vez só)
+      if (r.r && r.r.id && p.status === "confirmada") {
+        const em = await enviaConfirmacao(r.r.id, { auto: true, uid: u.id }).catch(() => null);
+        if (em) return Object.assign({}, r.r, { email: em });
+      }
       return r.r;
     },
   ],
+  email_confirmacao: [DR, async (b, u) => enviaConfirmacao(int(b.id, 1), { uid: u.id })],
 
   // Mensagem pronta aberta no WhatsApp: guarda quando foi (aparece na reserva como "enviada")
   msg_marcar: [
@@ -996,6 +1005,10 @@ const ACOES = {
           `update quartos set limpeza = 'suja', limpeza_obs = '', limpeza_por = $2, limpeza_em = now() where id in (select quarto_id from ocupacoes where reserva_id = $1 and ativo)`,
           [int(b.id, 1), u.nome || ""],
         ).catch(() => {});
+      if (st === "confirmada") {
+        const em = await enviaConfirmacao(int(b.id, 1), { auto: true, uid: u.id }).catch(() => null);
+        if (em && r.r && typeof r.r === "object") return Object.assign({}, r.r, { email: em });
+      }
       if (st === "hospedada" || st === "finalizada") {
         const f = await fnrhSincroniza(int(b.id, 1));
         if (f && r.r && typeof r.r === "object") return Object.assign({}, r.r, { fnrh: f });

@@ -52,7 +52,7 @@ const decH = (v) => {
   }
 };
 const ROBO =
-  /bot|crawl|spider|preview|facebookexternalhit|whatsapp|headless|lighthouse|screenshot|puppeteer|playwright|phantom|selenium|python|curl|wget|node-fetch|axios|go-http|vercel|slack|telegram|discord|skype|linkedin|pinterest|embedly|google-inspectiontool/i;
+  /bot|crawl|spider|preview|facebookexternalhit|whatsapp|headless|lighthouse|screenshot|puppeteer|playwright|phantom|selenium|python|curl|wget|node-fetch|axios|go-http|vercel|slack|telegram|discord|skype|linkedin|pinterest|embedly|google-inspectiontool|bingpreview|yandex|baidu|semrush|ahrefs|mj12|petal|bytespider|gpt|claude|anthropic|perplexity|ccbot|dataforseo|uptime|monitor|pingdom|statuscake|feedfetcher|okhttp|java\/|libwww|httpclient|scrapy|externalagent|chrome-lighthouse|prerender|validator/i;
 const TZBR =
   /^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Maceio|Araguaina|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Santarem|Eirunepe|Noronha)$/;
 // De onde a pessoa chegou ao site (link de origem ou utm_source)

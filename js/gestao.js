@@ -306,10 +306,10 @@
 
   /* Menu enxuto: 5 grupos; cada grupo tem subabas no topo da tela */
   var GRUPOS = [
-    ["hoje", "Hoje", ["hoje", "tarefas", "equipe", "escala"]],
+    ["hoje", "Hoje", ["hoje", "site", "tarefas", "equipe", "escala"]],
     ["reservas", "Reservas", ["mapa", "reservas", "leads", "espera", "contatos"]],
     ["consumo", "Bar", ["consumo"]],
-    ["dinheiro", "Dinheiro", ["caixa", "relatorios", "site"]],
+    ["dinheiro", "Dinheiro", ["caixa", "relatorios"]],
     ["ajustes", "Ajustes", ["ajustes", "duvidas"]],
   ];
   var SUBN = {
@@ -322,7 +322,7 @@
     reservas: "Lista",
     leads: "Pedidos do site",
     contatos: "Contatos",
-    site: "Site",
+    site: "Visitas do site",
     consumo: "Bar",
     caixa: "Caixa",
     relatorios: "Relatórios",
@@ -2788,8 +2788,6 @@
           checkin: r.checkin,
           quarto_id: (d.quartos[0] || {}).quarto_id || null,
         };
-        b += perfilCard(r, h, d.anteriores || []);
-        var docs = "";
         r.link_checkin =
           r.checkin_token && (r.status === "pre" || r.status === "confirmada")
             ? location.origin +
@@ -2797,6 +2795,68 @@
               "?t=" +
               encodeURIComponent(r.checkin_token)
             : "";
+        // falar com o hóspede: mensagens prontas do WhatsApp e e-mail de confirmação, à vista
+        if (r.status !== "cancelada" && r.status !== "no_show") {
+          var sug = msgSugeridas(r),
+            tps = MSG_TIPOS.filter(function (t) {
+              return (t[0] !== "checkin" || r.link_checkin) && (t[0] !== "conta" || r.conta_token);
+            }).sort(function (a, c) {
+              return (sug.indexOf(c[0]) >= 0) - (sug.indexOf(a[0]) >= 0);
+            }),
+            emOk = h.email && /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(h.email),
+            emEm = (r.mensagens || {}).email_confirmacao;
+          b +=
+            '<div class="card rp-fala"><div class="rp-fh"><h3>' +
+            ic("wa", 16) +
+            " Mensagens para " +
+            esc(h.nome.split(" ")[0]) +
+            "</h3>" +
+            (h.telefone
+              ? '<a class="rp-cv" target="_blank" rel="noopener" href="' + wa(h.telefone) + '">Abrir conversa</a>'
+              : '<span class="tiny muted">sem WhatsApp na reserva</span>') +
+            '</div><div class="rp-ms">' +
+            tps
+              .map(function (t) {
+                var e = (r.mensagens || {})[t[0]],
+                  sg = sug.indexOf(t[0]) >= 0;
+                return (
+                  '<button class="rp-m' +
+                  (sg ? " sug" : "") +
+                  (e ? " ok" : "") +
+                  '" data-msg="' +
+                  t[0] +
+                  '" title="' +
+                  esc(t[2] || "") +
+                  '">' +
+                  (e ? "✓ " : "") +
+                  esc(t[1]) +
+                  (e ? "<small>" + esc(fd(e, { day: "2-digit", month: "2-digit" })) + "</small>" : "") +
+                  "</button>"
+                );
+              })
+              .join("") +
+            '<a class="rp-m" target="_blank" rel="noopener" href="' +
+            (h.telefone ? wa(h.telefone, msgReserva(r, d)) : "#") +
+            '"' +
+            (h.telefone ? "" : ' data-semzap="1"') +
+            ">Resumo da reserva</a></div>" +
+            (r.status === "confirmada" || r.status === "hospedada"
+              ? '<div class="rp-em"><span>✉ E-mail de confirmação: ' +
+                (emEm
+                  ? "<b>enviado " + esc(fdt(emEm)) + "</b>"
+                  : !emOk
+                    ? '<span class="muted">o hóspede não tem e-mail na reserva</span>'
+                    : S.boot && S.boot.email === false
+                      ? '<span class="muted">envio ainda não configurado</span>'
+                      : '<span class="muted">ainda não enviado</span>') +
+                "</span>" +
+                (emOk ? '<button class="btn sm sec" id="r-email">' + (emEm ? "Reenviar" : "Enviar agora") + "</button>" : "") +
+                "</div>"
+              : "") +
+            "</div>";
+        }
+        b += perfilCard(r, h, d.anteriores || []);
+        var docs = "";
         if (["pre", "confirmada", "hospedada", "finalizada"].indexOf(r.status) >= 0) docs += checkinCard(r);
         if (r.status !== "cancelada" && r.status !== "no_show") {
           docs +=
@@ -3200,6 +3260,26 @@
             }
             toast("Complete a ficha de hospedagem para liberar o check-in.", true);
           };
+        if ($("#r-email"))
+          $("#r-email").onclick = function () {
+            var bt = this;
+            bt.disabled = true;
+            G0("email_confirmacao", { id: id })
+              .then(function (x) {
+                toast("Confirmação enviada para " + x.para + " ✓");
+                abreReserva(id);
+              })
+              .catch(function (e) {
+                bt.disabled = false;
+                toast(e.message, true);
+              });
+          };
+        $$("[data-semzap]", $("#drawer")).forEach(function (a) {
+          a.onclick = function (e) {
+            e.preventDefault();
+            toast("Esta reserva não tem WhatsApp cadastrado.", true);
+          };
+        });
         $$("[data-msg]", $("#drawer")).forEach(function (x) {
           x.onclick = function () {
             if (!h.telefone && x.dataset.msg !== "encaminhar") {
@@ -4412,6 +4492,10 @@
     confirma(t[0], t[1], t[2]).then(function (s) {
       if (!s) return;
       tenta(G("reserva_status", { id: id, status: st }), "Feito ✓").then(function (x) {
+        if (x && x.email && x.email.enviado)
+          setTimeout(function () {
+            toast("Confirmação enviada por e-mail para " + x.email.para + " ✓");
+          }, 900);
         if (st === "finalizada")
           setTimeout(function () {
             posCheckout(id);
@@ -4751,12 +4835,6 @@
         '<div class="fr-tit"><b>' +
           (ed ? "Editar reserva" : "Nova reserva") +
           '</b><div class="fr-etapa"><span id="fr-et"></span><i><b id="fr-pg"></b></i></div></div>',
-      );
-      nav.insertAdjacentHTML(
-        "beforeend",
-        '<p class="fr-atalhos"><kbd>Tab</kbd> ou <kbd>Enter</kbd> avança · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> ' +
-          (ed ? "salva" : "cria a reserva") +
-          "</p>",
       );
       db.insertAdjacentHTML("beforeend", '<button type="button" class="fr-fecha" aria-label="Fechar">×</button>');
       $(".fr-fecha", db).onclick = function () {
@@ -5687,7 +5765,7 @@
       sp.de +
       '"></label><label class="f">Até<input type="date" id="sp-ate" value="' +
       sp.ate +
-      '"></label><div class="seg" id="sp-q"><button data-q="7">7 dias</button><button data-q="30">30 dias</button><button data-q="90">90 dias</button><button data-q="365">12 meses</button></div></div><p class="muted tiny" style="margin:10px 0 0">Conta pessoas de verdade (robôs ficam de fora) sem guardar IP. Para seu aparelho não entrar na conta, abra o site uma vez com <b>?naocontar</b> no fim do endereço.</p></div><div id="sp-o"><div class="empty">Carregando…</div></div>';
+      '"></label><div class="seg" id="sp-q"><button data-q="1">Hoje</button><button data-q="ontem">Ontem</button><button data-q="7">7 dias</button><button data-q="30">30 dias</button><button data-q="90">90 dias</button><button data-q="365">12 meses</button></div></div><p class="muted tiny" style="margin:10px 0 0">Conta pessoas de verdade (robôs ficam de fora) sem guardar IP. Para seu aparelho não entrar na conta, abra o site uma vez com <b>?naocontar</b> no fim do endereço.</p></div><div id="sp-o"><div class="empty">Carregando…</div></div>';
     var vai = function () {
       sp.de = $("#sp-de").value;
       sp.ate = $("#sp-ate").value;
@@ -5696,9 +5774,15 @@
     $("#sp-de").onchange = vai;
     $("#sp-ate").onchange = vai;
     $$("#sp-q button").forEach(function (b) {
+      var q = b.dataset.q;
+      if (q === "ontem" ? sp.de === add(H, -1) && sp.ate === add(H, -1) : sp.ate === H && sp.de === add(H, -(+q - 1)))
+        b.classList.add("on");
       b.onclick = function () {
-        sp.ate = H;
-        sp.de = add(H, -(+b.dataset.q - 1));
+        if (q === "ontem") sp.de = sp.ate = add(H, -1);
+        else {
+          sp.ate = H;
+          sp.de = add(H, -(+q - 1));
+        }
         VIEWS.site();
       };
     });

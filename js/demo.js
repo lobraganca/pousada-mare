@@ -1394,6 +1394,7 @@
     boot: function (b, u, db) {
       return {
         fnrh: { ativo: false, ambiente: "homologacao" },
+        email: true,
         usuario: Object.assign({}, u, { areas: areasDe(u) }),
         hoje: hoje(),
         quartos: db.quartos
@@ -3110,6 +3111,17 @@
       if (r && r.ficha) r.ficha_conferida_em = b.ok === false ? null : new Date().toISOString();
       return { ok: true };
     },
+    email_confirmacao: function (b, u, db) {
+      var r = byId(db.reservas, b.id);
+      if (!r) erro("Reserva não encontrada.");
+      if (["confirmada", "hospedada"].indexOf(r.status) < 0) erro("Só dá para enviar a confirmação de uma reserva confirmada.");
+      var h = byId(db.hospedes, r.hospede_id) || {};
+      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(h.email || ""))
+        erro("O hóspede não tem um e-mail válido. Coloque o e-mail na reserva e tente de novo.");
+      r.mensagens = r.mensagens || {};
+      r.mensagens.email_confirmacao = new Date().toISOString();
+      return { enviado: true, para: h.email };
+    },
     msg_marcar: function (b, u, db) {
       var r = byId(db.reservas, b.id);
       if (r) {
@@ -3462,6 +3474,7 @@
     reserva_salvar: ["reservas", "mapa"],
     reserva_status: ["reservas", "mapa"],
     msg_marcar: ["reservas", "mapa"],
+    email_confirmacao: ["reservas", "mapa"],
     ficha_conferir: ["reservas", "mapa"],
     ficha_balcao: ["reservas", "mapa"],
     fnrh_marcar: ["reservas", "mapa"],
