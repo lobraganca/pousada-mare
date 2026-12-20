@@ -1999,6 +1999,11 @@
     mw.style.maxHeight = "";
     var deit = innerWidth > innerHeight && innerHeight <= 520;
     if ((innerWidth < 901 && !deit) || matchMedia("print").matches) return;
+    // computador: o mapa fica inteiro, com linhas confortáveis, e quem rola é a página
+    if (!deit) {
+      mw.style.maxHeight = "none";
+      return;
+    }
     var nq = $$(".mrow:not(.catrow)", mw).length,
       nc = $$(".mrow.catrow", mw).length,
       hd = $(".map-head", mw);
