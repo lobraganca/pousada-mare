@@ -6884,3 +6884,119 @@ body.mw-arrasta #mw .map-head {
   border-top: 0;
   margin-top: -8px;
 }
+
+/* ===== Nova reserva: tela inteira sem faixas, tudo cabendo sem rolar ===== */
+.fr-tit,
+.fr-fecha {
+  display: none;
+}
+@media (min-width: 901px) {
+  .drawer.largo:has(.fr-nav) {
+    height: min(760px, calc(100vh - 32px)) !important;
+    width: min(1240px, calc(100vw - 40px)) !important;
+    overflow: hidden;
+  }
+  .drawer.largo:has(.fr-nav) .dh {
+    display: none !important;
+  }
+  .drawer.largo .db:has(.fr-nav) {
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+  .drawer.largo .fr-nav {
+    height: 100%;
+    padding: 22px 14px 18px !important;
+  }
+  .fr-tit {
+    display: block;
+    padding: 0 8px 18px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .fr-tit > b {
+    display: block;
+    font-size: 21px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+  }
+  .fr-tit .fr-etapa {
+    display: flex !important;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0 !important;
+    color: #a9c9c6 !important;
+    font-size: 12px !important;
+  }
+  .fr-tit .fr-etapa i {
+    width: 100% !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+  }
+  .fr-fecha {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    z-index: 3;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    background: #fff;
+    color: var(--mar);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 2px 8px -2px rgba(11, 59, 69, 0.25);
+    border-radius: 50% !important;
+  }
+  .fr-fecha:hover {
+    background: #f1f6f5;
+  }
+  /* conteúdo rola só se a tela for muito baixa; rodapé some e vira botões no canto */
+  .drawer.largo #fr {
+    height: 100%;
+    overflow-y: auto;
+    padding: 22px 26px 84px !important;
+  }
+  .drawer.largo #fr .fr-on {
+    padding: 22px 24px 22px !important;
+    margin-right: 40px;
+  }
+  .fr-desc {
+    margin: 0 0 14px !important;
+    padding-bottom: 12px !important;
+  }
+  .drawer.largo:has(.fr-nav) .df {
+    position: absolute;
+    left: 230px;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    background: linear-gradient(180deg, rgba(238, 243, 242, 0), #eef3f2 40%) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 18px 26px 18px !important;
+  }
+  .drawer.largo:has(.fr-nav) .df #fr-x {
+    display: none;
+  }
+  .drawer.largo:has(.fr-nav) .df .fr-etapa {
+    display: none !important;
+  }
+  /* campos um pouco mais baixos para caber */
+  .drawer.largo #fr input,
+  .drawer.largo #fr select {
+    min-height: 38px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+  .drawer.largo #fr label.f {
+    gap: 4px;
+  }
+  .drawer.largo #fr .fr-o textarea {
+    min-height: 90px !important;
+  }
+}

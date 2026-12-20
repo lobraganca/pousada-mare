@@ -4795,11 +4795,23 @@
         "fr-o": "Confira tudo antes de " + (ed ? "salvar." : "criar a reserva."),
       };
       // etapa atual, barra de progresso e botões Voltar / Próximo no rodapé
-      var df = $("#d-f");
+      var df = $("#d-f"),
+        nav = $(".fr-nav", db);
       df.insertAdjacentHTML(
         "afterbegin",
-        '<div class="fr-etapa"><span id="fr-et"></span><i><b id="fr-pg"></b></i></div><span class="sp"></span><button type="button" class="btn sec" id="fr-ant">‹ Voltar</button><button type="button" class="btn agua" id="fr-prx">Próximo ›</button>',
+        '<span class="sp"></span><button type="button" class="btn sec" id="fr-ant">‹ Voltar</button><button type="button" class="btn agua" id="fr-prx">Próximo ›</button>',
       );
+      // título, progresso e fechar ficam no menu escuro (sem faixa em cima)
+      nav.insertAdjacentHTML(
+        "afterbegin",
+        '<div class="fr-tit"><b>' +
+          (ed ? "Editar reserva" : "Nova reserva") +
+          '</b><div class="fr-etapa"><span id="fr-et"></span><i><b id="fr-pg"></b></i></div></div>',
+      );
+      db.insertAdjacentHTML("beforeend", '<button type="button" class="fr-fecha" aria-label="Fechar">×</button>');
+      $(".fr-fecha", db).onclick = function () {
+        $("#d-x").click();
+      };
       ORD.forEach(function (k) {
         var sec = $("." + k, db),
           h = sec && sec.querySelector("h3");
