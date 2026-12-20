@@ -76,10 +76,7 @@
         capacidade: 5,
         area_m2: null,
         caracteristicas: ["Acessível (PcD)", "Piso térreo", "Varanda reservada", "Ar-condicionado", "Frigobar"],
-        fotos: [
-          CDN + "fotos_acomodacao/lg_1680780803-20220708-131137.jpg",
-          CDN + "fotos_acomodacao/lg_1680781143-20220708-131307.jpg",
-        ],
+        fotos: [CDN + "fotos_acomodacao/lg_1680780803-20220708-131137.jpg", CDN + "fotos_acomodacao/lg_1680781143-20220708-131307.jpg"],
         no_site: true,
         ordem: 3,
       },
@@ -88,8 +85,7 @@
         slug: "economica",
         nome: "Suíte Econômica · Sem varanda",
         resumo: "24 m², cama de casal + bicama, até 4 pessoas",
-        descricao:
-          "Suíte arejada com duas janelas, cama de casal e bicama, ar-condicionado split e frigobar. Ótimo custo-benefício.",
+        descricao: "Suíte arejada com duas janelas, cama de casal e bicama, ar-condicionado split e frigobar. Ótimo custo-benefício.",
         capacidade: 4,
         area_m2: 24,
         caracteristicas: ["24 m²", "Cama casal + bicama", "Ar-condicionado", "Frigobar", "Aceita crianças"],
@@ -145,33 +141,15 @@
         100,
       ],
       ["restaurante", "Petiscos", "Filé mignon acebolado", "500 g", 130],
-      [
-        "restaurante",
-        "Petiscos",
-        "Filé mignon com fritas ou aipim",
-        "400 g + 400 g. Escolha: Com fritas | Com aipim",
-        130,
-      ],
+      ["restaurante", "Petiscos", "Filé mignon com fritas ou aipim", "400 g + 400 g. Escolha: Com fritas | Com aipim", 130],
       ["restaurante", "Petiscos", "Iscas de peixe empanadas", "400 g", 100],
       ["restaurante", "Petiscos", "Polvo ao vinagrete", "", 180],
       ["restaurante", "Petiscos", "Ceviche de peixe", "", 100],
       ["restaurante", "Petiscos", "Steak tartare", "Com salada, fritas e torradas", 120],
       ["restaurante", "Petiscos", "Camarão maluco", "Camarão médio", 160],
       ["restaurante", "Petiscos", "Porção de salgados", "", 60],
-      [
-        "restaurante",
-        "Petiscos",
-        "Combo de carnes",
-        "Filé mignon, carne de sol, aipim, fritas, vinagrete e torradas",
-        240,
-      ],
-      [
-        "restaurante",
-        "Petiscos",
-        "Combo do mar",
-        "Camarão maluco, iscas de peixe, batata ou aipim, ceviche, sunomono e torradas",
-        340,
-      ],
+      ["restaurante", "Petiscos", "Combo de carnes", "Filé mignon, carne de sol, aipim, fritas, vinagrete e torradas", 240],
+      ["restaurante", "Petiscos", "Combo do mar", "Camarão maluco, iscas de peixe, batata ou aipim, ceviche, sunomono e torradas", 340],
       [
         "restaurante",
         "Risotos",
@@ -223,13 +201,7 @@
         "Escolha: Ao sugo | Bolonhesa | Frango | Camarão pequeno",
         52,
       ],
-      [
-        "restaurante",
-        "Massas",
-        "Spaghetti de filé mignon, alfredo ou shiitake",
-        "Escolha: Filé mignon | Alfredo | Shiitake",
-        65,
-      ],
+      ["restaurante", "Massas", "Spaghetti de filé mignon, alfredo ou shiitake", "Escolha: Filé mignon | Alfredo | Shiitake", 65],
       ["restaurante", "Massas", "Spaghetti alla carbonara", "", 58],
       ["restaurante", "Caldos e acompanhamentos", "Caldo", "Escolha: Feijão | Verde | Aipim | Legumes", 40],
       ["restaurante", "Caldos e acompanhamentos", "Salada completa", "", 48],
@@ -420,12 +392,7 @@
       criado_em: new Date().toISOString(),
       por: "Jaci",
     });
-    A.bloqueio_criar.call(
-      db,
-      { quarto_id: 3, checkin: add(H, 0), checkout: add(H, 2), motivo: "Manutenção do ar-condicionado" },
-      u,
-      db,
-    );
+    A.bloqueio_criar.call(db, { quarto_id: 3, checkin: add(H, 0), checkout: add(H, 2), motivo: "Manutenção do ar-condicionado" }, u, db);
     db.leads.push({
       id: "demoLead01",
       nome: "Patrícia Gomes",
@@ -521,8 +488,7 @@
       tema: "Reserva e pagamento",
       pergunta: "Como funciona o pagamento e o cancelamento?",
       resposta: "{condicoes}",
-      palavras:
-        "pagar pagamento pix sinal entrada deposito saldo cancelar cancelamento desistir remarcar reembolso devolucao",
+      palavras: "pagar pagamento pix sinal entrada deposito saldo cancelar cancelamento desistir remarcar reembolso devolucao",
       traducoes: {
         es: {
           t: "Reserva y pago",
@@ -858,11 +824,7 @@
     q.limpeza_em = new Date().toISOString();
     if (sit === "limpa")
       db.tarefas.forEach(function (t) {
-        if (
-          t.quarto_id === q.id &&
-          t.origem === "auto_checkout" &&
-          (t.status === "aberta" || t.status === "andamento")
-        ) {
+        if (t.quarto_id === q.id && t.origem === "auto_checkout" && (t.status === "aberta" || t.status === "andamento")) {
           t.status = "feita";
           t.feita_em = new Date().toISOString();
         }
@@ -942,33 +904,15 @@
       100,
     ],
     ["restaurante", "Petiscos", "Filé mignon acebolado", "500 g", 130],
-    [
-      "restaurante",
-      "Petiscos",
-      "Filé mignon com fritas ou aipim",
-      "400 g + 400 g. Escolha: Com fritas | Com aipim",
-      130,
-    ],
+    ["restaurante", "Petiscos", "Filé mignon com fritas ou aipim", "400 g + 400 g. Escolha: Com fritas | Com aipim", 130],
     ["restaurante", "Petiscos", "Iscas de peixe empanadas", "400 g", 100],
     ["restaurante", "Petiscos", "Polvo ao vinagrete", "", 180],
     ["restaurante", "Petiscos", "Ceviche de peixe", "", 100],
     ["restaurante", "Petiscos", "Steak tartare", "Com salada, fritas e torradas", 120],
     ["restaurante", "Petiscos", "Camarão maluco", "Camarão médio", 160],
     ["restaurante", "Petiscos", "Porção de salgados", "", 60],
-    [
-      "restaurante",
-      "Petiscos",
-      "Combo de carnes",
-      "Filé mignon, carne de sol, aipim, fritas, vinagrete e torradas",
-      240,
-    ],
-    [
-      "restaurante",
-      "Petiscos",
-      "Combo do mar",
-      "Camarão maluco, iscas de peixe, batata ou aipim, ceviche, sunomono e torradas",
-      340,
-    ],
+    ["restaurante", "Petiscos", "Combo de carnes", "Filé mignon, carne de sol, aipim, fritas, vinagrete e torradas", 240],
+    ["restaurante", "Petiscos", "Combo do mar", "Camarão maluco, iscas de peixe, batata ou aipim, ceviche, sunomono e torradas", 340],
     [
       "restaurante",
       "Risotos",
@@ -1020,13 +964,7 @@
       "Escolha: Ao sugo | Bolonhesa | Frango | Camarão pequeno",
       52,
     ],
-    [
-      "restaurante",
-      "Massas",
-      "Spaghetti de filé mignon, alfredo ou shiitake",
-      "Escolha: Filé mignon | Alfredo | Shiitake",
-      65,
-    ],
+    ["restaurante", "Massas", "Spaghetti de filé mignon, alfredo ou shiitake", "Escolha: Filé mignon | Alfredo | Shiitake", 65],
     ["restaurante", "Massas", "Spaghetti alla carbonara", "", 58],
     ["restaurante", "Caldos e acompanhamentos", "Caldo", "Escolha: Feijão | Verde | Aipim | Legumes", 40],
     ["restaurante", "Caldos e acompanhamentos", "Salada completa", "", 48],
@@ -1277,8 +1215,7 @@
       .map(function (p, i) {
         var nome = String(p.nome || "").trim();
         if (!nome) return null;
-        if (p.doc && (p.doc_tipo || "cpf") === "cpf" && !cpfOk(p.doc))
-          erro("Hóspede " + (i + 1) + " (" + nome + "): o CPF não confere.");
+        if (p.doc && (p.doc_tipo || "cpf") === "cpf" && !cpfOk(p.doc)) erro("Hóspede " + (i + 1) + " (" + nome + "): o CPF não confere.");
         var vin = VINC[p.vinculo] ? p.vinculo : "";
         var o = {
           nome: nome,
@@ -1308,16 +1245,14 @@
     var a = new Date(n + "T12:00:00Z"),
       b = new Date(String(ref).slice(0, 10) + "T12:00:00Z"),
       i = b.getUTCFullYear() - a.getUTCFullYear();
-    if (b.getUTCMonth() < a.getUTCMonth() || (b.getUTCMonth() === a.getUTCMonth() && b.getUTCDate() < a.getUTCDate()))
-      i--;
+    if (b.getUTCMonth() < a.getUTCMonth() || (b.getUTCMonth() === a.getUTCMonth() && b.getUTCDate() < a.getUTCDate())) i--;
     return i;
   }
   function pendencias(r) {
     var out = [],
       t = (r.ficha && r.ficha.titular) || null,
       ref = r.checkin || hoje();
-    if (!t || !t.doc || !t.nascimento || !t.nacionalidade)
-      out.push("Ficha do titular: documento, data de nascimento e nacionalidade.");
+    if (!t || !t.doc || !t.nascimento || !t.nacionalidade) out.push("Ficha do titular: documento, data de nascimento e nacionalidade.");
     var ac = (r.acompanhantes_dados || []).filter(function (p) {
         return p && p.nome;
       }),
@@ -1342,15 +1277,9 @@
       }
       var id = idadeD(p.nascimento, ref);
       if (id < 18) {
-        if (!p.vinculo && !p.parentesco)
-          out.push(p.nome + " (" + id + " anos): informe o vínculo com quem está na reserva.");
+        if (!p.vinculo && !p.parentesco) out.push(p.nome + " (" + id + " anos): informe o vínculo com quem está na reserva.");
         else if ((p.vinculo === "parente" || p.vinculo === "sem") && !p.autorizacao)
-          out.push(
-            p.nome +
-              " (" +
-              id +
-              " anos): confira a autorização escrita dos pais, com firma reconhecida (ECA, art. 82).",
-          );
+          out.push(p.nome + " (" + id + " anos): confira a autorização escrita dos pais, com firma reconhecida (ECA, art. 82).");
       }
     });
     return out;
@@ -1384,9 +1313,7 @@
           fmt(x.checkin > i ? x.checkin : i) +
           " e " +
           fmt(x.checkout < o ? x.checkout : o) +
-          (x.tipo === "bloqueio"
-            ? " (bloqueado: " + (x.motivo || "manutenção") + ")"
-            : " (reserva " + r.codigo + " – " + h.nome + ")")
+          (x.tipo === "bloqueio" ? " (bloqueado: " + (x.motivo || "manutenção") + ")" : " (reserva " + r.codigo + " – " + h.nome + ")")
         );
       }
     }
@@ -1531,19 +1458,10 @@
           return ["pre", "confirmada"].indexOf(r.status) >= 0 && r.checkin >= d && r.checkin <= add(d, 1) && !r.ficha;
         }).length,
         fichas_conferir: db.reservas.filter(function (r) {
-          return (
-            ["pre", "confirmada", "hospedada"].indexOf(r.status) >= 0 &&
-            r.ficha &&
-            !r.ficha_conferida_em &&
-            r.checkin <= add(d, 2)
-          );
+          return ["pre", "confirmada", "hospedada"].indexOf(r.status) >= 0 && r.ficha && !r.ficha_conferida_em && r.checkin <= add(d, 2);
         }).length,
         pre_sem_sinal: db.reservas.filter(function (r) {
-          return (
-            r.status === "pre" &&
-            r.checkin >= d &&
-            String(r.criado_em || "") < new Date(Date.now() - 864e5).toISOString()
-          );
+          return r.status === "pre" && r.checkin >= d && String(r.criado_em || "") < new Date(Date.now() - 864e5).toISOString();
         }).length,
         tarefas_atrasadas: db.tarefas.filter(function (t) {
           return (t.status === "aberta" || t.status === "andamento") && t.prazo < d;
@@ -1691,6 +1609,91 @@
       if (b.novo_link) delete db.config.equipe_token;
       return { ok: true };
     },
+    suites_painel: function (b, u, db) {
+      var d = hoje(),
+        resp = {};
+      (db.config.limpeza_equipes || []).forEach(function (e) {
+        (e.quartos || []).forEach(function (id) {
+          resp[id] = e.nome;
+        });
+      });
+      (db.config.limpeza_transf || []).forEach(function (t) {
+        if (t.ini <= d && t.fim >= d) resp[t.quarto_id] = t.para;
+      });
+      var curto = function (n) {
+        var p = String(n || "")
+          .trim()
+          .split(/\s+/);
+        return p[0] + (p[1] ? " " + p[1][0] + "." : "");
+      };
+      return {
+        hoje: d,
+        quartos: db.quartos
+          .filter(function (q) {
+            return q.ativo;
+          })
+          .map(function (q) {
+            var c = byId(db.categorias, q.categoria_id) || {},
+              meus = db.ocupacoes
+                .filter(function (o) {
+                  if (!o.ativo || o.quarto_id !== q.id || o.checkout < d || o.checkin > add(d, 30)) return false;
+                  if (o.tipo === "bloqueio") return true;
+                  var r = byId(db.reservas, o.reserva_id);
+                  return r && ["pre", "confirmada", "hospedada", "finalizada"].indexOf(r.status) >= 0;
+                })
+                .map(function (o) {
+                  var r = o.reserva_id ? byId(db.reservas, o.reserva_id) : null,
+                    h = r ? byId(db.hospedes, r.hospede_id) : null;
+                  return {
+                    quarto_id: o.quarto_id,
+                    tipo: o.tipo,
+                    motivo: o.motivo || "",
+                    checkin: o.checkin,
+                    checkout: o.checkout,
+                    adultos: o.adultos,
+                    criancas: o.criancas,
+                    reserva_id: r ? r.id : null,
+                    codigo: r ? r.codigo : "",
+                    status: r ? r.status : "",
+                    hospede: h ? curto(h.nome) : "",
+                  };
+                })
+                .sort(function (a, b) {
+                  return a.checkin < b.checkin ? -1 : 1;
+                });
+            var f = function (fn) {
+              return meus.filter(fn)[0] || null;
+            };
+            return {
+              id: q.id,
+              nome: q.nome,
+              ordem: q.ordem,
+              categoria: c.nome || "",
+              capacidade: c.capacidade || 0,
+              limpeza: q.limpeza || "limpa",
+              limpeza_obs: q.limpeza_obs || "",
+              limpeza_por: q.limpeza_por || "",
+              limpeza_em: q.limpeza_em || null,
+              responsavel: resp[q.id] || "",
+              agora: f(function (o) {
+                return o.tipo === "reserva" && o.checkout > d && (o.status === "hospedada" || (o.checkin < d && o.status !== "finalizada"));
+              }),
+              sai: f(function (o) {
+                return o.tipo === "reserva" && o.checkout === d;
+              }),
+              chega: f(function (o) {
+                return o.tipo === "reserva" && o.checkin === d && o.status !== "hospedada";
+              }),
+              bloq: f(function (o) {
+                return o.tipo === "bloqueio" && o.checkin <= d && o.checkout > d;
+              }),
+              prox: f(function (o) {
+                return o.tipo === "reserva" && o.checkin > d;
+              }),
+            };
+          }),
+      };
+    },
     quarto_limpeza: function (b, u, db) {
       return limpMarca(db, b.id, b.status, b.obs, u.nome, u.id);
     },
@@ -1794,11 +1797,7 @@
       };
     },
     garcom_salvar: function (b, u, db) {
-      var tk =
-        "g" +
-        Math.random().toString(36).slice(2) +
-        Math.random().toString(36).slice(2) +
-        Math.random().toString(36).slice(2, 8);
+      var tk = "g" + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2, 8);
       if (b.id) {
         var g = byId(db.usuarios, b.id);
         if (!g) erro("Garçom não encontrado.", 404);
@@ -1892,17 +1891,14 @@
         nova = null;
       if (o.tipo === "reserva") {
         var r = byId(db.reservas, o.reserva_id);
-        if (["cancelada", "no_show", "finalizada"].indexOf(r.status) >= 0)
-          erro("Reserva encerrada não pode ser movida.");
+        if (["cancelada", "no_show", "finalizada"].indexOf(r.status) >= 0) erro("Reserva encerrada não pode ser movida.");
         if (o.adultos + o.criancas > c.capacidade) erro("Esse quarto comporta até " + c.capacidade + " pessoas.");
       }
       var m = conflito(db, q.id, b.checkin, b.checkout, o.id);
       if (m) erro(m);
       if (o.tipo === "reserva" && quarto(db, o.quarto_id).categoria_id !== c.id) {
         nova =
-          Math.round(
-            (precoEstadia(db, c.id, o.adultos + o.criancas, b.checkin, b.checkout) / dias(b.checkin, b.checkout)) * 100,
-          ) / 100;
+          Math.round((precoEstadia(db, c.id, o.adultos + o.criancas, b.checkin, b.checkout) / dias(b.checkin, b.checkout)) * 100) / 100;
         o.valor_diaria = nova;
       }
       o.quarto_id = q.id;
@@ -1986,9 +1982,7 @@
           }),
         historico: db.auditoria
           .filter(function (a) {
-            return (
-              (a.tabela === "reservas" && a.registro_id === String(r.id)) || (a.depois && a.depois.reserva_id === r.id)
-            );
+            return (a.tabela === "reservas" && a.registro_id === String(r.id)) || (a.depois && a.depois.reserva_id === r.id);
           })
           .slice(0, 40),
         anteriores: db.reservas
@@ -2015,10 +2009,7 @@
       if (!h.nome || h.nome.length < 2) erro("Informe o nome do hóspede.");
       if (b.status === "hospedada") {
         var at = b.id ? byId(db.reservas, b.id) : null;
-        if (!at)
-          erro(
-            "Para fazer check-in, salve a reserva como confirmada, preencha a ficha dos hóspedes e depois toque em Check-in.",
-          );
+        if (!at) erro("Para fazer check-in, salve a reserva como confirmada, preencha a ficha dos hóspedes e depois toque em Check-in.");
         if (at.status !== "hospedada") exigeFicha(at);
       }
       var tel = String(h.telefone || "").replace(/\D/g, "");
@@ -2032,8 +2023,7 @@
       if (b.id) {
         r = byId(db.reservas, b.id);
         if (!r) erro("Reserva não encontrada.");
-        if (["cancelada", "no_show", "finalizada"].indexOf(r.status) >= 0)
-          erro("Esta reserva está encerrada. Reabra antes de editar.");
+        if (["cancelada", "no_show", "finalizada"].indexOf(r.status) >= 0) erro("Esta reserva está encerrada. Reabra antes de editar.");
         db.ocupacoes.forEach(function (o) {
           if (o.reserva_id === r.id) o.ativo = false;
         });
@@ -2045,18 +2035,14 @@
           var c = cat(db, q.categoria_id),
             ad = +x.adultos || 0,
             cr = +x.criancas || 0;
-          if (!x.checkin || !x.checkout || x.checkout <= x.checkin)
-            erro("Datas inválidas: a saída precisa ser depois da entrada.");
+          if (!x.checkin || !x.checkout || x.checkout <= x.checkin) erro("Datas inválidas: a saída precisa ser depois da entrada.");
           if (ad + cr > c.capacidade) erro("O quarto " + q.nome + " comporta até " + c.capacidade + " pessoas.");
           var m = conflito(db, q.id, x.checkin, x.checkout);
           if (m) erro(m);
           var diaria =
             x.valor_diaria !== undefined && x.valor_diaria !== "" && x.valor_diaria !== null
               ? +x.valor_diaria
-              : Math.round(
-                  (precoEstadia(db, c.id, Math.max(ad + cr, 1), x.checkin, x.checkout) / dias(x.checkin, x.checkout)) *
-                    100,
-                ) / 100;
+              : Math.round((precoEstadia(db, c.id, Math.max(ad + cr, 1), x.checkin, x.checkout) / dias(x.checkin, x.checkout)) * 100) / 100;
           var o = {
             id: ++db.seq.ocupacoes,
             quarto_id: q.id,
@@ -2342,11 +2328,7 @@
         });
       var receber = db.reservas
         .filter(function (r) {
-          return (
-            ["confirmada", "hospedada", "finalizada"].indexOf(r.status) >= 0 &&
-            r.checkin <= add(H, 7) &&
-            r.checkout >= add(H, -365)
-          );
+          return ["confirmada", "hospedada", "finalizada"].indexOf(r.status) >= 0 && r.checkin <= add(H, 7) && r.checkout >= add(H, -365);
         })
         .map(function (r) {
           var x = resumoReserva(db, r);
@@ -2392,16 +2374,12 @@
       return {
         leads: db.leads.filter(function (l) {
           return (
-            l.status === "novo" &&
-            String(l.criado_em || "") > lim &&
-            ((l.nome || "").length >= 2 || String(l.telefone || "").length >= 8)
+            l.status === "novo" && String(l.criado_em || "") > lim && ((l.nome || "").length >= 2 || String(l.telefone || "").length >= 8)
           );
         }),
         reservas: db.reservas
           .filter(function (r) {
-            return (
-              String(r.criado_em || "") > lim && r.criado_por !== u.id && ["cancelada", "no_show"].indexOf(r.status) < 0
-            );
+            return String(r.criado_em || "") > lim && r.criado_por !== u.id && ["cancelada", "no_show"].indexOf(r.status) < 0;
           })
           .map(function (r) {
             var h =
@@ -2701,9 +2679,7 @@
       (b.itens || []).forEach(function (it) {
         var p = it.produto_id ? byId(db.produtos, it.produto_id) : null;
         var vu =
-          p && (it.valor_unit === undefined || it.valor_unit === "" || areasDe(u).indexOf("pagamentos") < 0)
-            ? p.preco
-            : +it.valor_unit;
+          p && (it.valor_unit === undefined || it.valor_unit === "" || areasDe(u).indexOf("pagamentos") < 0) ? p.preco : +it.valor_unit;
         var l = {
           id: ++db.seq.lancamentos,
           reserva_id: r.id,
@@ -2777,8 +2753,7 @@
         itens: db.tarefas
           .filter(function (t) {
             return (
-              lst.indexOf(t.status) >= 0 &&
-              (areasDe(u).indexOf("tarefas_gerir") >= 0 || !t.responsavel_id || t.responsavel_id === u.id)
+              lst.indexOf(t.status) >= 0 && (areasDe(u).indexOf("tarefas_gerir") >= 0 || !t.responsavel_id || t.responsavel_id === u.id)
             );
           })
           .map(function (t) {
@@ -2787,15 +2762,7 @@
             return Object.assign({}, t, { quarto: q ? q.nome : null, responsavel: r ? r.nome : null });
           })
           .sort(function (a, b) {
-            return st === "aberta"
-              ? a.prazo < b.prazo
-                ? -1
-                : a.prazo > b.prazo
-                  ? 1
-                  : 0
-              : a.feita_em < b.feita_em
-                ? 1
-                : -1;
+            return st === "aberta" ? (a.prazo < b.prazo ? -1 : a.prazo > b.prazo ? 1 : 0) : a.feita_em < b.feita_em ? 1 : -1;
           }),
       };
     },
@@ -2911,13 +2878,7 @@
         var oc = {},
           p = 0;
         db.ocupacoes.forEach(function (o) {
-          if (
-            o.ativo &&
-            o.reserva_id &&
-            o.checkin <= d &&
-            o.checkout > d &&
-            ATIVOS.indexOf(byId(db.reservas, o.reserva_id).status) >= 0
-          ) {
+          if (o.ativo && o.reserva_id && o.checkin <= d && o.checkout > d && ATIVOS.indexOf(byId(db.reservas, o.reserva_id).status) >= 0) {
             oc[o.quarto_id] = 1;
             p += o.adultos + o.criancas;
           }
@@ -2983,9 +2944,7 @@
               criado_em: r.criado_em,
               quartos: quartosDe(db, r.id),
               recorrente: db.reservas.some(function (x) {
-                return (
-                  x.hospede_id === r.hospede_id && x.id !== r.id && x.status === "finalizada" && x.checkout <= r.checkin
-                );
+                return x.hospede_id === r.hospede_id && x.id !== r.id && x.status === "finalizada" && x.checkout <= r.checkin;
               }),
             },
             fin(db, r),
@@ -3094,8 +3053,7 @@
         if (!ok) erro("Titular: o CPF não confere. Confira os números.");
         doc = d.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4");
       } else if (doc.replace(/\W/g, "").length < 4) erro("Titular: informe o número do documento.");
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(x.nascimento || "") || x.nascimento > hoje())
-        erro("Titular: informe a data de nascimento.");
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(x.nascimento || "") || x.nascimento > hoje()) erro("Titular: informe a data de nascimento.");
       if (idadeD(x.nascimento, r.checkin || hoje()) < 18) erro("O titular da reserva precisa ser maior de idade.");
       var t = {
         nome: nome,
@@ -3167,8 +3125,7 @@
         b.empresa_cnpj = cn.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/, "$1.$2.$3/$4-$5");
       }
       if (b.fnrh_link && !/^https:\/\/\S+$/.test(b.fnrh_link)) erro("O link da FNRH precisa começar com https://");
-      if (b.link_avaliacao && !/^https:\/\/\S+$/.test(b.link_avaliacao))
-        erro("O link de avaliação precisa começar com https://");
+      if (b.link_avaliacao && !/^https:\/\/\S+$/.test(b.link_avaliacao)) erro("O link de avaliação precisa começar com https://");
       [
         "whatsapp",
         "condicoes",
@@ -3438,8 +3395,7 @@
       return { ok: true };
     },
     usuario_salvar: function (b, u, db) {
-      if (!/^[a-z0-9._-]{3,40}$/.test(b.login || ""))
-        erro("Login: use 3 a 40 letras minúsculas, números, ponto ou traço.");
+      if (!/^[a-z0-9._-]{3,40}$/.test(b.login || "")) erro("Login: use 3 a 40 letras minúsculas, números, ponto ou traço.");
       var x = b.id ? byId(db.usuarios, b.id) : null;
       if (!x) {
         if (!b.senha) erro("Defina uma senha inicial.");
@@ -3498,6 +3454,7 @@
     espera_salvar: ["leads", "reservas"],
     espera_status: ["leads", "reservas"],
     quarto_limpeza: ["mapa", "tarefas", "reservas"],
+    suites_painel: ["mapa", "tarefas", "reservas"],
     mapa: ["mapa"],
     mover: ["mapa"],
     bloqueio_criar: ["mapa"],
@@ -3603,8 +3560,7 @@
         var x = db.usuarios.filter(function (y) {
           return y.login === String(b.login || "").toLowerCase() && y.ativo;
         })[0];
-        if (!x)
-          erro("No modo demonstração, entre como: dono, brenda (recepção) ou jaci (equipe). Qualquer senha.", 401);
+        if (!x) erro("No modo demonstração, entre como: dono, brenda (recepção) ou jaci (equipe). Qualquer senha.", 401);
         if (String(b.senha || "") !== (x.senha_demo || "mare2026")) erro("Senha incorreta.", 401);
         USER = { id: x.id, nome: x.nome, login: x.login, papel: x.papel };
         sessionStorage.setItem("mare_demo_user", JSON.stringify(USER));
@@ -3777,10 +3733,8 @@
         .toUpperCase()
         .replace(/[^A-Z0-9]/g, "");
       if (pl && !/^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/.test(pl)) erro("A placa do carro parece errada (ex.: ABC1D23).");
-      if (f.restricoes_tem !== "sim" && f.restricoes_tem !== "nao")
-        erro("Responda se alguém tem alergia ou restrição alimentar.");
-      if (f.restricoes_tem === "sim" && !String(f.restricoes || "").trim())
-        erro("Conte quais são as alergias ou restrições alimentares.");
+      if (f.restricoes_tem !== "sim" && f.restricoes_tem !== "nao") erro("Responda se alguém tem alergia ou restrição alimentar.");
+      if (f.restricoes_tem === "sim" && !String(f.restricoes || "").trim()) erro("Conte quais são as alergias ou restrições alimentares.");
       f.restricoes = f.restricoes_tem === "sim" ? String(f.restricoes).trim().slice(0, 300) : "";
       r.restricoes = f.restricoes;
       delete f.restricoes_tem;
@@ -3901,27 +3855,21 @@
     },
     equipeStatus: function (b) {
       var db = load();
-      if (!db.config.equipe_token || b.t !== db.config.equipe_token)
-        erro("Link inválido ou trocado. Peça o link novo à recepção.", 403);
+      if (!db.config.equipe_token || b.t !== db.config.equipe_token) erro("Link inválido ou trocado. Peça o link novo à recepção.", 403);
       var o = limpMarca(db, b.quarto_id, b.status, b.obs, b.nome);
       save();
       return o;
     },
     equipe: function (b) {
       var db = load();
-      if (!db.config.equipe_token || b.t !== db.config.equipe_token)
-        erro("Link inválido ou trocado. Peça o link novo à recepção.", 403);
+      if (!db.config.equipe_token || b.t !== db.config.equipe_token) erro("Link inválido ou trocado. Peça o link novo à recepção.", 403);
       var ini = b.ini || hoje(),
         fim = b.fim || add(ini, 62);
       var itens = db.ocupacoes
         .filter(function (o) {
           if (!o.ativo || !o.reserva_id) return false;
           var r = byId(db.reservas, o.reserva_id);
-          return (
-            ["pre", "confirmada", "hospedada", "finalizada"].indexOf(r.status) >= 0 &&
-            o.checkout >= ini &&
-            o.checkin <= fim
-          );
+          return ["pre", "confirmada", "hospedada", "finalizada"].indexOf(r.status) >= 0 && o.checkout >= ini && o.checkin <= fim;
         })
         .map(function (o) {
           var r = byId(db.reservas, o.reserva_id),

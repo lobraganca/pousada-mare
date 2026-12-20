@@ -106,6 +106,7 @@ const AREA_DE = {
   espera_salvar: ["leads", "reservas"],
   espera_status: ["leads", "reservas"],
   quarto_limpeza: ["mapa", "tarefas", "reservas"],
+  suites_painel: ["mapa", "tarefas", "reservas"],
   faq_painel: ["duvidas"],
   faq_salvar: ["duvidas"],
   faq_del: ["duvidas"],
@@ -154,10 +155,10 @@ async function fnrhSincroniza(id) {
   } catch (e) {
     novo = Object.assign({}, novo, { erro: String(e.message || e).slice(0, 400), erro_em: new Date().toISOString() });
   }
-  await q(
-    `update reservas set ficha = coalesce(ficha, '{}'::jsonb) || jsonb_build_object('fnrh', $2::jsonb) where id = $1`,
-    [id, JSON.stringify(novo)],
-  );
+  await q(`update reservas set ficha = coalesce(ficha, '{}'::jsonb) || jsonb_build_object('fnrh', $2::jsonb) where id = $1`, [
+    id,
+    JSON.stringify(novo),
+  ]);
   return novo;
 }
 
@@ -168,10 +169,7 @@ async function exigeFicha(id) {
     r = await q1(`select checkin, adultos, criancas, ficha, acompanhantes_dados from reservas where id = $1`, [id]);
   } catch (e) {
     if (!/acompanhantes_dados/.test(String(e.message))) throw e;
-    r = await q1(
-      `select checkin, adultos, criancas, ficha, '[]'::jsonb acompanhantes_dados from reservas where id = $1`,
-      [id],
-    );
+    r = await q1(`select checkin, adultos, criancas, ficha, '[]'::jsonb acompanhantes_dados from reservas where id = $1`, [id]);
   }
   if (!r) throw Object.assign(new Error("Reserva não encontrada."), { status: 404 });
   const p = pendenciasCheckin(r);
@@ -243,9 +241,7 @@ const ACOES = {
           `select q.id, q.nome, q.categoria_id, q.ordem, q.ativo, q.obs, c.capacidade from quartos q join categorias c on c.id = q.categoria_id order by q.ordem, q.id`,
         ),
         q(`select id, slug, nome, capacidade, no_site, ordem from categorias order by ordem`),
-        q(
-          `select id, tipo, grupo, nome, descricao, preco, no_cardapio, ativo, ordem from produtos order by tipo, ordem, nome`,
-        ),
+        q(`select id, tipo, grupo, nome, descricao, preco, no_cardapio, ativo, ordem from produtos order by tipo, ordem, nome`),
         q(`select id, nome, papel from usuarios where ativo order by nome`),
         q(`select chave, valor from config`),
       ]);
@@ -367,9 +363,7 @@ const ACOES = {
       let equipes = eq && Array.isArray(eq.valor) ? eq.valor : null;
       if (equipes && equipes.some((e) => !e.token)) {
         equipes = equipes.map((e) => (e.token ? e : { ...e, token: crypto.randomBytes(12).toString("base64url") }));
-        await q(`update config set valor = $1::jsonb, atualizado_em = now() where chave = 'limpeza_equipes'`, [
-          JSON.stringify(equipes),
-        ]);
+        await q(`update config set valor = $1::jsonb, atualizado_em = now() where chave = 'limpeza_equipes'`, [JSON.stringify(equipes)]);
       }
       const [ini, fim] = [b.ini && isData(b.ini) ? b.ini : hoje(), b.fim && isData(b.fim) ? b.fim : null];
       const itens = await q(
@@ -435,8 +429,7 @@ const ACOES = {
     DR,
     async (b) => {
       const lista = (await transfAtivas()).filter(
-        (t) =>
-          !(t.quarto_id === int(b.quarto_id, 1) && t.ini === String(b.ini || "") && t.para === String(b.para || "")),
+        (t) => !(t.quarto_id === int(b.quarto_id, 1) && t.ini === String(b.ini || "") && t.para === String(b.para || "")),
       );
       await q(
         `insert into config(chave, valor) values ('limpeza_transf', $1::jsonb) on conflict (chave) do update set valor = excluded.valor, atualizado_em = now()`,
@@ -482,10 +475,7 @@ const ACOES = {
         fim = isData(b.fim) ? b.fim : ini;
       const [p, itens] = await Promise.all([
         q1(`select valor from config where chave = 'escala_pessoas'`),
-        q(
-          `select pessoa, dia, turno, obs from escala where dia between $1::date and $2::date and $2::date - $1::date <= 62`,
-          [ini, fim],
-        ),
+        q(`select pessoa, dia, turno, obs from escala where dia between $1::date and $2::date and $2::date - $1::date <= 62`, [ini, fim]),
       ]);
       return { pessoas: p ? p.valor : null, itens };
     },
@@ -515,12 +505,7 @@ const ACOES = {
         else
           await q(
             `insert into escala(pessoa, dia, turno, obs) values ($1,$2,$3,$4) on conflict (pessoa, dia) do update set turno = excluded.turno, obs = excluded.obs`,
-            [
-              p,
-              d,
-              umDe(b.turno, ["manha", "tarde", "noite", "integral", "folga", "ferias", "atestado"]),
-              txt(b.obs, 120),
-            ],
+            [p, d, umDe(b.turno, ["manha", "tarde", "noite", "integral", "folga", "ferias", "atestado"]), txt(b.obs, 120)],
           );
       }
       return { ok: true };
@@ -593,14 +578,58 @@ const ACOES = {
     DR,
     async (b) => {
       const st = umDe(b.status, ["aguardando", "avisado", "reservou", "desistiu"], "aguardando");
-      await q(
-        `update lista_espera set status = $2, avisado_em = case when $2 = 'avisado' then now() else avisado_em end where id = $1`,
-        [int(b.id, 1), st],
-      );
+      await q(`update lista_espera set status = $2, avisado_em = case when $2 = 'avisado' then now() else avisado_em end where id = $1`, [
+        int(b.id, 1),
+        st,
+      ]);
       return { ok: true };
     },
   ],
   quarto_limpeza: [T, async (b, u) => marcaLimpeza(b.id, b.status, b.obs, u.nome, u.id)],
+  // Painel das suítes: situação da limpeza + ocupação de hoje + quem cuida (atualiza com o link das camareiras)
+  suites_painel: [
+    T,
+    async () => {
+      await garanteColunas();
+      const d = hoje();
+      const [quartos, ocs, eq] = await Promise.all([
+        q(
+          `select q.id, q.nome, q.ordem, c.nome categoria, c.capacidade, to_jsonb(q)->>'limpeza' limpeza, to_jsonb(q)->>'limpeza_obs' limpeza_obs,
+                  to_jsonb(q)->>'limpeza_por' limpeza_por, to_jsonb(q)->>'limpeza_em' limpeza_em
+             from quartos q join categorias c on c.id = q.categoria_id where q.ativo order by q.ordem, q.id`,
+        ),
+        q(
+          `select o.quarto_id, o.tipo, o.motivo, lower(o.periodo) checkin, upper(o.periodo) checkout, o.adultos, o.criancas,
+                  r.id reserva_id, r.codigo, r.status, split_part(trim(h.nome), ' ', 1) || coalesce(' ' || nullif(left(split_part(trim(h.nome), ' ', 2), 1), '') || '.', '') hospede
+             from ocupacoes o left join reservas r on r.id = o.reserva_id left join hospedes h on h.id = r.hospede_id
+            where o.ativo and upper(o.periodo) >= $1::date and lower(o.periodo) <= $1::date + 30
+              and (o.tipo = 'bloqueio' or r.status in ('pre','confirmada','hospedada','finalizada'))
+            order by lower(o.periodo)`,
+          [d],
+        ),
+        q1(`select valor from config where chave = 'limpeza_equipes'`),
+      ]);
+      const transf = (await transfAtivas()).filter((t) => t.ini <= d && t.fim >= d);
+      const resp = {};
+      (eq && Array.isArray(eq.valor) ? eq.valor : []).forEach((e) => (e.quartos || []).forEach((id) => (resp[id] = e.nome)));
+      transf.forEach((t) => (resp[t.quarto_id] = t.para));
+      const iso = (x) => (x instanceof Date ? x.toISOString().slice(0, 10) : String(x).slice(0, 10));
+      return {
+        hoje: d,
+        quartos: quartos.map((qt) => {
+          const meus = ocs.filter((o) => o.quarto_id === qt.id).map((o) => ({ ...o, checkin: iso(o.checkin), checkout: iso(o.checkout) }));
+          const agora = meus.find(
+              (o) => o.tipo === "reserva" && o.checkout > d && (o.status === "hospedada" || (o.checkin < d && o.status !== "finalizada")),
+            ),
+            sai = meus.find((o) => o.checkout === d && o.tipo === "reserva"),
+            chega = meus.find((o) => o.checkin === d && o.tipo === "reserva" && o.status !== "hospedada"),
+            bloq = meus.find((o) => o.tipo === "bloqueio" && o.checkin <= d && o.checkout > d),
+            prox = meus.find((o) => o.tipo === "reserva" && o.checkin > d);
+          return { ...qt, limpeza: qt.limpeza || "limpa", responsavel: resp[qt.id] || "", agora, sai, chega, bloq, prox };
+        }),
+      };
+    },
+  ],
   hospede_perfil: [
     DR,
     async (b) => {
@@ -752,9 +781,7 @@ const ACOES = {
         const at = b.id ? await q1(`select status from reservas where id = $1`, [int(b.id, 1)]) : null;
         if (!at)
           throw Object.assign(
-            new Error(
-              "Para fazer check-in, salve a reserva como confirmada, preencha a ficha dos hóspedes e depois toque em Check-in.",
-            ),
+            new Error("Para fazer check-in, salve a reserva como confirmada, preencha a ficha dos hóspedes e depois toque em Check-in."),
             { status: 400 },
           );
         if (at.status !== "hospedada") await exigeFicha(int(b.id, 1));
@@ -800,11 +827,7 @@ const ACOES = {
       const r = await q1(`select reserva_salvar($1::jsonb, $2) r`, [JSON.stringify(p), u.id], u.id);
       if (dados) await salvaDados(r.r.id, dados, u.id);
       if (b.motivo !== undefined)
-        await q(
-          `update reservas set motivo = $2 where id = $1`,
-          [r.r.id, umDe(b.motivo, ["", ...MOTIVOS], "")],
-          u.id,
-        ).catch(() => {});
+        await q(`update reservas set motivo = $2 where id = $1`, [r.r.id, umDe(b.motivo, ["", ...MOTIVOS], "")], u.id).catch(() => {});
       const nasc = String(h.nascimento || "");
       if (/^\d{4}-\d{2}-\d{2}$/.test(nasc) && nasc >= "1900-01-01" && nasc <= new Date().toISOString().slice(0, 10)) {
         try {
@@ -911,8 +934,7 @@ const ACOES = {
   fnrh_enviar: [
     DR,
     async (b) => {
-      if (!fnrhConfig().ativo)
-        throw Object.assign(new Error("A integração com a FNRH ainda não está ligada."), { status: 400 });
+      if (!fnrhConfig().ativo) throw Object.assign(new Error("A integração com a FNRH ainda não está ligada."), { status: 400 });
       const f = await fnrhSincroniza(int(b.id, 1));
       if (!f)
         throw Object.assign(new Error("Só dá para enviar à FNRH depois do check-in, com a ficha preenchida."), {
@@ -926,8 +948,7 @@ const ACOES = {
     DR,
     async (b, u) => {
       const id = int(b.id, 1);
-      if (b.ok === false)
-        await q(`update reservas set ficha = ficha - 'fnrh' where id = $1 and ficha is not null`, [id], u.id);
+      if (b.ok === false) await q(`update reservas set ficha = ficha - 'fnrh' where id = $1 and ficha is not null`, [id], u.id);
       else {
         const v = { em: new Date().toISOString(), por: u.nome, protocolo: txt(b.protocolo, 60) };
         const r = await q1(
@@ -961,10 +982,7 @@ const ACOES = {
           );
         if (vagas.length)
           await avisar("espera", {
-            title:
-              vagas.length === 1
-                ? "Abriu vaga para a lista de espera"
-                : `Abriu vaga para ${vagas.length} da lista de espera`,
+            title: vagas.length === 1 ? "Abriu vaga para a lista de espera" : `Abriu vaga para ${vagas.length} da lista de espera`,
             body: vagas
               .slice(0, 3)
               .map((e) => `${e.nome} (${br(e.checkin instanceof Date ? e.checkin.toISOString() : e.checkin)})`)
@@ -1046,10 +1064,12 @@ const ACOES = {
   preco: [
     DR,
     async (b) => {
-      const r = await q1(
-        `select preco_estadia(q.categoria_id, $2, $3::date, $4::date) total from quartos q where q.id = $1`,
-        [int(b.quarto_id, 1), int(b.pessoas, 1, 12), data(b.checkin), data(b.checkout)],
-      );
+      const r = await q1(`select preco_estadia(q.categoria_id, $2, $3::date, $4::date) total from quartos q where q.id = $1`, [
+        int(b.quarto_id, 1),
+        int(b.pessoas, 1, 12),
+        data(b.checkin),
+        data(b.checkout),
+      ]);
       return { total: r?.total || 0 };
     },
   ],
@@ -1071,10 +1091,9 @@ const ACOES = {
         ],
         u.id,
       );
-      const x = await q1(
-        `select r.codigo, h.nome from reservas r join hospedes h on h.id = r.hospede_id where r.id = $1`,
-        [int(b.reserva_id, 1)],
-      ).catch(() => null);
+      const x = await q1(`select r.codigo, h.nome from reservas r join hospedes h on h.id = r.hospede_id where r.id = $1`, [
+        int(b.reserva_id, 1),
+      ]).catch(() => null);
       if (x && b.tipo !== "reembolso")
         await avisar(
           "pagamentos",
@@ -1222,61 +1241,41 @@ const ACOES = {
           P,
         );
       const CT = "e in ('whatsapp','reserva','mesa','casamento')";
-      const [
-        dias,
-        tot,
-        novos,
-        eventos,
-        semana,
-        hora,
-        dev,
-        src,
-        pais,
-        estado,
-        cidade,
-        csem,
-        chora,
-        csrc,
-        cpais,
-        ccid,
-        ctt,
-      ] = await Promise.all([
-        q(
-          `select to_char(${L}::date,'YYYY-MM-DD') dia, count(distinct vid) filter (where e='view')::int pessoas, count(*) filter (where e='view')::int visitas,
+      const [dias, tot, novos, eventos, semana, hora, dev, src, pais, estado, cidade, csem, chora, csrc, cpais, ccid, ctt] =
+        await Promise.all([
+          q(
+            `select to_char(${L}::date,'YYYY-MM-DD') dia, count(distinct vid) filter (where e='view')::int pessoas, count(*) filter (where e='view')::int visitas,
            count(*) filter (where e='whatsapp')::int whatsapp, count(*) filter (where e='reserva')::int reserva, count(*) filter (where e='mesa')::int mesa
          from eventos where ${W} group by 1 order by 1`,
-          P,
-        ),
-        q1(
-          `select count(distinct vid)::int pessoas, count(*) filter (where e='view')::int visitas from eventos where ${W}`,
-          P,
-        ),
-        q1(
-          `select count(*) filter (where p >= ($1::date at time zone 'America/Bahia'))::int novos, count(*) filter (where p < ($1::date at time zone 'America/Bahia'))::int voltaram
+            P,
+          ),
+          q1(`select count(distinct vid)::int pessoas, count(*) filter (where e='view')::int visitas from eventos where ${W}`, P),
+          q1(
+            `select count(*) filter (where p >= ($1::date at time zone 'America/Bahia'))::int novos, count(*) filter (where p < ($1::date at time zone 'America/Bahia'))::int voltaram
           from (select vid, min(em) p from eventos where vid in (select distinct vid from eventos where ${W} and e='view') group by vid) x`,
-          P,
-        ),
-        q(`select e k, count(*)::int n from eventos where ${W} and e <> 'view' group by 1 order by 2 desc`, P),
-        q(
-          `select extract(dow from ${L})::int k, count(distinct vid || ${L}::date)::int n from eventos where ${W} and e='view' group by 1`,
-          P,
-        ),
-        q(`select extract(hour from ${L})::int k, count(*)::int n from eventos where ${W} and e='view' group by 1`, P),
-        conta("dev"),
-        conta("src"),
-        conta("pais"),
-        conta("estado || '|' || pais"),
-        conta("cidade || '|' || estado || '|' || pais"),
-        q(`select extract(dow from ${L})::int k, count(*)::int n from eventos where ${W} and ${CT} group by 1`, P),
-        q(`select extract(hour from ${L})::int k, count(*)::int n from eventos where ${W} and ${CT} group by 1`, P),
-        conta("src", CT),
-        conta("pais", CT),
-        conta("cidade || '|' || estado || '|' || pais", CT),
-        q1(
-          `select count(*)::int contatos from contatos where criado_em >= ($1::date at time zone 'America/Bahia') and criado_em < (($2::date + 1) at time zone 'America/Bahia')`,
-          P,
-        ),
-      ]);
+            P,
+          ),
+          q(`select e k, count(*)::int n from eventos where ${W} and e <> 'view' group by 1 order by 2 desc`, P),
+          q(
+            `select extract(dow from ${L})::int k, count(distinct vid || ${L}::date)::int n from eventos where ${W} and e='view' group by 1`,
+            P,
+          ),
+          q(`select extract(hour from ${L})::int k, count(*)::int n from eventos where ${W} and e='view' group by 1`, P),
+          conta("dev"),
+          conta("src"),
+          conta("pais"),
+          conta("estado || '|' || pais"),
+          conta("cidade || '|' || estado || '|' || pais"),
+          q(`select extract(dow from ${L})::int k, count(*)::int n from eventos where ${W} and ${CT} group by 1`, P),
+          q(`select extract(hour from ${L})::int k, count(*)::int n from eventos where ${W} and ${CT} group by 1`, P),
+          conta("src", CT),
+          conta("pais", CT),
+          conta("cidade || '|' || estado || '|' || pais", CT),
+          q1(
+            `select count(*)::int contatos from contatos where criado_em >= ($1::date at time zone 'America/Bahia') and criado_em < (($2::date + 1) at time zone 'America/Bahia')`,
+            P,
+          ),
+        ]);
       return {
         de,
         ate,
@@ -1341,8 +1340,7 @@ const ACOES = {
           if (!p) throw Object.assign(new Error("Produto não encontrado."), { status: 400 });
           desc = desc || p.nome;
           tipo = p.tipo;
-          if (preco === undefined || preco === null || preco === "" || !areasDe(u).includes("pagamentos"))
-            preco = p.preco;
+          if (preco === undefined || preco === null || preco === "" || !areasDe(u).includes("pagamentos")) preco = p.preco;
         }
         if (!desc) throw Object.assign(new Error("Descreva o item."), { status: 400 });
         await q(
@@ -1629,9 +1627,7 @@ const ACOES = {
     async () => {
       const [tarifas, temporadas, fechamentos, videos, usuarios, categorias] = await Promise.all([
         q(`select * from tarifas order by categoria_id, pessoas`),
-        q(
-          `select id, nome, lower(periodo) ini, upper(periodo) - 1 fim, ajuste_pct, min_noites from temporadas order by lower(periodo)`,
-        ),
+        q(`select id, nome, lower(periodo) ini, upper(periodo) - 1 fim, ajuste_pct, min_noites from temporadas order by lower(periodo)`),
         q(
           `select id, lower(periodo) ini, upper(periodo) - 1 fim, motivo from fechamentos_site where upper(periodo) >= current_date order by lower(periodo)`,
         ),
@@ -1694,8 +1690,7 @@ const ACOES = {
     async (b, u) => {
       const uuid = (v) => {
         const s = String(v || "").trim();
-        if (s && !/^[0-9a-f-]{36}$/i.test(s))
-          throw Object.assign(new Error("Código do Channex inválido."), { status: 400 });
+        if (s && !/^[0-9a-f-]{36}$/i.test(s)) throw Object.assign(new Error("Código do Channex inválido."), { status: 400 });
         return s || null;
       };
       for (const c of (Array.isArray(b.categorias) ? b.categorias : []).slice(0, 30))
@@ -1762,11 +1757,7 @@ const ACOES = {
       if (!cats.length || !dias.length) throw Object.assign(new Error("Escolha a suíte e os dias."), { status: 400 });
       const modo = umDe(b.modo, ["valor", "pct", "padrao"]);
       if (modo === "padrao")
-        await q(
-          `delete from precos_dia where categoria_id = any($1::int[]) and dia = any($2::date[])`,
-          [cats, dias],
-          u.id,
-        );
+        await q(`delete from precos_dia where categoria_id = any($1::int[]) and dia = any($2::date[])`, [cats, dias], u.id);
       else if (modo === "valor") {
         const v = num(b.valor, 1, 99999);
         await q(
@@ -1797,13 +1788,7 @@ const ACOES = {
       const ini = data(b.ini),
         fim = data(b.fim);
       if (fim < ini) throw Object.assign(new Error("A data final precisa ser depois da inicial."), { status: 400 });
-      const v = [
-        txt(b.nome, 80) || "Temporada",
-        ini,
-        fim,
-        num(b.ajuste_pct || 0, -99, 500),
-        int(b.min_noites || 1, 1, 30),
-      ];
+      const v = [txt(b.nome, 80) || "Temporada", ini, fim, num(b.ajuste_pct || 0, -99, 500), int(b.min_noites || 1, 1, 30)];
       try {
         if (b.id)
           await q(
@@ -1916,20 +1901,9 @@ const ACOES = {
   quarto_salvar: [
     D,
     async (b, u) => {
-      const v = [
-        txt(b.nome, 60),
-        int(b.categoria_id, 1),
-        int(b.ordem || 0, 0, 999),
-        b.ativo !== false,
-        txt(b.obs, 300),
-      ];
+      const v = [txt(b.nome, 60), int(b.categoria_id, 1), int(b.ordem || 0, 0, 999), b.ativo !== false, txt(b.obs, 300)];
       if (v[0].length < 2) throw Object.assign(new Error("Dê um nome ao quarto."), { status: 400 });
-      if (b.id)
-        await q(
-          `update quartos set nome=$2, categoria_id=$3, ordem=$4, ativo=$5, obs=$6 where id=$1`,
-          [int(b.id, 1), ...v],
-          u.id,
-        );
+      if (b.id) await q(`update quartos set nome=$2, categoria_id=$3, ordem=$4, ativo=$5, obs=$6 where id=$1`, [int(b.id, 1), ...v], u.id);
       else await q(`insert into quartos(nome, categoria_id, ordem, ativo, obs) values ($1,$2,$3,$4,$5)`, v, u.id);
       return { ok: true };
     },
@@ -1937,9 +1911,7 @@ const ACOES = {
   categoria_salvar: [
     D,
     async (b, u) => {
-      const fotos = (Array.isArray(b.fotos) ? b.fotos : [])
-        .filter((x) => /^https:\/\/\S+$/.test(String(x)))
-        .slice(0, 12);
+      const fotos = (Array.isArray(b.fotos) ? b.fotos : []).filter((x) => /^https:\/\/\S+$/.test(String(x))).slice(0, 12);
       const car = (Array.isArray(b.caracteristicas) ? b.caracteristicas : [])
         .map((x) => txt(x, 40))
         .filter(Boolean)
@@ -1995,9 +1967,7 @@ const ACOES = {
     async (b) => {
       const dias = int(b.dias || 30, 1, 365);
       const [itens, resumo, falta, vistas] = await Promise.all([
-        q(
-          `select id, tema, pergunta, resposta, palavras, traducoes, ordem, ativo, atualizado_em from faq order by ordem, id`,
-        ),
+        q(`select id, tema, pergunta, resposta, palavras, traducoes, ordem, ativo, atualizado_em from faq order by ordem, id`),
         q1(
           `select count(*)::int buscas, count(*) filter (where achou)::int acharam, count(*) filter (where faq_id is not null)::int abriram,
                  count(*) filter (where perguntou)::int perguntaram
@@ -2128,10 +2098,7 @@ const ACOES = {
       const tk = crypto.randomBytes(24).toString("base64url");
       if (b.id) {
         const id = int(b.id, 1);
-        const g = await q1(
-          `select id from usuarios where id = $1 and papel = 'equipe' and areas = array['consumo']::text[]`,
-          [id],
-        );
+        const g = await q1(`select id from usuarios where id = $1 and papel = 'equipe' and areas = array['consumo']::text[]`, [id]);
         if (!g) throw Object.assign(new Error("Garçom não encontrado."), { status: 404 });
         if (b.remover) {
           await q(`update usuarios set ativo = false, link_token = null where id = $1`, [id], u.id);
@@ -2179,11 +2146,7 @@ const ACOES = {
       if (b.id && int(b.id, 1) === u.id && (papel !== "dono" || b.ativo === false))
         throw Object.assign(new Error("Você não pode tirar o seu próprio acesso de dono."), { status: 400 });
       const areas =
-        papel === "dono"
-          ? null
-          : Array.isArray(b.areas)
-            ? [...new Set(b.areas.map(String).filter((x) => AREAS.includes(x)))]
-            : null;
+        papel === "dono" ? null : Array.isArray(b.areas) ? [...new Set(b.areas.map(String).filter((x) => AREAS.includes(x)))] : null;
       if (b.senha) {
         const f = senhaForte(b.senha);
         if (f) throw Object.assign(new Error(f), { status: 400 });
@@ -2218,8 +2181,7 @@ export default async function handler(req, res) {
     const b = corpo(req);
     const acao = ACOES[String(b.a || "")];
     if (!acao) return responde(res, 400, { erro: "Ação desconhecida." });
-    if (!podeAcao(String(b.a), acao, u))
-      return responde(res, 403, { erro: "Seu usuário não tem permissão para isso." });
+    if (!podeAcao(String(b.a), acao, u)) return responde(res, 403, { erro: "Seu usuário não tem permissão para isso." });
     await garanteColunas();
     const out = await acao[1](b, u);
     // Mudou ocupação ou preço: avisa o Channex (Booking) na hora. Se o Channex falhar, a ação já foi salva; fica no log.

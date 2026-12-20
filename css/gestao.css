@@ -7182,3 +7182,236 @@ body.mw-arrasta #mw .map-head {
     grid-column: 1 / -1;
   }
 }
+
+/* ===== Suítes: painel de governança ao vivo ===== */
+.st-at {
+  font-size: 12.5px;
+  color: var(--txt3);
+}
+.st-fl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.st-f {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--linha);
+  background: #fff;
+  padding: 7px 12px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--txt2);
+  cursor: pointer;
+}
+.st-f i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50% !important;
+  background: #9fb4b3;
+}
+.st-f b {
+  font-size: 13px;
+  color: var(--mar);
+  background: #eef3f2;
+  padding: 0 7px;
+}
+.st-f.on {
+  border-color: #0b3b45;
+  background: #0b3b45;
+  color: #fff;
+}
+.st-f.on b {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+.st-suja i,
+.lz-suja .st-s i,
+.st-b.lz-suja i {
+  background: #e8432e;
+}
+.st-limpando i,
+.lz-limpando .st-s i,
+.st-b.lz-limpando i {
+  background: #d49a00;
+}
+.st-limpa i,
+.lz-limpa .st-s i,
+.st-b.lz-limpa i {
+  background: #1e9e6a;
+}
+.st-manutencao i,
+.lz-manutencao .st-s i,
+.st-b.lz-manutencao i {
+  background: #6b4fbb;
+}
+.st-ocupada i {
+  background: #0a97b4;
+}
+.st-vaga i {
+  background: #c9d6d4;
+}
+.st-cat {
+  margin-bottom: 16px;
+}
+.st-cat h4 {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--txt3);
+  margin: 0 0 8px;
+}
+.st-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+.st-t {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: left;
+  font: inherit;
+  background: #fff;
+  border: 1px solid #dfe8e6;
+  border-left: 5px solid #1e9e6a;
+  padding: 12px 14px 10px;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(11, 59, 69, 0.05);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.st-t:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -14px rgba(11, 59, 69, 0.45);
+}
+.st-t.lz-suja {
+  border-left-color: #e8432e;
+}
+.st-t.lz-limpando {
+  border-left-color: #d49a00;
+}
+.st-t.lz-manutencao {
+  border-left-color: #6b4fbb;
+}
+.st-t.alerta {
+  background: #fff7f5;
+}
+.st-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.st-h b {
+  font-size: 17px;
+  color: var(--mar);
+}
+.st-o {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  letter-spacing: 0.02em;
+}
+.st-o.oc {
+  background: #e2f4f8;
+  color: #087a92;
+}
+.st-o.sai {
+  background: #fff0e6;
+  color: #b55a17;
+}
+.st-o.vg {
+  background: #eef3f2;
+  color: #5b7476;
+}
+.st-o.bl {
+  background: #ecebf3;
+  color: #5b4f8f;
+}
+.st-s {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--txt);
+}
+.st-s i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50% !important;
+  flex: none;
+}
+.st-s small {
+  font-weight: 500;
+  color: var(--txt2);
+}
+.st-l {
+  font-size: 12.5px;
+  color: var(--txt2);
+}
+.st-l b {
+  color: var(--txt);
+}
+.st-ch {
+  color: #087a92;
+  font-weight: 700;
+}
+.st-px {
+  color: var(--txt3);
+}
+.st-al {
+  font-size: 12px;
+  font-weight: 700;
+  color: #b3261e;
+}
+.st-p {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 7px;
+  border-top: 1px solid var(--linha);
+  font-size: 12px;
+  color: var(--txt2);
+}
+.st-p span {
+  color: var(--txt3);
+}
+.st-ac {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.st-b {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--linha);
+  background: #fff;
+  padding: 12px 14px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--mar);
+  cursor: pointer;
+}
+.st-b i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50% !important;
+}
+.st-b:hover {
+  border-color: #0a97b4;
+}
+.st-b.on {
+  background: #0b3b45;
+  border-color: #0b3b45;
+  color: #fff;
+}
