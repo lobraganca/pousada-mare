@@ -29,8 +29,7 @@ const idade = (nasc, ref) => {
   const a = new Date(nasc + "T12:00:00Z"),
     b = new Date(ref + "T12:00:00Z");
   let i = b.getUTCFullYear() - a.getUTCFullYear();
-  if (b.getUTCMonth() < a.getUTCMonth() || (b.getUTCMonth() === a.getUTCMonth() && b.getUTCDate() < a.getUTCDate()))
-    i--;
+  if (b.getUTCMonth() < a.getUTCMonth() || (b.getUTCMonth() === a.getUTCMonth() && b.getUTCDate() < a.getUTCDate())) i--;
   return i;
 };
 
@@ -46,8 +45,7 @@ function pessoa(p, quem, ref, titular) {
     doc = doc.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4");
   } else if (doc.replace(/\W/g, "").length < 4) throw erro(`${quem}: informe o número do documento.`);
   const nascimento = String(p.nascimento || "");
-  if (!isData(nascimento) || nascimento < "1900-01-01" || nascimento > hoje())
-    throw erro(`${quem}: informe a data de nascimento.`);
+  if (!isData(nascimento) || nascimento < "1900-01-01" || nascimento > hoje()) throw erro(`${quem}: informe a data de nascimento.`);
   const anos = idade(nascimento, ref);
   if (!Number.isFinite(anos)) throw erro(`${quem}: data de nascimento inválida.`);
   if (titular && anos < 18) throw erro("O titular da reserva precisa ser maior de idade.");
@@ -64,6 +62,38 @@ function pessoa(p, quem, ref, titular) {
     out.parentesco = out.vinculo ? VINCULOS[out.vinculo] : txt(p.parentesco, 40);
     if (!out.parentesco) throw erro(`${quem}: é menor de idade. Informe o vínculo com quem está na reserva.`);
   }
+  return out;
+}
+
+// Endereço, telefone, raça/cor e deficiência do titular (a FNRH Digital pede)
+const RACAS = ["amarela", "branca", "indigena", "parda", "preta", "nao_informar"],
+  DEFICS = ["nao", "sim", "nao_informar"],
+  DEFTIPOS = ["fisica", "auditiva", "visual", "intelectual", "multipla"];
+function extrasTitular(x, exigeCep) {
+  x = x || {};
+  const so = (v) => String(v || "").replace(/\D/g, "");
+  const out = {
+    telefone: so(x.telefone).slice(0, 15),
+    cep: so(x.cep).slice(0, 8),
+    rua: txt(x.rua, 100),
+    numero: txt(x.numero, 12),
+    compl: txt(x.compl, 40),
+    bairro: txt(x.bairro, 60),
+    ibge: so(x.ibge).slice(0, 7),
+    raca: RACAS.includes(x.raca) ? x.raca : "",
+    defic: DEFICS.includes(x.defic) ? x.defic : "",
+    defic_tipo: DEFTIPOS.includes(x.defic_tipo) ? x.defic_tipo : "",
+  };
+  if (out.defic !== "sim") out.defic_tipo = "";
+  if (out.telefone && out.telefone.length < 10) throw erro("Titular: confira o celular com DDD.");
+  if (out.cep && out.cep.length !== 8) throw erro("Titular: o CEP tem 8 números.");
+  if (exigeCep) {
+    const br = !x.pais || /^bra[sz]il/i.test(String(x.pais).trim());
+    if (br && !out.cep) throw erro("Titular: informe o CEP de onde mora (a ficha do governo pede).");
+    if (!out.raca) throw erro("Titular: escolha a raça/cor (ou “Prefiro não informar”).");
+    if (!out.defic) throw erro("Titular: diga se tem alguma deficiência (ou “Prefiro não informar”).");
+    if (out.defic === "sim" && !out.defic_tipo) throw erro("Titular: escolha o tipo de deficiência.");
+  } else for (const k of Object.keys(out)) if (!out[k]) delete out[k]; // balcão: não apaga o que o hóspede já mandou
   return out;
 }
 
@@ -85,6 +115,7 @@ export function validaFicha(f, r) {
     uf: txt(f.titular && f.titular.uf, 30),
     pais: txt(f.titular && f.titular.pais, 40),
     profissao: txt(f.titular && f.titular.profissao, 60),
+    ...extrasTitular(f.titular, true),
   });
   const max = Math.max(0, (r.adultos || 0) + (r.criancas || 0) - 1);
   const lista = (Array.isArray(f.acompanhantes) ? f.acompanhantes : []).filter((p) => p && String(p.nome || "").trim());
@@ -93,8 +124,7 @@ export function validaFicha(f, r) {
   let placa = String(f.placa || "")
     .toUpperCase()
     .replace(/[^A-Z0-9]/g, "");
-  if (placa && !/^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/.test(placa))
-    throw erro("A placa do carro parece errada (ex.: ABC1D23).");
+  if (placa && !/^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/.test(placa)) throw erro("A placa do carro parece errada (ex.: ABC1D23).");
   const chegada_hora = /^([01]\d|2[0-3]):[0-5]\d$/.test(String(f.chegada_hora || "")) ? f.chegada_hora : "";
   if (f.aceite !== true) throw erro("Para enviar, marque que leu a Política de Privacidade.");
   const MOT = [
@@ -112,8 +142,7 @@ export function validaFicha(f, r) {
     transporte = TRA.includes(f.transporte) ? f.transporte : "";
   const restricoes = f.restricoes_tem === "nao" ? "" : txt(f.restricoes, 300);
   if (f.restricoes_tem === "sim" && !restricoes) throw erro("Conte quais são as alergias ou restrições alimentares.");
-  if (f.restricoes_tem !== "sim" && f.restricoes_tem !== "nao")
-    throw erro("Responda se alguém tem alergia ou restrição alimentar.");
+  if (f.restricoes_tem !== "sim" && f.restricoes_tem !== "nao") throw erro("Responda se alguém tem alergia ou restrição alimentar.");
   return {
     titular: t,
     acompanhantes,
@@ -145,10 +174,7 @@ export function validaAcompanhantes(lista) {
         if (!cpfValido(d)) throw erro(`Hóspede ${i + 1} (${nome}): o CPF não confere.`);
         doc = d.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4");
       }
-      const nascimento =
-        isData(String(p.nascimento || "")) && p.nascimento >= "1900-01-01" && p.nascimento <= hoje()
-          ? p.nascimento
-          : "";
+      const nascimento = isData(String(p.nascimento || "")) && p.nascimento >= "1900-01-01" && p.nascimento <= hoje() ? p.nascimento : "";
       const vinculo = VINCULOS[p.vinculo] ? p.vinculo : "";
       const out = {
         nome,
@@ -188,12 +214,12 @@ export function validaFichaBalcao(b, r) {
     pais: txt(x.pais, 40) || "Brasil",
     sexo: txt(x.sexo, 20),
     profissao: txt(x.profissao, 60),
+    ...extrasTitular(x, false),
   });
   let placa = String(b.placa || "")
     .toUpperCase()
     .replace(/[^A-Z0-9]/g, "");
-  if (placa && !/^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/.test(placa))
-    throw erro("A placa do carro parece errada (ex.: ABC1D23).");
+  if (placa && !/^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/.test(placa)) throw erro("A placa do carro parece errada (ex.: ABC1D23).");
   return {
     titular: t,
     placa,
@@ -208,18 +234,14 @@ export function validaFichaBalcao(b, r) {
 // O que falta para o check-in: ficha do titular, todos os hóspedes com documento e nascimento,
 // e menores com vínculo e, quando preciso, autorização (ECA, art. 82). Lista vazia = pode fazer check-in.
 export function pendenciasCheckin(r) {
-  const ref =
-    r.checkin instanceof Date ? r.checkin.toISOString().slice(0, 10) : String(r.checkin || hoje()).slice(0, 10);
+  const ref = r.checkin instanceof Date ? r.checkin.toISOString().slice(0, 10) : String(r.checkin || hoje()).slice(0, 10);
   const out = [],
     t = (r.ficha && r.ficha.titular) || null;
-  if (!t || !t.doc || !t.nascimento || !t.nacionalidade)
-    out.push("Ficha do titular: documento, data de nascimento e nacionalidade.");
+  if (!t || !t.doc || !t.nascimento || !t.nacionalidade) out.push("Ficha do titular: documento, data de nascimento e nacionalidade.");
   const ac = (Array.isArray(r.acompanhantes_dados) ? r.acompanhantes_dados : []).filter((p) => p && p.nome);
   const total = (r.adultos || 0) + (r.criancas || 0);
   if (1 + ac.length < total)
-    out.push(
-      `Cadastrar ${total - 1 - ac.length} hóspede(s): a reserva é para ${total} pessoas e há ${1 + ac.length} na ficha.`,
-    );
+    out.push(`Cadastrar ${total - 1 - ac.length} hóspede(s): a reserva é para ${total} pessoas e há ${1 + ac.length} na ficha.`);
   ac.forEach((p) => {
     const f = [];
     if (!p.doc) f.push("documento");

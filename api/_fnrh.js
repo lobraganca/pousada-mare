@@ -59,18 +59,7 @@ const PAISES = {
   FR: ["franca", "francesa", "frances", "france", "french"],
   IT: ["italia", "italiana", "italiano", "italy", "italian"],
   DE: ["alemanha", "alema", "alemao", "germany", "german"],
-  GB: [
-    "reino unido",
-    "inglaterra",
-    "britanica",
-    "britanico",
-    "inglesa",
-    "ingles",
-    "united kingdom",
-    "uk",
-    "british",
-    "english",
-  ],
+  GB: ["reino unido", "inglaterra", "britanica", "britanico", "inglesa", "ingles", "united kingdom", "uk", "british", "english"],
   NL: ["holanda", "paises baixos", "holandesa", "holandes", "netherlands", "dutch"],
   CH: ["suica", "suico", "switzerland", "swiss"],
   BE: ["belgica", "belga", "belgium", "belgian"],
@@ -136,8 +125,7 @@ function idade(nasc, ref) {
   const a = new Date(data(nasc) + "T12:00:00Z"),
     b = new Date(data(ref) + "T12:00:00Z");
   let i = b.getUTCFullYear() - a.getUTCFullYear();
-  if (b.getUTCMonth() < a.getUTCMonth() || (b.getUTCMonth() === a.getUTCMonth() && b.getUTCDate() < a.getUTCDate()))
-    i--;
+  if (b.getUTCMonth() < a.getUTCMonth() || (b.getUTCMonth() === a.getUTCMonth() && b.getUTCDate() < a.getUTCDate())) i--;
   return i;
 }
 
@@ -154,9 +142,7 @@ function documento(p, quem) {
     if (d.length < 4) throw erro(`${quem}: número do passaporte inválido.`);
     return { numero_documento: d, tipo_documento_id: "PASSAPORTE" };
   }
-  throw erro(
-    `${quem}: a FNRH só aceita CPF ou passaporte. Troque o documento (RG ou certidão não servem para a ficha do governo).`,
-  );
+  throw erro(`${quem}: a FNRH só aceita CPF ou passaporte. Troque o documento (RG ou certidão não servem para a ficha do governo).`);
 }
 
 // Monta o corpo de POST /hospedagem/registrar a partir da reserva da gestão.
@@ -171,27 +157,37 @@ async function montaRegistro(r, h, quando) {
   if (faltam.length) throw erro(`Na ficha do titular, informe ${faltam.join(" e ")} (a FNRH exige).`);
   const docT = documento(t, "Titular");
   const nacT = paisISO(t.nacionalidade, t.doc_tipo === "cpf" ? "BR" : "");
-  if (!nacT)
-    throw erro(`Titular: nacionalidade "${t.nacionalidade || ""}" não reconhecida. Escreva o país (ex.: Argentina).`);
+  if (!nacT) throw erro(`Titular: nacionalidade "${t.nacionalidade || ""}" não reconhecida. Escreva o país (ex.: Argentina).`);
   const resid = paisISO(t.pais, "BR") || "BR";
   const contato = {
     email: String(t.email || h.email || "").slice(0, 120),
-    telefone: so(h.telefone).slice(0, 15),
+    telefone: so(t.telefone || h.telefone).slice(0, 15),
     PaisResidencia_id: resid,
   };
   if (resid === "BR") {
-    const c = await cidadeIBGE(t.uf, t.cidade);
+    const ib = so(t.ibge);
+    const c = ib.length === 7 ? +ib : await cidadeIBGE(t.uf, t.cidade);
     if (c) Object.assign(contato, { cidade_id: c, estado_id: String(t.uf).trim().toUpperCase() });
+    if (so(t.cep).length === 8)
+      Object.assign(contato, {
+        cep: so(t.cep),
+        logradouro: t.rua || undefined,
+        numero: t.numero || undefined,
+        complemento: t.compl || undefined,
+        bairro: t.bairro || undefined,
+      });
   }
+  const RACA = { amarela: "AMARELA", branca: "BRANCA", indigena: "INDIGENA", parda: "PARDA", preta: "PRETA" },
+    DEFT = { fisica: "FISICA", auditiva: "AUDITIVA_SURDEZ", visual: "VISUAL", intelectual: "INTELECTUAL", multipla: "MULTIPLA" };
   const pessoa = (p, nac) => ({
     nome: String(p.nome || "").toUpperCase(),
     nome_social: "",
     PaisNacionalidade_id: nac,
     genero_id: GENEROS[sem(p.sexo)] || "NAOINFORMADO",
     data_nascimento: data(p.nascimento),
-    raca_id: "NAOINFORMAR",
-    deficiencia_id: "NAOINFORMAR",
-    tipo_deficiencia_id: "",
+    raca_id: RACA[p.raca] || "NAOINFORMAR",
+    deficiencia_id: p.defic === "sim" ? "SIM" : p.defic === "nao" ? "NAO" : "NAOINFORMAR",
+    tipo_deficiencia_id: p.defic === "sim" ? DEFT[p.defic_tipo] || "" : "",
   });
   const ficha = { motivo_viagem_id: motivo, meio_transporte_id: transporte };
   const iso = (quando || new Date()).toISOString();
@@ -272,16 +268,11 @@ async function chama(cfg, metodo, caminho, corpo, texto) {
   if (!resp.ok) {
     const msg =
       (j &&
-        (j.mensagem ||
-          j.message ||
-          j.erro ||
-          (Array.isArray(j.erros) && j.erros.map((x) => x.mensagem || x.message || x).join("; ")))) ||
+        (j.mensagem || j.message || j.erro || (Array.isArray(j.erros) && j.erros.map((x) => x.mensagem || x.message || x).join("; ")))) ||
       bruto.slice(0, 300) ||
       `HTTP ${resp.status}`;
     if (resp.status === 401)
-      throw erro(
-        "A FNRH recusou o acesso: confira FNRH_USUARIO e FNRH_SENHA na Vercel (chave de API da FNRH Digital).",
-      );
+      throw erro("A FNRH recusou o acesso: confira FNRH_USUARIO e FNRH_SENHA na Vercel (chave de API da FNRH Digital).");
     throw erro(`A FNRH recusou (${resp.status}): ${typeof msg === "string" ? msg : JSON.stringify(msg)}`);
   }
   return j;

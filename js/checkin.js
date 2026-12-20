@@ -356,21 +356,146 @@
         aliQ: "Does anyone in the booking have a food allergy or dietary restriction?",
         nao: "No",
         sim: "Yes",
-        aliOps: [
-          "Gluten-free",
-          "Lactose-free",
-          "Vegetarian",
-          "Vegan",
-          "Diabetes",
-          "Seafood allergy",
-          "Peanut or nut allergy",
-          "Baby food",
-        ],
+        aliOps: ["Gluten-free", "Lactose-free", "Vegetarian", "Vegan", "Diabetes", "Seafood allergy", "Peanut or nut allergy", "Baby food"],
         aliT: "Tell us which and who",
         aliPh: "E.g.: Ana is celiac; Pedro is allergic to shrimp",
       },
     }[L],
   );
+  /* endereço, raça/cor e deficiência: a FNRH Digital pede */
+  Object.assign(
+    T,
+    {
+      pt: {
+        tel: "Celular com DDD",
+        endT: "Onde você mora",
+        cep: "CEP",
+        cepS: "Digite o CEP e o endereço se preenche sozinho.",
+        rua: "Rua / avenida",
+        num: "Número",
+        compl: "Complemento",
+        bairro: "Bairro",
+        raca: "Raça/cor",
+        defic: "Pessoa com deficiência?",
+        deft: "Tipo de deficiência",
+        sel: "Selecione",
+        racas: [
+          ["amarela", "Amarela"],
+          ["branca", "Branca"],
+          ["indigena", "Indígena"],
+          ["parda", "Parda"],
+          ["preta", "Preta"],
+          ["nao_informar", "Prefiro não informar"],
+        ],
+        defics: [
+          ["nao", "Não"],
+          ["sim", "Sim"],
+          ["nao_informar", "Prefiro não informar"],
+        ],
+        defts: [
+          ["fisica", "Física"],
+          ["auditiva", "Auditiva/surdez"],
+          ["visual", "Visual"],
+          ["intelectual", "Intelectual"],
+          ["multipla", "Múltipla"],
+        ],
+        gov: "Gênero, raça/cor e deficiência são pedidos pela Ficha Nacional de Registro de Hóspedes do Ministério do Turismo. Você pode escolher “Prefiro não informar”.",
+        faltaCep: "Informe o CEP de onde você mora.",
+        faltaSel: "Escolha uma opção em raça/cor e deficiência.",
+      },
+      es: {
+        tel: "Celular con código de área",
+        endT: "Dónde vives",
+        cep: "Código postal (CEP)",
+        cepS: "Si vives en Brasil, escribe el CEP y la dirección se completa sola.",
+        rua: "Calle / avenida",
+        num: "Número",
+        compl: "Complemento",
+        bairro: "Barrio",
+        raca: "Raza/color",
+        defic: "¿Persona con discapacidad?",
+        deft: "Tipo de discapacidad",
+        sel: "Selecciona",
+        racas: [
+          ["amarela", "Amarilla"],
+          ["branca", "Blanca"],
+          ["indigena", "Indígena"],
+          ["parda", "Parda"],
+          ["preta", "Negra"],
+          ["nao_informar", "Prefiero no informar"],
+        ],
+        defics: [
+          ["nao", "No"],
+          ["sim", "Sí"],
+          ["nao_informar", "Prefiero no informar"],
+        ],
+        defts: [
+          ["fisica", "Física"],
+          ["auditiva", "Auditiva"],
+          ["visual", "Visual"],
+          ["intelectual", "Intelectual"],
+          ["multipla", "Múltiple"],
+        ],
+        gov: "Género, raza/color y discapacidad los pide la Ficha Nacional de Registro de Huéspedes de Brasil. Puedes elegir “Prefiero no informar”.",
+        faltaCep: "Escribe el CEP de donde vives.",
+        faltaSel: "Elige una opción en raza/color y discapacidad.",
+      },
+      en: {
+        tel: "Mobile with area code",
+        endT: "Where you live",
+        cep: "Postal code (CEP)",
+        cepS: "If you live in Brazil, type the CEP and the address fills in by itself.",
+        rua: "Street",
+        num: "Number",
+        compl: "Apt / unit",
+        bairro: "Neighbourhood",
+        raca: "Race/colour",
+        defic: "Person with a disability?",
+        deft: "Type of disability",
+        sel: "Select",
+        racas: [
+          ["amarela", "Asian"],
+          ["branca", "White"],
+          ["indigena", "Indigenous"],
+          ["parda", "Mixed race"],
+          ["preta", "Black"],
+          ["nao_informar", "Prefer not to say"],
+        ],
+        defics: [
+          ["nao", "No"],
+          ["sim", "Yes"],
+          ["nao_informar", "Prefer not to say"],
+        ],
+        defts: [
+          ["fisica", "Physical"],
+          ["auditiva", "Hearing"],
+          ["visual", "Visual"],
+          ["intelectual", "Intellectual"],
+          ["multipla", "Multiple"],
+        ],
+        gov: "Gender, race/colour and disability are required by Brazil's national guest registration form. You can choose “Prefer not to say”.",
+        faltaCep: "Please enter the postal code (CEP) where you live.",
+        faltaSel: "Choose an option for race/colour and disability.",
+      },
+    }[L],
+  );
+  function selK(k, ops, v, req) {
+    return (
+      '<select data-k="' +
+      k +
+      '"' +
+      (req ? " required" : "") +
+      '><option value="">' +
+      esc(T.sel) +
+      "</option>" +
+      ops
+        .map(function (o) {
+          return '<option value="' + o[0] + '"' + ((v || "") === o[0] ? " selected" : "") + ">" + esc(o[1]) + "</option>";
+        })
+        .join("") +
+      "</select>"
+    );
+  }
   function genSel(p) {
     return (
       '<label class="f">' +
@@ -378,15 +503,7 @@
       '<select data-k="sexo">' +
       T.gens
         .map(function (o) {
-          return (
-            '<option value="' +
-            o[0] +
-            '"' +
-            ((p.sexo || "") === o[0] ? " selected" : "") +
-            ">" +
-            esc(o[1]) +
-            "</option>"
-          );
+          return '<option value="' + o[0] + '"' + ((p.sexo || "") === o[0] ? " selected" : "") + ">" + esc(o[1]) + "</option>";
         })
         .join("") +
       "</select></label>"
@@ -493,9 +610,7 @@
     return v == null || v === "" ? d : v;
   };
   var zap = function (m) {
-    return (
-      "https://wa.me/" + String(cfg("whatsapp", "5573998456129")).replace(/\D/g, "") + "?text=" + encodeURIComponent(m)
-    );
+    return "https://wa.me/" + String(cfg("whatsapp", "5573998456129")).replace(/\D/g, "") + "?text=" + encodeURIComponent(m);
   };
 
   function docSel(p, i) {
@@ -556,15 +671,7 @@
       '<select data-k="vinculo">' +
       T.vins
         .map(function (o) {
-          return (
-            '<option value="' +
-            o[0] +
-            '"' +
-            ((p.vinculo || "") === o[0] ? " selected" : "") +
-            ">" +
-            esc(o[1]) +
-            "</option>"
-          );
+          return '<option value="' + o[0] + '"' + ((p.vinculo || "") === o[0] ? " selected" : "") + ">" + esc(o[1]) + "</option>";
         })
         .join("") +
       '</select></label><p class="eca"' +
@@ -610,8 +717,7 @@
       esc(pl(D.adultos, T.ad) + (D.criancas ? " + " + pl(D.criancas, T.cr) : "")) +
       "</b></div></div></div>";
     if (D.fechada) {
-      $("#app").innerHTML =
-        h + '<div class="card"><div class="aviso ok" style="margin:0">' + esc(T.feito) + "</div></div>";
+      $("#app").innerHTML = h + '<div class="card"><div class="aviso ok" style="margin:0">' + esc(T.feito) + "</div></div>";
       return;
     }
     h +=
@@ -671,18 +777,71 @@
       esc(t.email || "") +
       '"></label>' +
       '<label class="f">' +
+      esc(T.tel) +
+      '<input data-k="telefone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" value="' +
+      esc(t.telefone || D.telefone || "") +
+      '"></label>' +
+      '<label class="f">' +
+      esc(T.raca) +
+      selK("raca", T.racas, t.raca, true) +
+      '</label><label class="f">' +
+      esc(T.defic) +
+      selK("defic", T.defics, t.defic, true) +
+      '</label><label class="f" id="deft"' +
+      (t.defic === "sim" ? "" : " hidden") +
+      ">" +
+      esc(T.deft) +
+      selK("defic_tipo", T.defts, t.defic_tipo, false) +
+      '</label><p class="gov full">' +
+      esc(T.gov) +
+      "</p>" +
+      '<h3 class="full sec-t">' +
+      esc(T.endT) +
+      "</h3>" +
+      '<label class="f full">' +
+      esc(T.pais) +
+      '<input data-k="pais" id="f-pais" maxlength="40" autocomplete="country-name" value="' +
+      esc(t.pais || T.Brasil) +
+      '"></label>' +
+      '<label class="f cep-f">' +
+      esc(T.cep) +
+      '<input data-k="cep" id="f-cep" inputmode="numeric" maxlength="9" autocomplete="postal-code" placeholder="00000-000" value="' +
+      esc(t.cep ? String(t.cep).replace(/^(\d{5})(\d{3})$/, "$1-$2") : "") +
+      '"><small class="dica">' +
+      esc(T.cepS) +
+      "</small></label>" +
+      '<input type="hidden" data-k="ibge" id="f-ibge" value="' +
+      esc(t.ibge || "") +
+      '">' +
+      '<label class="f full">' +
+      esc(T.rua) +
+      '<input data-k="rua" id="f-rua" maxlength="100" autocomplete="address-line1" value="' +
+      esc(t.rua || "") +
+      '"></label>' +
+      '<label class="f">' +
+      esc(T.num) +
+      '<input data-k="numero" id="f-num" maxlength="12" value="' +
+      esc(t.numero || "") +
+      '"></label><label class="f">' +
+      esc(T.compl) +
+      " <em>" +
+      esc(T.opc) +
+      '</em><input data-k="compl" maxlength="40" autocomplete="address-line2" value="' +
+      esc(t.compl || "") +
+      '"></label>' +
+      '<label class="f">' +
+      esc(T.bairro) +
+      '<input data-k="bairro" id="f-bai" maxlength="60" value="' +
+      esc(t.bairro || "") +
+      '"></label>' +
+      '<label class="f">' +
       esc(T.cid) +
-      '<input data-k="cidade" maxlength="60" autocomplete="address-level2" value="' +
+      '<input data-k="cidade" id="f-cid" maxlength="60" autocomplete="address-level2" value="' +
       esc(t.cidade || "") +
       '"></label><label class="f">' +
       esc(T.uf) +
-      '<input data-k="uf" maxlength="30" autocomplete="address-level1" value="' +
+      '<input data-k="uf" id="f-uf" maxlength="30" autocomplete="address-level1" value="' +
       esc(t.uf || "") +
-      '"></label>' +
-      '<label class="f full">' +
-      esc(T.pais) +
-      '<input data-k="pais" maxlength="40" autocomplete="country-name" value="' +
-      esc(t.pais || T.Brasil) +
       '"></label></div></div>' +
       '<div class="card" id="acs"' +
       (n < 2 && !ac.length ? " hidden" : "") +
@@ -707,9 +866,7 @@
       "</option>" +
       T.mots
         .map(function (o) {
-          return (
-            '<option value="' + o[0] + '"' + (f.motivo === o[0] ? " selected" : "") + ">" + esc(o[1]) + "</option>"
-          );
+          return '<option value="' + o[0] + '"' + (f.motivo === o[0] ? " selected" : "") + ">" + esc(o[1]) + "</option>";
         })
         .join("") +
       '</select></label><label class="f">' +
@@ -719,9 +876,7 @@
       "</option>" +
       T.tras
         .map(function (o) {
-          return (
-            '<option value="' + o[0] + '"' + (f.transporte === o[0] ? " selected" : "") + ">" + esc(o[1]) + "</option>"
-          );
+          return '<option value="' + o[0] + '"' + (f.transporte === o[0] ? " selected" : "") + ">" + esc(o[1]) + "</option>";
         })
         .join("") +
       "</select></label>" +
@@ -833,8 +988,49 @@
         b.classList.add("on");
       };
     });
+    var brasil = function () {
+      return /^bra[sz]il/i.test(($("#f-pais").value || "").trim());
+    };
+    var cepVis = function () {
+      $("#f-cep").closest("label").hidden = !brasil();
+    };
+    $("#f-pais").oninput = cepVis;
+    cepVis();
+    $("[data-k=defic]", $("#tit")).onchange = function () {
+      $("#deft").hidden = this.value !== "sim";
+    };
+    $("#f-cep").oninput = function () {
+      var d = this.value.replace(/\D/g, "").slice(0, 8);
+      this.value = d.length > 5 ? d.slice(0, 5) + "-" + d.slice(5) : d;
+      if (d.length !== 8) return;
+      fetch("https://viacep.com.br/ws/" + d + "/json/")
+        .then(function (r) {
+          return r.json();
+        })
+        .then(function (j) {
+          if (!j || j.erro) return;
+          if (j.logradouro) $("#f-rua").value = j.logradouro;
+          if (j.bairro) $("#f-bai").value = j.bairro;
+          if (j.localidade) $("#f-cid").value = j.localidade;
+          if (j.uf) $("#f-uf").value = j.uf;
+          $("#f-ibge").value = j.ibge || "";
+          $("#f-num").focus();
+        })
+        .catch(function () {});
+    };
     $("#fm").onsubmit = function (e) {
       e.preventDefault();
+      if (brasil() && $("#f-cep").value.replace(/\D/g, "").length !== 8) {
+        $("#msg").innerHTML = '<div class="aviso err">' + esc(T.faltaCep) + "</div>";
+        $("#f-cep").focus();
+        $("#f-cep").scrollIntoView({ block: "center" });
+        return;
+      }
+      if (!$("[data-k=raca]", $("#tit")).value || !$("[data-k=defic]", $("#tit")).value) {
+        $("#msg").innerHTML = '<div class="aviso err">' + esc(T.faltaSel) + "</div>";
+        $("[data-k=raca]", $("#tit")).focus();
+        return;
+      }
       var le = function (box) {
         var o = {};
         $$("[data-k]", box).forEach(function (i) {
@@ -895,8 +1091,7 @@
     };
   }
   if (!TK) {
-    $("#app").innerHTML =
-      '<div class="card"><h2>' + esc(T.inv) + '</h2><p class="sub" style="margin:0">' + esc(T.invS) + "</p></div>";
+    $("#app").innerHTML = '<div class="card"><h2>' + esc(T.inv) + '</h2><p class="sub" style="margin:0">' + esc(T.invS) + "</p></div>";
   } else
     busca()
       .then(function (d) {

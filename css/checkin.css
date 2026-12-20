@@ -396,3 +396,26 @@ footer {
   color: var(--oceano);
   font-weight: 700;
 }
+/* endereço e dados pedidos pela FNRH */
+.sec-t {
+  margin: 14px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+.gov {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  opacity: 0.75;
+}
+.f .dica {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+.f[hidden],
+label[hidden] {
+  display: none !important;
+}

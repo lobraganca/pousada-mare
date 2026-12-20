@@ -7626,3 +7626,81 @@ body.mw-arrasta #mw .map-head {
   border-top: 1px solid var(--linha);
   font-size: 13px;
 }
+/* ficha de hospedagem em passos */
+.ck-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.ck-top h3 {
+  margin: 0;
+}
+.ck-ps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ck-p {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--linha);
+}
+.ck-p:first-child {
+  border-top: 0;
+  padding-top: 2px;
+}
+.ck-n {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50% !important;
+  display: grid;
+  place-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  background: #eef3f2;
+  color: var(--txt2);
+}
+.ck-p.ok .ck-n {
+  background: #1e9e6a;
+  color: #fff;
+}
+.ck-p.falta .ck-n {
+  background: #e0a100;
+  color: #fff;
+}
+.ck-c {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ck-c b {
+  font-size: 14px;
+}
+.ck-c small {
+  font-size: 12.5px;
+  color: var(--txt2);
+  line-height: 1.45;
+}
+.ck-f {
+  color: #9a5b00;
+  font-weight: 600;
+}
+.ck-a {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.ck-card .ck-fn {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--linha);
+}

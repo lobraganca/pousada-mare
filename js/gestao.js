@@ -93,6 +93,7 @@
     r: '<path d="m9 18 6-6-6-6"/>',
     check: '<path d="m5 12 5 5L20 7"/>',
   };
+  ICON.equipe = '<path d="M14 3 9 13"/><path d="M5.5 14h9l1.5 7H4l1.5-7Z"/><path d="M8 17v4M12 17v4"/>';
   ICON.site = '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 14l3-3 3 2 4-5M8 21h8"/>';
   ICON.dl = '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>';
   ICON.contatos =
@@ -306,28 +307,31 @@
 
   /* Menu enxuto: 5 grupos; cada grupo tem subabas no topo da tela */
   var GRUPOS = [
-    ["hoje", "Hoje", ["hoje", "site", "tarefas", "equipe", "escala"]],
+    ["hoje", "Hoje", ["hoje", "tarefas"]],
     ["reservas", "Reservas", ["mapa", "reservas", "leads", "espera", "contatos"]],
+    ["equipe", "Equipe", ["equipe", "escala"]],
     ["consumo", "Bar", ["consumo"]],
     ["dinheiro", "Dinheiro", ["caixa", "relatorios"]],
-    ["ajustes", "Ajustes", ["ajustes", "duvidas"]],
+    ["site", "Site", ["site", "duvidas"]],
+    ["ajustes", "Ajustes", ["ajustes"]],
   ];
+
   var SUBN = {
     escala: "Escala",
     espera: "Lista de espera",
-    hoje: "Hoje",
+    hoje: "Painel do dia",
     tarefas: "Tarefas",
     equipe: "Limpeza e café",
     mapa: "Mapa",
-    reservas: "Lista",
+    reservas: "Lista de reservas",
     leads: "Pedidos do site",
-    contatos: "Contatos",
-    site: "Visitas do site",
+    contatos: "Clientes",
+    site: "Visitas",
     consumo: "Bar",
     caixa: "Caixa",
     relatorios: "Relatórios",
     ajustes: "Ajustes",
-    duvidas: "Dúvidas do site",
+    duvidas: "Dúvidas dos visitantes",
   };
   function tabOk(id) {
     var tt = TABS.filter(function (x) {
@@ -3359,6 +3363,10 @@
           $("#r-hsp").onclick = function () {
             editaHospedes(id, h.nome, acsD, r.adultos + r.criancas, re);
           };
+        if ($("#ck-hp2"))
+          $("#ck-hp2").onclick = function () {
+            $("#ck-hp").click();
+          };
         if ($("#ck-hp"))
           $("#ck-hp").onclick = function () {
             editaHospedes(id, h.nome, acsD, r.adultos + r.criancas, re);
@@ -3650,9 +3658,15 @@
         : "") +
       (p.nacionalidade ? " · " + esc(p.nacionalidade) : "") +
       (p.parentesco ? " · " + esc(p.parentesco) + " do titular" : "") +
-      (tit && (p.email || p.cidade)
+      (tit && (p.email || p.cidade || p.telefone)
         ? "<br>" +
-          [p.email, [p.cidade, p.uf, p.pais && p.pais !== "Brasil" ? p.pais : ""].filter(Boolean).join(" / ")]
+          [
+            p.telefone ? ftel(p.telefone) : "",
+            p.email,
+            [p.rua ? p.rua + (p.numero ? ", " + p.numero : "") + (p.compl ? " " + p.compl : "") : "", p.bairro].filter(Boolean).join(" · "),
+            [p.cidade, p.uf, p.pais && p.pais !== "Brasil" ? p.pais : ""].filter(Boolean).join(" / ") +
+              (p.cep ? " · CEP " + String(p.cep).replace(/^(\d{5})(\d{3})$/, "$1-$2") : ""),
+          ]
             .filter(Boolean)
             .map(esc)
             .join(" · ")
@@ -3718,63 +3732,159 @@
       pend = pendCheckin(r),
       fn = r.ficha && r.ficha.fnrh,
       cfg = (S.boot && S.boot.config) || {},
-      lk = typeof cfg.fnrh_link === "string" ? cfg.fnrh_link : "";
-    var menores = hpLista(r.acompanhantes_dados, r.acompanhantes).filter(function (p) {
-      return p.nascimento && idadeEm(p.nascimento, r.checkin || hojeStr()) < 18;
+      lk = typeof cfg.fnrh_link === "string" ? cfg.fnrh_link : "",
+      f = r.ficha || {},
+      t = f.titular || null,
+      ref = r.checkin || hojeStr(),
+      edita = pode("reservas") || pode("mapa");
+    var ac = hpLista(r.acompanhantes_dados, r.acompanhantes),
+      tot = (r.adultos || 0) + (r.criancas || 0);
+    var menores = ac.filter(function (p) {
+      return p.nascimento && idadeEm(p.nascimento, ref) < 18;
     });
+    var pTit = pend.filter(function (p) {
+        return p.k === "tit";
+      }),
+      pEca = pend.filter(function (p) {
+        return p.eca;
+      }),
+      pHp = pend.filter(function (p) {
+        return p.k === "hp" && !p.eca;
+      });
+    var passo = function (n, ok, tit, sub, acoes, extra) {
+      return (
+        '<li class="ck-p' +
+        (ok === true ? " ok" : ok === false ? " falta" : "") +
+        '"><span class="ck-n">' +
+        (ok === true ? "✓" : n) +
+        '</span><div class="ck-c"><b>' +
+        tit +
+        "</b>" +
+        (sub ? "<small>" + sub + "</small>" : "") +
+        (extra || "") +
+        (acoes ? '<div class="ck-a">' + acoes + "</div>" : "") +
+        "</div></li>"
+      );
+    };
     var h =
       '<div class="card ck-card' +
       (antes && pend.length ? " ck-pend" : "") +
-      '"><h3>Ficha de hospedagem ' +
+      '"><div class="ck-top"><h3>Ficha de hospedagem</h3>' +
       (antes
         ? pend.length
-          ? '<span class="tag st-pre">falta ' + pend.length + (pend.length > 1 ? " itens" : " item") + " para o check-in</span>"
+          ? '<span class="tag st-pre">falta ' + pend.length + (pend.length > 1 ? " itens" : " item") + "</span>"
           : '<span class="tag st-confirmada">✓ pronta para o check-in</span>'
         : fn
           ? '<span class="tag st-confirmada">✓ registrada na FNRH</span>'
           : '<span class="tag st-pre">registrar na FNRH</span>') +
-      "</h3>";
-    if (antes) {
-      h +=
-        '<p class="tiny muted" style="margin:-4px 0 8px">A lei pede a ficha de todos os hóspedes (FNRH Digital) e, para menores de 18 anos sem os pais, a autorização escrita (ECA, art. 82). O check-in só é liberado com tudo preenchido.</p>';
-      h += pend.length
-        ? '<ul class="ck-l">' +
-          pend
-            .map(function (p) {
-              return '<li class="' + (p.eca ? "eca" : "") + '">' + esc(p.m) + "</li>";
-            })
-            .join("") +
-          "</ul>"
-        : '<ul class="ck-l ok"><li>Titular com documento, nascimento e nacionalidade</li><li>Todos os ' +
-          ((r.adultos || 0) + (r.criancas || 0)) +
-          " hóspedes cadastrados</li>" +
-          (menores.length ? "<li>Menores de idade conferidos (" + menores.length + ")</li>" : "") +
-          "</ul>";
-    }
-    h +=
-      '<div class="msg-bt">' +
-      (pode("reservas") || pode("mapa")
+      '</div><ol class="ck-ps">';
+    // 1. link pessoal do hóspede
+    if (r.link_checkin)
+      h += passo(
+        1,
+        r.ficha_em ? true : null,
+        r.ficha_em ? "Hóspede preencheu a ficha pelo link" : "Mandar o link da ficha para o hóspede",
+        r.ficha_em
+          ? "Enviada em " + fdt(r.ficha_em) + (r.ficha_conferida_em ? " · conferida" : " · confira o documento na chegada")
+          : "Link só desta reserva. O hóspede preenche no celular antes de chegar e os dados caem aqui." +
+              ((r.mensagens || {}).checkin
+                ? " Enviado por WhatsApp em " + esc(fd((r.mensagens || {}).checkin, { day: "2-digit", month: "2-digit" })) + "."
+                : ""),
+        (r.hospede && r.hospede.telefone
+          ? '<button class="btn sm ' +
+            (r.ficha_em ? "sec" : "agua") +
+            '" data-msg="checkin">' +
+            ic("wa", 14) +
+            "Enviar no WhatsApp</button>"
+          : "") +
+          '<button class="btn sm sec" id="fc-cp">Copiar link</button><a class="btn sm ghost" target="_blank" rel="noopener" href="' +
+          esc(r.link_checkin) +
+          '">Ver como o hóspede vê</a>',
+      );
+    // 2. titular
+    h += passo(
+      2,
+      !pTit.length,
+      "Titular",
+      t
+        ? esc(t.nome || (r.hospede || {}).nome || "") +
+            (t.doc ? " · " + esc((DOC_T[t.doc_tipo] || "Doc.") + " " + t.doc) : "") +
+            (t.nascimento ? " · " + idadeEm(t.nascimento, ref) + " anos" : "") +
+            (t.nacionalidade ? " · " + esc(t.nacionalidade) : "") +
+            (pTit.length
+              ? '<br><span class="ck-f">' +
+                pTit
+                  .map(function (p) {
+                    return esc(p.m.replace(/^Ficha do titular: /, "Falta: "));
+                  })
+                  .join("<br>") +
+                "</span>"
+              : "")
+        : '<span class="ck-f">Falta documento, data de nascimento e nacionalidade.</span>',
+      edita
         ? '<button class="btn sm ' +
-          (pend.some(function (p) {
-            return p.k === "tit";
+            (pTit.length ? "agua" : "sec") +
+            '" id="ck-fb">' +
+            (t ? "Editar" : "Preencher na recepção") +
+            "</button>"
+        : "",
+    );
+    // 3. demais hóspedes
+    if (tot > 1)
+      h += passo(
+        3,
+        !pHp.length,
+        "Demais hóspedes · " + Math.min(1 + ac.length, tot) + " de " + tot + " na ficha",
+        (ac.length
+          ? ac
+              .map(function (p) {
+                var id = p.nascimento ? idadeEm(p.nascimento, ref) : null;
+                return esc(p.nome) + (id != null ? " (" + id + ")" : "");
+              })
+              .join(", ")
+          : "Ninguém cadastrado ainda.") +
+          (pHp.length
+            ? '<br><span class="ck-f">' +
+              pHp
+                .map(function (p) {
+                  return esc(p.m);
+                })
+                .join("<br>") +
+              "</span>"
+            : ""),
+        edita
+          ? '<button class="btn sm ' +
+              (pHp.length ? "agua" : "sec") +
+              '" id="ck-hp">' +
+              (ac.length ? "Editar hóspedes" : "Cadastrar hóspedes") +
+              "</button>"
+          : "",
+      );
+    // 4. menores
+    if (menores.length)
+      h += passo(
+        tot > 1 ? 4 : 3,
+        !pEca.length,
+        "Menores de idade · " + menores.length,
+        menores
+          .map(function (p) {
+            return esc(p.nome) + " (" + idadeEm(p.nascimento, ref) + " anos" + (p.parentesco ? ", " + esc(p.parentesco) : "") + ")";
           })
-            ? "agua"
-            : "sec") +
-          '" id="ck-fb">' +
-          (r.ficha && r.ficha.titular ? "Editar ficha do titular" : "Preencher ficha do titular") +
-          '</button><button class="btn sm ' +
-          (pend.some(function (p) {
-            return p.k === "hp";
-          })
-            ? "agua"
-            : "sec") +
-          '" id="ck-hp">Hóspedes e menores</button>'
-        : "") +
-      "</div>";
+          .join(", ") +
+          '<br><span class="' +
+          (pEca.length ? "ck-f" : "muted") +
+          '">' +
+          (pEca.length
+            ? "Sem os pais: confira a autorização escrita com firma reconhecida (ECA, art. 82)."
+            : "Com os pais ou com autorização conferida.") +
+          "</span>",
+        edita && pEca.length ? '<button class="btn sm agua" id="ck-hp2">Conferir autorização</button>' : "",
+      );
+    h += "</ol>";
     if (FNRH_ON()) {
       var amb = S.boot.fnrh.ambiente === "producao" ? "" : " (ambiente de teste)";
       h +=
-        '<div class="ck-fn"><b>FNRH Digital</b> ' +
+        '<div class="ck-fn"><b>5 · FNRH Digital (governo)</b> ' +
         (fn && fn.enviada
           ? '<span class="tiny">✓ enviada' +
             amb +
@@ -3784,36 +3894,38 @@
             (fn.protocolo ? " · nº " + esc(String(fn.protocolo).slice(0, 13)) : "") +
             "</span>"
           : '<span class="tiny muted">' +
-            (antes ? "a ficha vai sozinha para o Ministério do Turismo no check-in" + amb + "." : "ainda não enviada" + amb + ".") +
+            (antes
+              ? "vai sozinha para o Ministério do Turismo quando você fizer o check-in" + amb + "."
+              : "ainda não enviada" + amb + ".") +
             "</span>") +
         (fn && fn.erro ? '<p class="ck-err">A FNRH não aceitou: ' + esc(fn.erro) + "</p>" : "") +
         '<div class="msg-bt" style="margin-top:8px">' +
         ((!antes && fn && fn.erro) || (!antes && !(fn && fn.enviada))
           ? '<button class="btn sm agua" id="ck-fe">Enviar de novo</button>'
           : "") +
-        '<a class="btn sm sec" href="' +
+        '<a class="btn sm ghost" href="' +
         FNRH_URL +
         '" target="_blank" rel="noopener">Abrir FNRH Digital</a></div></div></div>';
       return h;
     }
     h +=
-      '<div class="ck-fn"><b>FNRH Digital</b> ' +
+      '<div class="ck-fn"><b>FNRH Digital (governo)</b> ' +
       (fn
-        ? '<span class="tiny">registrada em ' +
+        ? '<span class="tiny">✓ registrada em ' +
           fdt(fn.em) +
           (fn.por ? " por " + esc(fn.por) : "") +
           (fn.protocolo ? " · nº " + esc(fn.protocolo) : "") +
           "</span>"
         : '<span class="tiny muted">' +
           (antes
-            ? "depois do check-in, registre a entrada no sistema do Ministério do Turismo."
-            : "registre a entrada e a saída no sistema do Ministério do Turismo.") +
+            ? "depois do check-in, registre a entrada no site do Ministério do Turismo."
+            : "registre a entrada e a saída no site do Ministério do Turismo.") +
           "</span>") +
-      '<div class="msg-bt" style="margin-top:8px"><a class="btn sm sec" href="' +
+      '<div class="msg-bt" style="margin-top:8px"><a class="btn sm ghost" href="' +
       FNRH_URL +
       '" target="_blank" rel="noopener">Abrir FNRH Digital</a>' +
       (lk && r.hospede && r.hospede.telefone && antes
-        ? '<a class="btn sm sec" target="_blank" rel="noopener" href="' +
+        ? '<a class="btn sm ghost" target="_blank" rel="noopener" href="' +
           wa(
             r.hospede.telefone,
             "Olá, " +
@@ -3823,7 +3935,7 @@
           ) +
           '">' +
           ic("wa", 14) +
-          "Enviar pré-check-in da FNRH</a>"
+          "Pré-check-in da FNRH</a>"
         : "") +
       (r.ficha
         ? fn
@@ -3966,7 +4078,7 @@
   function fichaCard(r) {
     var f = r.ficha;
     if (!f) {
-      if (!r.link_checkin) return "";
+      return "";
       return (
         '<div class="card"><h3>Check-in online <span class="tag" style="background:#F1F4F4;color:var(--txt2)">ainda não preenchido</span></h3><p class="muted tiny" style="margin:-4px 0 10px">O hóspede preenche a ficha de hospedagem pelo link (documento, nascimento, gênero, acompanhantes, motivo da viagem, carro e horário). Os dados aparecem aqui e, no check-in, vão para a FNRH do governo com um clique.</p><div class="msg-bt"><button class="btn sm agua" data-msg="checkin">' +
         ic("wa", 14) +
@@ -3975,7 +4087,7 @@
     }
     var ref = r.checkin;
     return (
-      '<div class="card"><h3>Check-in online ' +
+      '<div class="card"><h3>O que o hóspede preencheu ' +
       (r.ficha_conferida_em
         ? '<span class="tag st-confirmada">✓ conferido</span>'
         : '<span class="tag st-pre">preenchido · conferir</span>') +
