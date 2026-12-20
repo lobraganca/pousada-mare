@@ -7522,7 +7522,7 @@
             : '<div class="empty">Nenhuma pergunta cadastrada ainda.</div>') +
           "</div>";
         h +=
-          '<p class="tiny muted">Nas respostas, <b>{condicoes}</b>, <b>{pets}</b>, <b>{checkin}</b> e <b>{checkout}</b> viram o texto que está em Ajustes › Site. Assim, mudando lá, a resposta muda junto.</p>';
+          '<p class="tiny muted">Nas respostas, <b>{condicoes}</b>, <b>{pets}</b>, <b>{checkin}</b> e <b>{checkout}</b> viram os textos de condições, pets e horários da pousada.</p>';
         $("#fq").innerHTML = h;
         $$("[data-fr]").forEach(function (b) {
           b.onclick = function () {
@@ -10379,14 +10379,13 @@
   }
   /* =================== AJUSTES =================== */
   VIEWS.ajustes = function () {
-    S._aj = S._aj || "precos";
+    // os ajustes do site (textos, fotos, vídeos, vendas) saíram da gestão
+    if (!S._aj || S._aj === "site" || S._aj === "videos") S._aj = "precos";
     var abas = [
       ["precos", "Preços e temporadas"],
-      ["site", "Site e vendas"],
       ["mensagens", "Mensagens"],
       ["channex", "Booking (Channex)"],
       ["quartos", "Quartos e suítes"],
-      ["videos", "Vídeos"],
       ["usuarios", "Acessos da equipe"],
       ["hist", "Histórico"],
     ];
@@ -11009,36 +11008,7 @@
                 );
               })
               .join("") +
-            "</tbody></table></div></div>" +
-            '<div class="grid g2" style="margin-top:16px">' +
-            d.categorias
-              .map(function (c) {
-                return (
-                  '<div class="card" data-cat="' +
-                  c.id +
-                  '"><h3>' +
-                  esc(c.nome) +
-                  '</h3><div class="grid" style="gap:8px"><label class="f">Nome no site<input data-k="nome" value="' +
-                  esc(c.nome) +
-                  '"></label><label class="f">Resumo<input data-k="resumo" value="' +
-                  esc(c.resumo || "") +
-                  '"></label><label class="f">Descrição<textarea data-k="descricao" rows="3">' +
-                  esc(c.descricao || "") +
-                  '</textarea></label><div class="row"><label class="f">Capacidade<input type="number" min="1" max="12" data-k="capacidade" value="' +
-                  c.capacidade +
-                  '"></label><label class="f" style="flex-direction:row;align-items:center;gap:8px;margin-top:18px"><input type="checkbox" data-k="no_site" ' +
-                  (c.no_site ? "checked" : "") +
-                  '>Mostrar no site</label></div><label class="f">Destaques (separados por vírgula)<input data-k="caracteristicas" value="' +
-                  esc((c.caracteristicas || []).join(", ")) +
-                  '"></label><label class="f">Fotos (um link https por linha)<textarea data-k="fotos" rows="3">' +
-                  esc((c.fotos || []).join("\n")) +
-                  '</textarea></label><div style="text-align:right"><button class="btn sm" data-cs="' +
-                  c.id +
-                  '">Salvar suíte</button></div></div></div>'
-                );
-              })
-              .join("") +
-            "</div>";
+            "</tbody></table></div></div>";
           $$("[data-qs]", O).forEach(function (b) {
             b.onclick = function () {
               var tr = b.closest("tr"),
