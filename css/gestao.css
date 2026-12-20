@@ -6090,3 +6090,95 @@ body.nav-min #nav .busca-rapida {
 body.nav-min #nav .nv .bdg {
   right: 6px;
 }
+
+/* ===== Submenus na barra lateral, logo abaixo do menu aberto ===== */
+#nav .nv .nv-ch {
+  width: 14px;
+  height: 14px;
+  margin-left: auto;
+  opacity: 0.45;
+  transition: transform 0.2s;
+}
+#nav .nv .bdg + .nv-ch {
+  margin-left: 6px;
+}
+#nav .nv.on .nv-ch {
+  transform: rotate(180deg);
+  opacity: 0.8;
+  color: #cfe3e0;
+}
+.nv-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 2px 0 8px 22px;
+  padding-left: 12px;
+  border-left: 1px solid rgba(127, 209, 204, 0.25);
+}
+.nvs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: none;
+  color: #a9c9c6;
+  text-align: left;
+  font: inherit;
+  font-size: 13.5px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  position: relative;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.nvs:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+.nvs.on {
+  color: #fff;
+  font-weight: 700;
+  background: rgba(127, 209, 204, 0.14);
+}
+.nvs.on::before {
+  content: "";
+  position: absolute;
+  left: -13px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 2px;
+  background: #7fd1cc;
+}
+.nvs .bdg {
+  margin-left: auto;
+  background: var(--verde);
+  color: #fff;
+  font-size: 11px;
+  padding: 0 7px;
+  border-radius: 10px;
+}
+/* no computador, os submenus moram na barra lateral: some a barra de abas do topo */
+@media (min-width: 901px) {
+  .subt {
+    display: none !important;
+  }
+  body.nav-min #nav .nv-sub,
+  body.nav-min #nav .nv .nv-ch {
+    display: none;
+  }
+  body.nav-min #nav.peek .nv-sub {
+    display: flex;
+  }
+  body.nav-min #nav.peek .nv .nv-ch {
+    display: inline;
+  }
+}
+#nav {
+  overflow-y: auto;
+}
+#nav #navl .nv {
+  width: 100%;
+}

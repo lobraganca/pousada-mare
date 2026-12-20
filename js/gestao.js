@@ -347,7 +347,7 @@
   function bdgDe(id) {
     return id === "espera" ? S.nEsp || 0 : id === "leads" ? S.nLeads || 0 : id === "tarefas" ? S.nTar || 0 : 0;
   }
-  function navGrupos() {
+  function navGrupos(lateral) {
     S.ultSub = S.ultSub || {};
     var h = "";
     GRUPOS.forEach(function (g) {
@@ -371,12 +371,38 @@
         g[1] +
         "</span>" +
         (n ? '<span class="bdg">' + n + "</span>" : "") +
+        (lateral && ms.length > 1
+          ? '<svg class="nv-ch" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
+          : "") +
         "</button>";
+      // Submenus logo abaixo do menu, na barra lateral (só do grupo aberto)
+      if (lateral && on && ms.length > 1)
+        h +=
+          '<div class="nv-sub">' +
+          ms
+            .map(function (m) {
+              var k = bdgDe(m);
+              return (
+                '<button class="nvs' +
+                (m === S.tab ? " on" : "") +
+                '" data-tab="' +
+                m +
+                '"' +
+                (m === S.tab ? ' aria-current="page"' : "") +
+                "><span>" +
+                SUBN[m] +
+                "</span>" +
+                (k ? '<span class="bdg">' + k + "</span>" : "") +
+                "</button>"
+              );
+            })
+            .join("") +
+          "</div>";
     });
     return h;
   }
   function navHtml() {
-    return navGrupos();
+    return navGrupos(true);
   }
   function bnavHtml() {
     return navGrupos();
