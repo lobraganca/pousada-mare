@@ -6850,7 +6850,7 @@
     S._lf = S._lf || "abertos";
     V.innerHTML =
       topo("Pré-reservas do site") +
-      '<p class="muted" style="margin:-8px 0 14px">Tudo o que as pessoas montaram no site. Quem <b>não enviou</b> pelo WhatsApp também fica aqui, para vocês chamarem depois.</p><div class="seg" id="lf" style="margin-bottom:14px"><button data-f="abertos">Em aberto</button><button data-f="enviados">Enviaram no WhatsApp</button><button data-f="abandonados">Não enviaram</button><button data-f="todos">Todas</button><button data-f="arquivados">Arquivadas</button></div><div id="ll" class="grid g2"><div class="empty">Carregando…</div></div>';
+      '<p class="muted" style="margin:-8px 0 14px">Tudo o que as pessoas montaram no site. Quem <b>não enviou</b> pelo WhatsApp também fica aqui, para vocês chamarem depois.</p><div class="seg" id="lf" style="margin-bottom:14px"><button data-f="abertos">Em aberto</button><button data-f="enviados">Enviaram no WhatsApp</button><button data-f="abandonados">Não enviaram</button><button data-f="todos">Todas</button><button data-f="arquivados">Arquivadas</button></div><div id="ll" class="ld-g"><div class="empty">Carregando…</div></div>';
     $$("#lf button").forEach(function (b) {
       b.classList.toggle("on", b.dataset.f === S._lf);
       b.onclick = function () {
@@ -6870,7 +6870,7 @@
               (l.checkin ? " para " + fd(l.checkin) + " a " + fd(l.checkout) : "") +
               ". Podemos te ajudar a finalizar?";
             return (
-              '<div class="card"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px">' +
+              '<div class="card ld"><div class="ld-t">' +
               (l.enviado ? '<span class="tag st-confirmada">✓ Enviou no WhatsApp</span>' : '<span class="tag st-pre">Não enviou</span>') +
               '<span class="tag" style="background:#F1F4F4;color:var(--txt2)">' +
               {
@@ -6883,15 +6883,15 @@
               '</span><span class="sp" style="flex:1"></span><span class="tiny muted">' +
               fdt(l.atualizado_em) +
               "</span></div>" +
-              '<div style="font-size:17px;font-weight:800">' +
+              '<div class="ld-n">' +
               esc(l.nome || "(sem nome)") +
               (l.motivo ? ' <span class="tag tag-mot">' + esc(motivoTxt(l.motivo)) + "</span>" : "") +
-              '</div><div class="muted tiny">' +
+              '</div><div class="ld-c">' +
               (l.telefone ? ftel(l.telefone) : "sem WhatsApp") +
               (l.cidade ? " · " + esc(l.cidade) : "") +
               (l.origem_aprox ? " · aprox. " + esc(l.origem_aprox) : "") +
               "</div>" +
-              '<div style="margin:10px 0;font-weight:600">' +
+              '<div class="ld-d">' +
               (l.checkin
                 ? fd(l.checkin, { weekday: "short", day: "2-digit", month: "short" }) +
                   " → " +
@@ -6906,7 +6906,7 @@
               (l.criancas ? " + " + l.criancas + " cr" : "") +
               "</div>" +
               ((l.itens || []).length
-                ? '<div class="chips">' +
+                ? '<div class="ld-q">' +
                   l.itens
                     .map(function (i) {
                       return '<span class="tag">' + i.quartos + "× " + esc(i.categoria) + "</span>";
@@ -6914,8 +6914,8 @@
                     .join("") +
                   "</div>"
                 : "") +
-              (l.obs ? '<div class="tiny muted" style="margin-top:6px">“' + esc(l.obs) + "”</div>" : "") +
-              '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">' +
+              (l.obs ? '<div class="ld-o">“' + esc(l.obs) + "”</div>" : "") +
+              '<div class="ld-a">' +
               (l.telefone
                 ? '<a class="btn sm sec" target="_blank" rel="noopener" href="' +
                   wa(l.telefone, msg) +
