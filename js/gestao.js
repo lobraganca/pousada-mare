@@ -4590,6 +4590,29 @@
     if (qs[0] && !qs[0].hosp) qs[0].hosp = hpLista(p.acompanhantes_dados, p.acompanhantes || qs[0].hospedes);
     var cfg = S.boot.config || {};
     var b =
+      '<nav class="fr-nav" aria-label="Partes da reserva">' +
+      [
+        ["fr-h", "1", "Hóspedes"],
+        ["fr-q", "2", "Quartos e datas"],
+        ["fr-r", "3", "Reserva"],
+        ["fr-p", "4", "Pagamento"],
+        ["fr-o", "5", "Observações"],
+      ]
+        .map(function (x, i) {
+          return (
+            '<button type="button" class="' +
+            (i ? "" : "on") +
+            '" data-frv="' +
+            x[0] +
+            '"><i>' +
+            x[1] +
+            "</i>" +
+            x[2] +
+            "</button>"
+          );
+        })
+        .join("") +
+      '<div class="fr-nav-tot" id="fr-nt"></div></nav>' +
       '<form id="fr" class="grid" style="gap:14px" autocomplete="off">' +
       '<div class="fr-c1"><div class="card fr-h"><h3><i class="fr-n">1</i>Hóspedes</h3><p class="fr-sub">Titular (responsável pela reserva)</p><div class="grid" style="gap:10px"><div class="ac"><label class="f">Nome completo<input name="nome" required minlength="2" maxlength="120" value="' +
       esc(h.nome || "") +
@@ -4663,6 +4686,49 @@
         "</button>",
     );
     $("#drawer").classList.add("largo");
+    // Menu lateral da reserva: leva até cada parte e marca a parte que está na tela
+    (function () {
+      var db = $("#d-b"),
+        bts = $$(".fr-nav [data-frv]", db),
+        trava = 0,
+        marca = function () {
+          if (Date.now() < trava) return;
+          var topo = db.getBoundingClientRect().top + 40,
+            atual = bts[0];
+          bts.forEach(function (bt) {
+            var sec = $("." + bt.dataset.frv, db);
+            if (sec && sec.getBoundingClientRect().top <= topo) atual = bt;
+          });
+          if (db.scrollTop + db.clientHeight >= db.scrollHeight - 4) atual = bts[bts.length - 1];
+          bts.forEach(function (bt) {
+            bt.classList.toggle("on", bt === atual);
+          });
+        };
+      bts.forEach(function (bt) {
+        bt.onclick = function () {
+          var sec = $("." + bt.dataset.frv, db);
+          if (!sec) return;
+          db.scrollTo({ top: sec.offsetTop - 12, behavior: "smooth" });
+          trava = Date.now() + 700;
+          bts.forEach(function (x) {
+            x.classList.toggle("on", x === bt);
+          });
+          var f = sec.querySelector("input:not([type=hidden]),select,textarea");
+          if (f)
+            setTimeout(function () {
+              f.focus({ preventScroll: true });
+            }, 350);
+        };
+      });
+      db.addEventListener("scroll", marca, { passive: true });
+      // total da reserva sempre à vista no menu
+      var tot = $("#tot"),
+        nt = $("#fr-nt");
+      if (tot && nt && window.MutationObserver)
+        new MutationObserver(function () {
+          nt.innerHTML = tot.innerHTML;
+        }).observe(tot, { childList: true, subtree: true, characterData: true });
+    })();
     var lista = qs.map(function (x) {
       return Object.assign({}, x);
     });

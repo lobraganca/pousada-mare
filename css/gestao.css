@@ -6332,3 +6332,189 @@ body.mw-arrasta #mw .map-head {
     animation: none;
   }
 }
+
+/* ===== Nova reserva: menu das partes na lateral ===== */
+.fr-nav {
+  display: none;
+}
+@media (min-width: 901px) {
+  .drawer.largo .db:has(.fr-nav) {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    align-items: start;
+    gap: 18px;
+    padding-top: 14px;
+  }
+  .drawer.largo .fr-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    position: sticky;
+    top: 0;
+    border-right: 1px solid var(--linha);
+    padding-right: 12px;
+  }
+  .fr-nav button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 0;
+    background: none;
+    text-align: left;
+    font: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--txt2);
+    padding: 10px 12px;
+    cursor: pointer;
+    position: relative;
+  }
+  .fr-nav button i {
+    font-style: normal;
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 800;
+    background: var(--linha);
+    color: var(--mar);
+  }
+  .fr-nav button:hover {
+    background: rgba(10, 151, 180, 0.06);
+    color: var(--mar);
+  }
+  .fr-nav button.on {
+    background: rgba(10, 151, 180, 0.1);
+    color: var(--mar);
+  }
+  .fr-nav button.on::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    bottom: 6px;
+    width: 3px;
+    background: #0a97b4;
+  }
+  .fr-nav button.on i {
+    background: #0a97b4;
+    color: #fff;
+  }
+  .fr-nav-tot {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--linha);
+    font-size: 13px;
+  }
+  .fr-nav-tot:empty {
+    display: none;
+  }
+  /* partes em uma coluna só, uma abaixo da outra */
+  .drawer.largo #fr {
+    display: flex !important;
+    flex-direction: column;
+    gap: 10px !important;
+  }
+  .drawer.largo #fr .fr-c1,
+  .drawer.largo #fr .fr-c2 {
+    display: contents;
+  }
+  .drawer.largo #fr .fr-r .row,
+  .drawer.largo #fr .fr-p .row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .drawer.largo #fr .fr-p .row {
+    grid-template-columns: repeat(2, minmax(0, 220px));
+  }
+  .drawer.largo #fr .card h3 {
+    font-size: 16px !important;
+  }
+}
+
+/* ===== Cartões mais baixos ===== */
+.card.kpi {
+  gap: 0 !important;
+}
+.kpi .kh {
+  gap: 8px !important;
+  margin-bottom: 2px !important;
+}
+.kpi .ki {
+  width: 26px !important;
+  height: 26px !important;
+  font-size: 14px !important;
+}
+.kpi small {
+  font-size: 12.5px !important;
+}
+.kpi b {
+  font-size: 26px !important;
+}
+.kpi b.sm {
+  font-size: 22px !important;
+}
+.kpi b em {
+  font-size: 14px !important;
+}
+.kpi > span {
+  font-size: 12px !important;
+  margin-top: 2px !important;
+}
+.ring {
+  width: 44px !important;
+  height: 44px !important;
+}
+.kpi .spark {
+  bottom: 10px !important;
+  width: 80px !important;
+}
+.empty {
+  padding: 8px 4px !important;
+  font-size: 14px !important;
+}
+.empty .ei {
+  font-size: 18px !important;
+  margin-bottom: 2px !important;
+}
+.card .chart {
+  max-height: 150px;
+}
+#view .grid[style*="margin-top:16px"],
+#view .grid[style*="margin-top: 16px"] {
+  margin-top: 8px !important;
+}
+.card.kpi {
+  min-height: 0 !important;
+  height: auto !important;
+  justify-content: flex-start !important;
+}
+.card.kpi .kb {
+  margin: 0 !important;
+}
+/* Nova reserva: partes na largura toda e total legível no menu lateral */
+@media (min-width: 901px) {
+  .drawer.largo #fr .card {
+    width: 100%;
+    max-width: none;
+    align-self: stretch;
+  }
+  .drawer.largo #fr .fr-o textarea {
+    width: 100%;
+  }
+  .fr-nav-tot {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 8px;
+    color: var(--txt2);
+  }
+  .fr-nav-tot .t {
+    font-weight: 800;
+    color: var(--mar);
+    font-size: 15px;
+    padding-top: 4px;
+    border-top: 1px solid var(--linha);
+  }
+}
