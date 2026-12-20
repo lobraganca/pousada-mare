@@ -1865,17 +1865,21 @@
   /* =================== MAPA DE QUARTOS =================== */
   VIEWS.mapa = function () {
     V.innerHTML =
-      topo("Mapa de quartos", '<button class="btn agua" data-nova="1">' + ic("plus", 16) + "Nova reserva</button>") +
-      '<div class="map-ctrl"><button class="btn sec sm" id="mp-p" aria-label="Anterior">' +
-      ic("l", 16) +
-      '</button><button class="btn sec sm" id="mp-h">Hoje</button><button class="btn sec sm" id="mp-n" aria-label="Próximo">' +
-      ic("r", 16) +
-      '</button><input type="date" id="mp-d" value="' +
-      S.mapIni +
-      '" style="max-width:160px"><div class="seg" id="mp-s"><button data-d="7">1 sem</button><button data-d="14">2 sem</button><button data-d="21">3 sem</button><button data-d="31">1 mês</button><button data-d="62">2 meses</button></div></div>' +
+      topo(
+        "Mapa de quartos",
+        '<div class="map-ctrl"><button class="btn sec sm" id="mp-p" aria-label="Anterior">' +
+          ic("l", 16) +
+          '</button><button class="btn sec sm" id="mp-h">Hoje</button><button class="btn sec sm" id="mp-n" aria-label="Próximo">' +
+          ic("r", 16) +
+          '</button><input type="date" id="mp-d" value="' +
+          S.mapIni +
+          '" style="max-width:160px"><div class="seg" id="mp-s"><button data-d="7">1 sem</button><button data-d="14">2 sem</button><button data-d="21">3 sem</button><button data-d="31">1 mês</button><button data-d="62">2 meses</button></div></div>' +
+          '<button class="btn agua" data-nova="1">' +
+          ic("plus", 16) +
+          "Nova reserva</button>",
+      ) +
       '<div class="mp-gira"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Vire o celular de lado para ver o mês inteiro.</div>' +
-      '<div class="mp-dia" id="mp-dia"></div>' +
-      '<div class="mp-fil"><label class="mp-bu">' +
+      '<div class="mp-bar"><div class="mp-fil"><label class="mp-bu">' +
       ic("busca", 16) +
       '<input id="mp-q" type="search" placeholder="Buscar hóspede no mapa" value="' +
       esc(S.mapBusca) +
@@ -1892,7 +1896,7 @@
           return '<button data-f="' + x[0] + '"' + (S.mapFiltro === x[0] ? ' class="on"' : "") + ">" + x[1] + "</button>";
         })
         .join("") +
-      "</div></div>" +
+      '</div></div><div class="mp-dia" id="mp-dia"></div></div>' +
       '<div class="map-wrap" id="mw"><div class="empty">Carregando mapa…</div></div>' +
       '<div class="legend"><span><i style="background:#3A9BE8"></i>Reserva</span><span><i style="background:repeating-linear-gradient(135deg,#8CC4F2 0 4px,#A6D2F6 4px 8px)"></i>Pré-reserva (aguarda pagamento)</span><span><i style="background:#2E9E48"></i>Hospedado</span><span><i style="background:#E8822A"></i>Check-out realizado</span><span><i style="background:#0A97B4;width:3px;height:14px"></i>Hoje</span><span><i style="background:#FFB84D;border-radius:50%;width:8px;height:8px"></i>Saldo a receber</span><span><i style="background:#4BE3B4;width:4px;height:14px"></i>Chega no dia escolhido</span><span><i style="background:#FF8A65;width:4px;height:14px"></i>Sai no dia escolhido</span><span><i style="background:repeating-linear-gradient(135deg,#8E9A9D 0 4px,#A7B2B4 4px 8px)"></i>Bloqueado</span><span style="margin-left:8px">Origem (ponto colorido):</span>' +
       Object.keys(ORIG)
