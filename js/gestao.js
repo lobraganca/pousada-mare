@@ -8485,122 +8485,183 @@
   // mapa das suítes (fica na tela Limpeza e café); box = onde desenhar
   function mapaSuites(box) {
     S._stF = S._stF || "todas";
-    box.innerHTML = '<div class="st-fl" id="st-fl"></div><div id="st-g"><div class="card empty">Carregando…</div></div>';
+    box.innerHTML = '<div id="st-g"><div class="card empty">Carregando…</div></div>';
     var hhmm = function (iso) {
       if (!iso) return "";
       var d = new Date(iso);
       return isNaN(d) ? "" : d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
     };
-    var desde = function (iso) {
-      if (!iso) return "";
-      var d = new Date(iso),
-        hj = new Date();
-      return (d.toDateString() === hj.toDateString() ? "hoje " : fd(d.toISOString().slice(0, 10)) + " ") + hhmm(iso);
+    var ORD = { manutencao: 2, suja: 1, limpando: 0, limpa: 3 };
+    var urg = function (q) {
+      // o que precisa de atenção primeiro: chega hoje e não está limpa, depois em limpeza, para limpar, manutenção, prontas
+      return (q.chega && q.limpeza !== "limpa" ? -10 : 0) + ORD[q.limpeza] * 2 + (q.agora ? 1 : 0);
     };
-    var FILTROS = [
-      ["todas", "Todas"],
-      ["suja", "Para limpar"],
-      ["limpando", "Em limpeza"],
-      ["limpa", "Limpas"],
-      ["manutencao", "Manutenção"],
-      ["ocupada", "Ocupadas"],
-      ["vaga", "Vagas"],
-    ];
+    var ini = function (n) {
+      var p = String(n || "")
+        .trim()
+        .split(/\s+/);
+      return ((p[0] || "")[0] || "") + ((p[1] || "")[0] || "");
+    };
     function pinta(r) {
       if (!document.body.contains(box)) return;
       var qs = r.quartos,
-        conta = function (k) {
-          return qs.filter(function (q) {
-            return passa(q, k);
-          }).length;
-        };
-      function passa(q, k) {
-        if (k === "todas") return true;
-        if (k === "ocupada") return !!q.agora;
-        if (k === "vaga") return !q.agora && !q.bloq;
-        return q.limpeza === k;
-      }
-      $("#st-fl").innerHTML = FILTROS.map(function (f) {
-        var n = conta(f[0]);
-        return (
-          '<button data-sf="' +
-          f[0] +
-          '" class="st-f st-' +
-          f[0] +
-          (S._stF === f[0] ? " on" : "") +
-          '"><i></i>' +
-          f[1] +
-          "<b>" +
-          n +
-          "</b></button>"
-        );
-      }).join("");
-      var cats = [];
+        tot = qs.length,
+        n = { limpa: 0, limpando: 0, suja: 0, manutencao: 0 };
       qs.forEach(function (q) {
-        if (cats.indexOf(q.categoria) < 0) cats.push(q.categoria);
+        n[q.limpeza] = (n[q.limpeza] || 0) + 1;
+      });
+      var pct = tot ? Math.round((n.limpa / tot) * 100) : 0;
+      // faixa do topo: quanto da pousada está pronta, em uma barra só
+      var seg = [
+        ["limpa", "Limpas"],
+        ["limpando", "Em limpeza"],
+        ["suja", "Para limpar"],
+        ["manutencao", "Manutenção"],
+      ];
+      var h =
+        '<section class="gv-top"><div class="gv-k"><b>' +
+        n.limpa +
+        "<em> de " +
+        tot +
+        "</em></b><span>suítes prontas</span></div>" +
+        '<div class="gv-bar">' +
+        seg
+          .map(function (x) {
+            return n[x[0]] ? '<i class="gv-' + x[0] + '" style="flex:' + n[x[0]] + '" data-tip="' + x[1] + ": " + n[x[0]] + '"></i>' : "";
+          })
+          .join("") +
+        '</div><div class="gv-lg">' +
+        seg
+          .map(function (x) {
+            return (
+              '<button data-sf="' +
+              x[0] +
+              '" class="' +
+              (S._stF === x[0] ? "on" : "") +
+              '"><i class="gv-' +
+              x[0] +
+              '"></i>' +
+              x[1] +
+              " <b>" +
+              n[x[0]] +
+              "</b></button>"
+            );
+          })
+          .join("") +
+        (S._stF !== "todas" ? '<button data-sf="todas" class="gv-tds">Ver todas</button>' : "") +
+        "</div></section>";
+      // uma raia por camareira, com as suítes dela na ordem de urgência
+      var raias = {},
+        nomes = [];
+      qs.forEach(function (q) {
+        var k = (q.responsavel = q.responsavel || (S._eqResp || {})[q.id] || "");
+        if (!raias[k]) {
+          raias[k] = [];
+          nomes.push(k);
+        }
+        raias[k].push(q);
+      });
+      nomes.sort(function (a, b) {
+        return (a === "") - (b === "") || a.localeCompare(b);
       });
       var tile = function (q) {
         var oc = q.agora,
-          lin1 = "",
-          tag = "";
-        if (q.bloq) {
-          tag = '<span class="st-o bl">Bloqueada</span>';
-          lin1 = esc(q.bloq.motivo || "Bloqueio") + " · até " + fd(q.bloq.checkout);
-        } else if (oc) {
-          tag =
-            q.sai && q.sai.reserva_id === oc.reserva_id ? '<span class="st-o sai">Sai hoje</span>' : '<span class="st-o oc">Ocupada</span>';
-          lin1 = "<b>" + esc(oc.hospede) + "</b> · " + (oc.adultos + oc.criancas) + " pess. · até " + fd(oc.checkout);
-        } else {
-          tag = '<span class="st-o vg">Vaga</span>';
-          lin1 = q.sai ? "Saiu hoje · " + esc(q.sai.hospede) : q.chega ? "" : "Livre hoje";
-        }
-        var lin2 = "";
-        if (q.chega)
-          lin2 =
-            '<span class="st-ch">↘ Chega hoje · ' + esc(q.chega.hospede) + " · " + (q.chega.adultos + q.chega.criancas) + " pess.</span>";
-        else if (q.prox && !oc) lin2 = '<span class="st-px">Próxima chegada ' + fd(q.prox.checkin) + "</span>";
+          ln = q.bloq
+            ? "Bloqueada · " + esc(q.bloq.motivo || "")
+            : q.chega
+              ? '<span class="gv-ch">↘ Chega hoje · ' +
+                esc(q.chega.hospede) +
+                " · " +
+                (q.chega.adultos + q.chega.criancas) +
+                " pess.</span>"
+              : oc
+                ? (q.sai && q.sai.reserva_id === oc.reserva_id ? '<span class="gv-sa">↗ Sai hoje · </span>' : "Hospedado · ") +
+                  esc(oc.hospede) +
+                  " até " +
+                  fd(oc.checkout)
+                : q.sai
+                  ? '<span class="gv-sa">↗ Saiu hoje · ' + esc(q.sai.hospede) + "</span>"
+                  : "Livre" + (q.prox ? " · chega " + fd(q.prox.checkin) : "");
         var alerta = q.chega && q.limpeza !== "limpa";
         return (
-          '<button class="st-t lz-' +
+          '<button class="gv-t gv-' +
           q.limpeza +
           (alerta ? " alerta" : "") +
           '" data-sq="' +
           q.id +
           '" title="' +
-          esc(q.categoria) +
-          '"><div class="st-h"><b>' +
-          esc(q.nome) +
-          "</b>" +
-          tag +
-          '</div><div class="st-s"><i></i>' +
+          esc(q.nome + " · " + q.categoria) +
+          '"><span class="gv-n">' +
+          esc(qCurto(q.nome)) +
+          '</span><span class="gv-i"><span class="gv-s">' +
           (LZ[q.limpeza] || LZ.limpa)[0] +
-          "</div>" +
-          (q.limpeza_obs ? '<div class="st-rc">📝 ' + esc(q.limpeza_obs) + "</div>" : "") +
-          (lin1 ? '<div class="st-l">' + lin1 + "</div>" : "") +
-          (lin2 ? '<div class="st-l">' + lin2 + "</div>" : "") +
-          (alerta ? '<div class="st-al">⚠ Chega hoje e ainda não está limpa</div>' : "") +
-          '<div class="st-p">' +
-          ((q.responsavel = q.responsavel || (S._eqResp || {})[q.id] || "")
-            ? "🧹 " + esc(q.responsavel)
-            : '<span class="muted">Sem responsável</span>') +
-          (q.limpeza_em ? "<span>" + (q.limpeza_por ? esc(q.limpeza_por) + " · " : "") + desde(q.limpeza_em) + "</span>" : "") +
-          "</div></button>"
+          (q.limpeza_em && q.limpeza !== "suja"
+            ? "<small>" +
+              (q.limpeza_por
+                ? esc(
+                    String(q.limpeza_por)
+                      .replace(/^(sr|sra|dr|dra)\.?\s+/i, "")
+                      .split(" ")[0],
+                  ) + " · "
+                : "") +
+              hhmm(q.limpeza_em) +
+              "</small>"
+            : "") +
+          '</span><span class="gv-l">' +
+          ln +
+          "</span>" +
+          (q.limpeza_obs ? '<span class="gv-r">📝 ' + esc(q.limpeza_obs) + "</span>" : "") +
+          (alerta ? '<span class="gv-al">Prioridade: o hóspede chega hoje</span>' : "") +
+          "</span></button>"
         );
       };
-      var vis = qs.filter(function (q) {
-        return passa(q, S._stF);
-      });
-      $("#st-g").innerHTML = vis.length
-        ? '<div class="st-grid">' + vis.map(tile).join("") + "</div>"
-        : '<div class="card empty">Nenhuma suíte nesse filtro.</div>';
-      if ($("#st-at")) $("#st-at").textContent = "Mapa atualiza sozinho · " + hhmm(new Date().toISOString());
-      $$("[data-sf]").forEach(function (b) {
+      h +=
+        '<div class="gv-raias">' +
+        nomes
+          .map(function (k) {
+            var lista = raias[k]
+                .filter(function (q) {
+                  return S._stF === "todas" || q.limpeza === S._stF;
+                })
+                .sort(function (a, b) {
+                  return urg(a) - urg(b) || a.ordem - b.ordem;
+                }),
+              todos = raias[k],
+              ok = todos.filter(function (q) {
+                return q.limpeza === "limpa";
+              }).length,
+              p = todos.length ? Math.round((ok / todos.length) * 100) : 0;
+            return (
+              '<section class="gv-raia' +
+              (k ? "" : " sem") +
+              '"><header><span class="gv-av">' +
+              (k ? esc(ini(k).toUpperCase()) : "?") +
+              "</span><div><b>" +
+              (k ? esc(k) : "Sem responsável") +
+              "</b><small>" +
+              ok +
+              " de " +
+              todos.length +
+              ' prontas</small></div><span class="gv-pc">' +
+              p +
+              '%</span></header><div class="gv-pb"><i style="width:' +
+              p +
+              '%"></i></div><div class="gv-ts">' +
+              (lista.map(tile).join("") || '<p class="gv-vz">Nada neste filtro.</p>') +
+              "</div></section>"
+            );
+          })
+          .join("") +
+        "</div>";
+      $("#st-g", box).innerHTML = h;
+      if ($("#st-at")) $("#st-at").textContent = "Atualiza sozinho · " + hhmm(new Date().toISOString());
+      $$("[data-sf]", box).forEach(function (b) {
         b.onclick = function () {
-          S._stF = b.dataset.sf;
+          S._stF = S._stF === b.dataset.sf ? "todas" : b.dataset.sf;
           pinta(r);
         };
       });
-      $$("[data-sq]").forEach(function (b) {
+      $$("[data-sq]", box).forEach(function (b) {
         b.onclick = function () {
           var q = qs.filter(function (x) {
             return x.id === +b.dataset.sq;
@@ -8608,6 +8669,7 @@
           if (q) acoes(q);
         };
       });
+      void pct;
     }
     function acoes(q) {
       var res = q.agora || q.chega || q.sai;

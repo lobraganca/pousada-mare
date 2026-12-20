@@ -6162,23 +6162,7 @@ body.nav-min #nav .nv .bdg {
   width: 100%;
 }
 
-/* ===== Gestão compacta e sem cantos arredondados (dez/2026) ===== */
-#app *,
-#app *::before,
-#app *::after,
-.drawer,
-.drawer *,
-.modal,
-.modal *,
-.cmd,
-.cmd *,
-.toast,
-.lg-card,
-.lg-card *,
-#mais-sh,
-#mais-sh * {
-  border-radius: 0 !important;
-}
+/* (cantos arredondados de volta a pedido, dez/2026) */
 /* só os pontinhos e marcadores pequenos continuam redondos */
 .hb-dot,
 .lz-dot,
@@ -8453,4 +8437,342 @@ table.t tbody tr:hover td {
 }
 .rv-h span {
   font-family: "Manrope", system-ui, sans-serif !important;
+}
+
+/* ===== Governança: raias por camareira ===== */
+.gv-top {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  gap: 10px 22px;
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--linha-l);
+  padding: 16px 20px;
+  margin-bottom: 14px;
+}
+.gv-k {
+  grid-row: 1 / span 2;
+  padding-right: 22px;
+  border-right: 1px solid var(--linha-l);
+}
+.gv-k b {
+  display: block;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--pet);
+}
+.gv-k b em {
+  font-style: normal;
+  font-family: "Manrope", system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--txt3);
+}
+.gv-k span {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--txt2);
+}
+.gv-bar {
+  display: flex;
+  height: 12px;
+  gap: 3px;
+  background: #eef3f2;
+}
+.gv-bar i {
+  display: block;
+  min-width: 6px;
+  transition: flex 0.4s;
+}
+.gv-limpa {
+  background: #1e9e6a !important;
+}
+.gv-limpando {
+  background: #e0a100 !important;
+}
+.gv-suja {
+  background: #e8432e !important;
+}
+.gv-manutencao {
+  background: #6b4fbb !important;
+}
+.gv-lg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.gv-lg button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 2px 0;
+  font: inherit;
+  font-size: 13px;
+  color: var(--txt2);
+  cursor: pointer;
+}
+.gv-lg button i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50% !important;
+}
+.gv-lg button b {
+  color: var(--txt);
+}
+.gv-lg button.on {
+  border-bottom-color: var(--ouro);
+  color: var(--pet);
+  font-weight: 700;
+}
+.gv-lg .gv-tds {
+  color: #0a7f98;
+  font-weight: 700;
+}
+.gv-raias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.gv-raia {
+  background: #fff;
+  border: 1px solid var(--linha-l);
+}
+.gv-raia header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px 10px;
+}
+.gv-av {
+  width: 38px;
+  height: 38px;
+  border-radius: 50% !important;
+  display: grid;
+  place-content: center;
+  background: var(--pet);
+  color: var(--ouro2);
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+}
+.gv-raia.sem .gv-av {
+  background: #e4e9ea;
+  color: var(--txt3);
+}
+.gv-raia header b {
+  display: block;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--pet);
+}
+.gv-raia header small {
+  font-size: 12px;
+  color: var(--txt3);
+}
+.gv-pc {
+  margin-left: auto;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 22px;
+  color: var(--pet);
+}
+.gv-pb {
+  height: 3px;
+  background: #eef3f2;
+  margin: 0 16px 10px;
+}
+.gv-pb i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #1e9e6a, #4be3b4);
+  transition: width 0.4s;
+}
+.gv-ts {
+  display: flex;
+  flex-direction: column;
+}
+.gv-t {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+  padding: 9px 16px;
+  border: 0;
+  border-top: 1px solid var(--linha-l);
+  background: #fff;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.gv-t:hover {
+  background: #f6f9f8;
+}
+.gv-n {
+  flex: none;
+  width: 52px;
+  min-height: 44px;
+  display: grid;
+  place-content: center;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: #fff;
+  text-align: center;
+  line-height: 1.05;
+}
+.gv-t.gv-limpa .gv-n {
+  background: #e6f4ee !important;
+  color: #187a53;
+}
+.gv-t.gv-limpando .gv-n {
+  background: #e0a100 !important;
+}
+.gv-t.gv-suja .gv-n {
+  background: #e8432e !important;
+}
+.gv-t.gv-manutencao .gv-n {
+  background: #6b4fbb !important;
+}
+.gv-t.gv-limpa,
+.gv-t.gv-limpando,
+.gv-t.gv-suja,
+.gv-t.gv-manutencao {
+  background: #fff !important;
+}
+.gv-t.gv-limpa:hover,
+.gv-t.gv-limpando:hover,
+.gv-t.gv-suja:hover,
+.gv-t.gv-manutencao:hover {
+  background: #f6f9f8 !important;
+}
+.gv-t.alerta {
+  box-shadow: inset 3px 0 0 #e8432e;
+}
+.gv-i {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+.gv-s {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--txt);
+}
+.gv-s small {
+  font-weight: 500;
+  color: var(--txt3);
+  margin-left: 6px;
+  font-size: 12px;
+}
+.gv-l {
+  font-size: 12.5px;
+  color: var(--txt2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gv-ch {
+  color: #2a7fc9;
+  font-weight: 700;
+}
+.gv-sa {
+  color: #c96a1c;
+  font-weight: 700;
+}
+.gv-r {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b5200;
+  background: #fff6d6;
+  padding: 2px 6px;
+  align-self: flex-start;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gv-al {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #b3261e;
+}
+.gv-vz {
+  margin: 0;
+  padding: 12px 16px;
+  border-top: 1px solid var(--linha-l);
+  color: var(--txt3);
+  font-size: 13px;
+}
+@media (max-width: 640px) {
+  .gv-top {
+    grid-template-columns: 1fr;
+  }
+  .gv-k {
+    grid-row: auto;
+    border-right: 0;
+    padding-right: 0;
+  }
+}
+
+/* cantos arredondados (luxo suave) */
+.card,
+.hj-band,
+.gv-top,
+.gv-raia,
+.ld,
+.cs,
+.at,
+.task,
+.li {
+  border-radius: 14px !important;
+}
+.gv-raia {
+  overflow: hidden;
+}
+.hj-band {
+  overflow: hidden;
+}
+.btn,
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea,
+.hj-q,
+.gv-n,
+.st-t,
+.st-f,
+.rp-m,
+.eq-kb {
+  border-radius: 10px !important;
+}
+.tag,
+.bd,
+.st {
+  border-radius: 999px !important;
+}
+.bar {
+  border-radius: 7px !important;
+}
+#drawer,
+.modal > div,
+#modal .box {
+  border-radius: 18px 0 0 18px;
+}
+.gv-bar {
+  border-radius: 999px;
+  overflow: hidden;
+}
+.seg button,
+.subt button,
+.rb-qk button {
+  border-radius: 0 !important;
 }
