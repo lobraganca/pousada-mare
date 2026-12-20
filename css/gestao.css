@@ -6182,3 +6182,153 @@ body.nav-min #nav .nv .bdg {
 #nav #navl .nv {
   width: 100%;
 }
+
+/* ===== Gestão compacta e sem cantos arredondados (dez/2026) ===== */
+#app *,
+#app *::before,
+#app *::after,
+.drawer,
+.drawer *,
+.modal,
+.modal *,
+.cmd,
+.cmd *,
+.toast,
+.lg-card,
+.lg-card *,
+#mais-sh,
+#mais-sh * {
+  border-radius: 0 !important;
+}
+/* só os pontinhos e marcadores pequenos continuam redondos */
+.hb-dot,
+.lz-dot,
+.bar .sd,
+.tag i,
+.av-t i,
+.av-t i::after,
+.ck-l li:before,
+.cp-d.tmp .n::after,
+.rb-qk .dt,
+.task .ck,
+.who-i,
+.nav-tg,
+.x,
+.demo-x,
+.ntf-i,
+.qty button,
+.ec-b .ob,
+.fr-n,
+.stk,
+input[type="radio"],
+.sw,
+.sw::after,
+.switch,
+.switch::after {
+  border-radius: 50% !important;
+}
+@media (min-width: 901px) {
+  main {
+    padding: 12px 18px 36px !important;
+  }
+  .top {
+    margin-bottom: 8px !important;
+    padding-bottom: 6px !important;
+  }
+  .top h2 {
+    font-size: 21px !important;
+  }
+  .grid {
+    gap: 8px !important;
+  }
+  .card {
+    padding: 12px 14px !important;
+  }
+  .card h3 {
+    font-size: 14.5px !important;
+    margin-bottom: 8px !important;
+  }
+  .card.kpi {
+    padding: 10px 14px !important;
+  }
+  .demo-bar {
+    margin-bottom: 8px !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+  }
+  .li,
+  .task,
+  .atc {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+  #nav {
+    padding: 14px 10px !important;
+  }
+  #nav .brand {
+    padding-bottom: 12px !important;
+  }
+  .nav-tg {
+    top: 16px !important;
+  }
+  #nav .nv {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+  .nvs {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  .busca-rapida {
+    margin-bottom: 8px !important;
+  }
+  #nav .foot {
+    padding: 8px 10px !important;
+  }
+}
+@media (max-width: 900px) {
+  main {
+    padding: 10px 10px 96px !important;
+  }
+  .grid {
+    gap: 8px !important;
+  }
+  .card {
+    padding: 12px !important;
+  }
+}
+
+/* Mapa: cabeçalho das datas arrastável e entrada suave do novo período */
+#mw .map-head {
+  cursor: grab;
+  user-select: none;
+}
+body.mw-arrasta,
+body.mw-arrasta #mw .map-head {
+  cursor: grabbing !important;
+  user-select: none;
+}
+#map.entra-d {
+  animation: mapaD 0.32s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+#map.entra-e {
+  animation: mapaE 0.32s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes mapaD {
+  from {
+    transform: translateX(28px);
+    opacity: 0.55;
+  }
+}
+@keyframes mapaE {
+  from {
+    transform: translateX(-28px);
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #map.entra-d,
+  #map.entra-e {
+    animation: none;
+  }
+}

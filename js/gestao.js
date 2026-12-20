@@ -1919,11 +1919,11 @@
         S.mapIni = add(S.mapIni.slice(0, 8) + "01", -1).slice(0, 8) + "01";
         desenhaMapa._scrolled = true;
         S._mapIrFim = 1;
-        VIEWS.mapa();
+        mapaVai(-1);
         return;
       }
       S.mapIni = add(S.mapIni, -Math.max(7, Math.floor(S.mapDias / 2)));
-      VIEWS.mapa();
+      mapaVai(-1);
     };
     $("#mp-n").onclick = function () {
       S.mapLivre = false;
@@ -1931,11 +1931,11 @@
         S.mapIni = add(S.mapIni.slice(0, 8) + "01", 32).slice(0, 8) + "01";
         desenhaMapa._scrolled = true;
         S._mapIr0 = 1;
-        VIEWS.mapa();
+        mapaVai(1);
         return;
       }
       S.mapIni = add(S.mapIni, Math.max(7, Math.floor(S.mapDias / 2)));
-      VIEWS.mapa();
+      mapaVai(1);
     };
     $("#mp-h").onclick = function () {
       S.mapLivre = false;
@@ -1943,7 +1943,7 @@
         S.mapIni = hojeStr().slice(0, 8) + "01";
         desenhaMapa._scrolled = false;
       } else S.mapIni = add(hojeStr(), -2);
-      VIEWS.mapa();
+      mapaVai(0);
     };
     $("#mp-d").onchange = function () {
       if (this.value) {
@@ -1978,15 +1978,25 @@
     S.mapLivre = true;
     desenhaMapa._scrolled = true;
     S.mapIni = add(S.mapIni, d);
-    VIEWS.mapa();
+    mapaVai(d < 0 ? -1 : 1);
   };
+  // Troca de período sem recarregar a tela: o mapa atual fica até chegar o novo, que entra deslizando
+  function mapaVai(dir) {
+    if (!$("#mw")) return VIEWS.mapa();
+    var dt = $("#mp-d");
+    if (dt) dt.value = S.mapIni;
+    S._mapDir = dir || 0;
+    carregaMapa();
+  }
   function carregaMapa() {
     if (S.mapDias === 31 && !S.mapLivre) S.mapIni = S.mapIni.slice(0, 8) + "01";
     var ini = S.mapIni,
       n = S.mapDias === 31 ? (S.mapLivre ? 31 : dias(ini, add(ini, 32).slice(0, 8) + "01")) : S.mapDias,
       fim = add(ini, n - 1);
+    var tk = (carregaMapa._t = (carregaMapa._t || 0) + 1);
     G("mapa", { ini: ini, fim: fim })
       .then(function (r) {
+        if (tk !== carregaMapa._t) return;
         S.mapItens = r.itens;
         guardaLimpeza(r.limpeza);
         desenhaMapa(ini, n);
@@ -2221,6 +2231,16 @@
     });
     h += "</div>";
     $("#mw").innerHTML = h;
+    if (S._mapDir) {
+      var mp = $("#map");
+      if (mp) {
+        mp.classList.add(S._mapDir < 0 ? "entra-e" : "entra-d");
+        setTimeout(function () {
+          mp.classList.remove("entra-e", "entra-d");
+        }, 400);
+      }
+      S._mapDir = 0;
+    }
     mapaCabe();
     painelDia();
     aplicaFiltroMapa();
@@ -10858,4 +10878,52 @@ try {
     rt = setTimeout(aplica, 120);
   });
   aplica();
+})();
+
+/* Mapa: arraste a faixa das datas para andar pelos dias (mouse ou dedo); perto do fim, carrega mais dias */
+(function () {
+  var ini = null;
+  document.addEventListener("pointerdown", function (e) {
+    var hd = e.target.closest && e.target.closest("#mw .map-head");
+    if (!hd || e.button > 0) return;
+    var w = document.getElementById("mw");
+    ini = { x: e.clientX, sl: w.scrollLeft, w: w, mov: false, id: e.pointerId };
+  });
+  document.addEventListener("pointermove", function (e) {
+    if (!ini || e.pointerId !== ini.id) return;
+    var dx = e.clientX - ini.x;
+    if (!ini.mov && Math.abs(dx) < 6) return;
+    if (!ini.mov) {
+      ini.mov = true;
+      document.body.classList.add("mw-arrasta");
+    }
+    ini.w.scrollLeft = ini.sl - dx;
+    e.preventDefault();
+  });
+  var solta = function (e) {
+    if (!ini) return;
+    var w = ini.w,
+      mov = ini.mov,
+      dx = e.clientX - ini.x,
+      m = w.scrollWidth - w.clientWidth;
+    ini = null;
+    document.body.classList.remove("mw-arrasta");
+    if (!mov) return;
+    // impede que o "soltar" vire clique no dia
+    var trava = function (ev) {
+      ev.stopPropagation();
+      ev.preventDefault();
+    };
+    document.addEventListener("click", trava, true);
+    setTimeout(function () {
+      document.removeEventListener("click", trava, true);
+    }, 50);
+    var c = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--cell")) || 44;
+    if (window.__mareShift) {
+      if (dx > c * 2 && w.scrollLeft <= 2) window.__mareShift(-7, c);
+      else if (dx < -c * 2 && w.scrollLeft >= m - 2) window.__mareShift(7, c);
+    }
+  };
+  document.addEventListener("pointerup", solta);
+  document.addEventListener("pointercancel", solta);
 })();
