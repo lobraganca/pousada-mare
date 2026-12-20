@@ -8564,91 +8564,120 @@
       nomes.sort(function (a, b) {
         return (a === "") - (b === "") || a.localeCompare(b);
       });
-      var tile = function (q) {
-        var oc = q.agora,
-          ln = q.bloq
-            ? "Bloqueada · " + esc(q.bloq.motivo || "")
-            : q.chega
-              ? '<span class="gv-ch">↘ Chega hoje · ' +
-                esc(q.chega.hospede) +
-                " · " +
-                (q.chega.adultos + q.chega.criancas) +
-                " pess.</span>"
-              : oc
-                ? (q.sai && q.sai.reserva_id === oc.reserva_id ? '<span class="gv-sa">↗ Sai hoje · </span>' : "Hospedado · ") +
-                  esc(oc.hospede) +
-                  " até " +
-                  fd(oc.checkout)
-                : q.sai
-                  ? '<span class="gv-sa">↗ Saiu hoje · ' + esc(q.sai.hospede) + "</span>"
-                  : "Livre" + (q.prox ? " · chega " + fd(q.prox.checkin) : "");
-        var alerta = q.chega && q.limpeza !== "limpa";
+      // cada suíte vira uma "plaquinha de chave" pendurada no quadro da camareira
+      var curta = function (q) {
+        var oc = q.agora;
+        if (q.bloq) return ["bl", "Bloqueada"];
+        if (q.chega) return ["ch", "Chega hoje · " + (q.chega.adultos + q.chega.criancas) + "p"];
+        if (oc && q.sai && q.sai.reserva_id === oc.reserva_id) return ["sa", "Sai hoje"];
+        if (oc) return ["oc", "Hospedado"];
+        if (q.sai) return ["sa", "Saiu hoje"];
+        return ["vg", "Livre"];
+      };
+      var ICO = { suja: "🧺", limpando: "🫧", limpa: "✓", manutencao: "🛠" };
+      var chave = function (q, peq) {
+        var c = curta(q),
+          alerta = q.chega && q.limpeza !== "limpa";
+        var dica =
+          q.nome +
+          " · " +
+          (LZ[q.limpeza] || LZ.limpa)[0] +
+          (q.chega ? " · chega " + q.chega.hospede : q.agora ? " · " + q.agora.hospede + " até " + fd(q.agora.checkout) : "") +
+          (q.limpeza_obs ? " · recado: " + q.limpeza_obs : "") +
+          (q.limpeza_em ? " · " + (q.limpeza_por ? q.limpeza_por + " " : "") + hhmm(q.limpeza_em) : "");
         return (
-          '<button class="gv-t gv-' +
+          '<button class="gk gk-' +
           q.limpeza +
+          (peq ? " peq" : "") +
           (alerta ? " alerta" : "") +
           '" data-sq="' +
           q.id +
-          '" title="' +
-          esc(q.nome + " · " + q.categoria) +
-          '"><span class="gv-n">' +
+          '" data-tip="' +
+          esc(dica) +
+          '"><span class="gk-f"></span><span class="gk-i">' +
+          ICO[q.limpeza] +
+          '</span><b class="gk-n">' +
           esc(qCurto(q.nome)) +
-          '</span><span class="gv-i"><span class="gv-s">' +
-          (LZ[q.limpeza] || LZ.limpa)[0] +
-          (q.limpeza_em && q.limpeza !== "suja"
-            ? "<small>" +
-              (q.limpeza_por
-                ? esc(
-                    String(q.limpeza_por)
-                      .replace(/^(sr|sra|dr|dra)\.?\s+/i, "")
-                      .split(" ")[0],
-                  ) + " · "
-                : "") +
-              hhmm(q.limpeza_em) +
-              "</small>"
-            : "") +
-          '</span><span class="gv-l">' +
-          ln +
-          "</span>" +
-          (q.limpeza_obs ? '<span class="gv-r">📝 ' + esc(q.limpeza_obs) + "</span>" : "") +
-          (alerta ? '<span class="gv-al">Prioridade: o hóspede chega hoje</span>' : "") +
-          "</span></button>"
+          "</b>" +
+          (peq
+            ? ""
+            : '<span class="gk-s">' +
+              (LZ[q.limpeza] || LZ.limpa)[0] +
+              '</span><span class="gk-o gk-' +
+              c[0] +
+              '">' +
+              esc(c[1]) +
+              "</span>" +
+              (q.limpeza_obs ? '<span class="gk-r">📝 recado</span>' : "") +
+              (alerta ? '<span class="gk-a">prioridade</span>' : "")) +
+          "</button>"
         );
       };
       h +=
         '<div class="gv-raias">' +
         nomes
           .map(function (k) {
-            var lista = raias[k]
+            var todos = raias[k],
+              vis = todos.filter(function (q) {
+                return S._stF === "todas" || q.limpeza === S._stF;
+              }),
+              fazer = vis
                 .filter(function (q) {
-                  return S._stF === "todas" || q.limpeza === S._stF;
+                  return q.limpeza !== "limpa";
                 })
                 .sort(function (a, b) {
                   return urg(a) - urg(b) || a.ordem - b.ordem;
                 }),
-              todos = raias[k],
+              prontas = vis
+                .filter(function (q) {
+                  return q.limpeza === "limpa";
+                })
+                .sort(function (a, b) {
+                  return a.ordem - b.ordem;
+                }),
               ok = todos.filter(function (q) {
                 return q.limpeza === "limpa";
               }).length,
-              p = todos.length ? Math.round((ok / todos.length) * 100) : 0;
+              p = todos.length ? Math.round((ok / todos.length) * 100) : 0,
+              falta = todos.length - ok;
             return (
               '<section class="gv-raia' +
               (k ? "" : " sem") +
-              '"><header><span class="gv-av">' +
+              '"><header><span class="gv-av" style="--p:' +
+              p +
+              '"><span>' +
               (k ? esc(ini(k).toUpperCase()) : "?") +
-              "</span><div><b>" +
+              "</span></span><div><b>" +
               (k ? esc(k) : "Sem responsável") +
               "</b><small>" +
-              ok +
-              " de " +
-              todos.length +
-              ' prontas</small></div><span class="gv-pc">' +
+              (falta ? "faltam <strong>" + falta + "</strong> de " + todos.length : "tudo pronto ✨") +
+              '</small></div><span class="gv-pc">' +
               p +
-              '%</span></header><div class="gv-pb"><i style="width:' +
-              p +
-              '%"></i></div><div class="gv-ts">' +
-              (lista.map(tile).join("") || '<p class="gv-vz">Nada neste filtro.</p>') +
-              "</div></section>"
+              "<em>%</em></span></header>" +
+              (fazer.length
+                ? '<p class="gk-t">A fazer</p><div class="gk-g">' +
+                  fazer
+                    .map(function (q) {
+                      return chave(q);
+                    })
+                    .join("") +
+                  "</div>"
+                : S._stF === "todas" || S._stF === "limpa"
+                  ? '<p class="gk-ok">Nenhuma suíte esperando por ' + (k ? esc(String(k).split(" ")[0]) : "ninguém") + ".</p>"
+                  : "") +
+              (prontas.length
+                ? '<p class="gk-t">Prontas · ' +
+                  prontas.length +
+                  '</p><div class="gk-g gk-pr">' +
+                  prontas
+                    .map(function (q) {
+                      return chave(q, 1);
+                    })
+                    .join("") +
+                  "</div>"
+                : "") +
+              (!vis.length ? '<p class="gv-vz">Nada neste filtro.</p>' : "") +
+              "</section>"
             );
           })
           .join("") +
