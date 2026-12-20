@@ -4686,41 +4686,69 @@
         "</button>",
     );
     $("#drawer").classList.add("largo");
-    // Menu lateral da reserva: leva até cada parte e marca a parte que está na tela
+    // Menu lateral da reserva: cada parte aparece sozinha; clicar no menu troca a parte
     (function () {
       var db = $("#d-b"),
         bts = $$(".fr-nav [data-frv]", db),
-        trava = 0,
-        marca = function () {
-          if (Date.now() < trava) return;
-          var topo = db.getBoundingClientRect().top + 40,
-            atual = bts[0];
-          bts.forEach(function (bt) {
-            var sec = $("." + bt.dataset.frv, db);
-            if (sec && sec.getBoundingClientRect().top <= topo) atual = bt;
-          });
-          if (db.scrollTop + db.clientHeight >= db.scrollHeight - 4) atual = bts[bts.length - 1];
-          bts.forEach(function (bt) {
-            bt.classList.toggle("on", bt === atual);
-          });
-        };
+        ORD = bts.map(function (b) {
+          return b.dataset.frv;
+        });
+      var mostra = function (k) {
+        ORD.forEach(function (x, i) {
+          var sec = $("." + x, db);
+          if (sec) sec.classList.toggle("fr-on", x === k);
+          bts[i].classList.toggle("on", x === k);
+        });
+        db.scrollTop = 0;
+        var sec = $("." + k, db),
+          f = sec && sec.querySelector("input:not([type=hidden]):not([readonly]),select,textarea");
+        if (f && innerWidth > 900)
+          setTimeout(function () {
+            f.focus({ preventScroll: true });
+          }, 60);
+      };
+      db._frMostra = mostra;
       bts.forEach(function (bt) {
         bt.onclick = function () {
-          var sec = $("." + bt.dataset.frv, db);
-          if (!sec) return;
-          db.scrollTo({ top: sec.offsetTop - 12, behavior: "smooth" });
-          trava = Date.now() + 700;
-          bts.forEach(function (x) {
-            x.classList.toggle("on", x === bt);
-          });
-          var f = sec.querySelector("input:not([type=hidden]),select,textarea");
-          if (f)
-            setTimeout(function () {
-              f.focus({ preventScroll: true });
-            }, 350);
+          mostra(bt.dataset.frv);
         };
       });
-      db.addEventListener("scroll", marca, { passive: true });
+      // botão "Próximo" no fim de cada parte
+      ORD.forEach(function (k, i) {
+        var sec = $("." + k, db);
+        if (!sec || i === ORD.length - 1) return;
+        var nx = bts[i + 1].textContent.replace(/^\d/, "");
+        sec.insertAdjacentHTML(
+          "beforeend",
+          '<div class="fr-prox"><button type="button" class="btn agua" data-frp="' +
+            ORD[i + 1] +
+            '">Próximo: ' +
+            esc(nx) +
+            " ›</button></div>",
+        );
+      });
+      db.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-frp]");
+        if (b) mostra(b.dataset.frp);
+      });
+      // ✓ no menu quando a parte já tem o essencial
+      var marca = function () {
+        var f = $("#fr");
+        if (!f) return;
+        var ok = {
+          "fr-h": (f.nome.value || "").trim().length >= 2,
+          "fr-q": $$("#qs select[data-k=quarto_id]", f).some(function (s) {
+            return s.value;
+          }),
+        };
+        bts.forEach(function (b) {
+          b.classList.toggle("feito", !!ok[b.dataset.frv]);
+        });
+      };
+      db.addEventListener("input", marca);
+      db.addEventListener("change", marca);
+      setTimeout(marca, 50);
+      mostra(ORD[0]);
       // total da reserva sempre à vista no menu
       var tot = $("#tot"),
         nt = $("#fr-nt");
@@ -4972,6 +5000,16 @@
     $("#fr-x").onclick = fecha;
     $("#fr-s").onclick = function () {
       var f = $("#fr");
+      var inv = f.querySelector(":invalid");
+      if (inv && $("#d-b")._frMostra) {
+        var sec = inv.closest(".fr-h,.fr-q,.fr-r,.fr-p,.fr-o");
+        if (sec)
+          $("#d-b")._frMostra(
+            ["fr-h", "fr-q", "fr-r", "fr-p", "fr-o"].filter(function (k) {
+              return sec.classList.contains(k);
+            })[0],
+          );
+      }
       if (!f.reportValidity()) return;
       if (f.dataset.bloq === "1" && !p.id) {
         var me = this;

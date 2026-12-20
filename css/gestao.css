@@ -6333,17 +6333,20 @@ body.mw-arrasta #mw .map-head {
   }
 }
 
-/* ===== Nova reserva: menu das partes na lateral ===== */
+/* ===== Nova reserva: menu escuro na lateral, uma parte por vez ===== */
 .fr-nav {
+  display: none;
+}
+.fr-prox {
   display: none;
 }
 @media (min-width: 901px) {
   .drawer.largo .db:has(.fr-nav) {
     display: grid;
-    grid-template-columns: 200px minmax(0, 1fr);
-    align-items: start;
-    gap: 18px;
-    padding-top: 14px;
+    grid-template-columns: 230px minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0;
+    padding: 0 !important;
   }
   .drawer.largo .fr-nav {
     display: flex;
@@ -6351,89 +6354,155 @@ body.mw-arrasta #mw .map-head {
     gap: 2px;
     position: sticky;
     top: 0;
-    border-right: 1px solid var(--linha);
-    padding-right: 12px;
+    align-self: start;
+    min-height: 100%;
+    background: linear-gradient(180deg, #0b3b45 0%, #082c35 100%);
+    color: #d6ecee;
+    padding: 18px 12px;
   }
   .fr-nav button {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     border: 0;
     background: none;
     text-align: left;
     font: inherit;
-    font-size: 14.5px;
+    font-size: 15px;
     font-weight: 600;
-    color: var(--txt2);
-    padding: 10px 12px;
+    color: #cfe3e0;
+    padding: 11px 12px;
     cursor: pointer;
     position: relative;
+    transition:
+      background 0.15s,
+      color 0.15s;
   }
   .fr-nav button i {
     font-style: normal;
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
     display: grid;
     place-items: center;
     font-size: 12px;
     font-weight: 800;
-    background: var(--linha);
-    color: var(--mar);
+    background: rgba(255, 255, 255, 0.1);
+    color: #cfe3e0;
+    flex: none;
   }
   .fr-nav button:hover {
-    background: rgba(10, 151, 180, 0.06);
-    color: var(--mar);
+    background: rgba(255, 255, 255, 0.07);
+    color: #fff;
   }
   .fr-nav button.on {
-    background: rgba(10, 151, 180, 0.1);
-    color: var(--mar);
+    background: rgba(127, 209, 204, 0.18);
+    color: #fff;
   }
   .fr-nav button.on::before {
     content: "";
     position: absolute;
-    left: 0;
-    top: 6px;
-    bottom: 6px;
-    width: 3px;
-    background: #0a97b4;
+    left: -12px;
+    top: 8px;
+    bottom: 8px;
+    width: 4px;
+    background: #7fd1cc;
   }
   .fr-nav button.on i {
-    background: #0a97b4;
-    color: #fff;
+    background: #7fd1cc;
+    color: #0b3b45;
+  }
+  .fr-nav button.feito:not(.on) i {
+    background: #4be3b4;
+    color: #0b3b45;
+    font-size: 0;
+  }
+  .fr-nav button.feito:not(.on) i::after {
+    content: "✓";
+    font-size: 13px;
   }
   .fr-nav-tot {
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px solid var(--linha);
+    margin-top: auto;
+    padding: 14px 4px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
     font-size: 13px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 8px;
+    color: #a9c9c6;
   }
   .fr-nav-tot:empty {
     display: none;
   }
-  /* partes em uma coluna só, uma abaixo da outra */
+  .fr-nav-tot .t {
+    font-weight: 800;
+    color: #fff;
+    font-size: 17px;
+    padding-top: 6px;
+  }
+  /* só a parte escolhida aparece */
   .drawer.largo #fr {
-    display: flex !important;
-    flex-direction: column;
-    gap: 10px !important;
+    display: block !important;
+    padding: 20px 24px 24px;
   }
   .drawer.largo #fr .fr-c1,
   .drawer.largo #fr .fr-c2 {
     display: contents;
   }
+  .drawer.largo #fr .fr-h,
+  .drawer.largo #fr .fr-q,
+  .drawer.largo #fr .fr-r,
+  .drawer.largo #fr .fr-p,
+  .drawer.largo #fr .fr-o {
+    display: none;
+    width: 100%;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: none !important;
+    animation: frEntra 0.22s ease;
+  }
+  .drawer.largo #fr .fr-on {
+    display: block !important;
+  }
+  @keyframes frEntra {
+    from {
+      opacity: 0;
+      transform: translateX(10px);
+    }
+  }
+  .drawer.largo #fr .card h3 {
+    font-size: 20px !important;
+    margin-bottom: 14px !important;
+  }
+  .drawer.largo #fr .card h3::before {
+    display: none;
+  }
   .drawer.largo #fr .fr-r .row,
   .drawer.largo #fr .fr-p .row {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+    gap: 12px;
   }
   .drawer.largo #fr .fr-p .row {
-    grid-template-columns: repeat(2, minmax(0, 220px));
+    grid-template-columns: repeat(2, minmax(0, 240px));
   }
-  .drawer.largo #fr .card h3 {
-    font-size: 16px !important;
+  .drawer.largo #fr .fr-o textarea {
+    width: 100%;
+    min-height: 140px;
+  }
+  .fr-prox {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--linha);
   }
 }
-
+@media (prefers-reduced-motion: reduce) {
+  .drawer.largo #fr .fr-on {
+    animation: none;
+  }
+}
 /* ===== Cartões mais baixos ===== */
 .card.kpi {
   gap: 0 !important;
@@ -6493,79 +6562,6 @@ body.mw-arrasta #mw .map-head {
 }
 .card.kpi .kb {
   margin: 0 !important;
-}
-/* Nova reserva: partes na largura toda e total legível no menu lateral */
-@media (min-width: 901px) {
-  .drawer.largo #fr .card {
-    width: 100%;
-    max-width: none;
-    align-self: stretch;
-  }
-  .drawer.largo #fr .fr-o textarea {
-    width: 100%;
-  }
-  .fr-nav-tot {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 4px 8px;
-    color: var(--txt2);
-  }
-  .fr-nav-tot .t {
-    font-weight: 800;
-    color: var(--mar);
-    font-size: 15px;
-    padding-top: 4px;
-    border-top: 1px solid var(--linha);
-  }
-}
-
-/* Mapa: resumo do dia em uma faixa baixa */
-@media (min-width: 901px) {
-  .mp-dia {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 6px 8px 6px 14px !important;
-    margin: 2px 0 8px !important;
-  }
-  .md-t {
-    margin: 0 !important;
-    flex: none;
-    flex-direction: column;
-    gap: 0 !important;
-    max-width: 170px;
-  }
-  .md-t b {
-    font-size: 14px !important;
-  }
-  .md-k {
-    flex: 1;
-    gap: 6px !important;
-  }
-  .md-c {
-    flex-direction: row !important;
-    flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: 8px !important;
-    padding: 6px 10px !important;
-  }
-  .md-c small {
-    font-size: 10.5px !important;
-    flex-basis: 100%;
-  }
-  .md-c b {
-    font-size: 18px !important;
-  }
-  .md-c b.md-v {
-    font-size: 15px !important;
-  }
-  .md-c span {
-    font-size: 11px !important;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    min-width: 0;
-  }
 }
 /* seta da esquerda do mapa fica depois da coluna dos nomes das suítes */
 .mw-s.e {
@@ -6642,4 +6638,53 @@ body.mw-arrasta #mw .map-head {
 #view .kpis .kpi .kb b {
   white-space: nowrap;
   flex: none;
+}
+
+/* Mapa: resumo do dia em uma faixa baixa */
+@media (min-width: 901px) {
+  .mp-dia {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 6px 8px 6px 14px !important;
+    margin: 2px 0 8px !important;
+  }
+  .md-t {
+    margin: 0 !important;
+    flex: none;
+    flex-direction: column;
+    gap: 0 !important;
+    max-width: 170px;
+  }
+  .md-t b {
+    font-size: 14px !important;
+  }
+  .md-k {
+    flex: 1;
+    gap: 6px !important;
+  }
+  .md-c {
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 8px !important;
+    padding: 6px 10px !important;
+  }
+  .md-c small {
+    font-size: 10.5px !important;
+    flex-basis: 100%;
+  }
+  .md-c b {
+    font-size: 18px !important;
+  }
+  .md-c b.md-v {
+    font-size: 15px !important;
+  }
+  .md-c span {
+    font-size: 11px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
 }
