@@ -98,6 +98,15 @@
   ICON.dl = '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>';
   ICON.contatos =
     '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.7.8 2.7 2.6 3 5.2"/>';
+  // nome curto do quarto para etiquetas pequenas: "1", "C 1/2", "Chalé", "11"
+  function qCurto(n) {
+    n = String(n || "");
+    var c = n.match(/conjugad\w*\s*(\d+\s*\/\s*\d+)/i),
+      m = n.match(/\d+/);
+    if (c) return "C " + c[1].replace(/\s/g, "");
+    if (/chal/i.test(n)) return "Chalé";
+    return m ? String(+m[0]) : n;
+  }
   var ic = function (n, s) {
     return (
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="' +
@@ -1669,7 +1678,7 @@
                     '<button class="cs" data-res="' +
                     x.id +
                     '"><span class="cq">' +
-                    esc(x.quarto.replace(/^Suíte\s*/, "")) +
+                    esc(qCurto(x.quarto)) +
                     '</span><span class="cn"><b>' +
                     esc(String(x.nome).split(" ")[0]) +
                     "</b><small>" +
@@ -2105,8 +2114,16 @@
         esc(catDe(q.categoria_id).nome || "") +
         " · até " +
         q.capacidade +
-        ' pessoas"><b>' +
+        ' pessoas"><b><span class="rn-l">' +
         esc(q.nome) +
+        '</span><span class="rn-s">' +
+        esc(
+          String(q.nome)
+            .replace(/\s*\(.*\)\s*/, "")
+            .replace(/^Q\. Conjugado /i, "Conj. ")
+            .replace(/^Chalé Maré$/, "Chalé"),
+        ) +
+        "</span>" +
         '<small class="rn-c">' +
         esc(tp) +
         "</small></b>" +

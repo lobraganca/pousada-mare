@@ -7714,3 +7714,25 @@ body.mw-arrasta #mw .map-head {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* nomes longos dos quartos (sistema antigo) não invadem o mapa */
+.mrow:not(.catrow) > .rn {
+  overflow: hidden;
+}
+.mrow:not(.catrow) > .rn b {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rn .rn-s {
+  display: none;
+}
+@media (max-width: 899px) {
+  .rn .rn-l {
+    display: none;
+  }
+  .rn .rn-s {
+    display: inline;
+  }
+}

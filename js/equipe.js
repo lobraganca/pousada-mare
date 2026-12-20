@@ -123,6 +123,8 @@
   var curtoQ = function (id) {
     var n = nomeQ(id),
       m = n.match(/\d+/);
+    var c = n.match(/conjugad\w*\s*(\d+\s*\/\s*\d+)/i);
+    if (c) return "C " + c[1].replace(/\s/g, "");
     return /chal/i.test(n) ? "Chalé" : m ? String(+m[0]) : n;
   };
 
