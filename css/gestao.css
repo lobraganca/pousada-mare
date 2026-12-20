@@ -7736,3 +7736,10 @@ body.mw-arrasta #mw .map-head {
     display: inline;
   }
 }
+/* linhas do mapa compactas: o tipo do quarto fica só na dica (passar o mouse) */
+.mrow .rn b .rn-c {
+  display: none;
+}
+.mrow:not(.catrow) > .rn b {
+  line-height: 1.2;
+}
