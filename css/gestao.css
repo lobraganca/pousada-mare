@@ -11,7 +11,7 @@
   --o-outro: #d0457a;
   --cell: 44px;
   --rowh: 48px;
-  --side: 156px;
+  --side: 215px;
   --ease: cubic-bezier(0.22, 0.8, 0.2, 1);
 }
 * {
@@ -7767,5 +7767,15 @@ body.mw-arrasta #mw .map-head {
 @media (max-width: 899px) {
   .rn .rn-s {
     display: block;
+  }
+}
+
+/* mapa confortável: nome e legenda com respiro */
+@media (min-width: 900px) {
+  .mrow:not(.catrow) > .rn {
+    padding: 4px 14px;
+  }
+  .mrow .rn b .rn-cd {
+    margin-top: 3px;
   }
 }

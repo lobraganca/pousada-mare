@@ -2009,7 +2009,7 @@
     if (rh >= 48) return;
     mw.classList.add("compacto");
     rh = Math.floor((disp - cab - nc * 22) / nq);
-    rh = Math.max(deit ? 26 : 24, Math.min(48, rh));
+    rh = Math.max(deit ? 26 : 36, Math.min(48, rh));
     mw.style.setProperty("--rowh", rh + "px");
     if (cab + nc * 22 + nq * rh <= disp + 1) mw.style.maxHeight = "none";
   }
