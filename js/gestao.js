@@ -4678,7 +4678,7 @@
       '<div class="card fr-o"><h3><i class="fr-n">5</i>Revisar e ' +
       (ed ? "salvar" : "criar") +
       '</h3><div class="fr-rev" id="fr-rev"></div>' +
-      '<label class="f fr-obs">Observações internas (só a equipe vê)<div class="fr-chips">' +
+      '<label class="f fr-obs">Observações internas<div class="fr-chips">' +
       [
         "Aniversário",
         "Lua de mel",
@@ -4690,7 +4690,7 @@
         "Hóspede que voltou",
       ]
         .map(function (c) {
-          return '<button type="button" data-obs="' + c + '">+ ' + c + "</button>";
+          return '<button type="button" data-obs="' + c + '">' + c + "</button>";
         })
         .join("") +
       '</div><textarea name="obs" maxlength="1000" rows="4" placeholder="Pedidos especiais, combinados com o hóspede, avisos para a recepção…">' +
@@ -4743,41 +4743,49 @@
           })
           .join("");
         var nome = (f.nome.value || "").trim(),
-          falta = [];
-        if (!nome) falta.push(["fr-h", "nome do hóspede"]);
-        if (
-          !$$("#qs select[data-k=quarto_id]", f).some(function (x) {
+          temQ = $$("#qs select[data-k=quarto_id]", f).some(function (x) {
             return x.value;
-          })
-        )
-          falta.push(["fr-q", "quarto"]);
+          }),
+          tt = $("#tot .t:last-child"),
+          linha = function (rot, val, alvo, falta) {
+            return (
+              '<div class="rv-l' +
+              (falta ? " falta" : "") +
+              '"><span class="rv-k">' +
+              rot +
+              '</span><span class="rv-v">' +
+              val +
+              '</span><button type="button" class="rv-a" data-frp="' +
+              alvo +
+              '">' +
+              (falta ? "Preencher" : "Alterar") +
+              "</button></div>"
+            );
+          };
         box.innerHTML =
-          '<div class="fr-rv"><small>Hóspede</small><b>' +
-          esc(nome || "—") +
-          "</b><span>" +
-          esc([f.telefone.value, f.cidade.value].filter(Boolean).join(" · ") || "sem contato") +
-          '</span><button type="button" class="lnk" data-frp="fr-h">Alterar</button></div>' +
-          '<div class="fr-rv"><small>Quartos e datas</small><ul>' +
-          qsv +
-          '</ul><button type="button" class="lnk" data-frp="fr-q">Alterar</button></div>' +
-          '<div class="fr-rv"><small>Reserva</small><b>' +
-          esc(sel("status")) +
-          "</b><span>Origem: " +
-          esc(sel("origem")) +
-          (f.grupo_nome.value ? " · Grupo " + esc(f.grupo_nome.value) : "") +
-          '</span><button type="button" class="lnk" data-frp="fr-r">Alterar</button></div>' +
-          '<div class="fr-rv fr-rv-t"><small>Total</small><div class="fr-rv-sum">' +
-          ($("#tot") ? $("#tot").innerHTML : "") +
-          '</div><button type="button" class="lnk" data-frp="fr-p">Alterar</button></div>' +
-          (falta.length
-            ? '<div class="fr-falta">Falta: ' +
-              falta
-                .map(function (x) {
-                  return '<button type="button" class="lnk" data-frp="' + x[0] + '">' + x[1] + "</button>";
-                })
-                .join(", ") +
-              "</div>"
-            : "");
+          linha(
+            "Hóspede",
+            nome
+              ? "<b>" + esc(nome) + "</b>" + (f.telefone.value ? " · " + esc(f.telefone.value) : "")
+              : "Falta o nome do hóspede",
+            "fr-h",
+            !nome,
+          ) +
+          linha(
+            "Quartos e datas",
+            temQ ? qsv.replace(/<\/?li>/g, "").replace(/<span>/g, " · <span>") : "Falta escolher o quarto",
+            "fr-q",
+            !temQ,
+          ) +
+          linha(
+            "Reserva",
+            esc(sel("status")) +
+              " · " +
+              esc(sel("origem")) +
+              (f.grupo_nome.value ? " · Grupo " + esc(f.grupo_nome.value) : ""),
+            "fr-r",
+          ) +
+          linha("Total", '<b class="rv-tot">' + (tt ? tt.textContent : "R$ 0") + "</b>", "fr-p");
       };
       var mostra = function (k) {
         if (k === "fr-o") revisa();
