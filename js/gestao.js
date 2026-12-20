@@ -2014,9 +2014,21 @@
     mw.style.maxHeight = "";
     var deit = innerWidth > innerHeight && innerHeight <= 520;
     if ((innerWidth < 901 && !deit) || matchMedia("print").matches) return;
-    // computador: o mapa fica inteiro, com linhas confortáveis, e quem rola é a página
+    // computador: o mapa fica inteiro e quem rola é a página; as linhas afinam para caber o máximo na tela
+    // e a linha das datas fica presa no topo ao rolar
     if (!deit) {
       mw.style.maxHeight = "none";
+      var hd0 = $(".map-head", mw),
+        nq0 = $$(".mrow:not(.catrow)", mw).length;
+      if (hd0 && nq0) {
+        var topo0 = mw.getBoundingClientRect().top + scrollY,
+          disp0 = innerHeight - Math.min(topo0, innerHeight * 0.45) - 12,
+          rh0 = Math.floor((disp0 - hd0.offsetHeight - 2) / nq0);
+        rh0 = Math.max(30, Math.min(44, rh0));
+        mw.style.setProperty("--rowh", rh0 + "px");
+        if (rh0 < 40) mw.classList.add("compacto");
+      }
+      mw.classList.toggle("semx", mw.scrollWidth <= mw.clientWidth + 1);
       return;
     }
     var nq = $$(".mrow:not(.catrow)", mw).length,

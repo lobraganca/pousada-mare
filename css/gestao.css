@@ -8167,3 +8167,21 @@ body.mw-arrasta #mw .map-head {
     grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
   }
 }
+/* datas congeladas ao rolar a página (quando o mapa cabe na largura) */
+@media (min-width: 901px) {
+  .map-wrap.semx {
+    overflow: visible !important;
+  }
+  .map-wrap.semx .map-head {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    box-shadow: 0 6px 12px -10px rgba(11, 59, 69, 0.35);
+  }
+  .map-wrap.compacto .mrow:not(.catrow) > .rn {
+    padding: 2px 14px;
+  }
+  .map-wrap.compacto .mrow .rn b .rn-cd {
+    margin-top: 1px;
+  }
+}
