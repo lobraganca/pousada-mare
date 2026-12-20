@@ -6774,3 +6774,113 @@ body.mw-arrasta #mw .map-head {
 .fr-obs textarea {
   font-weight: 400;
 }
+
+/* ===== Nova reserva: profundidade e passo a passo claro ===== */
+.fr-etapa,
+#fr-ant,
+#fr-prx,
+.fr-desc {
+  display: none;
+}
+@media (min-width: 901px) {
+  .drawer.largo {
+    box-shadow: 0 30px 80px -20px rgba(4, 30, 36, 0.55) !important;
+  }
+  .drawer.largo .db:has(.fr-nav) {
+    background: #eef3f2;
+  }
+  .drawer.largo #fr {
+    padding: 26px 30px 30px !important;
+  }
+  /* a etapa aberta fica num painel branco elevado */
+  .drawer.largo #fr .fr-on {
+    background: #fff !important;
+    border: 1px solid #dfe8e6 !important;
+    box-shadow:
+      0 1px 2px rgba(11, 59, 69, 0.06),
+      0 14px 32px -18px rgba(11, 59, 69, 0.35) !important;
+    padding: 26px 28px 28px !important;
+    max-width: 1080px;
+  }
+  .drawer.largo #fr .card h3 {
+    font-size: 22px !important;
+    margin-bottom: 2px !important;
+    color: var(--mar);
+  }
+  .drawer.largo #fr .card h3 .fr-n {
+    display: none;
+  }
+  .fr-desc {
+    display: block;
+    margin: 0 0 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--linha);
+    color: var(--txt2);
+    font-size: 14px;
+  }
+  .fr-prox {
+    display: none !important;
+  }
+  /* rodapé: etapa + progresso à esquerda, ações à direita */
+  .drawer.largo .df:has(#fr-prx) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    box-shadow: 0 -10px 24px -18px rgba(11, 59, 69, 0.35);
+  }
+  .fr-etapa {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    order: 0;
+    min-width: 200px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--txt2);
+  }
+  .fr-etapa i {
+    display: block;
+    height: 4px;
+    background: #e3ecea;
+    width: 200px;
+  }
+  .fr-etapa b {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #0a97b4, #4be3b4);
+    transition: width 0.3s ease;
+  }
+  .df:has(#fr-prx) .sp {
+    order: 1;
+    flex: 1;
+  }
+  #fr-x {
+    order: 2;
+  }
+  #fr-ant {
+    display: inline-flex;
+    order: 3;
+  }
+  #fr-prx {
+    display: inline-flex;
+    order: 4;
+  }
+  #fr-prx[hidden] {
+    display: none;
+  }
+  #fr-s {
+    order: 5;
+  }
+  /* menu lateral com um pouco mais de presença */
+  .drawer.largo .fr-nav {
+    box-shadow:
+      inset -1px 0 0 rgba(255, 255, 255, 0.04),
+      8px 0 24px -16px rgba(4, 30, 36, 0.5);
+    z-index: 1;
+  }
+}
+.fr-desc + .fr-rev {
+  border-top: 0;
+  margin-top: -8px;
+}

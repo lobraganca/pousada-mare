@@ -4787,13 +4787,40 @@
           ) +
           linha("Total", '<b class="rv-tot">' + (tt ? tt.textContent : "R$ 0") + "</b>", "fr-p");
       };
+      var DESC = {
+        "fr-h": "Quem é o titular da reserva e quem vem junto.",
+        "fr-q": "Escolha a suíte, as datas e quantas pessoas ficam em cada uma.",
+        "fr-r": "Situação da reserva, de onde ela veio e o motivo da viagem.",
+        "fr-p": "Desconto, sinal e as condições combinadas com o hóspede.",
+        "fr-o": "Confira tudo antes de " + (ed ? "salvar." : "criar a reserva."),
+      };
+      // etapa atual, barra de progresso e botões Voltar / Próximo no rodapé
+      var df = $("#d-f");
+      df.insertAdjacentHTML(
+        "afterbegin",
+        '<div class="fr-etapa"><span id="fr-et"></span><i><b id="fr-pg"></b></i></div><span class="sp"></span><button type="button" class="btn sec" id="fr-ant">‹ Voltar</button><button type="button" class="btn agua" id="fr-prx">Próximo ›</button>',
+      );
+      ORD.forEach(function (k) {
+        var sec = $("." + k, db),
+          h = sec && sec.querySelector("h3");
+        if (h && DESC[k]) h.insertAdjacentHTML("afterend", '<p class="fr-desc">' + DESC[k] + "</p>");
+      });
+      var atual = ORD[0];
       var mostra = function (k) {
         if (k === "fr-o") revisa();
-        ORD.forEach(function (x, i) {
+        atual = k;
+        var i = ORD.indexOf(k);
+        ORD.forEach(function (x, j) {
           var sec = $("." + x, db);
           if (sec) sec.classList.toggle("fr-on", x === k);
-          bts[i].classList.toggle("on", x === k);
+          bts[j].classList.toggle("on", x === k);
         });
+        $("#fr-et").textContent = "Etapa " + (i + 1) + " de " + ORD.length;
+        $("#fr-pg").style.width = ((i + 1) / ORD.length) * 100 + "%";
+        $("#fr-ant").style.visibility = i ? "visible" : "hidden";
+        var ult = i === ORD.length - 1;
+        $("#fr-prx").hidden = ult;
+        if (innerWidth > 900) $("#fr-s").className = "btn " + (ult ? "agua" : "sec");
         db.scrollTop = 0;
         var sec = $("." + k, db),
           f = sec && sec.querySelector("input:not([type=hidden]):not([readonly]),select,textarea");
@@ -4803,24 +4830,18 @@
           }, 60);
       };
       db._frMostra = mostra;
+      $("#fr-ant").onclick = function () {
+        var i = ORD.indexOf(atual);
+        if (i > 0) mostra(ORD[i - 1]);
+      };
+      $("#fr-prx").onclick = function () {
+        var i = ORD.indexOf(atual);
+        if (i < ORD.length - 1) mostra(ORD[i + 1]);
+      };
       bts.forEach(function (bt) {
         bt.onclick = function () {
           mostra(bt.dataset.frv);
         };
-      });
-      // botão "Próximo" no fim de cada parte
-      ORD.forEach(function (k, i) {
-        var sec = $("." + k, db);
-        if (!sec || i === ORD.length - 1) return;
-        var nx = bts[i + 1].textContent.replace(/^\d/, "");
-        sec.insertAdjacentHTML(
-          "beforeend",
-          '<div class="fr-prox"><button type="button" class="btn agua" data-frp="' +
-            ORD[i + 1] +
-            '">Próximo: ' +
-            esc(nx) +
-            " ›</button></div>",
-        );
       });
       db.addEventListener("click", function (e) {
         var b = e.target.closest("[data-frp]");
