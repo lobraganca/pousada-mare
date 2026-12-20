@@ -50,6 +50,7 @@ on conflict do nothing;
 
 insert into config (chave, valor) values
 ('empresa_cnpj', '"32.198.303/0001-57"'),
+('empresa_razao', '"POUSADA MARE LTDA"'),
 ('whatsapp', '"5573998456129"'),
 ('vendas_ate', '["2027-06-30"]'),
 ('site_pausado', '[false]'),
