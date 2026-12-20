@@ -7779,3 +7779,20 @@ body.mw-arrasta #mw .map-head {
     margin-top: 3px;
   }
 }
+/* cores do mapa iguais ao sistema antigo: azul reserva, verde hospedado, laranja check-out feito */
+.bar.s-confirmada {
+  background: #3a9be8 !important;
+  color: #fff;
+}
+.bar.s-hospedada {
+  background: #2e9e48 !important;
+  color: #fff;
+}
+.bar.s-finalizada {
+  background: #e8822a !important;
+  color: #fff;
+}
+.bar.s-pre {
+  background: repeating-linear-gradient(135deg, #8cc4f2 0 7px, #a6d2f6 7px 14px) !important;
+  color: #0b3b5a;
+}
