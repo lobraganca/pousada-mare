@@ -43,6 +43,10 @@ export default async function handler(req, res) {
             .toLowerCase(),
           AP = String(process.env.ADMIN_PASS || "");
         if (AU && AP.length >= 8 && igual(login, AU) && igual(senha, AP)) {
+          if (!/^[a-z0-9._-]{3,40}$/.test(AU))
+            return responde(res, 400, {
+              erro: "O ADMIN_USER da Vercel precisa ser uma palavra só, sem espaço, acento ou @ (ex.: isidro). Ajuste na Vercel e faça Redeploy.",
+            });
           const n = await q1(`select count(*)::int n from usuarios`);
           if (n.n === 0)
             u = await q1(
