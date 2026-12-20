@@ -1447,40 +1447,40 @@
           "%</text></svg>";
         h +=
           '<div class="grid g4 kpis">' +
-          '<div class="card kpi k1"><div class="kh"><span class="ki">🛏</span><small>Ocupação hoje</small></div><div class="kb"><b>' +
+          '<div class="card kpi k1"><div class="kh"><span class="ki">🛏</span><small>Ocupação</small><span class="kd">' +
+          pess +
+          ' pessoas na casa</span></div><div class="kb"><b>' +
           nOc +
           "<em>/" +
           d.total_quartos +
           "</em></b>" +
           ring +
-          "</div><span>" +
-          pess +
-          " pessoas na casa</span></div>" +
-          '<div class="card kpi k2"><div class="kh"><span class="ki">☕</span><small>Café da manhã hoje</small></div><b>' +
-          (cafeHj.adultos + cafeHj.criancas) +
-          "</b><span>" +
+          "</div></div>" +
+          '<div class="card kpi k2"><div class="kh"><span class="ki">☕</span><small>Café hoje</small><span class="kd">' +
           cafeHj.adultos +
           " adultos · " +
           cafeHj.criancas +
-          " crianças</span></div>" +
-          '<div class="card kpi k3"><div class="kh"><span class="ki">🌅</span><small>Café amanhã</small></div><b>' +
-          (cafeAm.adultos + cafeAm.criancas) +
-          "</b><span>" +
+          ' crianças</span></div><div class="kb"><b>' +
+          (cafeHj.adultos + cafeHj.criancas) +
+          "</b></div></div>" +
+          '<div class="card kpi k3"><div class="kh"><span class="ki">🌅</span><small>Café amanhã</small><span class="kd">' +
           cafeAm.adultos +
           " adultos · " +
           cafeAm.criancas +
-          " crianças</span></div>" +
+          ' crianças</span></div><div class="kb"><b>' +
+          (cafeAm.adultos + cafeAm.criancas) +
+          "</b></div></div>" +
           (din
-            ? '<div class="card kpi k4"><div class="kh"><span class="ki">💳</span><small>A receber · 7 dias</small></div><b class="sm">' +
+            ? '<div class="card kpi k4"><div class="kh"><span class="ki">💳</span><small>A receber · 7 dias</small></div><div class="kb"><b class="sm">' +
               brl(d.a_receber) +
-              "</b><span>" +
+              '</b><span class="kd2">' +
               (d.leads.enviados || 0) +
               ((d.leads.enviados || 0) === 1 ? " pedido novo do site" : " pedidos novos do site") +
               (d.leads.abandonados ? " · " + d.leads.abandonados + " não enviaram" : "") +
-              "</span></div>"
-            : '<div class="card kpi k4"><div class="kh"><span class="ki">✅</span><small>Tarefas para hoje</small></div><b>' +
+              "</span></div></div>"
+            : '<div class="card kpi k4"><div class="kh"><span class="ki">✅</span><small>Tarefas para hoje</small><span class="kd">abertas</span></div><div class="kb"><b>' +
               d.tarefas.length +
-              "</b><span>abertas</span></div>") +
+              "</b></div></div>") +
           "</div>";
         var at = d.atencao || {},
           al = [];
@@ -1707,7 +1707,7 @@
                     return ((i * 96) / 13).toFixed(1) + "," + (32 - (x / mx) * 30).toFixed(1);
                   })
                   .join(" ");
-              var k = $(".kpi.k3");
+              var k = $(".kpi.k3 .kb") || $(".kpi.k3");
               if (k)
                 k.insertAdjacentHTML(
                   "beforeend",

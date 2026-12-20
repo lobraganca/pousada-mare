@@ -6572,56 +6572,74 @@ body.mw-arrasta #mw .map-head {
   left: calc(var(--side, 160px) + 6px) !important;
 }
 
-/* Números do topo em faixa baixa: rótulo em cima, número e detalhe na mesma linha */
+/* Números do topo em faixa baixa: rótulo e detalhe na linha de cima; número (e anel/gráfico) embaixo */
 #view .kpis .card.kpi {
   display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 8px !important;
-  row-gap: 0 !important;
+  flex-direction: column !important;
+  gap: 2px !important;
   padding: 8px 12px !important;
-  position: relative;
 }
 #view .kpis .kpi .kh {
-  flex-basis: 100%;
-  margin: 0 0 2px !important;
+  display: flex !important;
+  align-items: center;
+  gap: 6px !important;
+  margin: 0 !important;
+  min-width: 0;
+  white-space: nowrap;
+}
+#view .kpis .kpi .kh small {
+  flex: none;
+}
+#view .kpis .kpi .kh .kd {
+  font-size: 12px;
+  color: var(--txt2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+#view .kpis .kpi .kh .kd::before {
+  content: "· ";
 }
 #view .kpis .kpi .ki {
   width: 20px !important;
   height: 20px !important;
   font-size: 12px !important;
+  flex: none;
 }
 #view .kpis .kpi .kb {
-  display: contents !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 !important;
 }
 #view .kpis .kpi b {
   font-size: 22px !important;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 #view .kpis .kpi b.sm {
   font-size: 19px !important;
 }
-#view .kpis .kpi > span {
-  margin: 0 !important;
-  font-size: 12px !important;
+#view .kpis .ring {
+  position: static !important;
+  transform: none !important;
+  width: 30px !important;
+  height: 30px !important;
+}
+#view .kpis .kpi .spark {
+  position: static !important;
+  width: 70px !important;
+  height: 22px;
+}
+#view .kpis .kpi .kd2 {
+  font-size: 12px;
+  color: var(--txt2);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   min-width: 0;
-  flex: 1;
 }
-#view .kpis .ring {
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 38px !important;
-  height: 38px !important;
-}
-#view .kpis .kpi .spark {
-  top: 10px;
-  bottom: auto !important;
-  right: 10px !important;
-  width: 70px !important;
+#view .kpis .kpi .kb b {
+  white-space: nowrap;
+  flex: none;
 }
