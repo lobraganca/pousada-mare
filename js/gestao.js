@@ -361,6 +361,8 @@
       h +=
         '<button class="nv' +
         (on ? " on" : "") +
+        '" title="' +
+        g[1] +
         '" data-tab="' +
         alvo +
         '">' +
@@ -395,6 +397,12 @@
     $("#navl").innerHTML = navHtml();
     $("#bnav").innerHTML = bnavHtml();
     $("#who").innerHTML = esc(S.u.nome) + ' · <span style="opacity:.7">' + PAPEL[S.u.papel] + "</span>";
+    if ($("#who-i"))
+      $("#who-i").textContent = String(S.u.nome || "?")
+        .replace(/^(sr|sra|dr|dra)\.?\s+/i, "")
+        .trim()
+        .charAt(0)
+        .toUpperCase();
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-tab]");
@@ -10764,4 +10772,64 @@ try {
   }
   new MutationObserver(liga).observe(document.body, { childList: true, subtree: true });
   liga();
+})();
+
+/* Barra lateral que recolhe: lembra a escolha; sem escolha, recolhe sozinha em telas médias.
+   Recolhida, mostra só os ícones e abre por cima do conteúdo ao passar o mouse. Atalho: tecla [ */
+(function () {
+  var b = document.body,
+    tg = document.getElementById("nav-tg"),
+    nav = document.getElementById("nav");
+  if (!tg || !nav) return;
+  var pref = function () {
+    try {
+      return localStorage.mareNav || "";
+    } catch (e) {
+      return "";
+    }
+  };
+  var aplica = function () {
+    var p = pref(),
+      min = p ? p === "min" : innerWidth < 1280;
+    b.classList.toggle("nav-min", min);
+    tg.setAttribute("aria-label", min ? "Abrir menu" : "Recolher menu");
+    tg.title = (min ? "Abrir menu" : "Recolher menu") + " ( [ )";
+  };
+  var alterna = function () {
+    var min = !b.classList.contains("nav-min");
+    try {
+      localStorage.mareNav = min ? "min" : "max";
+    } catch (e) {}
+    nav.classList.remove("peek");
+    aplica();
+  };
+  tg.addEventListener("click", alterna);
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "[" || e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    alterna();
+  });
+  // Recolhida: abre por cima ao passar o mouse (com uma pequena espera, para não abrir sem querer)
+  var tm;
+  nav.addEventListener("mouseenter", function () {
+    if (!b.classList.contains("nav-min")) return;
+    clearTimeout(tm);
+    tm = setTimeout(function () {
+      nav.classList.add("peek");
+    }, 180);
+  });
+  nav.addEventListener("mouseleave", function () {
+    clearTimeout(tm);
+    nav.classList.remove("peek");
+  });
+  nav.addEventListener("click", function (e) {
+    if (e.target.closest(".nv")) nav.classList.remove("peek");
+  });
+  var rt;
+  addEventListener("resize", function () {
+    clearTimeout(rt);
+    rt = setTimeout(aplica, 120);
+  });
+  aplica();
 })();

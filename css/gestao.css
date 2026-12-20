@@ -627,10 +627,9 @@ a.btn {
     align-items: start;
   }
   .drawer.largo .qrow {
-    grid-template-columns: minmax(150px, 2.2fr) minmax(130px, 1.5fr) minmax(130px, 1.5fr) 74px 74px minmax(
-        90px,
-        1fr
-      ) 28px;
+    grid-template-columns:
+      minmax(150px, 2.2fr) minmax(130px, 1.5fr) minmax(130px, 1.5fr) 74px 74px minmax(90px, 1fr)
+      28px;
   }
   .drawer.largo .qrow > * {
     grid-column: auto !important;
@@ -5838,4 +5837,256 @@ main {
 /* Login: nomes de usuário da demonstração legíveis no cartão branco */
 #lg-msg b {
   color: #0b3b45;
+}
+
+/* ===== Barra lateral que recolhe ===== */
+#app {
+  transition: grid-template-columns 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+#nav {
+  z-index: 30;
+  transition:
+    width 0.28s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.28s;
+}
+.nav-tg {
+  position: absolute;
+  top: 26px;
+  right: 12px;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cfe3e0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.28s;
+}
+.nav-tg:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+#nav .foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.who-i {
+  display: none;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(127, 209, 204, 0.2);
+  color: #fff;
+  font-weight: 700;
+  place-items: center;
+}
+.who-t {
+  min-width: 0;
+}
+#nav .nv span:not(.bdg),
+#nav .bq-t,
+#nav .busca-rapida kbd,
+#nav .who-t,
+#nav .mlogo,
+#nav .brand small {
+  transition: opacity 0.2s;
+}
+@media (min-width: 901px) {
+  body.nav-min #app {
+    grid-template-columns: 78px 1fr;
+  }
+  body.nav-min #nav {
+    width: 78px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  body.nav-min .nav-tg {
+    right: 24px;
+    top: 74px;
+    transform: rotate(180deg);
+  }
+  body.nav-min #nav .brand {
+    padding: 0 0 66px;
+  }
+  body.nav-min #nav .brand .brand-mark {
+    display: grid;
+  }
+  body.nav-min #nav .mlogo,
+  body.nav-min #nav .brand small {
+    display: none;
+  }
+  body.nav-min #nav .nv {
+    justify-content: center;
+    padding: 11px 0;
+  }
+  body.nav-min #nav .nv span:not(.bdg),
+  body.nav-min #nav .bq-t,
+  body.nav-min #nav .busca-rapida kbd,
+  body.nav-min #nav .who-t {
+    display: none;
+  }
+  body.nav-min #nav .nv .bdg {
+    position: absolute;
+    top: 3px;
+    right: 6px;
+    margin: 0;
+    padding: 0 5px;
+    min-width: 17px;
+    text-align: center;
+  }
+  body.nav-min #nav .busca-rapida {
+    justify-content: center;
+    padding: 10px 0;
+  }
+  body.nav-min #nav .foot {
+    justify-content: center;
+    padding: 8px 0;
+  }
+  body.nav-min .who-i {
+    display: grid;
+  }
+  body.nav-min #nav .nv.on::before {
+    left: -12px;
+  }
+  /* aberta por cima ao passar o mouse */
+  body.nav-min #nav.peek {
+    width: 236px;
+    padding-left: 14px;
+    padding-right: 14px;
+    box-shadow: 18px 0 40px -12px rgba(4, 30, 36, 0.55);
+  }
+  body.nav-min #nav.peek .nav-tg {
+    right: 12px;
+    top: 26px;
+  }
+  body.nav-min #nav.peek .brand {
+    padding: 0 6px 22px;
+  }
+  body.nav-min #nav.peek .brand .brand-mark {
+    display: none;
+  }
+  body.nav-min #nav.peek .mlogo,
+  body.nav-min #nav.peek .brand small {
+    display: block;
+  }
+  body.nav-min #nav.peek .nv {
+    justify-content: flex-start;
+    padding: 10px 12px;
+  }
+  body.nav-min #nav.peek .nv span:not(.bdg),
+  body.nav-min #nav.peek .bq-t,
+  body.nav-min #nav.peek .who-t {
+    display: inline;
+  }
+  body.nav-min #nav.peek .busca-rapida kbd {
+    display: inline;
+  }
+  body.nav-min #nav.peek .nv .bdg {
+    position: static;
+    margin-left: auto;
+  }
+  body.nav-min #nav.peek .busca-rapida {
+    justify-content: flex-start;
+    padding: 9px 12px;
+  }
+  body.nav-min #nav.peek .foot {
+    justify-content: flex-start;
+    padding: 12px 14px;
+  }
+  body.nav-min #nav.peek .who-i {
+    display: none;
+  }
+  body.nav-min #nav.peek .who-t {
+    display: block;
+  }
+  body.nav-min #nav.peek .nv.on::before {
+    left: -14px;
+  }
+}
+@media (max-width: 900px) {
+  .nav-tg {
+    display: none;
+  }
+}
+/* fundo do app segue a largura real da barra (aberta ou recolhida) */
+#app {
+  background: var(--bg) !important;
+}
+#nav {
+  background-color: #082c35;
+}
+body.nav-min #nav .nv .bdg {
+  top: 2px;
+  right: 4px;
+}
+
+/* ===== Telas mais aproveitadas: títulos e respiros enxutos ===== */
+@media (min-width: 901px) {
+  main {
+    padding: 18px 26px 48px !important;
+  }
+  .top {
+    margin-bottom: 12px !important;
+    padding-bottom: 8px !important;
+    gap: 10px;
+    align-items: center;
+  }
+  .top h2 {
+    font-size: 23px !important;
+  }
+  .grid {
+    gap: 12px;
+  }
+  .card {
+    padding: 16px 18px;
+  }
+  .card h3 {
+    font-size: 15.5px;
+    margin-bottom: 10px;
+  }
+  .card.kpi {
+    min-height: 0;
+    padding: 14px 16px !important;
+  }
+  .demo-bar {
+    margin-bottom: 12px !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+  .subt {
+    margin-bottom: 12px !important;
+  }
+  .empty {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+}
+@media (max-width: 900px) {
+  .top h2 {
+    font-size: 21px !important;
+  }
+  .top {
+    margin-bottom: 10px !important;
+  }
+  .grid {
+    gap: 10px;
+  }
+  .card {
+    padding: 14px;
+  }
+}
+body.nav-min #nav .nv,
+body.nav-min #nav .busca-rapida {
+  width: 100%;
+}
+body.nav-min #nav .nv .bdg {
+  right: 6px;
 }
