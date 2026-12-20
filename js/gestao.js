@@ -4621,17 +4621,17 @@
       (h.id || "") +
       '"><div class="row"><label class="f">WhatsApp<input name="telefone" inputmode="tel" maxlength="20" value="' +
       esc(h.telefone || "") +
-      '" placeholder="(31) 99999-9999"></label><label class="f">Cidade<input name="cidade" maxlength="80" value="' +
-      esc(h.cidade || "") +
-      '"></label></div>' +
-      '<div class="row"><label class="f">E-mail<input name="email" type="email" maxlength="120" value="' +
-      esc(h.email || "") +
-      '"></label><label class="f">Documento (CPF/RG)<input name="documento" maxlength="40" value="' +
+      '" placeholder="(31) 99999-9999"></label><label class="f">Documento (CPF/RG)<input name="documento" maxlength="40" value="' +
       esc(h.documento || "") +
-      '"></label><label class="f">Nascimento<input name="nascimento" type="date" min="1900-01-01" max="' +
+      '"></label></div>' +
+      '<div class="row"><label class="f">Nascimento<input name="nascimento" type="date" min="1900-01-01" max="' +
       hojeStr() +
       '" value="' +
       esc(String(h.nascimento || "").slice(0, 10)) +
+      '"></label><label class="f">E-mail<input name="email" type="email" maxlength="120" value="' +
+      esc(h.email || "") +
+      '"></label><label class="f">Cidade<input name="cidade" maxlength="80" value="' +
+      esc(h.cidade || "") +
       '"></label></div><div id="hist" class="tiny muted"></div></div>' +
       '<div class="fr-dep"><p class="fr-sub">Acompanhantes e dependentes <span class="muted" style="font-weight:500;text-transform:none;letter-spacing:0">· documento e nascimento agilizam o check-in</span></p><div id="hps"></div></div></div>' +
       '<div class="card fr-q"><h3><i class="fr-n">2</i>Quartos e datas<span class="sp"></span><button type="button" class="btn sm sec" id="addq">+ Quarto</button></h3><div id="qs" class="grid" style="gap:8px"></div><p class="tiny muted" style="margin:8px 0 0">Deixe a diária em branco para usar a tabela de preços (com temporada). Para grupos, adicione um quarto por linha.</p><div class="fr-livres" id="fr-lv"></div></div></div>' +
@@ -4808,6 +4808,12 @@
           (ed ? "Editar reserva" : "Nova reserva") +
           '</b><div class="fr-etapa"><span id="fr-et"></span><i><b id="fr-pg"></b></i></div></div>',
       );
+      nav.insertAdjacentHTML(
+        "beforeend",
+        '<p class="fr-atalhos"><kbd>Tab</kbd> ou <kbd>Enter</kbd> avança · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> ' +
+          (ed ? "salva" : "cria a reserva") +
+          "</p>",
+      );
       db.insertAdjacentHTML("beforeend", '<button type="button" class="fr-fecha" aria-label="Fechar">×</button>');
       $(".fr-fecha", db).onclick = function () {
         $("#d-x").click();
@@ -4846,6 +4852,70 @@
         var i = ORD.indexOf(atual);
         if (i > 0) mostra(ORD[i - 1]);
       };
+      // Teclado: Tab segue o campo seguinte e passa para a próxima etapa no fim; Enter avança;
+      // Ctrl+Enter cria a reserva; Alt+→ / Alt+← trocam de etapa.
+      var campos = function () {
+        var sec = $("." + atual, db);
+        return sec
+          ? $$(
+              "input:not([type=hidden]):not([disabled]),select:not([disabled]),textarea,button:not([disabled])",
+              sec,
+            ).filter(function (e) {
+              return (
+                e.offsetParent !== null && !e.closest(".fr-prox") && !e.matches(".rv-a,[data-obs],[data-frp],.lnk")
+              );
+            })
+          : [];
+      };
+      db.addEventListener("keydown", function (e) {
+        if (innerWidth <= 900 || !$("#fr")) return;
+        var i = ORD.indexOf(atual),
+          el = e.target,
+          cs = campos(),
+          pos = cs.indexOf(el);
+        if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+          e.preventDefault();
+          $("#fr-s").click();
+          return;
+        }
+        if (e.altKey && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+          e.preventDefault();
+          var j = i + (e.key === "ArrowRight" ? 1 : -1);
+          if (j >= 0 && j < ORD.length) mostra(ORD[j]);
+          return;
+        }
+        if (e.key === "Tab" && pos >= 0) {
+          if (!e.shiftKey && pos === cs.length - 1 && i < ORD.length - 1) {
+            e.preventDefault();
+            mostra(ORD[i + 1]);
+          } else if (e.shiftKey && pos === 0 && i > 0) {
+            e.preventDefault();
+            mostra(ORD[i - 1]);
+            setTimeout(function () {
+              var c2 = campos();
+              if (c2.length) c2[c2.length - 1].focus();
+            }, 80);
+          }
+          return;
+        }
+        // Enter num campo (sem ser texto longo, botão ou lista de sugestões aberta) vai para o próximo
+        if (
+          e.key === "Enter" &&
+          !e.shiftKey &&
+          el.tagName !== "TEXTAREA" &&
+          el.tagName !== "BUTTON" &&
+          pos >= 0 &&
+          !($("#ac") && !$("#ac").classList.contains("hide"))
+        ) {
+          e.preventDefault();
+          var prox = cs.slice(pos + 1).filter(function (c) {
+            return c.tagName !== "BUTTON";
+          })[0];
+          if (prox) prox.focus();
+          else if (i < ORD.length - 1) mostra(ORD[i + 1]);
+          else $("#fr-s").focus();
+        }
+      });
       $("#fr-prx").onclick = function () {
         var i = ORD.indexOf(atual);
         if (i < ORD.length - 1) mostra(ORD[i + 1]);
