@@ -166,6 +166,15 @@ export function garanteColunas() {
       const ja = new Set(tem.map((x) => x.c));
       for (const [t, c, tipo] of COLUNAS)
         if (!ja.has(t + "." + c)) await q(`alter table ${t} add column if not exists ${c} ${tipo}`);
+      // Trava contra reserva em duplicidade: o próprio banco recusa duas ocupações do mesmo quarto em datas que se cruzam.
+      // Se por algum motivo a trava não existir (banco criado à mão), cria agora.
+      const trava = await q(`select 1 from pg_constraint where conname = 'sem_overbooking'`);
+      if (!trava.length) {
+        await q(`create extension if not exists btree_gist`).catch(() => {});
+        await q(
+          `alter table ocupacoes add constraint sem_overbooking exclude using gist (quarto_id with =, periodo with &&) where (ativo)`,
+        ).catch((e) => console.error("SEM TRAVA DE OVERBOOKING:", e.message));
+      }
     })().catch((e) => {
       _colunas = null;
       console.error("garanteColunas:", e.message);
