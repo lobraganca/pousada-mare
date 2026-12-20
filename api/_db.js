@@ -166,6 +166,10 @@ export function garanteColunas() {
       const ja = new Set(tem.map((x) => x.c));
       for (const [t, c, tipo] of COLUNAS)
         if (!ja.has(t + "." + c)) await q(`alter table ${t} add column if not exists ${c} ${tipo}`);
+      // Dados da empresa (aparecem no rodapé do site, na Política de Privacidade e no recibo). Só preenche se estiver vazio.
+      await q(
+        `insert into config(chave, valor) values ('empresa_cnpj', to_jsonb('32.198.303/0001-57'::text)) on conflict (chave) do nothing`,
+      ).catch(() => {});
       // Trava contra reserva em duplicidade: o próprio banco recusa duas ocupações do mesmo quarto em datas que se cruzam.
       // Se por algum motivo a trava não existir (banco criado à mão), cria agora.
       const trava = await q(`select 1 from pg_constraint where conname = 'sem_overbooking'`);
