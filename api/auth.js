@@ -34,19 +34,29 @@ export default async function handler(req, res) {
       let u = await q1(`select id, nome, login, papel, senha_hash from usuarios where login = $1 and ativo`, [login]);
       let ok = !!u && confereSenha(senha, u.senha_hash);
 
-      // primeiro acesso: ainda não há nenhum usuário → cria o dono a partir das variáveis da Vercel
-      if (!u) {
-        const n = await q1(`select count(*)::int n from usuarios`);
+      // Primeiro acesso: ainda não há nenhum usuário → cria o dono a partir das variáveis da Vercel.
+      // Recuperação: com ADMIN_RESET=sim na Vercel, o login e a senha das variáveis voltam a valer
+      // (cria ou reativa o dono com essa senha). Depois de entrar, apague ADMIN_RESET.
+      if (!ok) {
         const AU = String(process.env.ADMIN_USER || "")
             .trim()
             .toLowerCase(),
           AP = String(process.env.ADMIN_PASS || "");
-        if (n.n === 0 && AU && AP.length >= 8 && igual(login, AU) && igual(senha, AP)) {
-          u = await q1(
-            `insert into usuarios(nome, login, senha_hash, papel) values ('Dono', $1, $2, 'dono') returning id, nome, login, papel`,
-            [AU, hashSenha(AP)],
-          );
-          ok = true;
+        if (AU && AP.length >= 8 && igual(login, AU) && igual(senha, AP)) {
+          const n = await q1(`select count(*)::int n from usuarios`);
+          if (n.n === 0)
+            u = await q1(
+              `insert into usuarios(nome, login, senha_hash, papel) values ('Dono', $1, $2, 'dono') returning id, nome, login, papel`,
+              [AU, hashSenha(AP)],
+            );
+          else if (String(process.env.ADMIN_RESET || "").toLowerCase() === "sim")
+            u = await q1(
+              `insert into usuarios(nome, login, senha_hash, papel) values ('Dono', $1, $2, 'dono')
+               on conflict (login) do update set senha_hash = excluded.senha_hash, papel = 'dono', ativo = true
+               returning id, nome, login, papel`,
+              [AU, hashSenha(AP)],
+            );
+          if (u && u.id) ok = true;
         }
       }
       if (!ok) {
