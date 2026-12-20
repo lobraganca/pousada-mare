@@ -71,3 +71,12 @@ begin
   delete from config where chave = 'limpeza_transf';
   insert into config (chave, valor) values ('quartos_v2', to_jsonb(now()::text));
 end $$`;
+
+// Legenda de cada quarto, igual ao sistema antigo (só preenche onde ainda está vazio)
+export const QUARTOS_CODIGOS = `
+update quartos q set codigo = v.c from (values
+  ('Chalé Maré','CHALE'),('Suíte 1 (c/ acessibilidade)','QTVR'),('Q. Conjugado 1/2','ANEXO'),('Suíte 2','DTFM'),
+  ('Suíte 3','TTVP'),('Q. Conjugado 3/4','ANEXO'),('Suíte 4','CTFM'),('Suíte 5','QSVR'),('Q. Conjugado 5/6','ANEXO'),
+  ('Suíte 6','DSFM'),('Suíte 7','DSVP'),('Q. Conjugado 7/8','ANEXO'),('Suíte 8','CSFM'),('Suíte 9','QSPANO'),
+  ('Suíte 10','QSVP'),('Quarto 11 (econômico)','QSSV'),('Quarto 12 (econômico)','DSSV')
+) v(n, c) where q.nome = v.n and q.codigo = ''`;

@@ -129,25 +129,25 @@
     });
     // iguais ao sistema antigo da pousada
     var quartos = [
-      ["Chalé Maré", 8],
-      ["Suíte 1 (c/ acessibilidade)", 2],
-      ["Q. Conjugado 1/2", 7],
-      ["Suíte 2", 1],
-      ["Suíte 3", 5],
-      ["Q. Conjugado 3/4", 7],
-      ["Suíte 4", 1],
-      ["Suíte 5", 2],
-      ["Q. Conjugado 5/6", 7],
-      ["Suíte 6", 1],
-      ["Suíte 7", 4],
-      ["Q. Conjugado 7/8", 7],
-      ["Suíte 8", 1],
-      ["Suíte 9", 3],
-      ["Suíte 10", 4],
-      ["Quarto 11 (econômico)", 6],
-      ["Quarto 12 (econômico)", 6],
+      ["Chalé Maré", 8, "CHALE"],
+      ["Suíte 1 (c/ acessibilidade)", 2, "QTVR"],
+      ["Q. Conjugado 1/2", 7, "ANEXO"],
+      ["Suíte 2", 1, "DTFM"],
+      ["Suíte 3", 5, "TTVP"],
+      ["Q. Conjugado 3/4", 7, "ANEXO"],
+      ["Suíte 4", 1, "CTFM"],
+      ["Suíte 5", 2, "QSVR"],
+      ["Q. Conjugado 5/6", 7, "ANEXO"],
+      ["Suíte 6", 1, "DSFM"],
+      ["Suíte 7", 4, "DSVP"],
+      ["Q. Conjugado 7/8", 7, "ANEXO"],
+      ["Suíte 8", 1, "CSFM"],
+      ["Suíte 9", 3, "QSPANO"],
+      ["Suíte 10", 4, "QSVP"],
+      ["Quarto 11 (econômico)", 6, "QSSV"],
+      ["Quarto 12 (econômico)", 6, "DSSV"],
     ].map(function (x, i) {
-      return { id: i + 1, nome: x[0], categoria_id: x[1], ordem: i + 1, ativo: true, obs: "" };
+      return { id: i + 1, nome: x[0], categoria_id: x[1], ordem: i + 1, ativo: true, obs: "", codigo: x[2] };
     });
     var prod = [
       [
@@ -3206,6 +3206,9 @@
         ordem: +b.ordem || 0,
         ativo: b.ativo !== false,
         obs: b.obs || "",
+        codigo: String(b.codigo || "")
+          .toUpperCase()
+          .slice(0, 12),
       });
       return { ok: true };
     },

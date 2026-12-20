@@ -1,4 +1,4 @@
-import { QUARTOS_V2 } from "./_quartos.js";
+import { QUARTOS_V2, QUARTOS_CODIGOS } from "./_quartos.js";
 import crypto from "node:crypto";
 
 // Conexão com o Postgres (Neon). A Vercel cria a variável DATABASE_URL
@@ -47,6 +47,7 @@ const COLUNAS = [
   ["ocupacoes", "camas", "text not null default ''"],
   ["reservas", "restricoes", "text not null default ''"],
   ["quartos", "limpeza", "text not null default 'limpa'"],
+  ["quartos", "codigo", "text not null default ''"],
   ["quartos", "limpeza_obs", "text not null default ''"],
   ["quartos", "limpeza_por", "text not null default ''"],
   ["quartos", "limpeza_em", "timestamptz"],
@@ -169,6 +170,7 @@ export function garanteColunas() {
       ).catch(() => {});
       // Quartos com os nomes e tipos do sistema antigo (roda uma vez só)
       await q(QUARTOS_V2).catch((e) => console.error("quartos_v2:", e.message));
+      await q(QUARTOS_CODIGOS).catch((e) => console.error("quartos_codigos:", e.message));
       // Trava contra reserva em duplicidade: o próprio banco recusa duas ocupações do mesmo quarto em datas que se cruzam.
       // Se por algum motivo a trava não existir (banco criado à mão), cria agora.
       const trava = await q(`select 1 from pg_constraint where conname = 'sem_overbooking'`);

@@ -240,7 +240,7 @@ const ACOES = {
       await garanteCardapio(q);
       const [quartos, categorias, produtos, usuarios, cfg] = await Promise.all([
         q(
-          `select q.id, q.nome, q.categoria_id, q.ordem, q.ativo, q.obs, c.capacidade from quartos q join categorias c on c.id = q.categoria_id order by q.ordem, q.id`,
+          `select q.id, q.nome, q.categoria_id, q.ordem, q.ativo, q.obs, q.codigo, c.capacidade from quartos q join categorias c on c.id = q.categoria_id order by q.ordem, q.id`,
         ),
         q(`select id, slug, nome, capacidade, no_site, ordem from categorias order by ordem`),
         q(`select id, tipo, grupo, nome, descricao, preco, no_cardapio, ativo, ordem from produtos order by tipo, ordem, nome`),
@@ -1914,10 +1914,22 @@ const ACOES = {
   quarto_salvar: [
     D,
     async (b, u) => {
-      const v = [txt(b.nome, 60), int(b.categoria_id, 1), int(b.ordem || 0, 0, 999), b.ativo !== false, txt(b.obs, 300)];
+      const v = [
+        txt(b.nome, 60),
+        int(b.categoria_id, 1),
+        int(b.ordem || 0, 0, 999),
+        b.ativo !== false,
+        txt(b.obs, 300),
+        txt(b.codigo, 12).toUpperCase(),
+      ];
       if (v[0].length < 2) throw Object.assign(new Error("Dê um nome ao quarto."), { status: 400 });
-      if (b.id) await q(`update quartos set nome=$2, categoria_id=$3, ordem=$4, ativo=$5, obs=$6 where id=$1`, [int(b.id, 1), ...v], u.id);
-      else await q(`insert into quartos(nome, categoria_id, ordem, ativo, obs) values ($1,$2,$3,$4,$5)`, v, u.id);
+      if (b.id)
+        await q(
+          `update quartos set nome=$2, categoria_id=$3, ordem=$4, ativo=$5, obs=$6, codigo=$7 where id=$1`,
+          [int(b.id, 1), ...v],
+          u.id,
+        );
+      else await q(`insert into quartos(nome, categoria_id, ordem, ativo, obs, codigo) values ($1,$2,$3,$4,$5,$6)`, v, u.id);
       return { ok: true };
     },
   ],

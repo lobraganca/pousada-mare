@@ -2124,9 +2124,8 @@
             .replace(/^Chalé Maré$/, "Chalé"),
         ) +
         "</span>" +
-        '<small class="rn-c">' +
-        esc(tp) +
-        "</small></b>" +
+        (q.codigo ? '<small class="rn-cd">' + esc(q.codigo) + "</small>" : "") +
+        "</b>" +
         lzPill(q.id) +
         '</div><div class="cells">';
       for (var i = 0; i < n; i++) {
@@ -10795,7 +10794,7 @@
         }
         if (S._aj === "quartos") {
           O.innerHTML =
-            '<div class="card"><h3>Quartos (aparecem no mapa)<span class="sp"></span><button class="btn sm agua" id="nq">+ Quarto</button></h3><div class="scroll-x"><table class="t"><thead><tr><th>Ordem</th><th>Nome</th><th>Suíte (categoria)</th><th>Ativo</th><th></th></tr></thead><tbody>' +
+            '<div class="card"><h3>Quartos (aparecem no mapa)<span class="sp"></span><button class="btn sm agua" id="nq">+ Quarto</button></h3><div class="scroll-x"><table class="t"><thead><tr><th>Ordem</th><th>Nome</th><th>Legenda</th><th>Suíte (categoria)</th><th>Ativo</th><th></th></tr></thead><tbody>' +
             S.boot.quartos
               .map(function (q) {
                 return (
@@ -10805,7 +10804,9 @@
                   q.ordem +
                   '" style="width:64px"></td><td><input data-k="nome" value="' +
                   esc(q.nome) +
-                  '" maxlength="60"></td><td><select data-k="categoria_id">' +
+                  '" maxlength="60"></td><td><input data-k="codigo" value="' +
+                  esc(q.codigo || "") +
+                  '" maxlength="12" style="width:90px;text-transform:uppercase"></td><td><select data-k="categoria_id">' +
                   d.categorias
                     .map(function (c) {
                       return (
@@ -10861,6 +10862,7 @@
                 G("quarto_salvar", {
                   id: +b.dataset.qs,
                   nome: g("nome").value,
+                  codigo: g("codigo").value,
                   categoria_id: +g("categoria_id").value,
                   ordem: +g("ordem").value,
                   ativo: g("ativo").checked,
