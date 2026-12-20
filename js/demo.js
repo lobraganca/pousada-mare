@@ -1659,7 +1659,30 @@
         .sort(function (a, b) {
           return a.checkin < b.checkin ? -1 : a.checkin > b.checkin ? 1 : a.quarto_id - b.quarto_id;
         });
-      return { token: db.config.equipe_token, equipes: db.config.limpeza_equipes || null, itens: itens };
+      return {
+        token: db.config.equipe_token,
+        equipes: db.config.limpeza_equipes || null,
+        itens: itens,
+        transf: (db.config.limpeza_transf || []).filter(function (t) {
+          return t.fim >= hoje();
+        }),
+      };
+    },
+    equipe_transferir: function (b, u, db) {
+      var ini = b.ini || hoje(),
+        fim = b.fim && b.fim >= ini ? b.fim : ini;
+      var l = (db.config.limpeza_transf || []).filter(function (t) {
+        return t.fim >= hoje() && !(t.quarto_id === +b.quarto_id && t.ini <= fim && t.fim >= ini);
+      });
+      l.push({ quarto_id: +b.quarto_id, para: b.para, ini: ini, fim: fim });
+      db.config.limpeza_transf = l;
+      return { ok: true, transf: l };
+    },
+    equipe_transf_del: function (b, u, db) {
+      db.config.limpeza_transf = (db.config.limpeza_transf || []).filter(function (t) {
+        return !(t.quarto_id === +b.quarto_id && t.ini === b.ini && t.para === b.para);
+      });
+      return { ok: true };
     },
     equipe_salvar: function (b, u, db) {
       db.config.limpeza_equipes = (b.equipes || []).filter(function (e) {
@@ -3464,6 +3487,8 @@
   var AREA_DE = {
     equipe_info: ["mapa", "reservas", "tarefas"],
     equipe_salvar: ["mapa", "reservas"],
+    equipe_transferir: ["mapa", "reservas"],
+    equipe_transf_del: ["mapa", "reservas"],
     camas_salvar: ["mapa", "reservas", "tarefas"],
     restricoes_salvar: ["reservas", "mapa"],
     hospede_perfil: ["reservas"],

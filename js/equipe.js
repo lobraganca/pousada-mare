@@ -2,7 +2,7 @@
   "use strict";
   var P = new URLSearchParams(location.search),
     TK = P.get("t") || "",
-    V = ["cafe", "suites", "escala"].indexOf(P.get("v")) >= 0 ? P.get("v") : "limpeza";
+    V = ["cafe", "suites", "escala"].indexOf(P.get("v")) >= 0 ? P.get("v") : "suites";
   var hoje = function () {
     var d = new Date(Date.now() - 3 * 3600e3);
     return d.toISOString().slice(0, 10);
@@ -67,6 +67,7 @@
 
   /* quem limpa o quê: vem da gestão; se ainda não foi definido, usa a divisão combinada */
   function equipes(d) {
+    if (d.pessoal) return d.equipes || [];
     var qs = d.quartos,
       num = function (q) {
         var m = String(q.nome).match(/\d+/);
@@ -237,43 +238,32 @@
       cr = its.reduce(function (a, o) {
         return a + o.criancas;
       }, 0);
-    var linhas = Math.max(13, its.length),
-      nr = its.filter(function (o) {
-        return o.restricoes;
-      }).length;
-    var tab =
-      "<table><thead><tr><th>HÓSPEDES</th><th>SUÍTE</th><th>QUANT.<br>PESSOAS</th><th>RESTRIÇÕES<br>ALIMENTARES</th></tr></thead><tbody>";
-    for (var i = 0; i < linhas; i++) {
-      var o = its[i];
-      tab += o
-        ? "<tr><td>" +
-          esc(o.hospede) +
-          "</td><td>" +
-          esc(curtoQ(o.quarto_id)) +
-          "</td><td>" +
-          (o.adultos + o.criancas) +
-          (o.criancas ? " <small>(" + o.criancas + " cr.)</small>" : "") +
-          '</td><td class="rst' +
-          (o.restricoes ? " tem" : "") +
-          '">' +
-          esc(o.restricoes || "") +
-          "</td></tr>"
-        : "<tr><td></td><td></td><td></td><td></td></tr>";
-    }
-    tab +=
-      "</tbody><tfoot><tr><td>TOTAL</td><td>" +
-      its.length +
-      "</td><td>" +
-      tot +
-      "</td><td>" +
-      (nr ? nr + " com restrição" : "") +
-      "</td></tr></tfoot></table>";
-    var via =
-      '<div class="via"><img src="/img/logo-mare.svg" alt="Pousada Maré"><div class="pill">CAFÉ DA MANHÃ</div><div class="dt">' +
-      esc(dLongo(dia, { weekday: "long", day: "2-digit", month: "2-digit" })) +
-      "</div>" +
-      tab +
-      "</div>";
+    var nr = its.filter(function (o) {
+      return o.restricoes;
+    }).length;
+    var lista = its.length
+      ? '<div class="cf-lista">' +
+        its
+          .map(function (o) {
+            return (
+              '<div class="cf-l' +
+              (o.restricoes ? " tem" : "") +
+              '"><span class="cf-q">' +
+              esc(curtoQ(o.quarto_id)) +
+              '</span><div class="cf-n"><b>' +
+              esc(o.hospede) +
+              "</b>" +
+              (o.restricoes ? '<span class="cf-r">⚠ ' + esc(o.restricoes) + "</span>" : "") +
+              '</div><span class="cf-p">' +
+              (o.adultos + o.criancas) +
+              "<small>" +
+              (o.criancas ? o.adultos + " ad · " + o.criancas + " cr" : "pessoas") +
+              "</small></span></div>"
+            );
+          })
+          .join("") +
+        "</div>"
+      : '<div class="vazio">Ninguém dormiu na pousada nesta noite.</div>';
     $("#app").innerHTML =
       '<div class="ctrl"><div class="nav"><button id="ant" aria-label="Dia anterior">‹</button><b>' +
       esc(dLongo(dia, { weekday: "short", day: "2-digit", month: "2-digit" })) +
@@ -285,18 +275,18 @@
       add(hoje(), 1) +
       '"' +
       (dia === add(hoje(), 1) ? ' class="on"' : "") +
-      '>Amanhã</button></div><span class="atual">' +
+      ">Amanhã</button></div></div>" +
+      '<div class="cf-tot"><div><b>' +
       tot +
-      " pessoas" +
+      "</b><span>pessoas no café" +
       (cr ? " (" + cr + " crianças)" : "") +
-      " · " +
+      "</span></div><div><b>" +
       its.length +
-      " suítes" +
-      (nr ? ' · <b style="color:#B3261E">' + nr + " com restrição alimentar</b>" : "") +
-      ' · atualizado agora</span></div><div class="cafe">' +
-      via +
-      via +
-      '</div><p class="dica">Conta quem dormiu na pousada na noite anterior. Ao imprimir saem duas vias na mesma folha.</p>';
+      "</b><span>suítes</span></div>" +
+      (nr ? '<div class="al"><b>' + nr + "</b><span>com restrição alimentar</span></div>" : "") +
+      "</div>" +
+      lista +
+      '<p class="dica">Hóspedes que dormiram na pousada na noite anterior e tomam café nesta manhã. Atualiza sozinho.</p>';
     $("#ant").onclick = function () {
       S.dia = add(dia, -1);
       recarrega();
@@ -600,6 +590,13 @@
     return busca(ini, fim)
       .then(function (d) {
         S.dados = d;
+        // link pessoal da camareira: só as suítes dela (sem café e sem a lista de toda a equipe)
+        if (d.pessoal) {
+          document.body.classList.add("pessoal");
+          var bc = document.querySelector('#abas [data-v="cafe"]');
+          if (bc) bc.remove();
+          if (V === "cafe" || V === "limpeza") V = "suites";
+        }
         (V === "limpeza" ? limpeza : V === "suites" ? suites : V === "escala" ? escala : cafe)();
       })
       .catch(function (e) {
@@ -612,16 +609,6 @@
       recarrega();
     };
   });
-  $("#imp").onclick = function () {
-    var st = document.getElementById("pg");
-    if (!st) {
-      st = document.createElement("style");
-      st.id = "pg";
-      document.head.appendChild(st);
-    }
-    st.textContent = "@page{size:A4 " + (V === "cafe" ? "landscape" : "landscape") + ";margin:8mm}";
-    window.print();
-  };
   if (!TK) {
     $("#app").innerHTML = '<div class="msg">Abra pelo link enviado pela recepção.</div>';
   } else {

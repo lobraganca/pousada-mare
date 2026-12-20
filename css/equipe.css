@@ -550,3 +550,81 @@ select {
     print-color-adjust: exact;
   }
 }
+
+/* Café da manhã: lista simples na tela (sem cópia para impressão) */
+.cf-tot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 4px 0 14px;
+}
+.cf-tot > div {
+  background: #fff;
+  border: 1px solid #dfe8e6;
+  padding: 10px 16px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.cf-tot b {
+  font-size: 26px;
+  color: #0b3b45;
+}
+.cf-tot span {
+  font-size: 14px;
+  color: #4d6a6e;
+}
+.cf-tot .al b,
+.cf-tot .al span {
+  color: #b3261e;
+}
+.cf-lista {
+  display: grid;
+  gap: 6px;
+}
+.cf-l {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid #dfe8e6;
+  padding: 12px 16px;
+}
+.cf-l.tem {
+  border-left: 4px solid #d64545;
+}
+.cf-q {
+  min-width: 52px;
+  font-weight: 800;
+  font-size: 18px;
+  color: #0a97b4;
+}
+.cf-n {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.cf-n b {
+  font-size: 17px;
+  color: #0b3b45;
+}
+.cf-r {
+  font-size: 14px;
+  font-weight: 700;
+  color: #b3261e;
+}
+.cf-p {
+  text-align: right;
+  font-size: 22px;
+  font-weight: 800;
+  color: #0b3b45;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.cf-p small {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #6b8285;
+}

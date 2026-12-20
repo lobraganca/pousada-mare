@@ -114,6 +114,32 @@ async function guardaContato({ nome, telefone, origem, detalhe, idioma, cidade =
   ).catch((e) => console.error("contato:", e.message));
 }
 
+// Quem abriu o link da equipe: o link geral (recepção/cozinha) ou o link pessoal de uma camareira
+async function quemEquipe(t) {
+  t = String(t || "");
+  if (!t) return null;
+  const [tk, eq, tr] = await Promise.all([
+    q1(`select valor from config where chave = 'equipe_token'`),
+    q1(`select valor from config where chave = 'limpeza_equipes'`),
+    q1(`select valor from config where chave = 'limpeza_transf'`).catch(() => null),
+  ]);
+  const equipes = eq && Array.isArray(eq.valor) ? eq.valor : null;
+  if (tk && t === String(tk.valor))
+    return { equipes: (equipes || []).map((e) => ({ nome: e.nome, quartos: e.quartos })) };
+  const pessoa = (equipes || []).find((e) => e.token && e.token === t);
+  if (!pessoa) return null;
+  const h = hoje(),
+    transf = (tr && Array.isArray(tr.valor) ? tr.valor : []).filter((x) => x && x.ini <= h && x.fim >= h);
+  const saem = transf.filter((x) => x.para !== pessoa.nome).map((x) => x.quarto_id),
+    entram = transf.filter((x) => x.para === pessoa.nome).map((x) => x.quarto_id);
+  const quartosHoje = [...new Set(pessoa.quartos.filter((id) => !saem.includes(id)).concat(entram))];
+  return {
+    pessoa,
+    quartosHoje,
+    equipes,
+    transfDela: transf.filter((x) => x.para === pessoa.nome || pessoa.quartos.includes(x.quarto_id)),
+  };
+}
 export default async function handler(req, res) {
   try {
     const a = String(req.query?.a || "");
@@ -488,23 +514,26 @@ export default async function handler(req, res) {
     if (req.method === "POST" && a === "equipe_status") {
       await garanteColunas();
       const b = corpo(req);
-      const tk = await q1(`select valor from config where chave = 'equipe_token'`);
-      if (!tk || !b.t || String(b.t) !== String(tk.valor))
-        return responde(res, 403, { erro: "Link inválido ou trocado. Peça o link novo à recepção." });
+      const quem = await quemEquipe(b.t);
+      if (!quem) return responde(res, 403, { erro: "Link inválido ou trocado. Peça o link novo à recepção." });
       if (!(await limite(`eqst:${ipDe(req)}`, 300, 3600)))
         return responde(res, 429, { erro: "Muitas alterações. Aguarde alguns minutos." });
-      return responde(res, 200, await marcaLimpeza(b.quarto_id, b.status, b.obs, b.nome));
+      if (quem.pessoa && !quem.quartosHoje.includes(+b.quarto_id))
+        return responde(res, 403, { erro: "Esta suíte não está com você hoje. Fale com a recepção." });
+      return responde(
+        res,
+        200,
+        await marcaLimpeza(b.quarto_id, b.status, b.obs, quem.pessoa ? quem.pessoa.nome : b.nome),
+      );
     }
     if (req.method === "GET" && a === "equipe") {
       await garanteColunas();
-      const tk = await q1(`select valor from config where chave = 'equipe_token'`);
-      if (!tk || !req.query.t || String(req.query.t) !== String(tk.valor))
-        return responde(res, 403, { erro: "Link inválido ou trocado. Peça o link novo à recepção." });
+      const quem = await quemEquipe(req.query.t);
+      if (!quem) return responde(res, 403, { erro: "Link inválido ou trocado. Peça o link novo à recepção." });
       const ini = isData(req.query.ini) ? req.query.ini : hoje(),
         fim = isData(req.query.fim) ? req.query.fim : null;
-      const eq = await q1(`select valor from config where chave = 'limpeza_equipes'`);
-      const quartos = await q(`select id, nome from quartos where ativo order by ordem, id`);
-      const itens = await q(
+      let quartos = await q(`select id, nome from quartos where ativo order by ordem, id`);
+      let itens = await q(
         `select o.quarto_id, lower(o.periodo) checkin, upper(o.periodo) checkout, o.adultos, o.criancas, o.camas, r.status, r.restricoes,
             split_part(trim(h.nome), ' ', 1) || coalesce(' ' || nullif(left(split_part(trim(h.nome), ' ', 2), 1), '') || '.', '') hospede
           from ocupacoes o join reservas r on r.id = o.reserva_id join hospedes h on h.id = r.hospede_id
@@ -513,6 +542,16 @@ export default async function handler(req, res) {
          order by lower(o.periodo), o.quarto_id`,
         [ini, fim],
       );
+      let limpeza = await listaLimpeza();
+      let equipes = quem.equipes;
+      // Link pessoal: só as suítes desta pessoa (com as transferências do dia)
+      if (quem.pessoa) {
+        const meus = quem.quartosHoje;
+        quartos = quartos.filter((x) => meus.includes(x.id));
+        itens = itens.filter((x) => meus.includes(x.quarto_id));
+        limpeza = (limpeza || []).filter((x) => meus.includes(x.id));
+        equipes = [{ nome: quem.pessoa.nome, quartos: meus }];
+      }
       res.setHeader("Cache-Control", "no-store");
       const [ep, esc] = await Promise.all([
         q1(`select valor from config where chave = 'escala_pessoas'`),
@@ -521,10 +560,12 @@ export default async function handler(req, res) {
         ),
       ]);
       return responde(res, 200, {
-        equipes: eq ? eq.valor : null,
+        pessoal: !!quem.pessoa,
+        equipes,
         quartos,
         itens,
-        limpeza: await listaLimpeza(),
+        limpeza,
+        transf: quem.transfDela || [],
         escala: { pessoas: ep ? ep.valor : [], itens: esc },
       });
     }

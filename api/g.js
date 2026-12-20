@@ -95,6 +95,8 @@ const AREA_DE = {
   channex_puxar: ["ajustes"],
   equipe_info: ["mapa", "reservas", "tarefas"],
   equipe_salvar: ["mapa", "reservas"],
+  equipe_transferir: ["mapa", "reservas"],
+  equipe_transf_del: ["mapa", "reservas"],
   camas_salvar: ["mapa", "reservas", "tarefas"],
   restricoes_salvar: ["reservas", "mapa"],
   hospede_perfil: ["reservas"],
@@ -225,6 +227,11 @@ const FIN = `
   coalesce((select sum(total) from lancamentos l where l.reserva_id = r.id and not l.cancelado), 0) as consumo,
   coalesce((select sum(case when p.tipo = 'reembolso' then -p.valor else p.valor end) from pagamentos p where p.reserva_id = r.id), 0) as pago`;
 
+async function transfAtivas() {
+  const r = await q1(`select valor from config where chave = 'limpeza_transf'`).catch(() => null);
+  const h = hoje();
+  return (r && Array.isArray(r.valor) ? r.valor : []).filter((t) => t && t.fim >= h);
+}
 const ACOES = {
   // ---------------- Base ----------------
   boot: [
@@ -349,13 +356,21 @@ const ACOES = {
     async (b) => {
       let tk = await q1(`select valor from config where chave = 'equipe_token'`);
       if (!tk) {
-        const novo = Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10);
+        const novo = crypto.randomBytes(12).toString("base64url");
         await q(`insert into config(chave, valor) values ('equipe_token', $1::jsonb) on conflict (chave) do nothing`, [
           JSON.stringify(novo),
         ]);
         tk = { valor: novo };
       }
       const eq = await q1(`select valor from config where chave = 'limpeza_equipes'`);
+      // cada pessoa tem o próprio link (só vê as suítes dela)
+      let equipes = eq && Array.isArray(eq.valor) ? eq.valor : null;
+      if (equipes && equipes.some((e) => !e.token)) {
+        equipes = equipes.map((e) => (e.token ? e : { ...e, token: crypto.randomBytes(12).toString("base64url") }));
+        await q(`update config set valor = $1::jsonb, atualizado_em = now() where chave = 'limpeza_equipes'`, [
+          JSON.stringify(equipes),
+        ]);
+      }
       const [ini, fim] = [b.ini && isData(b.ini) ? b.ini : hoje(), b.fim && isData(b.fim) ? b.fim : null];
       const itens = await q(
         `select o.id, o.quarto_id, lower(o.periodo) checkin, upper(o.periodo) checkout, o.adultos, o.criancas, o.camas, r.status, r.restricoes, h.nome hospede
@@ -364,18 +379,29 @@ const ACOES = {
        order by lower(o.periodo), o.quarto_id`,
         [ini, fim],
       );
-      return { token: tk.valor, equipes: eq ? eq.valor : null, itens };
+      return { token: tk.valor, equipes, itens, transf: await transfAtivas() };
     },
   ],
   equipe_salvar: [
     DR,
     async (b) => {
+      const ant = await q1(`select valor from config where chave = 'limpeza_equipes'`);
+      const tokAnt = {};
+      (ant && Array.isArray(ant.valor) ? ant.valor : []).forEach((e) => {
+        if (e && e.nome && e.token) tokAnt[String(e.nome).toLowerCase()] = e.token;
+      });
       const eq = (Array.isArray(b.equipes) ? b.equipes : [])
-        .slice(0, 6)
-        .map((e) => ({
-          nome: txt(e.nome, 40),
-          quartos: (Array.isArray(e.quartos) ? e.quartos : []).map(Number).filter(Boolean).slice(0, 60),
-        }))
+        .slice(0, 8)
+        .map((e) => {
+          const nome = txt(e.nome, 40);
+          return {
+            nome,
+            quartos: (Array.isArray(e.quartos) ? e.quartos : []).map(Number).filter(Boolean).slice(0, 60),
+            token:
+              (!b.novo_link && (tokAnt[nome.toLowerCase()] || (typeof e.token === "string" && e.token))) ||
+              crypto.randomBytes(12).toString("base64url"),
+          };
+        })
         .filter((e) => e.nome);
       await q(
         `insert into config(chave, valor) values ('limpeza_equipes', $1::jsonb) on conflict (chave) do update set valor = excluded.valor, atualizado_em = now()`,
@@ -383,6 +409,40 @@ const ACOES = {
       );
       if (b.novo_link) await q(`delete from config where chave = 'equipe_token'`);
       return { ok: true };
+    },
+  ],
+  // Transferir a limpeza de uma suíte para outra pessoa por alguns dias (folga, troca de turno)
+  equipe_transferir: [
+    DR,
+    async (b) => {
+      const quarto_id = int(b.quarto_id, 1),
+        para = txt(b.para, 40),
+        ini = isData(b.ini) ? b.ini : hoje(),
+        fim = isData(b.fim) && b.fim >= ini ? b.fim : ini;
+      const eq = await q1(`select valor from config where chave = 'limpeza_equipes'`);
+      if (!eq || !(eq.valor || []).some((e) => e.nome === para))
+        throw Object.assign(new Error("Escolha uma pessoa da equipe."), { status: 400 });
+      const lista = (await transfAtivas()).filter((t) => !(t.quarto_id === quarto_id && t.ini <= fim && t.fim >= ini));
+      lista.push({ quarto_id, para, ini, fim });
+      await q(
+        `insert into config(chave, valor) values ('limpeza_transf', $1::jsonb) on conflict (chave) do update set valor = excluded.valor, atualizado_em = now()`,
+        [JSON.stringify(lista)],
+      );
+      return { ok: true, transf: lista };
+    },
+  ],
+  equipe_transf_del: [
+    DR,
+    async (b) => {
+      const lista = (await transfAtivas()).filter(
+        (t) =>
+          !(t.quarto_id === int(b.quarto_id, 1) && t.ini === String(b.ini || "") && t.para === String(b.para || "")),
+      );
+      await q(
+        `insert into config(chave, valor) values ('limpeza_transf', $1::jsonb) on conflict (chave) do update set valor = excluded.valor, atualizado_em = now()`,
+        [JSON.stringify(lista)],
+      );
+      return { ok: true, transf: lista };
     },
   ],
   // ---- Notificações no aparelho (Web Push) ----

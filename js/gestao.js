@@ -205,6 +205,12 @@
     fechamento_salvar: ["Fechar datas no site?", "O site deixa de aceitar pré-reservas nessas datas.", "Fechar datas"],
     fechamento_del: ["Reabrir datas?", "O site volta a aceitar pré-reservas nessas datas.", "Reabrir"],
     usuario_salvar: ["Salvar usuário?", "O acesso da pessoa será atualizado.", "Salvar"],
+    equipe_transferir: [
+      "Transferir a limpeza?",
+      "A suíte passa para a outra pessoa nesses dias. O link dela já mostra.",
+      "Transferir",
+    ],
+    equipe_transf_del: ["Desfazer a transferência?", "A suíte volta para quem cuidava dela.", "Desfazer"],
     video_salvar: ["Salvar vídeo?", "O vídeo aparece no site.", "Salvar"],
     video_del: ["Apagar vídeo?", "Ele sai do site.", "Apagar", "danger"],
     faq_salvar: ["Publicar resposta?", "A pergunta e a resposta aparecem na Central de dúvidas do site.", "Publicar"],
@@ -8597,8 +8603,12 @@
               });
         var base = location.origin + "/equipe.html?t=" + encodeURIComponent(r.token);
         var link = function (v, p) {
+          // link pessoal (só as suítes daquela pessoa); sem token próprio ainda, cai no link geral
+          if (p != null && eq[p] && eq[p].token)
+            return location.origin + "/equipe.html?t=" + encodeURIComponent(eq[p].token) + "&v=" + v;
           return base + "&v=" + v + (p != null ? "&p=" + p : "");
         };
+        var tr = r.transf || [];
         var tem = {};
         eq.forEach(function (e) {
           e.quartos.forEach(function (id) {
@@ -8613,7 +8623,7 @@
           eq
             .map(function (e, i) {
               return (
-                '<div class="card eq-l"><div><small class="muted tiny">Link da camareira · suítes do dia e cronograma</small><b>' +
+                '<div class="card eq-l"><div><small class="muted tiny">Link pessoal · só as suítes dela</small><b>' +
                 esc(e.nome) +
                 '</b><span class="tiny muted">' +
                 e.quartos
@@ -8635,7 +8645,7 @@
               );
             })
             .join("") +
-          '<div class="card eq-l"><div><small class="muted tiny">Lista do café da manhã</small><b>Cozinha</b><span class="tiny muted">quem dormiu na pousada, por suíte, com total de pessoas</span></div><div class="msg-bt"><button class="btn sm agua" data-wa="' +
+          '<div class="card eq-l"><div><small class="muted tiny">Lista do café da manhã</small><b>Cozinha</b><span class="tiny muted">hóspedes que dormiram na pousada e tomam café, com restrições</span></div><div class="msg-bt"><button class="btn sm agua" data-wa="' +
           esc(link("cafe")) +
           '" data-n="cozinha">' +
           ic("wa", 14) +
@@ -8644,7 +8654,7 @@
           '">Copiar link</button><a class="btn sm ghost" target="_blank" rel="noopener" href="' +
           esc(link("cafe")) +
           '">Abrir</a></div></div></div>' +
-          '<p class="tiny muted" style="margin:6px 2px 18px">Os links mostram sempre as reservas cadastradas no sistema, atualizadas na hora. Lá tem o botão de imprimir ou salvar em PDF. Aparece só o primeiro nome do hóspede.</p>';
+          '<p class="tiny muted" style="margin:6px 2px 18px">Cada camareira recebe o próprio link e vê só as suítes dela, já com as transferências do dia. Tudo atualiza sozinho com as reservas. Aparece só o primeiro nome do hóspede.</p>';
         if (sem.length)
           h +=
             '<div class="card" style="border-left:4px solid var(--warn,#E0A100)"><b>Suítes sem responsável pela limpeza:</b> ' +
@@ -8654,6 +8664,51 @@
               })
               .join(", ") +
             ". Defina abaixo quem cuida delas.</div>";
+        var nomesEq = eq.map(function (e) {
+          return e.nome;
+        });
+        h +=
+          '<div class="card eq-tr"><h3>Transferir limpeza</h3><p class="tiny muted" style="margin:-4px 0 10px">Folga, atestado ou troca: passe uma ou mais suítes para outra pessoa por alguns dias. O link de cada uma já mostra a mudança.</p>' +
+          '<form id="eq-tf" class="eq-tf"><label class="f">Suíte<select name="quarto" required><option value="">Escolha…</option>' +
+          qs
+            .map(function (q) {
+              var dona = eq.filter(function (e) {
+                return e.quartos.indexOf(q.id) >= 0;
+              })[0];
+              return '<option value="' + q.id + '">' + esc(q.nome) + (dona ? " · " + esc(dona.nome) : "") + "</option>";
+            })
+            .join("") +
+          '</select></label><label class="f">Passar para<select name="para" required>' +
+          nomesEq
+            .map(function (n) {
+              return "<option>" + esc(n) + "</option>";
+            })
+            .join("") +
+          '</select></label><label class="f">De<input type="date" name="ini" required value="' +
+          ini +
+          '"></label><label class="f">Até<input type="date" name="fim" required value="' +
+          ini +
+          '"></label><button class="btn agua">Transferir</button></form>' +
+          (tr.length
+            ? '<div class="list" style="margin-top:12px">' +
+              tr
+                .map(function (t) {
+                  return (
+                    '<div class="li"><div><b>' +
+                    esc(nomeQuarto(t.quarto_id)) +
+                    " → " +
+                    esc(t.para) +
+                    '</b><div class="tiny muted">' +
+                    (t.ini === t.fim ? fd(t.ini) : fd(t.ini) + " a " + fd(t.fim)) +
+                    '</div></div><button class="btn sm ghost" data-trd="' +
+                    esc(JSON.stringify(t)) +
+                    '">Desfazer</button></div>'
+                  );
+                })
+                .join("") +
+              "</div>"
+            : "") +
+          "</div>";
         h +=
           '<div class="card"><h3>Quem limpa cada suíte</h3><div class="eq-tab"><table><thead><tr><th>Suíte</th>' +
           eq
@@ -8732,6 +8787,30 @@
             : '<div class="empty">Nenhuma hospedagem nos próximos dias.</div>') +
           "</div>";
         $("#eq").innerHTML = h;
+        if ($("#eq-tf"))
+          $("#eq-tf").onsubmit = function (ev) {
+            ev.preventDefault();
+            var f = this;
+            if (f.fim.value < f.ini.value) {
+              toast("A data final é antes da inicial.", true);
+              return;
+            }
+            tenta(
+              G("equipe_transferir", {
+                quarto_id: +f.quarto.value,
+                para: f.para.value,
+                ini: f.ini.value,
+                fim: f.fim.value,
+              }),
+              "Limpeza transferida ✓",
+            ).then(VIEWS.equipe);
+          };
+        $$("[data-trd]").forEach(function (b) {
+          b.onclick = function () {
+            var t = JSON.parse(b.dataset.trd);
+            tenta(G("equipe_transf_del", t), "Transferência desfeita ✓").then(VIEWS.equipe);
+          };
+        });
         var copia = function (u) {
           var ok = function () {
             toast("Link copiado ✓");
