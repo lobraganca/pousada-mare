@@ -10946,3 +10946,7 @@ textarea,
 #sp-o .hbar {
   grid-template-columns: minmax(0, 1fr) 56px 64px !important;
 }
+.ai:empty,
+.cd-e:empty {
+  display: none !important;
+}

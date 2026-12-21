@@ -252,7 +252,7 @@
               '</span><div class="cf-n"><b>' +
               esc(o.hospede) +
               "</b>" +
-              (o.restricoes ? '<span class="cf-r">⚠ ' + esc(o.restricoes) + "</span>" : "") +
+              (o.restricoes ? '<span class="cf-r">' + esc(o.restricoes) + "</span>" : "") +
               '</div><span class="cf-p">' +
               (o.adultos + o.criancas) +
               "<small>" +
@@ -432,7 +432,7 @@
       else if (fica)
         t = {
           tipo: "Arrumação",
-          ic: "✦",
+          ic: "",
           txt: fica.hospede + " continua até " + dCurto(fica.checkout) + " · arrumar e repor toalhas",
           pr: 4,
         };
@@ -487,7 +487,7 @@
         ? "Nenhuma suíte com você hoje."
         : fazer.length
           ? "Você tem <b>" + fazer.length + (fazer.length === 1 ? " suíte" : " suítes") + "</b> para arrumar hoje."
-          : "Tudo pronto. Bom trabalho! ✨") +
+          : "Tudo pronto. Bom trabalho! ") +
       '</p></div><div class="cm-anel" style="--p:' +
       pct +
       '"><b>' +
@@ -523,7 +523,7 @@
         esc(x.t.txt) +
         "</p>" +
         (x.rec
-          ? '<div class="cm-rec"><b>📝 Recado' +
+          ? '<div class="cm-rec"><b>Recado' +
             (x.l.limpeza_por && x.l.limpeza_por !== e.nome ? " de " + esc(String(x.l.limpeza_por).split(/\s+/)[0]) : "") +
             "</b>" +
             esc(x.rec) +
@@ -564,7 +564,7 @@
               "</b><small>" +
               esc(x.t.txt) +
               "</small>" +
-              (x.rec ? '<em class="cm-rr">📝 ' + esc(x.rec) + "</em>" : "") +
+              (x.rec ? '<em class="cm-rr">' + esc(x.rec) + "</em>" : "") +
               "</div>" +
               (em
                 ? '<button class="cm-mini fim" data-s="limpa" data-q="' + x.id + '">Terminei</button>'

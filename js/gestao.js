@@ -88,6 +88,7 @@
     filtro: '<path d="M4 6h16M7 12h10M10 18h4"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
     wa: '<path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/>',
+    bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
     lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
     l: '<path d="m15 18-6-6 6-6"/>',
     r: '<path d="m9 18 6-6-6-6"/>',
@@ -762,7 +763,7 @@
       app = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
     var pode = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
     var cab =
-      '<h3>🔔 Avisos no celular</h3><p class="tiny muted" style="margin:-6px 0 12px">Chegam como as notificações do WhatsApp, mesmo com a gestão fechada. Cada aparelho escolhe o que quer receber.</p>';
+      '<h3>Avisos no celular</h3><p class="tiny muted" style="margin:-6px 0 12px">Chegam como as notificações do WhatsApp, mesmo com a gestão fechada. Cada aparelho escolhe o que quer receber.</p>';
     if (DEMO) {
       modal(
         cab +
@@ -774,7 +775,7 @@
     if (ios && !app) {
       modal(
         cab +
-          '<div class="av-box"><b>No iPhone, primeiro coloque a gestão na tela de início:</b><ol><li>Toque em <b>Compartilhar</b> (o quadrado com a seta) no Safari.</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li><li>Abra a gestão pelo novo ícone 🌊 e toque em 🔔 Avisos de novo.</li></ol><span class="tiny muted">A Apple só libera avisos para sites instalados assim (iOS 16.4 ou mais novo).</span></div><div class="acts"><button class="btn agua" id="av-x">Entendi</button></div>',
+          '<div class="av-box"><b>No iPhone, primeiro coloque a gestão na tela de início:</b><ol><li>Toque em <b>Compartilhar</b> (o quadrado com a seta) no Safari.</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li><li>Abra a gestão pelo novo ícone e toque em Avisos de novo.</li></ol><span class="tiny muted">A Apple só libera avisos para sites instalados assim (iOS 16.4 ou mais novo).</span></div><div class="acts"><button class="btn agua" id="av-x">Entendi</button></div>',
       );
       $("#av-x").onclick = fechaModal;
       return;
@@ -1467,7 +1468,9 @@
           saud() + (S.u.nome ? ", " + esc(primeiroNome(S.u.nome)) : ""),
           '<span class="muted">' +
             fd(d.data, { weekday: "long", day: "2-digit", month: "long" }) +
-            '</span><button class="btn sec sm" data-avisos="1" title="Avisos no celular" aria-label="Avisos no celular">🔔<span class="lb"> Avisos</span></button>' +
+            '</span><button class="btn sec sm" data-avisos="1" title="Avisos no celular" aria-label="Avisos no celular">' +
+            ic("bell", 15) +
+            '<span class="lb">Avisos</span></button>' +
             (din ? '<button class="btn agua" data-nova="1">' + ic("plus", 16) + "Nova reserva</button>" : ""),
         );
         var pc = Math.round((nOc / Math.max(d.total_quartos, 1)) * 100),
@@ -1538,19 +1541,19 @@
                 "</span></button>",
             );
         };
-        pa(at.manutencao, "🛠", "suíte em manutenção", "suítes em manutenção", "tarefas", "r");
+        pa(at.manutencao, "", "suíte em manutenção", "suítes em manutenção", "tarefas", "r");
         pa(at.tarefas_atrasadas, "⏰", "tarefa atrasada", "tarefas atrasadas", "tarefas", "r");
-        pa(at.para_limpar, "🧹", "suíte para limpar", "suítes para limpar", "mapa", "a");
-        pa(at.limpando, "🫧", "suíte em limpeza", "suítes em limpeza", "mapa", "");
+        pa(at.para_limpar, "", "suíte para limpar", "suítes para limpar", "mapa", "a");
+        pa(at.limpando, "", "suíte em limpeza", "suítes em limpeza", "mapa", "");
         if (pode("reservas")) {
-          pa(at.sem_ficha, "📝", "chegada sem ficha (hoje/amanhã)", "chegadas sem ficha (hoje/amanhã)", "reservas", "a");
-          pa(at.fichas_conferir, "🔎", "ficha para conferir", "fichas para conferir", "reservas", "");
-          pa(at.pre_sem_sinal, "💬", "pré-reserva sem sinal há +24h", "pré-reservas sem sinal há +24h", "reservas", "a");
+          pa(at.sem_ficha, "", "chegada sem ficha (hoje/amanhã)", "chegadas sem ficha (hoje/amanhã)", "reservas", "a");
+          pa(at.fichas_conferir, "", "ficha para conferir", "fichas para conferir", "reservas", "");
+          pa(at.pre_sem_sinal, "", "pré-reserva sem sinal há +24h", "pré-reservas sem sinal há +24h", "reservas", "a");
         }
         if (pode("leads")) pa(S.nEsp || 0, "⏳", "vaga para a lista de espera", "vagas para a lista de espera", "espera", "g");
         var atencaoH =
           '<div class="card atc"><h3>Precisa de atenção</h3>' +
-          (al.length ? '<div class="ats">' + al.join("") + "</div>" : '<p class="ok-all">🌊 Tudo em ordem. Nenhuma pendência agora.</p>') +
+          (al.length ? '<div class="ats">' + al.join("") + "</div>" : '<p class="ok-all">Tudo em ordem. Nenhuma pendência agora.</p>') +
           "</div>";
         var ini2 = function (n) {
           var p = String(n || "")
@@ -1565,13 +1568,13 @@
               '<span class="bd ' +
                 (r.alerta_nivel === "nao_aceitar" ? "bd-r" : "bd-a") +
                 '">' +
-                (r.alerta_nivel === "nao_aceitar" ? "⛔ Alerta" : "⚠️ Atenção") +
+                (r.alerta_nivel === "nao_aceitar" ? "Alerta" : "Atenção") +
                 "</span>",
             );
           if (r.vezes) b.push('<span class="bd bd-v">↺ ' + (r.vezes + 1) + "ª vez</span>");
           var an = r.nascimento ? aniversario(r.nascimento, hojeStr(), r.checkout) : null;
-          if (an && an.durante) b.push('<span class="bd bd-p">🎂 Aniversário ' + an.dia + "</span>");
-          if (r.restricoes) b.push('<span class="bd bd-r" title="' + esc(r.restricoes) + '">🍽 Restrição alimentar</span>');
+          if (an && an.durante) b.push('<span class="bd bd-p">Aniversário ' + an.dia + "</span>");
+          if (r.restricoes) b.push('<span class="bd bd-r" title="' + esc(r.restricoes) + '">Restrição alimentar</span>');
           if (r.motivo) b.push('<span class="bd">' + esc(motivoTxt(r.motivo)) + "</span>");
           var cu = cuidadosDe(
             {
@@ -1596,7 +1599,7 @@
                     })
                     .join(" | "),
                 ) +
-                '">🎁 Preparar cuidado</span>',
+                '">Preparar cuidado</span>',
             );
           return b.join("");
         };
@@ -1617,10 +1620,10 @@
             if (lz.length)
               c.push(
                 nl
-                  ? '<span class="st pend">🧹 ' + nl + (nl > 1 ? " suítes não estão limpas" : " suíte não está limpa") + "</span>"
+                  ? '<span class="st pend">' + nl + (nl > 1 ? " suítes não estão limpas" : " suíte não está limpa") + "</span>"
                   : '<span class="st ok">✓ Suíte limpa</span>',
               );
-            if (r.chegada_hora) c.push('<span class="st">🕑 Chega ~' + esc(r.chegada_hora) + "</span>");
+            if (r.chegada_hora) c.push('<span class="st">Chega ~' + esc(r.chegada_hora) + "</span>");
           }
           if (din && r.total_hospedagem != null) {
             var sd = (+r.total_hospedagem || 0) + (+r.consumo || 0) - (+r.pago || 0);
@@ -1694,7 +1697,7 @@
           '<p class="tiny muted" style="margin:6px 0 0">Quem dormiu na pousada na noite anterior.</p></div>';
         var taref =
           '<div class="card"><h3>Tarefas de hoje <span class="sp"></span><button class="btn sm ghost" data-tab="tarefas">Ver todas</button></h3>' +
-          (d.tarefas.map(tarefaHtml).join("") || '<p class="hj-vz">Tudo em dia. 🌊</p>') +
+          (d.tarefas.map(tarefaHtml).join("") || '<p class="hj-vz">Tudo em dia. </p>') +
           "</div>";
         var suites =
           '<div class="card hj-st"><h3>Suítes agora <span class="sp"></span><button class="btn sm ghost" data-tab="mapa">Abrir mapa</button></h3>' +
@@ -2224,10 +2227,10 @@
             saldo = o.tipo === "reserva" ? o.total_hospedagem + o.consumo - o.pago : 0;
           lbl =
             o.tipo === "bloqueio"
-              ? '🔒 <span class="bn">' + esc(o.motivo || "Bloqueado") + "</span>"
+              ? '<span class="bn">' + esc(o.motivo || "Bloqueado") + "</span>"
               : (cont ? "◂ " : "") +
                 '<span class="bn">' +
-                (o.grupo_nome ? "👥 " + esc(o.grupo_nome) : esc(o.hospede)) +
+                (o.grupo_nome ? "" + esc(o.grupo_nome) : esc(o.hospede)) +
                 "</span>" +
                 (w > 150
                   ? '<span class="bi">' +
@@ -2617,7 +2620,7 @@
                 ).categoria_id,
               ).id
           )
-            txt += "<br><small>⚠️ Outra categoria: a diária será recalculada pela tabela.</small>";
+            txt += "<br><small>Outra categoria: a diária será recalculada pela tabela.</small>";
           if (bad) txt += '<br><br><b style="color:var(--err)">Parece haver conflito ou o quarto não comporta. O sistema vai conferir.</b>';
           confirma(
             o.tipo === "bloqueio" ? "Mover bloqueio?" : qid !== o.quarto_id ? "Transferir reserva?" : "Remarcar datas?",
@@ -2729,7 +2732,7 @@
   }
   function opcoesBloqueio(o) {
     modal(
-      "<h3>🔒 " +
+      "<h3>" +
         esc(nomeQuarto(o.quarto_id)) +
         " bloqueado</h3><p>" +
         esc(o.motivo || "Manutenção") +
@@ -2840,7 +2843,7 @@
           stTag(r.status) +
           orTag(r.origem) +
           (r.motivo ? '<span class="tag tag-mot">' + esc(motivoTxt(r.motivo)) + "</span>" : "") +
-          (r.grupo_nome ? '<span class="tag">👥 ' + esc(r.grupo_nome) + "</span>" : "") +
+          (r.grupo_nome ? '<span class="tag">' + esc(r.grupo_nome) + "</span>" : "") +
           '<span class="tag" style="background:#F1F4F4;color:var(--txt2)">#' +
           esc(r.codigo) +
           "</span></div>" +
@@ -2933,7 +2936,7 @@
             (h.telefone ? "" : ' data-semzap="1"') +
             ">Resumo da reserva</a></div>" +
             (r.status === "confirmada" || r.status === "hospedada"
-              ? '<div class="rp-em"><span>✉ E-mail de confirmação: ' +
+              ? '<div class="rp-em"><span>E-mail de confirmação: ' +
                 (emEm
                   ? "<b>enviado " + esc(fdt(emEm)) + "</b>"
                   : !emOk
@@ -2959,7 +2962,7 @@
               ? '<button class="btn sm ghost" id="r-rst">' + (r.restricoes ? "Editar" : "Anotar") + "</button>"
               : "") +
             '</h3><p style="margin:0">' +
-            (r.restricoes ? "⚠️ " + esc(r.restricoes) : '<span class="muted">Nenhuma alergia ou restrição informada.</span>') +
+            (r.restricoes ? "" + esc(r.restricoes) : '<span class="muted">Nenhuma alergia ou restrição informada.</span>') +
             '</p><p class="tiny muted" style="margin:6px 0 0">Aparece na lista do café da manhã. O hóspede também responde na ficha.</p></div>';
           docs += fichaCard(r);
         }
@@ -3704,15 +3707,15 @@
   /* ---------- Check-in online (ficha preenchida pelo hóspede) ---------- */
   /* Motivo da estadia */
   var MOTIVOS = [
-    ["descanso", "Descanso", "🌴"],
-    ["lua_de_mel", "Lua de mel", "💍"],
-    ["familia", "Passeio em família", "👨‍👩‍👧"],
-    ["casal", "Viagem a dois", "❤️"],
-    ["aniversario", "Aniversário", "🎂"],
-    ["amigos", "Viagem com amigos", "🎉"],
-    ["evento", "Casamento ou evento", "🥂"],
-    ["trabalho", "Trabalho", "💼"],
-    ["outro", "Outro", "✨"],
+    ["descanso", "Descanso", ""],
+    ["lua_de_mel", "Lua de mel", ""],
+    ["familia", "Passeio em família", ""],
+    ["casal", "Viagem a dois", ""],
+    ["aniversario", "Aniversário", ""],
+    ["amigos", "Viagem com amigos", ""],
+    ["evento", "Casamento ou evento", ""],
+    ["trabalho", "Trabalho", ""],
+    ["outro", "Outro", ""],
   ];
   function motivoTxt(k) {
     var m = MOTIVOS.filter(function (x) {
@@ -4419,17 +4422,17 @@
       an = aniversario(h.nascimento, r.checkin, r.checkout),
       m = [];
     if (an && an.durante)
-      m.push(["🎂", "Aniversário de " + an.idade + " anos em " + an.dia, "Bolo ou vela no café da manhã do dia e um cartão da equipe."]);
-    if (r.motivo === "lua_de_mel") m.push(["💍", "Lua de mel", "Pétalas na cama e espumante gelado na chegada."]);
-    if (r.motivo === "casal") m.push(["❤️", "Viagem a dois", "Flores e um bilhete de boas-vindas na suíte."]);
+      m.push(["", "Aniversário de " + an.idade + " anos em " + an.dia, "Bolo ou vela no café da manhã do dia e um cartão da equipe."]);
+    if (r.motivo === "lua_de_mel") m.push(["", "Lua de mel", "Pétalas na cama e espumante gelado na chegada."]);
+    if (r.motivo === "casal") m.push(["", "Viagem a dois", "Flores e um bilhete de boas-vindas na suíte."]);
     if (r.motivo === "aniversario" && !(an && an.durante))
-      m.push(["🎉", "Viagem de aniversário", "Pergunte na chegada de quem é o aniversário e prepare uma surpresa no café."]);
-    if (r.motivo === "evento") m.push(["🥂", "Casamento ou evento", "Água e frutas na suíte no dia do evento."]);
-    if (+r.criancas > 0 || r.motivo === "familia") m.push(["🧸", "Família com crianças", "Kit de boas-vindas para as crianças na suíte."]);
-    if (vezes >= 3) m.push(["⭐", "Hóspede fiel (" + (vezes + 1) + "ª vez)", "Drinque de cortesia no bar na primeira noite."]);
+      m.push(["", "Viagem de aniversário", "Pergunte na chegada de quem é o aniversário e prepare uma surpresa no café."]);
+    if (r.motivo === "evento") m.push(["", "Casamento ou evento", "Água e frutas na suíte no dia do evento."]);
+    if (+r.criancas > 0 || r.motivo === "familia") m.push(["", "Família com crianças", "Kit de boas-vindas para as crianças na suíte."]);
+    if (vezes >= 3) m.push(["", "Hóspede fiel (" + (vezes + 1) + "ª vez)", "Drinque de cortesia no bar na primeira noite."]);
     else if (vezes >= 1)
       m.push(["↺", "Voltou à Maré", "Bilhete de “bem-vindo de volta”; se houver suíte melhor livre, ofereça o upgrade."]);
-    if (h.preferencias) m.push(["💙", "Preferências", "Deixe pronto: " + h.preferencias]);
+    if (h.preferencias) m.push(["", "Preferências", "Deixe pronto: " + h.preferencias]);
     return { vezes: vezes, alergia: alergia, alergiaAntiga: alergiaAntiga, mimos: m, an: an };
   }
   document.addEventListener("click", function (e) {
@@ -4460,7 +4463,7 @@
     var h = "";
     if (c.alergia)
       h +=
-        '<div class="cd-al">🍽 <b>Alergia / restrição:</b> ' +
+        '<div class="cd-al"><b>Alergia / restrição:</b> ' +
         esc(c.alergia) +
         (c.alergiaAntiga ? " <small>(informada numa estadia anterior)</small>" : "") +
         " — avise a cozinha.</div>";
@@ -4534,13 +4537,13 @@
       ? '<div class="pf-al ' +
         h.alerta_nivel +
         '"><b>' +
-        (h.alerta_nivel === "nao_aceitar" ? "⛔ Não aceitar novas reservas" : "⚠️ Atenção") +
+        (h.alerta_nivel === "nao_aceitar" ? "Não aceitar novas reservas" : "Atenção") +
         "</b>" +
         (h.alerta ? "<span>" + esc(h.alerta) + "</span>" : "") +
         "</div>"
       : "";
     var ch = [];
-    ch.push(n ? '<span class="pf-c v">↺ ' + (n + 1) + "ª estadia</span>" : '<span class="pf-c">✨ Primeira vez na Maré</span>');
+    ch.push(n ? '<span class="pf-c v">↺ ' + (n + 1) + "ª estadia</span>" : '<span class="pf-c">Primeira vez na Maré</span>');
     if (n) ch.push('<span class="pf-c">Última: ' + fd(fe[0].checkout, { month: "short", year: "numeric" }) + "</span>");
     if (n && gasto) ch.push('<span class="pf-c">Já gastou ' + brl(gasto) + " em hospedagem</span>");
     if (pref) ch.push('<span class="pf-c">Costuma ficar na ' + esc(pref) + "</span>");
@@ -4548,7 +4551,7 @@
       ch.push(
         '<span class="pf-c' +
           (an.durante ? " bd" : "") +
-          '">🎂 ' +
+          '">' +
           (an.durante
             ? "Faz " + an.idade + " anos durante a estadia (" + an.dia + ")"
             : "Aniversário " + an.dia + (an.ate <= 30 ? " · daqui a " + an.ate + " dias" : "")) +
@@ -4565,7 +4568,7 @@
       ch.join("") +
       "</div>" +
       (h.preferencias
-        ? '<p class="pf-p">💙 ' + esc(h.preferencias) + "</p>"
+        ? '<p class="pf-p">' + esc(h.preferencias) + "</p>"
         : '<p class="tiny muted" style="margin:8px 0 0">Anote preferências (suíte, travesseiro, bebida, datas especiais) para a próxima visita.</p>') +
       (["pre", "confirmada", "hospedada"].indexOf(r.status) >= 0
         ? cuidadosHtml((S._cuid = cuidadosDe(r, h, ants)), pode("tarefas_gerir"))
@@ -4582,9 +4585,9 @@
         "</textarea></label>" +
         '<label class="f">Alerta<select name="alerta_nivel"><option value="">Sem alerta</option><option value="atencao"' +
         (h.alerta_nivel === "atencao" ? " selected" : "") +
-        '>⚠️ Atenção</option><option value="nao_aceitar"' +
+        '>Atenção</option><option value="nao_aceitar"' +
         (h.alerta_nivel === "nao_aceitar" ? " selected" : "") +
-        ">⛔ Não aceitar novas reservas</option></select></label>" +
+        ">Não aceitar novas reservas</option></select></label>" +
         '<label class="f" id="pf-am">Motivo do alerta<input name="alerta" maxlength="300" value="' +
         esc(h.alerta || "") +
         '" placeholder="Ex.: saiu sem pagar o consumo; danificou a suíte"></label><p class="tiny muted" style="margin:0">Só a equipe da pousada vê. O alerta aparece quando alguém busca este hóspede para fazer uma reserva.</p></form><div class="acts"><button class="btn sec" id="pf-n">Cancelar</button><button class="btn agua" id="pf-s">Salvar</button></div>',
@@ -4620,7 +4623,7 @@
         modal(
           '<h3>Check-out feito ✓</h3><p class="tiny muted" style="margin:-6px 0 12px">Envie para ' +
             esc(r.hospede.nome) +
-            ' pelo WhatsApp:</p><div class="wa-l"><button class="wa-i" id="pc-c"><b>🧾 Extrato e recibo</b><small>link da conta, com opção de salvar em PDF</small></button><button class="wa-i" id="pc-a"><b>⭐ Pedir avaliação no Google</b><small>agradecimento com o link</small></button></div><div class="acts"><button class="btn sec" id="pc-n">Agora não</button></div>',
+            ' pelo WhatsApp:</p><div class="wa-l"><button class="wa-i" id="pc-c"><b>Extrato e recibo</b><small>link da conta, com opção de salvar em PDF</small></button><button class="wa-i" id="pc-a"><b>Pedir avaliação no Google</b><small>agradecimento com o link</small></button></div><div class="acts"><button class="btn sec" id="pc-n">Agora não</button></div>',
         );
         $("#pc-n").onclick = fechaModal;
         $("#pc-c").onclick = function () {
@@ -4672,7 +4675,7 @@
       return;
     }
     var lzA =
-      st === "hospedada" && mudaStatus._lz ? "⚠️ Atenção: " + mudaStatus._lz + ". Confira com a camareira antes de entregar a chave." : "";
+      st === "hospedada" && mudaStatus._lz ? "Atenção: " + mudaStatus._lz + ". Confira com a camareira antes de entregar a chave." : "";
     mudaStatus._lz = "";
     var bv = st === "hospedada" ? mudaStatus._bv || "" : "";
     mudaStatus._bv = "";
@@ -5455,7 +5458,7 @@
                 '<div data-h="' +
                 i +
                 '"><b>' +
-                (x.alerta_nivel === "nao_aceitar" ? "⛔ " : x.alerta_nivel ? "⚠️ " : "") +
+                (x.alerta_nivel === "nao_aceitar" ? "" : x.alerta_nivel ? "" : "") +
                 esc(x.nome) +
                 '</b> <span class="muted tiny">' +
                 ftel(x.telefone || "") +
@@ -5486,7 +5489,7 @@
                 '<span style="display:block;color:' +
                 (x.alerta_nivel === "nao_aceitar" ? "var(--err)" : "#8A6A00") +
                 ';font-weight:700">' +
-                (x.alerta_nivel === "nao_aceitar" ? "⛔ Marcado para não aceitar novas reservas" : "⚠️ Atenção") +
+                (x.alerta_nivel === "nao_aceitar" ? "Marcado para não aceitar novas reservas" : "Atenção") +
                 (x.alerta ? ": " + esc(x.alerta) : "") +
                 "</span>";
             if (x.estadias)
@@ -5496,7 +5499,7 @@
                 " estadia(s)</b>. Última saída em " +
                 fd(x.ultima, { day: "2-digit", month: "short", year: "numeric" }) +
                 ".";
-            if (x.preferencias) hh += '<span style="display:block">💙 ' + esc(x.preferencias) + "</span>";
+            if (x.preferencias) hh += '<span style="display:block">' + esc(x.preferencias) + "</span>";
             $("#hist").innerHTML = hh;
             $("#fr").dataset.bloq = x.alerta_nivel === "nao_aceitar" ? "1" : "";
           };
@@ -5709,7 +5712,7 @@
         "</span>" +
         (x.grupo_nome || x.motivo
           ? '<span class="rv-g">' +
-            (x.grupo_nome ? "👥 " + esc(x.grupo_nome) : "") +
+            (x.grupo_nome ? "" + esc(x.grupo_nome) : "") +
             (x.grupo_nome && x.motivo ? " · " : "") +
             (x.motivo ? esc(motivoTxt(x.motivo)) : "") +
             "</span>"
@@ -6665,7 +6668,7 @@
           "</div></div>";
         if (avisos.length)
           h =
-            '<div class="card" style="border-left:4px solid #E0A100"><b>⚠️ Sem folga nesta semana:</b> ' +
+            '<div class="card" style="border-left:4px solid #E0A100"><b>Sem folga nesta semana:</b> ' +
             avisos.map(esc).join(", ") +
             ". A lei pede um descanso semanal de 24 horas.</div>" +
             h;
@@ -6857,7 +6860,7 @@
                 (ab
                   ? '<div class="es-v">' +
                     (e.vaga
-                      ? "✅ Abriu vaga: " + e.livres + (e.livres > 1 ? " suítes livres" : " suíte livre")
+                      ? "Abriu vaga: " + e.livres + (e.livres > 1 ? " suítes livres" : " suíte livre")
                       : "⏳ Ainda lotado" +
                         (e.livres ? " (" + e.livres + (e.livres > 1 ? " livres" : " livre") + ", não cabe o grupo)" : "")) +
                     "</div>"
@@ -7839,7 +7842,7 @@
       .then(function (r) {
         var base = location.origin + (/\.html$/.test(location.pathname) ? "/gestao.html" : "/gestao") + "?g=";
         modal(
-          '<h3>🧑‍🍳 Links dos garçons</h3><p class="tiny muted" style="margin:-6px 0 12px">Cada garçom recebe um link que abre só a tela do Bar. Ele escolhe a suíte, toca nos itens e o pedido entra na conta do hóspede. Não vê valores de outras áreas nem dados das reservas.</p>' +
+          '<h3>Links dos garçons</h3><p class="tiny muted" style="margin:-6px 0 12px">Cada garçom recebe um link que abre só a tela do Bar. Ele escolhe a suíte, toca nos itens e o pedido entra na conta do hóspede. Não vê valores de outras áreas nem dados das reservas.</p>' +
             (r.itens.length
               ? '<div class="list">' +
                 r.itens
@@ -7948,7 +7951,7 @@
         : topo(
             "Bar",
             (pode("pagamentos")
-              ? '<button class="btn sec" id="pv-gar">🧑‍🍳 Links dos garçons</button><button class="btn agua" id="pv-contas">' +
+              ? '<button class="btn sec" id="pv-gar">Links dos garçons</button><button class="btn agua" id="pv-contas">' +
                 ic("reservas", 16) +
                 "Contas e pagamentos</button>"
               : "") + (P() === "dono" ? '<button class="btn sec" id="ed-prod">Editar cardápio</button>' : ""),
@@ -9412,7 +9415,7 @@
               (g[c[0]].map(card).join("") ||
                 '<div class="kb-v">' +
                   {
-                    aberta: "Nada pendente 🌊",
+                    aberta: "Nada pendente ",
                     andamento: "Ninguém fazendo nada agora.",
                     feita: "Nada concluído ainda.",
                   }[c[0]] +
@@ -9817,7 +9820,7 @@
                 })
                 .join("") +
               "</div>"
-            : '<div class="empty">Ninguém devendo. 👏</div>') +
+            : '<div class="empty">Ninguém devendo. </div>') +
           "</div>";
         h +=
           '<div class="card" style="margin-top:14px"><h3>Movimentos <small class="muted tiny" style="font-family:inherit;font-weight:500">' +
@@ -10950,7 +10953,7 @@
                           '<div class="li tiny"><div class="m"><b style="color:' +
                           (l.ok ? "inherit" : "var(--err)") +
                           '">' +
-                          (l.ok ? "✓ " : "⚠ ") +
+                          (l.ok ? "✓ " : "") +
                           esc(
                             {
                               envio: "Envio de disponibilidade",
@@ -11247,7 +11250,7 @@
         }
         if (S._aj === "videos") {
           O.innerHTML =
-            '<div class="card"><h3>Vídeos curtos do site<span class="sp"></span><label class="btn sm agua" style="cursor:pointer"><input type="file" accept="video/mp4,video/quicktime,video/webm" id="vf" hidden>📤 Enviar vídeo do celular</label><button class="btn sm sec" id="vl">+ Colar link</button></h3><p class="muted tiny" style="margin:-4px 0 10px">Vídeos em pé (formato reels), até 200 MB. Aparecem no site em um carrossel que toca sozinho, sem som. Também aceita link de Reels do Instagram ou YouTube Shorts.</p><div id="vprog" class="hide tiny" style="margin-bottom:10px"></div>' +
+            '<div class="card"><h3>Vídeos curtos do site<span class="sp"></span><label class="btn sm agua" style="cursor:pointer"><input type="file" accept="video/mp4,video/quicktime,video/webm" id="vf" hidden>Enviar vídeo do celular</label><button class="btn sm sec" id="vl">+ Colar link</button></h3><p class="muted tiny" style="margin:-4px 0 10px">Vídeos em pé (formato reels), até 200 MB. Aparecem no site em um carrossel que toca sozinho, sem som. Também aceita link de Reels do Instagram ou YouTube Shorts.</p><div id="vprog" class="hide tiny" style="margin-bottom:10px"></div>' +
             (d.videos
               .map(function (v) {
                 return (
