@@ -2838,44 +2838,61 @@
           saldo = tot - r.pago,
           ab = ["pre", "confirmada", "hospedada"].indexOf(r.status) >= 0;
         var noites = r.checkin && r.checkout ? dias(r.checkin, r.checkout) : 0;
+        var dCurta = function (x) {
+          var dt = new Date(String(x).slice(0, 10) + "T12:00:00");
+          return (
+            "<b>" +
+            dt.getDate() +
+            " " +
+            ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"][dt.getMonth()] +
+            "</b><span>" +
+            ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"][dt.getDay()] +
+            "</span>"
+          );
+        };
         var b =
-          '<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">' +
+          '<section class="rh"><div class="rh-top"><div class="rh-tags">' +
           stTag(r.status) +
           orTag(r.origem) +
           (r.motivo ? '<span class="tag tag-mot">' + esc(motivoTxt(r.motivo)) + "</span>" : "") +
           (r.grupo_nome ? '<span class="tag">' + esc(r.grupo_nome) + "</span>" : "") +
-          '<span class="tag" style="background:#F1F4F4;color:var(--txt2)">#' +
-          esc(r.codigo) +
-          "</span></div>" +
-          '<div style="font-size:19px;font-weight:800">' +
-          esc(h.nome) +
-          "</div>" +
-          '<div class="muted">' +
-          (h.telefone ? '<a href="' + wa(h.telefone) + '" target="_blank" rel="noopener">' + ftel(h.telefone) + "</a>" : "sem telefone") +
-          (h.email ? " · " + esc(h.email) : "") +
-          (h.cidade ? " · " + esc(h.cidade) : "") +
-          "</div>" +
-          '<div style="margin-top:10px;font-weight:700">' +
-          fd(r.checkin, { weekday: "short", day: "2-digit", month: "short" }) +
-          " → " +
-          fd(r.checkout, { weekday: "short", day: "2-digit", month: "short" }) +
-          " · " +
+          '</div><h2 class="rh-n">' +
+          esc(nomeBonito(h.nome)) +
+          '</h2><div class="rh-c">' +
+          (h.telefone
+            ? '<a href="' + wa(h.telefone) + '" target="_blank" rel="noopener">' + ic("wa", 14) + ftel(h.telefone) + "</a>"
+            : "<span>sem telefone</span>") +
+          (h.email ? "<span>" + esc(h.email) + "</span>" : "") +
+          (h.cidade ? "<span>" + esc(h.cidade) + "</span>" : "") +
+          '</div></div><div class="rh-f"><div><small>Chegada</small>' +
+          dCurta(r.checkin) +
+          "</div><div><small>Saída</small>" +
+          dCurta(r.checkout) +
+          "</div><div><small>Estadia</small><b>" +
           noites +
-          " noites · " +
+          (noites === 1 ? " noite" : " noites") +
+          "</b><span>" +
           r.adultos +
           (r.adultos === 1 ? " adulto" : " adultos") +
           (r.criancas ? " + " + r.criancas + (r.criancas === 1 ? " criança" : " crianças") : "") +
-          "</div>" +
-          '<div class="chips" style="margin-top:8px">' +
+          '</span></div><div class="rh-s' +
+          (saldo > 0.009 ? " deve" : "") +
+          '"><small>' +
+          (saldo > 0.009 ? "Falta receber" : saldo < -0.009 ? "A devolver" : "Pagamento") +
+          "</small><b>" +
+          (Math.abs(saldo) > 0.009 ? brl(Math.abs(saldo)) : "Quitado") +
+          "</b><span>total " +
+          brl(tot) +
+          '</span></div></div><div class="rh-q">' +
           d.quartos
             .map(function (q) {
-              return '<span class="tag">' + esc(q.quarto) + "</span>";
+              return '<span class="rh-qt">' + esc(q.quarto) + "</span>";
             })
             .join("") +
           "</div>" +
           (r.obs ? '<div class="rp-obs">' + esc(r.obs) + "</div>" : "") +
           (r.motivo_status ? '<div class="tiny muted" style="margin-top:6px">Motivo: ' + esc(r.motivo_status) + "</div>" : "") +
-          "</div>";
+          "</section>";
         S._cuidR = {
           id: r.id,
           codigo: r.codigo,
@@ -2904,19 +2921,29 @@
             '<div class="card rp-fala"><div class="rp-fh"><h3>' +
             ic("wa", 16) +
             " Mensagens para " +
-            esc(h.nome.split(" ")[0]) +
+            esc(nomeBonito(h.nome).split(" ")[0]) +
             "</h3>" +
             (h.telefone
               ? '<a class="rp-cv" target="_blank" rel="noopener" href="' + wa(h.telefone) + '">Abrir conversa</a>'
               : '<span class="tiny muted">sem WhatsApp na reserva</span>') +
-            '</div><div class="rp-ms">' +
+            '</div><div class="rp-ms' +
+            (S._rpMsAb || !sug.length ? " ab" : "") +
+            '">' +
             tps
-              .map(function (t) {
+              .map(function (t, i) {
                 var e = (r.mensagens || {})[t[0]],
                   sg = sug.indexOf(t[0]) >= 0;
                 return (
+                  (i ===
+                  sug.filter(function (k) {
+                    return tps.some(function (t2) {
+                      return t2[0] === k;
+                    });
+                  }).length
+                    ? '<button type="button" class="rp-mais" id="rp-mais">' + (S._rpMsAb ? "Menos" : "Outras mensagens") + "</button>"
+                    : "") +
                   '<button class="rp-m' +
-                  (sg ? " sug" : "") +
+                  (sg ? " sug" : " out") +
                   (e ? " ok" : "") +
                   '" data-msg="' +
                   t[0] +
@@ -2930,7 +2957,7 @@
                 );
               })
               .join("") +
-            '<a class="rp-m" target="_blank" rel="noopener" href="' +
+            '<a class="rp-m out" target="_blank" rel="noopener" href="' +
             (h.telefone ? wa(h.telefone, msgReserva(r, d)) : "#") +
             '"' +
             (h.telefone ? "" : ' data-semzap="1"') +
@@ -3221,6 +3248,12 @@
         else if (!cx) f += '<button class="btn sec rp-p" data-rst="confirmada">Reabrir reserva</button>';
         b += "<div hidden>" + (ab ? '<button id="r-ed"></button><button id="r-mais"></button>' : "") + "</div>";
         abre('Reserva <span class="muted" style="font-weight:600">#' + esc(r.codigo) + "</span>", b, f);
+        if ($("#rp-mais"))
+          $("#rp-mais").onclick = function () {
+            S._rpMsAb = !S._rpMsAb;
+            this.parentNode.classList.toggle("ab", S._rpMsAb);
+            this.textContent = S._rpMsAb ? "Menos" : "Outras mensagens";
+          };
         var re = function () {
           abreReserva(id);
           if (S.tab === "mapa") carregaMapa();
@@ -3717,6 +3750,20 @@
     ["trabalho", "Trabalho", ""],
     ["outro", "Outro", ""],
   ];
+  function nomeBonito(n) {
+    var t = String(n || "").trim();
+    if (!t) return "";
+    // só ajusta nomes escritos todo em MAIÚSCULAS ou todo em minúsculas
+    if (t !== t.toUpperCase() && t !== t.toLowerCase()) return t;
+    return t
+      .toLowerCase()
+      .replace(/(^|[\s'-])(\S)/g, function (m, e, c) {
+        return e + c.toUpperCase();
+      })
+      .replace(/\s(Da|De|Do|Das|Dos|E)(?=\s)/g, function (m) {
+        return m.toLowerCase();
+      });
+  }
   function motivoTxt(k) {
     var m = MOTIVOS.filter(function (x) {
       return x[0] === k;
