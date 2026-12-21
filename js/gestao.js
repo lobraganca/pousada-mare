@@ -6912,8 +6912,8 @@
   VIEWS.leads = function () {
     S._lf = S._lf || "abertos";
     V.innerHTML =
-      topo("Pré-reservas do site") +
-      '<p class="muted" style="margin:-8px 0 14px">Tudo o que as pessoas montaram no site. Quem <b>não enviou</b> pelo WhatsApp também fica aqui, para vocês chamarem depois.</p><div class="seg" id="lf" style="margin-bottom:14px"><button data-f="abertos">Em aberto</button><button data-f="enviados">Enviaram no WhatsApp</button><button data-f="abandonados">Não enviaram</button><button data-f="todos">Todas</button><button data-f="arquivados">Arquivadas</button></div><div id="ll" class="ld-g"><div class="empty">Carregando…</div></div>';
+      topo("Pedidos do site") +
+      '<p class="muted lr-int">Reservas montadas no site. Quem não enviou pelo WhatsApp também aparece, para vocês chamarem.</p><div class="seg" id="lf" style="margin-bottom:14px"><button data-f="abertos">Em aberto</button><button data-f="enviados">Enviaram no WhatsApp</button><button data-f="abandonados">Não enviaram</button><button data-f="todos">Todas</button><button data-f="arquivados">Arquivadas</button></div><div id="ll" class="lr-l"><div class="empty">Carregando…</div></div>';
     $$("#lf button").forEach(function (b) {
       b.classList.toggle("on", b.dataset.f === S._lf);
       b.onclick = function () {
@@ -6932,60 +6932,76 @@
               "! Aqui é da Pousada Maré 🌊 Vimos que você montou uma reserva no nosso site" +
               (l.checkin ? " para " + fd(l.checkin) + " a " + fd(l.checkout) : "") +
               ". Podemos te ajudar a finalizar?";
+            var ci = l.checkin ? new Date(l.checkin + "T12:00:00") : null,
+              MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"],
+              nome = String(l.nome || "(sem nome)")
+                .toLowerCase()
+                .replace(/(^|\s)(\S)/g, function (m, e, c) {
+                  return e + c.toUpperCase();
+                })
+                .replace(/\s(Da|De|Do|Das|Dos|E)(?=\s)/g, function (m) {
+                  return m.toLowerCase();
+                }),
+              stx = { novo: "Novo", contatado: "Contatado", convertido: "Virou reserva", perdido: "Perdido", arquivado: "Arquivada" }[
+                l.status
+              ];
             return (
-              '<div class="card ld"><div class="ld-t">' +
-              (l.enviado ? '<span class="tag st-confirmada">✓ Enviou no WhatsApp</span>' : '<span class="tag st-pre">Não enviou</span>') +
-              '<span class="tag" style="background:#F1F4F4;color:var(--txt2)">' +
-              {
-                novo: "Novo",
-                contatado: "Contatado",
-                convertido: "Virou reserva",
-                perdido: "Perdido",
-                arquivado: "Arquivada",
-              }[l.status] +
-              '</span><span class="sp" style="flex:1"></span><span class="tiny muted">' +
-              fdt(l.atualizado_em) +
-              "</span></div>" +
-              '<div class="ld-n">' +
-              esc(l.nome || "(sem nome)") +
-              (l.motivo ? ' <span class="tag tag-mot">' + esc(motivoTxt(l.motivo)) + "</span>" : "") +
-              '</div><div class="ld-c">' +
-              (l.telefone ? ftel(l.telefone) : "sem WhatsApp") +
-              (l.cidade ? " · " + esc(l.cidade) : "") +
-              (l.origem_aprox ? " · aprox. " + esc(l.origem_aprox) : "") +
+              '<div class="lr' +
+              (l.status === "novo" ? " novo" : "") +
+              '">' +
+              '<div class="lr-dt">' +
+              (ci
+                ? "<b>" +
+                  ci.getDate() +
+                  "</b><span>" +
+                  MES[ci.getMonth()] +
+                  "</span><small>" +
+                  n +
+                  (n === 1 ? " noite" : " noites") +
+                  "</small>"
+                : "<b>—</b><small>sem datas</small>") +
               "</div>" +
-              '<div class="ld-d">' +
+              '<div class="lr-m"><div class="lr-n"><b>' +
+              esc(nome) +
+              "</b>" +
+              (l.motivo ? '<span class="lr-mot">' + esc(motivoTxt(l.motivo)) + "</span>" : "") +
+              '</div><div class="lr-c">' +
+              (l.telefone ? ftel(l.telefone) : "sem WhatsApp") +
+              (l.cidade ? " · " + esc(l.cidade) : l.origem_aprox ? " · aprox. " + esc(l.origem_aprox) : "") +
+              '</div><div class="lr-d">' +
               (l.checkin
                 ? fd(l.checkin, { weekday: "short", day: "2-digit", month: "short" }) +
                   " → " +
-                  fd(l.checkout, { weekday: "short", day: "2-digit", month: "short" }) +
-                  " · " +
-                  n +
-                  " noites"
+                  fd(l.checkout, { weekday: "short", day: "2-digit", month: "short" })
                 : "Datas não escolhidas") +
-              " · " +
+              ' <i>·</i> <span class="lr-p">' +
               l.adultos +
-              " ad" +
-              (l.criancas ? " + " + l.criancas + " cr" : "") +
+              (l.adultos === 1 ? " adulto" : " adultos") +
+              (l.criancas ? " + " + l.criancas + (l.criancas === 1 ? " criança" : " crianças") : "") +
+              "</span>" +
+              (l.itens || [])
+                .map(function (i) {
+                  return ' <span class="lr-q">' + i.quartos + "× " + esc(i.categoria) + "</span>";
+                })
+                .join("") +
               "</div>" +
-              ((l.itens || []).length
-                ? '<div class="ld-q">' +
-                  l.itens
-                    .map(function (i) {
-                      return '<span class="tag">' + i.quartos + "× " + esc(i.categoria) + "</span>";
-                    })
-                    .join("") +
-                  "</div>"
-                : "") +
-              (l.obs ? '<div class="ld-o">“' + esc(l.obs) + "”</div>" : "") +
-              '<div class="ld-a">' +
+              (l.obs ? '<div class="lr-o">“' + esc(l.obs) + "”</div>" : "") +
+              "</div>" +
+              '<div class="lr-s">' +
+              (l.enviado ? '<span class="lr-e ok">Enviou no WhatsApp</span>' : '<span class="lr-e no">Não enviou</span>') +
+              "<small>" +
+              (l.status !== "novo" ? stx + " · " : "") +
+              "pedido " +
+              fdt(l.atualizado_em) +
+              "</small></div>" +
+              '<div class="lr-a">' +
               (l.telefone
                 ? '<a class="btn sm sec" target="_blank" rel="noopener" href="' +
                   wa(l.telefone, msg) +
                   '" data-contato="' +
                   esc(l.id) +
-                  '">' +
-                  ic("wa", 14) +
+                  '" title="Abrir conversa no WhatsApp">' +
+                  ic("wa", 15) +
                   "Chamar</a>"
                 : "") +
               (l.status !== "convertido"
@@ -6993,19 +7009,37 @@
                 : l.reserva_id
                   ? '<button class="btn sm sec" data-res="' + l.reserva_id + '">Ver reserva</button>'
                   : "") +
+              '<div class="lr-mx"><button class="lr-mb" type="button" aria-label="Mais opções" title="Mais opções">⋯</button><div class="lr-mn">' +
               (l.status === "novo" || l.status === "contatado"
-                ? '<button class="btn sm ghost" data-lst="perdido" data-l="' + esc(l.id) + '">Perdido</button>'
+                ? '<button data-lst="perdido" data-l="' + esc(l.id) + '">Marcar como perdido</button>'
                 : "") +
               (l.status === "arquivado"
-                ? '<button class="btn sm ghost" data-lst="novo" data-l="' + esc(l.id) + '">Desarquivar</button>'
-                : '<button class="btn sm ghost" data-lst="arquivado" data-l="' + esc(l.id) + '">Arquivar</button>') +
-              (P() === "dono"
-                ? '<button class="btn sm ghost" data-ldel="' + esc(l.id) + '" style="color:var(--err)">Apagar</button>'
-                : "") +
-              "</div></div>"
+                ? '<button data-lst="novo" data-l="' + esc(l.id) + '">Desarquivar</button>'
+                : '<button data-lst="arquivado" data-l="' + esc(l.id) + '">Arquivar</button>') +
+              (P() === "dono" ? '<button data-ldel="' + esc(l.id) + '" class="dg">Apagar</button>' : "") +
+              "</div></div></div></div>"
             );
           })
-          .join("") || '<div class="card empty" style="grid-column:1/-1">Nenhuma pré-reserva aqui.</div>';
+          .join("") || '<div class="card empty">Nenhum pedido aqui.</div>';
+      $$(".lr-mb").forEach(function (b) {
+        b.onclick = function (e) {
+          e.stopPropagation();
+          var m = b.parentNode,
+            ab = !m.classList.contains("on");
+          $$(".lr-mx.on").forEach(function (x) {
+            x.classList.remove("on");
+          });
+          m.classList.toggle("on", ab);
+        };
+      });
+      if (!S._lrDoc) {
+        S._lrDoc = 1;
+        document.addEventListener("click", function () {
+          $$(".lr-mx.on").forEach(function (x) {
+            x.classList.remove("on");
+          });
+        });
+      }
       $$("[data-contato]").forEach(function (a) {
         a.addEventListener("click", function () {
           G("lead_status", { id: a.dataset.contato, status: "contatado" }).catch(function () {});
