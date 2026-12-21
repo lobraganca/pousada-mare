@@ -10263,3 +10263,46 @@ textarea,
   margin-left: auto;
   flex: none;
 }
+
+/* barra lateral sem barra de rolagem: compacta quando a tela é baixa */
+#navl {
+  scrollbar-width: none;
+}
+#navl::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  #nav {
+    padding-top: 16px !important;
+    padding-bottom: 12px !important;
+  }
+  #nav .mlogo {
+    max-height: 46px;
+    width: auto;
+  }
+  #nav .nv-h,
+  #nav .nv-1 {
+    min-height: 36px !important;
+    padding: 6px 12px !important;
+  }
+  #nav .nv-g .nvs {
+    padding: 6px 12px 6px 43px !important;
+  }
+  #nav .foot {
+    padding: 8px 12px !important;
+  }
+}
+@media (min-width: 901px) and (max-height: 620px) {
+  #nav .brand small {
+    display: none;
+  }
+  #nav .nv-h,
+  #nav .nv-1 {
+    min-height: 32px !important;
+    padding: 4px 12px !important;
+  }
+  #nav .nv-g .nvs {
+    padding: 4px 12px 4px 43px !important;
+    font-size: 13.5px !important;
+  }
+}
