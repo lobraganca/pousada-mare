@@ -11698,6 +11698,26 @@ try {
     },
     true,
   );
+  // passar o mouse sobre uma seção abre a lista dela (e fecha as outras que não são a atual)
+  var ht;
+  nav.addEventListener("mouseover", function (e) {
+    var g = e.target.closest(".nv-g");
+    if (!g || g.classList.contains("ab")) return;
+    if (b.classList.contains("nav-min") && !nav.classList.contains("peek")) return;
+    clearTimeout(ht);
+    ht = setTimeout(function () {
+      nav.querySelectorAll(".nv-g.ab:not(.on)").forEach(function (x) {
+        if (x !== g) x.classList.remove("ab");
+      });
+      g.classList.add("ab");
+    }, 120);
+  });
+  nav.addEventListener("mouseleave", function () {
+    clearTimeout(ht);
+    nav.querySelectorAll(".nv-g.ab:not(.on)").forEach(function (x) {
+      x.classList.remove("ab");
+    });
+  });
   // recolhida: ao passar o mouse no ícone de uma seção, mostra as telas dela ao lado
   var fly = document.createElement("div");
   fly.id = "nv-fly";
