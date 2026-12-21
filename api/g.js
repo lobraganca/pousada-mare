@@ -1167,11 +1167,18 @@ const ACOES = {
         todos: "status <> 'arquivado'",
         arquivados: "status = 'arquivado'",
       }[f];
-      return {
-        itens: await q(
-          `select * from leads where ${w} and (length(telefone) >= 8 or length(nome) >= 2) order by atualizado_em desc limit 300`,
-        ),
-      };
+      const ok = "(length(telefone) >= 8 or length(nome) >= 2)";
+      const [itens, ct] = await Promise.all([
+        q(`select * from leads where ${w} and ${ok} order by atualizado_em desc limit 300`),
+        q(`select
+             count(*) filter (where status in ('novo','contatado'))::int as abertos,
+             count(*) filter (where enviado and status in ('novo','contatado'))::int as enviados,
+             count(*) filter (where not enviado and status in ('novo','contatado'))::int as abandonados,
+             count(*) filter (where status <> 'arquivado')::int as todos,
+             count(*) filter (where status = 'arquivado')::int as arquivados
+           from leads where ${ok}`),
+      ]);
+      return { itens, contagem: ct[0] || {} };
     },
   ],
   acompanhantes: [

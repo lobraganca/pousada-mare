@@ -7022,7 +7022,7 @@
     S._lf = S._lf || "abertos";
     V.innerHTML =
       topo("Pedidos do site") +
-      '<p class="muted lr-int">Reservas montadas no site. Quem não enviou pelo WhatsApp também aparece, para vocês chamarem.</p><div class="seg" id="lf" style="margin-bottom:14px"><button data-f="abertos">Em aberto</button><button data-f="enviados">Enviaram no WhatsApp</button><button data-f="abandonados">Não enviaram</button><button data-f="todos">Todas</button><button data-f="arquivados">Arquivadas</button></div><div id="ll" class="lr-l"><div class="empty">Carregando…</div></div>';
+      '<p class="muted lr-int">Reservas montadas no site. Quem não enviou pelo WhatsApp também aparece, para vocês chamarem.</p><div class="fpill" id="lf" role="tablist" aria-label="Filtrar pedidos"><button data-f="abertos">Em aberto<i></i></button><button data-f="enviados"><span class="fp-d ok"></span>Enviaram no WhatsApp<i></i></button><button data-f="abandonados"><span class="fp-d no"></span>Não enviaram<i></i></button><span class="fp-sep"></span><button data-f="todos">Todos<i></i></button><button data-f="arquivados">Arquivados<i></i></button></div><div id="ll" class="lr-l"><div class="empty">Carregando…</div></div>';
     $$("#lf button").forEach(function (b) {
       b.classList.toggle("on", b.dataset.f === S._lf);
       b.onclick = function () {
@@ -7031,6 +7031,11 @@
       };
     });
     G("leads", { filtro: S._lf }).then(function (r) {
+      var ct = r.contagem || {};
+      $$("#lf button").forEach(function (b) {
+        var n = ct[b.dataset.f];
+        b.querySelector("i").textContent = n != null ? n : "";
+      });
       $("#ll").innerHTML =
         r.itens
           .map(function (l) {

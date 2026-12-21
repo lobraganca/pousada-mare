@@ -10950,3 +10950,92 @@ textarea,
 .cd-e:empty {
   display: none !important;
 }
+
+/* filtros em pílulas (Pedidos do site) */
+.fpill {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  margin: 0 0 14px;
+  background: #e9f0f0;
+  border-radius: 12px;
+  max-width: 100%;
+}
+.fpill button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  background: none;
+  padding: 7px 12px;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #4d6266;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    box-shadow 0.15s;
+}
+.fpill button:hover {
+  color: #0b3b45;
+  background: rgba(255, 255, 255, 0.55);
+}
+.fpill button.on {
+  background: #fff;
+  color: #0b3b45;
+  box-shadow:
+    0 1px 2px rgba(11, 59, 69, 0.12),
+    0 4px 10px -6px rgba(11, 59, 69, 0.3);
+}
+.fpill button i {
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 700;
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(11, 59, 69, 0.08);
+  color: #4d6266;
+  text-align: center;
+}
+.fpill button i:empty {
+  display: none;
+}
+.fpill button.on i {
+  background: #0b3b45;
+  color: #fff;
+}
+.fp-d {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.fp-d.ok {
+  background: #2e9e48;
+}
+.fp-d.no {
+  background: #e8822a;
+}
+.fp-sep {
+  width: 1px;
+  height: 18px;
+  background: #cddada;
+  margin: 0 4px;
+}
+@media (max-width: 700px) {
+  .fpill {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .fpill::-webkit-scrollbar {
+    display: none;
+  }
+}

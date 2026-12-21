@@ -2453,6 +2453,18 @@
           .sort(function (a, b) {
             return a.atualizado_em < b.atualizado_em ? 1 : -1;
           }),
+        contagem: (function () {
+          var c = { abertos: 0, enviados: 0, abandonados: 0, todos: 0, arquivados: 0 };
+          db.leads.forEach(function (l) {
+            var ab = l.status === "novo" || l.status === "contatado";
+            if (ab) c.abertos++;
+            if (ab && l.enviado) c.enviados++;
+            if (ab && !l.enviado) c.abandonados++;
+            if (l.status !== "arquivado") c.todos++;
+            else c.arquivados++;
+          });
+          return c;
+        })(),
       };
     },
     acompanhantes: function (b, u, db) {
