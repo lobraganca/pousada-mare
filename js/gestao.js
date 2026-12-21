@@ -5961,11 +5961,11 @@
     var SEM = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
     V.innerHTML =
       topo("Visitas do site") +
-      '<div class="card" style="margin-bottom:14px"><div class="row" style="align-items:flex-end;flex-wrap:wrap;gap:10px"><label class="f">De<input type="date" id="sp-de" value="' +
+      '<div class="sv-top"><div class="seg" id="sp-q"><button data-q="1">Hoje</button><button data-q="ontem">Ontem</button><button data-q="7">7 dias</button><button data-q="30">30 dias</button><button data-q="90">90 dias</button><button data-q="365">12 meses</button></div><div class="sv-per"><input type="date" id="sp-de" aria-label="De" value="' +
       sp.de +
-      '"></label><label class="f">Até<input type="date" id="sp-ate" value="' +
+      '"><span>até</span><input type="date" id="sp-ate" aria-label="Até" value="' +
       sp.ate +
-      '"></label><div class="seg" id="sp-q"><button data-q="1">Hoje</button><button data-q="ontem">Ontem</button><button data-q="7">7 dias</button><button data-q="30">30 dias</button><button data-q="90">90 dias</button><button data-q="365">12 meses</button></div></div><p class="muted tiny" style="margin:10px 0 0">Conta pessoas de verdade (robôs ficam de fora) sem guardar IP. Para seu aparelho não entrar na conta, abra o site uma vez com <b>?naocontar</b> no fim do endereço.</p></div><div id="sp-o"><div class="empty">Carregando…</div></div>';
+      '"></div></div><p class="sv-nota">Só pessoas de verdade: robôs ficam de fora e nenhum IP é guardado. Para seu aparelho não contar, abra o site uma vez com <b>?naocontar</b> no fim do endereço.</p><div id="sp-o"><div class="empty">Carregando…</div></div>';
     var vai = function () {
       sp.de = $("#sp-de").value;
       sp.ate = $("#sp-ate").value;
@@ -6045,6 +6045,38 @@
         "</div>"
       );
     };
+    var colunas = function (va, vb, n, rot, rotL) {
+      var ma = {},
+        mb = {};
+      (va || []).forEach(function (x) {
+        ma[x.k] = x.n;
+      });
+      (vb || []).forEach(function (x) {
+        mb[x.k] = x.n;
+      });
+      var mx = 1;
+      for (var i = 0; i < n; i++) mx = Math.max(mx, ma[i] || 0, mb[i] || 0);
+      var h = '<div class="sv-ch sv-cc' + (n > 12 ? " fino" : "") + '">';
+      for (i = 0; i < n; i++) {
+        var a = ma[i] || 0,
+          c = mb[i] || 0;
+        h +=
+          '<div class="sv-b' +
+          (a === mx && a ? " max" : "") +
+          '" title="' +
+          esc(rotL(i) + " · " + a + " visitas · " + c + " pedidos/WhatsApp") +
+          '"><span class="sv-v">' +
+          (a && n <= 12 ? a : "") +
+          '</span><i style="height:' +
+          (a ? Math.max(3, Math.round((a / mx) * 100)) : 0) +
+          '%"></i><u style="height:' +
+          (c ? Math.max(3, Math.round((c / mx) * 100)) : 0) +
+          '%"></u><small>' +
+          rot(i) +
+          "</small></div>";
+      }
+      return h + "</div>";
+    };
     var cid = function (k) {
       var p = String(k).split("|");
       return p[0] + (p[1] ? " (" + p[1] + ")" : "") + (p[2] && p[2] !== "BR" ? " · " + (PAIS[p[2]] || p[2]) : "");
@@ -6075,74 +6107,148 @@
             })
             .concat([1]),
         );
+        // dias contínuos (dias sem visita aparecem com zero); períodos longos viram semanas ou meses
+        var md = {};
+        (r.dias || []).forEach(function (d) {
+          md[String(d.dia).slice(0, 10)] = d;
+        });
+        var tot = Math.round((new Date(sp.ate + "T12:00:00") - new Date(sp.de + "T12:00:00")) / 864e5) + 1,
+          passo = tot > 120 ? "mes" : tot > 45 ? "sem" : "dia",
+          MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"],
+          blocos = [],
+          bm = {};
+        for (var i = 0; i < tot; i++) {
+          var dd = add(sp.de, i),
+            dt = new Date(dd + "T12:00:00"),
+            ch = passo === "dia" ? dd : passo === "mes" ? dd.slice(0, 7) : add(dd, -dt.getDay()),
+            x = md[dd] || { pessoas: 0, whatsapp: 0, reserva: 0, mesa: 0 };
+          if (!bm[ch]) {
+            bm[ch] = { k: ch, ini: dd, fim: dd, p: 0, w: 0, ped: 0, fds: dt.getDay() === 0 || dt.getDay() === 6, dt: dt };
+            blocos.push(bm[ch]);
+          }
+          var o = bm[ch];
+          o.fim = dd;
+          o.p += +x.pessoas || 0;
+          o.w += +x.whatsapp || 0;
+          o.ped += (+x.reserva || 0) + (+x.mesa || 0);
+        }
+        var bmx = Math.max.apply(
+            null,
+            blocos
+              .map(function (o) {
+                return o.p;
+              })
+              .concat([1]),
+          ),
+          cada = Math.ceil(blocos.length / 16),
+          rotB = function (o, j) {
+            if (passo === "mes") return MES[o.dt.getMonth()];
+            if (j % cada && j !== blocos.length - 1) return "";
+            return o.dt.getDate() + (passo === "sem" || j === 0 || o.dt.getDate() === 1 ? " " + MES[o.dt.getMonth()] : "");
+          },
+          dica = function (o) {
+            var t =
+              passo === "dia"
+                ? fd(o.ini, { weekday: "long", day: "2-digit", month: "short" })
+                : passo === "sem"
+                  ? "Semana de " + fd(o.ini, { day: "2-digit", month: "short" })
+                  : MES[o.dt.getMonth()] + " de " + o.dt.getFullYear();
+            return (
+              t +
+              " · " +
+              o.p +
+              (o.p === 1 ? " pessoa" : " pessoas") +
+              " · " +
+              o.w +
+              " WhatsApp · " +
+              o.ped +
+              (o.ped === 1 ? " pedido" : " pedidos")
+            );
+          };
+        var grafDias =
+          '<div class="sv-ch' +
+          (blocos.length > 40 ? " fino" : "") +
+          (blocos.length > 14 ? " muitos" : "") +
+          '">' +
+          blocos
+            .map(function (o, j) {
+              return (
+                '<div class="sv-b' +
+                (o.fds && passo === "dia" ? " fds" : "") +
+                (o.p === bmx && o.p ? " max" : "") +
+                '" title="' +
+                esc(dica(o)) +
+                '"><span class="sv-v">' +
+                (o.p && blocos.length <= 40 ? o.p : "") +
+                '</span><i style="height:' +
+                (o.p ? Math.max(3, Math.round((o.p / bmx) * 100)) : 0) +
+                '%">' +
+                (o.ped ? '<em title="pedidos">' + o.ped + "</em>" : "") +
+                "</i><small>" +
+                rotB(o, j) +
+                "</small></div>"
+              );
+            })
+            .join("") +
+          "</div>";
+        var dpp = r.pessoas ? (r.visitas / r.pessoas).toFixed(1).replace(".", ",") : "0";
         $("#sp-o").innerHTML =
-          '<div class="grid g4" style="margin-bottom:16px">' +
-          '<div class="card kpi"><small>Pessoas no site</small><b>' +
+          '<div class="sv-band">' +
+          "<div><small>Pessoas no site</small><b>" +
           r.pessoas +
           "</b><span>" +
           r.visitas +
           " visitas · " +
-          (r.novos || 0) +
-          " novas · " +
           (r.voltaram || 0) +
           " voltaram</span></div>" +
-          '<div class="card kpi"><small>Pedidos pelo site</small><b>' +
+          "<div><small>Pedidos pelo site</small><b>" +
           pedidos +
           "</b><span>" +
           (ev.reserva || 0) +
           " hospedagem · " +
           (ev.mesa || 0) +
           " mesa</span></div>" +
-          '<div class="card kpi"><small>Cliques no WhatsApp</small><b>' +
+          "<div><small>Chamaram no WhatsApp</small><b>" +
           (ev.whatsapp || 0) +
           "</b><span>" +
-          conv +
+          String(conv).replace(".", ",") +
           "% das pessoas pediram ou chamaram</span></div>" +
-          '<div class="card kpi"><small>Contatos novos</small><b>' +
+          "<div><small>Contatos novos</small><b>" +
           ((r.contatos && r.contatos.novos) || 0) +
           "</b><span>" +
-          (melhorDia
-            ? "Mais visitas: " + SEM[melhorDia.k].toLowerCase() + (melhorHora ? ", por volta das " + melhorHora.k + "h" : "")
-            : "—") +
+          (melhorDia ? "pico: " + SEM[melhorDia.k].toLowerCase() + (melhorHora ? ", ~" + melhorHora.k + "h" : "") : "—") +
           "</span></div></div>" +
-          '<div class="card" style="margin-bottom:16px"><h3>Pessoas por dia</h3><div class="sp-dias">' +
-          (r.dias || [])
-            .map(function (d) {
-              return (
-                '<div title="' +
-                fd(d.dia, { weekday: "short", day: "2-digit", month: "2-digit" }) +
-                ": " +
-                d.pessoas +
-                " pessoas, " +
-                d.whatsapp +
-                " WhatsApp, " +
-                (d.reserva + d.mesa) +
-                ' pedidos"><i style="height:' +
-                Math.max(2, Math.round((d.pessoas / dmx) * 100)) +
-                '%"></i>' +
-                (d.reserva + d.mesa ? "<b>" + (d.reserva + d.mesa) + "</b>" : "") +
-                "</div>"
-              );
-            })
-            .join("") +
-          '</div><p class="muted tiny" style="margin:8px 0 0">Passe o dedo ou o mouse nas barras para ver o dia. O número em cima da barra é quantos pedidos chegaram.</p></div>' +
-          '<div class="grid g2" style="margin-bottom:16px"><div class="card"><h3>Dia da semana</h3><p class="muted tiny">Visitas</p>' +
-          col(r.semana, 7, function (i, c) {
-            return c ? SEM[i].slice(0, 3) : SEM[i];
-          }) +
-          '<p class="muted tiny" style="margin-top:12px">Pedidos e cliques no WhatsApp</p>' +
-          col(r.contatos && r.contatos.semana, 7, function (i, c) {
-            return c ? SEM[i].slice(0, 3) : SEM[i];
-          }) +
+          '<div class="card sv-card"><div class="sv-h"><h3>Pessoas por ' +
+          (passo === "dia" ? "dia" : passo === "sem" ? "semana" : "mês") +
+          '</h3><div class="sv-lg"><span><i class="a"></i>pessoas</span><span><i class="b"></i>pedidos</span>' +
+          (passo === "dia" ? '<span><i class="c"></i>fim de semana</span>' : "") +
+          "</div></div>" +
+          grafDias +
           "</div>" +
-          '<div class="card"><h3>Horário</h3><p class="muted tiny">Visitas</p>' +
-          col(r.hora, 24, function (i, c) {
-            return c ? (i % 3 ? "" : i + "h") : i + "h";
-          }) +
-          '<p class="muted tiny" style="margin-top:12px">Pedidos e cliques no WhatsApp</p>' +
-          col(r.contatos && r.contatos.hora, 24, function (i, c) {
-            return c ? (i % 3 ? "" : i + "h") : i + "h";
-          }) +
+          '<div class="grid g2 sv-g2"><div class="card sv-card"><div class="sv-h"><h3>Dia da semana</h3><div class="sv-lg"><span><i class="a"></i>visitas</span><span><i class="b"></i>pedidos e WhatsApp</span></div></div>' +
+          colunas(
+            r.semana,
+            r.contatos && r.contatos.semana,
+            7,
+            function (i) {
+              return SEM[i].slice(0, 3).toLowerCase();
+            },
+            function (i) {
+              return SEM[i];
+            },
+          ) +
+          '</div><div class="card sv-card"><div class="sv-h"><h3>Horário</h3><div class="sv-lg"><span><i class="a"></i>visitas</span><span><i class="b"></i>pedidos e WhatsApp</span></div></div>' +
+          colunas(
+            r.hora,
+            r.contatos && r.contatos.hora,
+            24,
+            function (i) {
+              return i % 3 ? "" : i + "h";
+            },
+            function (i) {
+              return i + "h";
+            },
+          ) +
           "</div></div>" +
           '<div class="grid g2" style="margin-bottom:16px"><div class="card"><h3>Como chegaram ao site</h3>' +
           barras(r.src, function (k) {
