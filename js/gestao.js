@@ -360,7 +360,13 @@
     return id === "espera" ? S.nEsp || 0 : id === "leads" ? S.nLeads || 0 : id === "tarefas" ? S.nTar || 0 : 0;
   }
   function navGrupos(lateral) {
-    S.ultSub = S.ultSub || {};
+    if (!S.ultSub) {
+      try {
+        S.ultSub = JSON.parse(localStorage.mareUlt || "{}") || {};
+      } catch (e) {
+        S.ultSub = {};
+      }
+    }
     var h = "";
     GRUPOS.forEach(function (g) {
       var ms = membros(g);
@@ -373,9 +379,13 @@
         icone = ic(g[0] === "dinheiro" ? "caixa" : g[0], 20);
       // barra lateral: cada seção mostra sempre todos os itens (sem abrir/fechar); um clique leva direto à tela
       if (lateral && ms.length > 1) {
+        var ab = on || S.navAb === g[0];
         h +=
           '<div class="nv-g' +
           (on ? " on" : "") +
+          (ab ? " ab" : "") +
+          '" data-g="' +
+          g[0] +
           '"><button class="nv nv-h' +
           (on ? " on" : "") +
           '" title="' +
@@ -388,6 +398,7 @@
           g[1] +
           "</span>" +
           (n ? '<span class="bdg">' + n + "</span>" : "") +
+          '<span class="nv-sv" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>' +
           '</button><div class="nv-sub">' +
           ms
             .map(function (m) {
@@ -478,7 +489,11 @@
     if (gg) {
       S.ultSub = S.ultSub || {};
       S.ultSub[gg[0]] = t;
+      try {
+        localStorage.mareUlt = JSON.stringify(S.ultSub);
+      } catch (e) {}
     }
+    S.navAb = null;
     V.classList.add("troca");
     void V.offsetWidth;
     V.classList.remove("troca");
@@ -11590,7 +11605,7 @@ try {
   };
   var aplica = function () {
     var p = pref(),
-      min = p === "min";
+      min = p === "min" || (!p && innerWidth < 1100 && innerWidth > 900);
     b.classList.toggle("nav-min", min);
     tg.setAttribute("aria-label", min ? "Abrir menu" : "Recolher menu");
     tg.title = (min ? "Abrir menu" : "Recolher menu") + " ( [ )";
@@ -11625,6 +11640,68 @@ try {
   });
   nav.addEventListener("click", function (e) {
     if (e.target.closest(".nv")) nav.classList.remove("peek");
+  });
+  // seta da seção: abre/fecha a lista sem trocar de tela
+  nav.addEventListener(
+    "click",
+    function (e) {
+      var sv = e.target.closest(".nv-sv");
+      if (!sv || b.classList.contains("nav-min")) return;
+      var g = sv.closest(".nv-g");
+      if (!g || g.classList.contains("on")) return;
+      e.stopPropagation();
+      e.preventDefault();
+      var ab = !g.classList.contains("ab");
+      nav.querySelectorAll(".nv-g.ab:not(.on)").forEach(function (x) {
+        x.classList.remove("ab");
+      });
+      g.classList.toggle("ab", ab);
+    },
+    true,
+  );
+  // recolhida: ao passar o mouse no ícone de uma seção, mostra as telas dela ao lado
+  var fly = document.createElement("div");
+  fly.id = "nv-fly";
+  fly.setAttribute("role", "menu");
+  document.body.appendChild(fly);
+  var ft,
+    abreFly = function (g) {
+      var h = g.querySelector(".nv-h"),
+        r = h.getBoundingClientRect();
+      fly.innerHTML =
+        '<div class="nf-t">' +
+        (h.getAttribute("title") || "") +
+        "</div>" +
+        Array.prototype.map
+          .call(g.querySelectorAll(".nvs"), function (x) {
+            return x.outerHTML;
+          })
+          .join("");
+      fly.classList.add("on");
+      fly.style.top = Math.max(8, Math.min(r.top - 6, innerHeight - fly.offsetHeight - 8)) + "px";
+      fly.style.left = r.right + 10 + "px";
+    },
+    fechaFly = function () {
+      fly.classList.remove("on");
+    };
+  nav.addEventListener("mouseover", function (e) {
+    if (!b.classList.contains("nav-min")) return;
+    var g = e.target.closest(".nv-g");
+    clearTimeout(ft);
+    if (g) abreFly(g);
+    else if (e.target.closest(".nv")) fechaFly();
+  });
+  nav.addEventListener("mouseleave", function () {
+    ft = setTimeout(fechaFly, 220);
+  });
+  fly.addEventListener("mouseenter", function () {
+    clearTimeout(ft);
+  });
+  fly.addEventListener("mouseleave", function () {
+    ft = setTimeout(fechaFly, 220);
+  });
+  fly.addEventListener("click", function (e) {
+    if (e.target.closest("[data-tab]")) setTimeout(fechaFly, 0);
   });
   var rt;
   addEventListener("resize", function () {
