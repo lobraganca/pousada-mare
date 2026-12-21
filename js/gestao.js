@@ -11598,22 +11598,22 @@ try {
   if (!tg || !nav) return;
   var pref = function () {
     try {
-      return localStorage.mareNav || "";
+      return localStorage.mareNav2 || "";
     } catch (e) {
       return "";
     }
   };
   var aplica = function () {
     var p = pref(),
-      min = p === "min" || (!p && innerWidth < 1100 && innerWidth > 900);
+      min = p !== "max"; // fecha sozinha; só fica aberta se a pessoa fixar
     b.classList.toggle("nav-min", min);
-    tg.setAttribute("aria-label", min ? "Abrir menu" : "Recolher menu");
-    tg.title = (min ? "Abrir menu" : "Recolher menu") + " ( [ )";
+    tg.setAttribute("aria-label", min ? "Deixar o menu sempre aberto" : "Menu fecha sozinho");
+    tg.title = (min ? "Deixar o menu sempre aberto" : "Fazer o menu fechar sozinho") + " ( [ )";
   };
   var alterna = function () {
     var min = !b.classList.contains("nav-min");
     try {
-      localStorage.mareNav = min ? "min" : "max";
+      localStorage.mareNav2 = min ? "min" : "max";
     } catch (e) {}
     nav.classList.remove("peek");
     aplica();
@@ -11628,25 +11628,30 @@ try {
   // Recolhida: abre por cima ao passar o mouse (com uma pequena espera, para não abrir sem querer)
   var tm;
   nav.addEventListener("mouseenter", function () {
-    return; // recolhida não abre mais sozinha ao passar o mouse (confundia os cliques)
+    if (!b.classList.contains("nav-min")) return;
     clearTimeout(tm);
     tm = setTimeout(function () {
       nav.classList.add("peek");
-    }, 180);
+    }, 250);
   });
   nav.addEventListener("mouseleave", function () {
     clearTimeout(tm);
     nav.classList.remove("peek");
   });
   nav.addEventListener("click", function (e) {
-    if (e.target.closest(".nv")) nav.classList.remove("peek");
+    // escolheu uma tela: a barra fecha sozinha (menos ao abrir/fechar a lista de uma seção)
+    if (e.target.closest(".nv-sv")) return;
+    if (e.target.closest(".nv, .nvs")) {
+      clearTimeout(tm);
+      nav.classList.remove("peek");
+    }
   });
   // seta da seção: abre/fecha a lista sem trocar de tela
   nav.addEventListener(
     "click",
     function (e) {
       var sv = e.target.closest(".nv-sv");
-      if (!sv || b.classList.contains("nav-min")) return;
+      if (!sv || (b.classList.contains("nav-min") && !nav.classList.contains("peek"))) return;
       var g = sv.closest(".nv-g");
       if (!g || g.classList.contains("on")) return;
       e.stopPropagation();
@@ -11685,7 +11690,7 @@ try {
       fly.classList.remove("on");
     };
   nav.addEventListener("mouseover", function (e) {
-    if (!b.classList.contains("nav-min")) return;
+    if (!b.classList.contains("nav-min") || true) return; // a barra inteira abre ao passar o mouse
     var g = e.target.closest(".nv-g");
     clearTimeout(ft);
     if (g) abreFly(g);

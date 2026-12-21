@@ -10306,3 +10306,27 @@ textarea,
     font-size: 13.5px !important;
   }
 }
+
+/* recolhida e aberta por cima ao passar o mouse: mostra a seção atual e as setas */
+@media (min-width: 901px) {
+  body.nav-min #nav.peek .nv-g.ab .nv-sub {
+    display: flex !important;
+  }
+  body.nav-min #nav.peek .nv-sv {
+    display: grid !important;
+  }
+  body.nav-min #nav.peek .nv-g.ab .nv-h .bdg {
+    display: none !important;
+  }
+  body.nav-min #nav.peek #navl {
+    margin: 0 -14px;
+    padding: 0 14px 8px;
+  }
+  body.nav-min #nav.peek .nv-h,
+  body.nav-min #nav.peek .nv-1 {
+    justify-content: flex-start !important;
+  }
+}
+#nv-fly {
+  display: none !important;
+}
