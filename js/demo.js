@@ -6,7 +6,7 @@
    ===================================================================== */
 (function () {
   "use strict";
-  var KEY = "mare_demo_v5";
+  var KEY = "mare_demo_v6";
   var hoje = function () {
     var d = new Date(Date.now() - 3 * 3600e3);
     return d.toISOString().slice(0, 10);
@@ -475,6 +475,24 @@
       });
     });
     db.auditoria = [];
+    // situação da limpeza de exemplo: algumas suítes por fazer, uma em limpeza, uma em manutenção
+    [
+      [2, "suja", ""],
+      [6, "limpando", ""],
+      [5, "suja", "Trocar a capa do sofá"],
+      [12, "suja", ""],
+      [16, "manutencao", "Chuveiro sem pressão"],
+    ].forEach(function (x) {
+      var q = db.quartos.filter(function (y) {
+        return y.id === x[0];
+      })[0];
+      if (q) {
+        q.limpeza = x[1];
+        q.limpeza_obs = x[2];
+        q.limpeza_em = new Date(Date.now() - 40 * 60000).toISOString();
+        q.limpeza_por = x[1] === "limpando" ? "Jeizy" : "";
+      }
+    });
     return db;
   }
 

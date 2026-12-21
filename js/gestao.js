@@ -8826,40 +8826,111 @@
           "</button>"
         );
       };
+      // tarefa de cada suíte, como a camareira entende
+      var tarefa = function (q) {
+        var oc = q.agora;
+        if (q.limpeza === "manutencao") return "Manutenção";
+        if (q.chega && q.sai) return "Saída e entrada · chega " + (q.chega.adultos + q.chega.criancas) + "p";
+        if (q.chega) return "Entrada hoje · " + (q.chega.adultos + q.chega.criancas) + "p";
+        if (q.sai && !(oc && oc.reserva_id !== q.sai.reserva_id)) return "Saída · limpeza completa";
+        if (oc) return "Arrumação · hóspede na suíte";
+        if (q.bloq) return "Bloqueada";
+        return "Revisar suíte vazia";
+      };
+      var ocup = function (q) {
+        if (q.bloq) return "bl";
+        if (q.chega) return "ch";
+        if (q.agora) return "oc";
+        return "vg";
+      };
+      var linha = function (q) {
+        var alerta = q.chega && q.limpeza !== "limpa",
+          dim = S._stF !== "todas" && q.limpeza !== S._stF,
+          quando = q.limpeza === "limpando" && q.limpeza_em ? " desde " + hhmm(q.limpeza_em) : "";
+        return (
+          '<button class="tb-r tb-' +
+          q.limpeza +
+          (alerta ? " alerta" : "") +
+          (dim ? " dim" : "") +
+          '" data-sq="' +
+          q.id +
+          '"><b class="tb-n">' +
+          esc(qCurto(q.nome)) +
+          '</b><span class="tb-m"><span class="tb-t">' +
+          esc(tarefa(q)) +
+          "</span>" +
+          (q.limpeza_obs ? '<span class="tb-rec">' + esc(q.limpeza_obs) + "</span>" : "") +
+          '</span><span class="tb-st"><i></i>' +
+          (LZ[q.limpeza] || LZ.limpa)[0] +
+          quando +
+          "</span></button>"
+        );
+      };
+      var chip = function (q) {
+        var dim = S._stF !== "todas" && q.limpeza !== S._stF;
+        return (
+          '<button class="tb-c' +
+          (dim ? " dim" : "") +
+          '" data-sq="' +
+          q.id +
+          '" data-tip="' +
+          esc(q.nome + " · " + curta(q)[1] + (q.limpeza_em ? " · limpa " + hhmm(q.limpeza_em) : "")) +
+          '"><i class="oc-' +
+          ocup(q) +
+          '"></i>' +
+          esc(qCurto(q.nome)) +
+          "</button>"
+        );
+      };
       h +=
-        '<div class="cx-cols">' +
+        '<div class="tb-cols">' +
         nomes
           .map(function (k) {
-            var todos = raias[k].slice().sort(function (a, b) {
-                var fa = a.limpeza === "limpa",
-                  fb = b.limpeza === "limpa";
-                return fa - fb || urg(a) - urg(b) || a.ordem - b.ordem;
-              }),
-              ok = todos.filter(function (q) {
-                return q.limpeza === "limpa";
-              }).length,
-              p = todos.length ? Math.round((ok / todos.length) * 100) : 0,
-              falta = todos.length - ok;
+            var todos = raias[k].slice(),
+              fazer = todos
+                .filter(function (q) {
+                  return q.limpeza !== "limpa";
+                })
+                .sort(function (a, b) {
+                  return urg(a) - urg(b) || a.ordem - b.ordem;
+                }),
+              prontas = todos
+                .filter(function (q) {
+                  return q.limpeza === "limpa";
+                })
+                .sort(function (a, b) {
+                  return a.ordem - b.ordem;
+                }),
+              p = todos.length ? Math.round((prontas.length / todos.length) * 100) : 0;
             return (
-              '<section class="cx-col' +
+              '<section class="tb-col' +
               (k ? "" : " sem") +
-              '"><header><span class="gv-av" style="--p:' +
-              p +
-              '"><span>' +
+              '"><header><span class="tb-av">' +
               (k ? esc(ini(k).toUpperCase()) : "?") +
-              "</span></span><div><b>" +
+              '</span><div class="tb-hn"><b>' +
               (k ? esc(k) : "Sem responsável") +
               "</b><small>" +
-              (falta ? "faltam <strong>" + falta + "</strong> de " + todos.length : "todas prontas") +
-              '</small></div><span class="gv-pc">' +
+              (fazer.length ? fazer.length + (fazer.length === 1 ? " suíte a fazer" : " suítes a fazer") : "tudo pronto") +
+              " · " +
+              prontas.length +
+              " de " +
+              todos.length +
+              ' prontas</small></div><span class="tb-pc">' +
               p +
-              '<em>%</em></span></header><div class="cx-g">' +
-              todos.map(cel).join("") +
-              "</div></section>"
+              '<em>%</em></span><span class="tb-pb"><i style="width:' +
+              p +
+              '%"></i></span></header>' +
+              '<div class="tb-sec"><h4>A fazer</h4>' +
+              (fazer.length ? fazer.map(linha).join("") : '<p class="tb-ok">Nenhuma suíte pendente.</p>') +
+              "</div>" +
+              (prontas.length
+                ? '<div class="tb-sec"><h4>Prontas</h4><div class="tb-cs">' + prontas.map(chip).join("") + "</div></div>"
+                : "") +
+              "</section>"
             );
           })
           .join("") +
-        "</div>";
+        '</div><div class="tb-lg"><span><i class="oc-oc"></i>hospedado</span><span><i class="oc-ch"></i>chega hoje</span><span><i class="oc-vg"></i>livre</span><span><i class="oc-bl"></i>bloqueada</span></div>';
       $("#st-g", box).innerHTML = h;
       if ($("#st-at")) $("#st-at").textContent = "Atualiza sozinho · " + hhmm(new Date().toISOString());
       $$("[data-sf]", box).forEach(function (b) {
