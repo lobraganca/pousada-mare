@@ -10811,3 +10811,32 @@ footer a[href="gestao"] {
 #reserva .dia.meio.temp::after {
   background: #0b3b45;
 }
+
+/* fotos ampliáveis */
+.ph img,
+figure.st-c img,
+figure.pr-c img,
+.sv-ft img,
+.ch-fotos img,
+.cc-foto > img:not(.cc-logo),
+.ce .ph img {
+  cursor: zoom-in;
+}
+#lb-i {
+  cursor: zoom-in;
+  transition:
+    transform 0.3s ease,
+    opacity 0.15s;
+}
+#lb-i.zoom {
+  transform: scale(2.2);
+  cursor: zoom-out;
+}
+#lb.on {
+  overflow: hidden;
+}
+#lb .fecha,
+#lb .lb-n,
+#lb .lb-c {
+  z-index: 3;
+}
