@@ -10840,3 +10840,50 @@ figure.pr-c img,
 #lb .lb-c {
   z-index: 3;
 }
+
+/* aviso de alta temporada (até 10/fev) */
+.alta-av {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  margin: 0 0 16px;
+  border-radius: 14px;
+  background: #fff7ea;
+  border: 1px solid #f0d9ad;
+  color: #5c4416;
+}
+.alta-av > div {
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.alta-av b {
+  font-size: 15px;
+  color: #3f2e0c;
+}
+.alta-av span {
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.alta-av .alta-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #1f9d55 !important;
+  border-color: #1f9d55 !important;
+  color: #fff !important;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.dias .dia.alta:not(:disabled):not(.ini):not(.fim):not(.meio) {
+  background: rgba(240, 190, 110, 0.28);
+}
+.leg .leg-alta i {
+  background: rgba(240, 190, 110, 0.55) !important;
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: 3px !important;
+}

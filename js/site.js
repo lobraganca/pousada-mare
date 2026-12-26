@@ -3701,6 +3701,30 @@
       return d >= i && d <= f;
     });
   }
+  /* alta temporada ainda sem a gestão ligada: as datas aparecem, com aviso de que podem estar esgotadas */
+  var ALTA_FIM = "2027-02-10";
+  function altaEm(d) {
+    return d >= hoje() && d <= ALTA_FIM;
+  }
+  function altaPedido() {
+    return !!(R.checkin && R.checkin <= ALTA_FIM && (R.checkout || R.checkin) >= hoje());
+  }
+  function altaAviso() {
+    var datas = R.checkin
+      ? " de " + fd(R.checkin, { day: "2-digit", month: "2-digit" }) + (R.checkout ? " a " + fd(R.checkout, { day: "2-digit", month: "2-digit" }) : "")
+      : "";
+    return (
+      '<div class="alta-av" role="note"><div><b>' +
+      mT("Datas muito procuradas") +
+      "</b><span>" +
+      mT("Até 10 de fevereiro, as suítes podem estar esgotadas. Fale com a recepção pelo WhatsApp para confirmar a disponibilidade.") +
+      '</span></div><a class="btn alta-wa" target="_blank" rel="noopener" href="' +
+      zap(cfg("whatsapp", "5573998456129"), "Olá! Gostaria de saber se há suítes disponíveis" + datas + ".") +
+      '"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.4 7.4 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>' +
+      mT("Consultar no WhatsApp") +
+      "</a></div>"
+    );
+  }
   function calendario() {
     var h = hoje(),
       m0 = h.slice(0, 7) + "-01",
@@ -3726,6 +3750,7 @@
           c = "dia";
         if (ds === h) c += " hoje";
         if (temporadaEm(ds)) c += " temp";
+        if (altaEm(ds)) c += " alta";
         if (R.checkin && ds === R.checkin) c += " ini" + (R.checkout ? " temfim" : "");
         else if (R.checkout && ds === R.checkout) c += " fim";
         else if (R.checkin && R.checkout && ds > R.checkin && ds < R.checkout) c += " meio";
@@ -3759,6 +3784,7 @@
       mes(base) +
       mes(add(base, 32).slice(0, 7) + "-01") +
       '</div><div class="leg"><span><i></i>feriado ou temporada, com valores especiais</span>' +
+      (hoje() <= ALTA_FIM ? '<span class="leg-alta"><i></i>' + mT("até 10/fev: podem estar esgotadas") + "</span>" : "") +
       (R.checkin && !R.checkout ? '<span style="color:var(--ink)">Agora toque no dia da saída.</span>' : "") +
       "</div>"
     );
@@ -3793,6 +3819,7 @@
     }
     if (passo === 1) {
       b.innerHTML =
+        (altaPedido() ? altaAviso() : "") +
         calendario() +
         '<div style="margin-top:22px"><div class="cont"><div><b>Adultos</b><small>a partir de 13 anos</small></div>' +
         stp("ad", R.adultos, 1, 40) +
@@ -3885,7 +3912,7 @@
           R.pref = null;
           R.semPref = false;
         }
-        var h = "";
+        var h = altaPedido() ? altaAviso() : "";
         if (d.min_noites > noites())
           h +=
             '<div class="aviso">Nesse período a estadia mínima é de ' +
