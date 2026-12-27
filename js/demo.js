@@ -6,7 +6,7 @@
    ===================================================================== */
 (function () {
   "use strict";
-  var KEY = "mare_demo_v6";
+  var KEY = "mare_demo_v7";
   var hoje = function () {
     var d = new Date(Date.now() - 3 * 3600e3);
     return d.toISOString().slice(0, 10);
@@ -391,13 +391,17 @@
     db.lancamentos.push({
       id: ++db.seq.lancamentos,
       reserva_id: 1,
-      quarto_id: 4,
+      quarto_id: (db.ocupacoes || []).filter(function (x) {
+        return x.reserva_id === 1;
+      }).map(function (x) {
+        return x.quarto_id;
+      })[0] || 14,
       produto_id: 14,
       tipo: "bar",
       descricao: "Caipirinha",
       qtd: 2,
-      valor_unit: 25,
-      total: 50,
+      valor_unit: 35,
+      total: 70,
       cancelado: false,
       criado_em: new Date().toISOString(),
       por: "Jaci",
@@ -405,13 +409,17 @@
     db.lancamentos.push({
       id: ++db.seq.lancamentos,
       reserva_id: 1,
-      quarto_id: 4,
+      quarto_id: (db.ocupacoes || []).filter(function (x) {
+        return x.reserva_id === 1;
+      }).map(function (x) {
+        return x.quarto_id;
+      })[0] || 14,
       produto_id: 1,
       tipo: "restaurante",
       descricao: "Paella de frutos do mar",
       qtd: 1,
-      valor_unit: 189,
-      total: 189,
+      valor_unit: 280,
+      total: 280,
       cancelado: false,
       criado_em: new Date().toISOString(),
       por: "Jaci",

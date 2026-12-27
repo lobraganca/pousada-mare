@@ -11454,3 +11454,12 @@ textarea,
 .rh {
   flex: none;
 }
+/* Bar: espaço no fim da tela para a barra do pedido não cobrir "Lançamentos do dia" */
+#view:has(.pv-res) {
+  padding-bottom: 110px;
+}
+@media (max-width: 900px) {
+  #view:has(.pv-res) {
+    padding-bottom: 190px;
+  }
+}
